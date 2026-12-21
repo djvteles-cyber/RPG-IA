@@ -1,4 +1,4 @@
-name: MYTHOS — 5 autonomous specialists
+name: MYTHOS — 5 developers + 1 inspector
 on:
   schedule:
     - cron: "0 * * * *"
@@ -59,3 +59,58 @@ jobs:
               gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. Revise e teste antes de integrar."
             fi
           fi
+
+  inspector:
+    name: Inspector — health checks
+    if: always() && github.ref == 'refs/heads/main'
+    needs: specialist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mythos-autonomous-agents
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Inspect base project and agent branches
+        shell: bash
+        run: |
+          set +e
+          REPORT="$GITHUB_STEP_SUMMARY"
+          echo "## MYTHOS Inspector" >> "$REPORT"
+          echo "Read-only checks; this job does not call any paid AI API." >> "$REPORT"
+          BASE_OK=0
+          if [ -f mythos-engine.js ]; then
+            node --input-type=module --check < mythos-engine.js
+            BASE_OK=$?
+          else
+            echo "mythos-engine.js missing"
+            BASE_OK=1
+          fi
+          if [ "$BASE_OK" -eq 0 ]; then echo "- Base engine syntax: PASS" >> "$REPORT"; else echo "- Base engine syntax: FAIL" >> "$REPORT"; fi
+          git fetch origin '+refs/heads/agents/*:refs/remotes/origin/agents/*'
+          for agent in narrative npcs world quests balance; do
+            branch="origin/agents/$agent"
+            if git show-ref --verify --quiet "refs/remotes/$branch"; then
+              git show "$branch:mythos-engine.js" 2>/dev/null | node --input-type=module --check
+              if [ "$?" -eq 0 ]; then
+                echo "- $agent branch engine syntax: PASS" >> "$REPORT"
+              else
+                echo "- $agent branch engine syntax: FAIL" >> "$REPORT"
+                BASE_OK=1
+              fi
+            else
+              echo "- $agent branch: not created yet" >> "$REPORT"
+            fi
+          done
+          shopt -s nullglob
+          TESTS=(tests/*.test.js tests/*.spec.js)
+          if [ "${#TESTS[@]}" -gt 0 ]; then
+            node --test "${TESTS[@]}"
+            TEST_CODE=$?
+            if [ "$TEST_CODE" -eq 0 ]; then echo "- Automated tests: PASS" >> "$REPORT"; else echo "- Automated tests: FAIL" >> "$REPORT"; BASE_OK=1; fi
+          else
+            echo "- Automated tests: none found (not run)" >> "$REPORT"
+          fi
+          exit "$BASE_OK"
