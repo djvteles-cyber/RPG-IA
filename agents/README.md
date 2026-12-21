@@ -11,7 +11,7 @@ Cinco especialistas executam em ciclos de seis horas enquanto agents/control.jso
 ## Ativação
 1. GitHub → Settings → Secrets and variables → Actions → New repository secret.
 2. Crie OPENAI_API_KEY com uma chave de API autorizada pelo responsável pela conta. O uso da API pode gerar cobranças; configure limites e orçamento antes.
-3. GitHub → Actions → MYTHOS — 5 autonomous specialists → Run workflow, na branch mythos-autonomous-agents.
+3. GitHub → Actions → MYTHOS — 5 autonomous specialists → Run workflow na branch main.
 
 Sem esse segredo, os agentes não conseguem executar chamadas ao modelo.
 
