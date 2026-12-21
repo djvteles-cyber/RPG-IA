@@ -1,4 +1,4 @@
-export const VERSION="1.2.0";
+export const VERSION="1.3.0";
 export const DATA={
 regions:{eldoria:{name:"Vale de Eldoria",danger:1,links:["nym","cinzas"],resources:["bread","herb","iron"]},nym:{name:"Floresta de Nym",danger:2,links:["eldoria","cinzas"],resources:["herb","wood","leather"]},cinzas:{name:"Fronteira Cinzenta",danger:4,links:["eldoria","nym"],resources:["iron","silver","relic"]}},
 items:{bread:{name:"Pão de viagem",price:5,type:"consumable",effect:{energy:18}},herb:{name:"Ervas medicinais",price:12,type:"consumable",effect:{hp:22}},bandage:{name:"Atadura",price:18,type:"consumable",effect:{hp:15}},iron:{name:"Minério de ferro",price:9,type:"material"},wood:{name:"Madeira tratada",price:6,type:"material"},leather:{name:"Couro curtido",price:8,type:"material"},sword:{name:"Espada de guarda",price:65,type:"weapon",attack:4}},
