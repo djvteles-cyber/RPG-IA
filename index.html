@@ -938,7 +938,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const profile=profiles[state.difficulty]||profiles.normal;
     card.innerHTML="<b>Herança racial · "+(race?.heritage.name||"Desconhecida")+"</b><br>"+(race?.heritage.desc||state.player.racialDescription||"Sem descrição disponível.")+"<br><b>Dificuldade:</b> "+profile.name+"<br><b>Origem:</b> "+(state.origin?.realmType||"Ainda desconhecida");
   };
-  window.MYTHOS_DIFFICULTIES=profiles;\n  window.MYTHOS_ARCHETYPES=archetypes;
+  window.MYTHOS_DIFFICULTIES=profiles;
+  window.MYTHOS_ARCHETYPES=archetypes;
   window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
 })();
 </script>
