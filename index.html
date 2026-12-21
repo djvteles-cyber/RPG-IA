@@ -191,6 +191,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     check("Relações",!!state.social&&typeof state.social==="object","Registro social disponível");
     check("Fome e sede",!!state.needs&&Number.isFinite(state.needs.hunger)&&Number.isFinite(state.needs.thirst),"Necessidades de sobrevivência numéricas");
     check("Ciclo do dia",!!state.world.timeOfDay&&["Madrugada","Manhã","Tarde","Noite"].includes(state.world.timeOfDay),"Período do dia válido");
+    check("Narrador",!!state.narrative&&Array.isArray(state.narrative.events),"Eventos reativos disponíveis");
     const total=reports.reduce((a,x)=>a+x.successes+x.failures,0),passed=checks.filter(x=>x.ok).length;
     window.MYTHOS_AGENT_REPORT={createdAt:new Date().toISOString(),agents:reports,inspector:{checks,passed,total:checks.length},actionsTested:total};
     document.getElementById("agentStatus").textContent="Rodada concluída: "+reports.length+" agentes · "+total+" ações simuladas · Inspetor: "+passed+"/"+checks.length+" verificações.";
