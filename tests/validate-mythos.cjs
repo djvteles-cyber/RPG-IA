@@ -14,7 +14,11 @@ const required = [
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
-const raceCount = (raceMatch[1].match(/"/g) || []).length / 2;
+const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
+const raceCount = raceNames.length;
 if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");
-console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 races, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
+if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
+if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 unique races and stat profiles, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
