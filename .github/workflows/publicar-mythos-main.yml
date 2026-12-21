@@ -3,7 +3,7 @@ on:
   push:
     branches: [main, mythos-2d-final]
     paths:
-      - 'index.html'
+      - 'index.html'\n      - 'worker.mjs'\n      - 'wrangler.toml'\n      - 'README-GROQ.md'\n      - 'tests/**'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
