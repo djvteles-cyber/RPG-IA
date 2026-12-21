@@ -17,9 +17,12 @@ const required = [
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
-if (!html.includes('const VERSION="1.3.0";')) throw new Error("MYTHOS version must be 1.3.0.");
+if (!html.includes('const VERSION="1.3.1";')) throw new Error("MYTHOS version must be 1.3.1.");
 if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
 if (!html.includes('MYTHOS V1.3')) throw new Error("Visible version label is missing.");
+if (!html.includes('entries.length>10000') || !html.includes('slice(-10000)')) throw new Error("Long-term dialogue memory limit is missing.");
+if (!html.includes('recentMaraHook') || !html.includes('"proucurar":"procurar"')) throw new Error("Contextual quest and typo-tolerant commands are missing.");
+
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
 const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
