@@ -1,4 +1,4 @@
-/* MYTHOS V1.2 — personagem 3D articulado e demonstração de combate
+/* MYTHOS V1.3 — personagem 3D articulado e demonstração de combate
  * O modelo GLB final substitui automaticamente o personagem procedural quando existir.
  */
 const ROOT = new URL("./", import.meta.url);
@@ -246,7 +246,12 @@ async function boot() {
       }
       status.textContent = ({ idle: "Postura de combate", slash: "Executando corte rápido", heavy: "Executando golpe pesado", magic: "Canalizando rajada arcana" })[type];
     };
-    window.addEventListener("mythos:combat-action", (event) => {\n      const action = event.detail?.action;\n      trigger(action === "skill" ? "magic" : action === "guard" ? "heavy" : "slash");\n    });\n\n    controls.addEventListener("click", (event) => {
+    window.addEventListener("mythos:combat-action", (event) => {
+      const action = event.detail?.action;
+      trigger(action === "skill" ? "magic" : action === "guard" ? "heavy" : "slash");
+    });
+
+    controls.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-hero-action]");
       if (button) trigger(button.dataset.heroAction);
     });
