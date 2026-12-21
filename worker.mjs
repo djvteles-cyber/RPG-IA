@@ -12,7 +12,7 @@ function json(data, status, origin) {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       "Access-Control-Allow-Origin": allowedOrigin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin"
     }
@@ -28,15 +28,18 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: {
         "Access-Control-Allow-Origin": origin || "https://djvteles-cyber.github.io",
-        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type",
         "Vary": "Origin"
       }});
     }
-    if (request.method !== "POST") {
-      return json({ error: "Use POST." }, 405, origin);
-    }
     const groqApiKey = env.GROQ_API_KEY || env.API_KEY || env["API Key"];
+    if (request.method === "GET") {
+      return json({ ok: true, configured: Boolean(groqApiKey), message: groqApiKey ? "Narrador pronto." : "Configure o Secret GROQ_API_KEY no Worker." }, 200, origin);
+    }
+    if (request.method !== "POST") {
+      return json({ error: "Use GET para verificar ou POST para narrar." }, 405, origin);
+    }
     if (!groqApiKey) {
       return json({ error: "O servidor ainda não recebeu a chave da Groq. Configure o Secret GROQ_API_KEY." }, 503, origin);
     }
