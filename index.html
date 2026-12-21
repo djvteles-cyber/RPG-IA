@@ -90,7 +90,7 @@ async function action(text){
     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
       action:text.slice(0,700),outcome:String(outcome).slice(0,1200),
       character:{name:p.name,race:p.race,role:p.role,level:p.level,hp:p.hp,maxHp:p.maxHp,energy:p.energy,maxEnergy:p.maxEnergy,gold:p.gold,region:M.DATA.regions[p.region]?.name||p.region,day:p.day,stats:p.stats,inventory:p.inventory,quests:state.quests,weather:state.world.weather,npcs:Object.fromEntries(Object.entries(state.world.npcs).map(([id,n])=>[id,{name:n.name,role:n.role,region:M.DATA.regions[n.region]?.name||n.region,goal:n.goal,trust:n.trust,memory:(n.memory||[]).slice(-3)}]))},
-      recent:state.journal.slice(0,8).map(x=>String(x.text).slice(0,350))
+      recent:[...(window.MYTHOS_LEXICON_CONTEXT||[]).slice(0,2),...state.journal.slice(0,8).map(x=>String(x.text).slice(0,350))].slice(0,8)
     })});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.detail||data.error||("Servidor Groq respondeu HTTP "+response.status));
@@ -1358,9 +1358,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       updateStatus("Catálogo-base carregado: " + set.size.toLocaleString("pt-BR") + " palavras.");
       return set;
     })().catch(error => {
-      basePromise = null;
-      updateStatus("Não foi possível baixar a lista-base agora. O registro automático continuará funcionando.");
-      throw error;
+      baseSet = new Set();
+      updateStatus("Não foi possível baixar a lista-base agora. O registro automático continuará funcionando com os termos encontrados.");
+      return baseSet;
     });
     return basePromise;
   }
@@ -1519,6 +1519,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
           '<div class="lexicon-number"><span class="tiny muted">Termos consultados</span><b>' + seenLabel + '</b></div>' +
         '</div>';
       const recent = await getRecent(45);
+      window.MYTHOS_LEXICON_CONTEXT = recent.filter(entry => entry.status === "found").slice(0, 6)
+        .map(entry => "Vocabulário aprendido: " + entry.word + " — " + entry.definition.slice(0, 220));
       const list = document.getElementById("lexiconList");
       if (list) list.innerHTML = recent.length ? recent.map(entry =>
         '<article class="lexicon-entry"><div class="row"><b>' + esc(entry.display || entry.word) + '</b><span class="tag">' +
