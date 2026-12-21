@@ -857,6 +857,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       return "A ação não pôde ser concluída. Tente reformular o comando ou use os atalhos do menu.";
     }
   };
+  const previousCharacterRender=render;
+  render=function(){
+    previousCharacterRender();
+    if(!state)return;
+    const target=document.getElementById("attributes");
+    if(!target)return;
+    let card=document.getElementById("characterHeritage");
+    if(!card){card=document.createElement("div");card.id="characterHeritage";card.className="origin-card";target.prepend(card);}
+    const race=races.find(r=>r.name===state.player.race);
+    const profile=profiles[state.difficulty]||profiles.normal;
+    card.innerHTML="<b>Herança racial · "+(race?.heritage.name||"Desconhecida")+"</b><br>"+(race?.heritage.desc||state.player.racialDescription||"Sem descrição disponível.")+"<br><b>Dificuldade:</b> "+profile.name+"<br><b>Origem:</b> "+(state.origin?.realmType||"Ainda desconhecida");
+  };
   window.MYTHOS_DIFFICULTIES=profiles;
   window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
 })();
