@@ -1,4 +1,4 @@
-name: MYTHOS — 5 developers + 1 inspector
+name: MYTHOS — 5 developers + provider test + inspector
 on:
   schedule:
     - cron: "0 * * * *"
@@ -45,6 +45,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash-lite
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: llama-3.3-70b-versatile
           AGENT_NAME: ${{ matrix.agent }}
           AGENT_BRANCH: agents/${{ matrix.agent }}
         run: python agents/run_agent.py
@@ -59,6 +61,26 @@ jobs:
               gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. Revise e teste antes de integrar."
             fi
           fi
+
+
+  provider-smoke-test:
+    name: Test free API providers
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mythos-autonomous-agents
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test Gemini and Groq (one small request each)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash-lite
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: llama-3.3-70b-versatile
+        run: python agents/test_providers.py
 
   inspector:
     name: Inspector — health checks
