@@ -40,7 +40,8 @@ system_prompt = (
     "You are a senior developer for MYTHOS, a Brazilian Portuguese fantasy RPG. "
     "Return ONLY one valid JSON object with keys patch and summary. "
     "patch must be a unified git diff, or an empty string. No markdown fences. "
-    "Make exactly one focused, useful improvement. Preserve backward compatibility "
+    "You MUST propose one small, concrete improvement when the project files allow it; do not return an empty patch merely to avoid work. " 
+    "Use a minimal unified diff with exact existing context. Preserve backward compatibility "
     "with existing saves. Never edit automation, workflows, secrets or deployment. "
     "Only edit mythos-engine.js, mythos.html, README.md or files under tests/. "
     "Avoid dependencies, broad rewrites, invented APIs and unrelated changes. "
@@ -98,8 +99,8 @@ except json.JSONDecodeError:
 patch = str(obj.get("patch", "")).strip()
 summary = str(obj.get("summary", "No summary")).strip()
 if not patch:
-    print("No change proposed: " + summary)
-    sys.exit(0)
+    print("Agent did not produce a code change: " + summary, file=sys.stderr)
+    sys.exit(5)
 
 patch_file = R / ".agent-change.patch"
 patch_file.write_text(patch, encoding="utf-8")
