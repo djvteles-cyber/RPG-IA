@@ -32,6 +32,12 @@ if (!html.includes("function emblemMarkup(name,kind)")) throw new Error("Unique 
 if (!html.includes('emblemMarkup(r.name,"race")') || !html.includes('emblemMarkup(roleSelect.value,"class")')) throw new Error("Race and class selection previews must display their emblems.");
 if (!html.includes('emblemMarkup(p.race,"race")+emblemMarkup(p.role,"class")')) throw new Error("Character profile must display both identity emblems.");
 if (!html.includes('roleSelect.innerHTML=Object.keys(archetypes)')) throw new Error("Class selector must load the complete class catalog.");
+const roleSelectorDeclaration = html.indexOf('const roleSelect=document.getElementById("role");');
+const roleSelectorPopulation = html.indexOf('roleSelect.innerHTML=Object.keys(archetypes)');
+if (roleSelectorDeclaration < 0 || roleSelectorPopulation < roleSelectorDeclaration) throw new Error("Archetype selector must be initialized before its options are populated.");
+const raceSelectorDeclaration = html.indexOf('const raceSelect=document.getElementById("race");');
+const raceSelectorPopulation = html.indexOf("  fillRaces();");
+if (raceSelectorDeclaration < 0 || raceSelectorPopulation < raceSelectorDeclaration) throw new Error("Race selector must be initialized before its options are populated.");
 if (!html.includes('"Guardião Astral":{stats:') || !html.includes('s.player.role!=="Guardião Astral"') || !html.includes("Égide astral")) throw new Error("The 80th class must have a wired, testable passive.");
 if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
