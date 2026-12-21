@@ -2,7 +2,7 @@
 
 **Criador: Gabriel**
 
-RPG de fantasia medieval para navegador, responsivo para computador e celular.
+RPG de fantasia medieval com versão web e aplicativo Android instalável (APK).
 
 ## Executar
 Abra `index.html` por um servidor estático ou publique com GitHub Pages. A página inicial encaminha para `mythos.html`. Como o jogo usa módulos JavaScript, não execute por `file://` se o navegador bloquear módulos locais.
@@ -38,3 +38,14 @@ O progresso usa a chave local `mythos.save.v12` e permanece no mesmo navegador/a
 7. Teste no celular e no computador, anotando erros, telas cortadas e ações que não respondem.
 
 **Importante:** o salvamento é local. Para testar em outro aparelho, o progresso não será compartilhado automaticamente.
+
+
+## Aplicativo Android (APK)
+O projeto usa Capacitor para abrir o jogo em uma janela nativa Android, sem depender do Chrome.
+
+1. Abra a aba **Actions** do repositório no GitHub.
+2. Selecione **Build MYTHOS Android APK** e toque em **Run workflow** na branch `mythos-v1.2`.
+3. Quando a execução terminar com sucesso, abra a execução e baixe o artefato **MYTHOS-Android-APK**.
+4. Extraia o ZIP do artefato e instale `app-debug.apk no Android.
+
+O APK é assinado para teste. O workflow mantém uma chave de assinatura de depuração em cache para permitir atualizações sobre a instalação anterior enquanto essa chave permanecer disponível. Não limpe os dados do aplicativo ao atualizar. O progresso permanece salvo localmente no aparelho.
