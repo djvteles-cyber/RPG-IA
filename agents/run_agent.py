@@ -2,9 +2,7 @@
 import json,os,pathlib,subprocess,sys,time,urllib.error,urllib.request
 R=pathlib.Path.cwd(); C=json.loads((R/"agents/control.json").read_text())
 if not C.get("enabled",False): print("Paused."); sys.exit(0)
-a=os.environ["AGENT_NAME"]; key=os.environ.get("GEMINI_API_KEY")
-if not key: print("Missing GEMINI_API_KEY secret.",file=sys.stderr); sys.exit(2)
-model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
+a=os.environ["AGENT_NAME"]
 roles={"narrative":"Improve dialogue, character voice, story events and natural Brazilian Portuguese text.","npcs":"Improve NPC personality, memory, trust, goals and reactions with deterministic rules.","world":"Improve regions, exploration, travel, events and consequences while preserving saves.","quests":"Improve missions, objectives, branching choices, prerequisites, rewards and tracking.","balance":"Improve combat, progression, economy and crafting; add tests when practical."}
 limit=int(C.get("max_context_chars",35000)); parts=[]; used=0
 for name in ["README.md","mythos-engine.js","mythos.html"]:
@@ -18,32 +16,45 @@ if p.exists():
    s=f.read_text()[:limit-used]; parts.append("\n--- "+str(f.relative_to(R))+" ---\n"+s); used+=len(s)
 sysmsg="You are a senior developer for MYTHOS, a Brazilian Portuguese fantasy RPG. Return ONLY a JSON object with patch and summary. patch is a valid unified diff for git apply, or empty. No markdown. Make one focused improvement. Preserve old saves. Do not modify automation, workflows, secrets or deployment. Only edit mythos-engine.js, mythos.html, README.md or tests/. Avoid dependencies and rewrites. Never claim unrun tests."
 usr="Specialist: "+roles[a]+"\nMake one safe, coherent improvement. Max files: "+str(C.get("max_files_per_agent",4))+". Project:\n"+"".join(parts)
-body={"systemInstruction":{"parts":[{"text":sysmsg}]},"contents":[{"role":"user","parts":[{"text":usr}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":int(C.get("max_tokens",3000)),"responseMimeType":"application/json"}}
-url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent"
-req=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"x-goog-api-key":key,"Content-Type":"application/json"})
-obj=None
-for attempt in range(4):
- try:
-  with urllib.request.urlopen(req,timeout=180) as q:
-   result=json.loads(q.read())
-  candidates=result.get("candidates",[])
-  if not candidates: raise RuntimeError("Gemini returned no candidates: "+json.dumps(result)[:1200])
-  content="".join(x.get("text","") for x in candidates[0].get("content",{}).get("parts",[]))
-  obj=json.loads(content)
-  break
- except urllib.error.HTTPError as e:
-  detail=e.read().decode("utf-8","replace")
+def request_json(provider):
+ if provider=="OpenAI":
+  key=os.environ.get("OPENAI_API_KEY")
+  if not key: raise RuntimeError("OPENAI_API_KEY not configured")
+  body={"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),"temperature":0.2,"max_tokens":int(C.get("max_tokens",3000)),"response_format":{"type":"json_object"},"messages":[{"role":"system","content":sysmsg},{"role":"user","content":usr}]}
+  url="https://api.openai.com/v1/chat/completions"
+  headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"}
+ else:
+  key=os.environ.get("GEMINI_API_KEY")
+  if not key: raise RuntimeError("GEMINI_API_KEY not configured")
+  model=os.getenv("GEMINI_MODEL","gemini-2.5-flash-lite")
+  body={"systemInstruction":{"parts":[{"text":sysmsg}]},"contents":[{"role":"user","parts":[{"text":usr}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":int(C.get("max_tokens",3000)),"responseMimeType":"application/json"}}
+  url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent"
+  headers={"x-goog-api-key":key,"Content-Type":"application/json"}
+ req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers)
+ for attempt,wait in enumerate((15,30,60)):
   try:
-   parsed=json.loads(detail); detail=parsed.get("error",{}).get("message",detail)
-  except Exception: pass
-  print("Gemini HTTP "+str(e.code)+": "+detail[:1200],file=sys.stderr)
-  if e.code not in (429,500,502,503,504) or attempt==3: sys.exit(3)
-  time.sleep((30,60,120)[attempt])
+   with urllib.request.urlopen(req,timeout=180) as q: result=json.loads(q.read())
+   if provider=="OpenAI": return json.loads(result["choices"][0]["message"]["content"])
+   candidates=result.get("candidates",[])
+   if not candidates: raise RuntimeError("Gemini returned no candidates: "+json.dumps(result)[:900])
+   return json.loads("".join(x.get("text","") for x in candidates[0].get("content",{}).get("parts",[])))
+  except urllib.error.HTTPError as e:
+   detail=e.read().decode("utf-8","replace")
+   try:
+    parsed=json.loads(detail); detail=parsed.get("error",{}).get("message",detail)
+   except Exception: pass
+   print(provider+" HTTP "+str(e.code)+": "+detail[:900],file=sys.stderr)
+   if e.code not in (429,500,502,503,504) or attempt==2: raise
+   time.sleep(wait)
+ raise RuntimeError(provider+" failed after retries")
+obj=None; errors=[]
+for provider in ("OpenAI","Gemini"):
+ try:
+  obj=request_json(provider); print("Provider used: "+provider); break
  except Exception as e:
-  print("Gemini/API error: "+str(e),file=sys.stderr)
-  if attempt==3: sys.exit(3)
-  time.sleep((30,60,120)[attempt])
-if obj is None: sys.exit(3)
+  errors.append(provider+": "+str(e)); print("Switching provider. "+errors[-1],file=sys.stderr)
+if obj is None:
+ print("Both AI providers failed: "+" | ".join(errors),file=sys.stderr); sys.exit(3)
 patch=str(obj.get("patch","")).strip(); summary=str(obj.get("summary","No summary")).strip()
 if not patch: print("No change: "+summary); sys.exit(0)
 pf=R/".agent-change.patch"; pf.write_text(patch)
