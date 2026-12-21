@@ -36,8 +36,9 @@ export default {
     if (request.method !== "POST") {
       return json({ error: "Use POST." }, 405, origin);
     }
-    if (!env.GROQ_API_KEY) {
-      return json({ error: "O servidor ainda não recebeu GROQ_API_KEY." }, 503, origin);
+    const groqApiKey = env.GROQ_API_KEY || env.API_KEY || env["API Key"];
+    if (!groqApiKey) {
+      return json({ error: "O servidor ainda não recebeu a chave da Groq. Configure o Secret GROQ_API_KEY." }, 503, origin);
     }
 
     let input;
@@ -77,7 +78,7 @@ export default {
       const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
-          "Authorization": "Bearer " + env.GROQ_API_KEY,
+          "Authorization": "Bearer " + groqApiKey,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
