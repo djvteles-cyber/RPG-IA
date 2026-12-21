@@ -1264,8 +1264,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 (() => {
   "use strict";
   const DB_NAME = "mythos-vocabulary-500k";
-  const DB_VERSION = 1;
-  const BASE_COUNT = 419486;
+  const DB_VERSION = 2;
   const EXTRA_LIMIT = 2000000;
   const CAPACITY = 2000000;
   const VOLUME_CAPACITY = 1000000;
@@ -1293,10 +1292,20 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       const request = indexedDB.open(DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
         const d = request.result;
-        if (!d.objectStoreNames.contains("words")) {
-          const store = d.createObjectStore("words", { keyPath: "word" });
-          store.createIndex("lastSeen", "lastSeen", { unique: false });
-        }
+        const store = d.objectStoreNames.contains("words")
+          ? request.transaction.objectStore("words")
+          : d.createObjectStore("words", { keyPath: "word" });
+        if (!store.indexNames.contains("lastSeen")) store.createIndex("lastSeen", "lastSeen", { unique: false });
+        if (!store.indexNames.contains("status")) store.createIndex("status", "status", { unique: false });
+        if (!store.indexNames.contains("volumeLastSeen")) store.createIndex("volumeLastSeen", ["volume", "lastSeen"], { unique: false });
+        const cursorRequest = store.openCursor();
+        cursorRequest.onsuccess = () => {
+          const cursor = cursorRequest.result;
+          if (!cursor) return;
+          const entry = cursor.value;
+          if (!entry.volume) { entry.volume = 1; cursor.update(entry); }
+          cursor.continue();
+        };
         if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta", { keyPath: "key" });
       };
       request.onsuccess = () => { db = request.result; resolve(db); };
@@ -1322,12 +1331,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const getMeta = key => requestStore("meta", "readonly", "get", key).then(x => x?.value);
   const putMeta = (key, value) => requestStore("meta", "readwrite", "put", { key, value });
   const countWords = () => requestStore("words", "readonly", "count");
-  function getRecent(limit = 45) {
+  const countByStatus = status => openDB().then(d => new Promise((resolve, reject) => {
+    const request = d.transaction("words", "readonly").objectStore("words").index("status").count(status);
+    request.onsuccess = () => resolve(request.result || 0);
+    request.onerror = () => reject(request.error);
+  }));
+  function getRecent(limit = 45, volume = currentVolume) {
     return openDB().then(d => new Promise((resolve, reject) => {
       const tx = d.transaction("words", "readonly");
-      const index = tx.objectStore("words").index("lastSeen");
+      const index = tx.objectStore("words").index("volumeLastSeen");
+      const range = IDBKeyRange.bound([volume, 0], [volume, Number.MAX_SAFE_INTEGER]);
       const items = [];
-      const req = index.openCursor(null, "prev");
+      const req = index.openCursor(range, "prev");
       req.onsuccess = () => {
         const cursor = req.result;
         if (cursor && items.length < limit) {
@@ -1371,6 +1386,29 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if (el) el.textContent = message;
   }
   async function lookupMeaning(word) {
+    try {
+      const response = await fetch(getGroqEndpoint(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          operation: "define",
+          word,
+          context: "Verbete do vocabulário do MYTHOS — Crônicas de Eldoria. Escreva um significado claro, com exemplo de uso."
+        })
+      });
+      const generated = await response.json().catch(() => ({}));
+      if (response.ok && generated.definition) {
+        return {
+          definition: generated.definition,
+          grammar: generated.grammar || "",
+          example: generated.example || "",
+          source: generated.source || "Definição original · MYTHOS IA",
+          status: "found"
+        };
+      }
+    } catch (error) {
+      console.warn("MYTHOS lexicographer unavailable; trying public dictionaries:", error);
+    }
     try {
       const response = await fetch(DICTIONARY_URL + encodeURIComponent(word));
       if (response.ok) {
@@ -1421,34 +1459,29 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
         return;
       }
       if (existing && forceRetry && existing.status === "found") return;
-      let isBase = false;
-      try { isBase = (await ensureBase()).has(word); } catch (_) {}
-      const extraCount = Number((await getMeta("extra-count").catch(() => 0)) || 0);
-      const isNewExtra = !isBase && !existing;
-      if (isNewExtra && (await countWords()) >= CAPACITY) {
+      const savedCount = await countWords();
+      if (!existing && savedCount >= CAPACITY) {
         updateStatus("Limite de 2.000.000 de verbetes alcançado. A biblioteca está cheia.");
         return;
       }
       const entry = existing || {
         word,
-        volume: Math.min(2, Math.floor(Number(await countWords()) / VOLUME_CAPACITY) + 1),
+        volume: Math.min(2, Math.floor(savedCount / VOLUME_CAPACITY) + 1),
         display: String(display).trim(),
-        definition: "Consultando dicionários públicos...",
+        definition: "A IA está escrevendo este verbete...",
         grammar: "",
-        source: "Em consulta",
+        example: "",
+        source: "Lexicógrafo MYTHOS",
         status: "pending",
         firstSeen: Date.now(),
-        seenCount: 0,
-        isBaseWord: isBase,
-        isExpansionWord: isNewExtra
+        seenCount: 0
       };
       entry.display = entry.display || String(display).trim();
+      entry.volume = Number(entry.volume || Math.min(2, Math.floor(savedCount / VOLUME_CAPACITY) + 1));
       entry.seenCount = (entry.seenCount || 0) + 1;
       entry.lastSeen = Date.now();
-      entry.isBaseWord = isBase;
-      entry.isExpansionWord = isNewExtra || !!entry.isExpansionWord;
+      entry.status = "pending";
       await putWord(entry);
-      if (isNewExtra) await putMeta("extra-count", extraCount + 1);
       queue.push({ word, display: entry.display });
       updatePanel().catch(() => {});
       processQueue();
@@ -1504,7 +1537,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   async function learnFromAction(text) {
     const terms = extractTerms(text);
     if (!terms.length) return;
-    try { await ensureBase(); } catch (_) {}
     for (const term of terms) await registerWord(term);
   }
   async function updatePanel() {
@@ -1532,7 +1564,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
         '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p><span class="tiny muted">' +
         esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
       ).join("") : '<p class="muted">As palavras novas aparecerão aqui automaticamente quando você escrever comandos.</p>';
-      updateStatus("Capacidade total: 2.000.000 de verbetes, divididos em dois volumes de 1.000.000. Os registros e definições aprendidos são salvos neste navegador.");
+      updateStatus("Volume " + currentVolume + " aberto. Meta de 500.000 verbetes com definições originais; capacidade total de 2.000.000. Salvamento local neste navegador.");
     } catch (error) {
       updateStatus("Erro ao abrir o Vocabulário: " + String(error.message || error));
     }
@@ -1556,18 +1588,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   section.id = "tab-lexicon";
   section.innerHTML =
     '<div class="panel"><div class="eyebrow">Memória de palavras · PT-BR</div><h2>Biblioteca de conhecimento · 2 milhões de verbetes</h2>' +
-    '<p class="muted">O sistema registra automaticamente palavras inéditas que aparecem nos seus comandos, consulta significados e guarda os resultados no navegador.</p>' +
+    '<p class="muted">Cada palavra nova dos seus comandos é registrada automaticamente. O Lexicógrafo MYTHOS escreve a definição e um exemplo; a biblioteca comporta até 2 milhões de verbetes em dois volumes.</p>' +
     '<div id="lexiconStats"></div><div class="row" style="gap:8px;margin:10px 0"><button id="lexiconVolume1" class="primary">Volume I · 1 milhão</button><button id="lexiconVolume2">Volume II · 1 milhão</button></div><div class="lexicon-search"><input id="lexiconQuery" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
     '<div id="lexiconStatus" class="lexicon-status">Carregue a base pública para começar.</div></div>' +
     '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div class="tiny muted" id="lexiconVolumeLabel">Volume I · posições 1 a 1.000.000</div><div id="lexiconList" class="lexicon-list"></div></div>' +
-    '<div class="panel"><p class="tiny muted">Base de palavras: projeto fserb/pt-br, com 419.486 formas e licença MIT. Definições consultadas no Dicionário Aberto e no Wikcionário. A base externa é carregada sob demanda; os registros aprendidos ficam no IndexedDB deste navegador.</p></div>';
+    '<div class="panel"><p class="tiny muted">Objetivo editorial: construir 500.000 verbetes originais, com significado, classe gramatical e exemplo. A capacidade máxima é de 2.000.000 de registros, divididos em dois volumes de 1.000.000. Os dados ficam salvos no IndexedDB deste navegador.</p></div>';
   journal.parentNode.insertBefore(section, journal.nextSibling);
   navButton.addEventListener("click", () => {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
     document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
     section.classList.add("active");
     navButton.classList.add("active");
-    ensureBase().then(() => updatePanel()).catch(() => updatePanel());
+    updatePanel();
   });
   document.getElementById("lexiconSearch").addEventListener("click", searchWord);
   document.getElementById("lexiconQuery").addEventListener("keydown", event => {
