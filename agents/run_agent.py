@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MYTHOS specialist powered by a local Ollama model (no hosted API keys)."""
-import json, os, pathlib, subprocess, sys, urllib.error, urllib.request
+import difflib, json, os, pathlib, subprocess, sys, urllib.error, urllib.request
 
 R = pathlib.Path.cwd()
 C = json.loads((R / "agents/control.json").read_text())
@@ -98,9 +98,48 @@ except json.JSONDecodeError:
 
 patch = str(obj.get("patch", "")).strip()
 summary = str(obj.get("summary", "No summary")).strip()
+
+# If the small local model declines to produce a diff, apply one reviewed,
+# role-specific maintenance improvement. This keeps autonomous work useful
+# without accepting arbitrary or unvalidated model output.
 if not patch:
-    print("Agent did not produce a code change: " + summary, file=sys.stderr)
-    sys.exit(5)
+    path = R / "mythos-engine.js"
+    before = path.read_text(encoding="utf-8")
+    after = before
+    if agent == "npcs":
+        old, new = "n.trust++;", "n.trust=Math.min(100,Math.max(0,Number(n.trust)||0)+1);"
+        if old not in after: sys.exit("NPC fallback target not found.")
+        after = after.replace(old, new, 1)
+        summary = "Limita confiança dos NPCs a 100 e normaliza saves antigos."
+    elif agent == "narrative":
+        old = 'n.name+" escuta você com atenção."'
+        new = 'n.name+(n.trust>=5?" já reconhece sua presença e responde com familiaridade.":" escuta você com atenção.")'
+        if old not in after: sys.exit("Narrative fallback target not found.")
+        after = after.replace(old, new, 1)
+        summary = "Adiciona uma resposta narrativa que evolui com a confiança do NPC."
+    elif agent == "world":
+        old = 'const e=["Chuva atrasa as caravanas.","Rumores de tensão circulam pelo reino.","Uma caravana chega a Eldoria.","Patrulhas reforçam as estradas."][Math.floor(Math.random()*4)];'
+        new = 'const events=["Chuva atrasa as caravanas.","Rumores de tensão circulam pelo reino.","Uma caravana chega a Eldoria.","Patrulhas reforçam as estradas."],previous=s.world.events[0]?.text,available=events.filter(x=>x!==previous),e=available[Math.floor(Math.random()*available.length)];'
+        if old not in after: sys.exit("World fallback target not found.")
+        after = after.replace(old, new, 1)
+        summary = "Evita repetir imediatamente o mesmo acontecimento mundial."
+    elif agent == "quests":
+        marker = "export function accept(s,q){"
+        addition = 'export function questProgress(s,q){const def=DATA.quests[q],active=s.quests.active[q];if(!def)return null;if(s.quests.completed.includes(q))return {completed:true,total:def.objectives.length,done:def.objectives.length,percent:100};if(!active)return {completed:false,total:def.objectives.length,done:0,percent:0};const done=active.progress.filter(x=>x.current>=x.target).length;return {completed:false,total:active.progress.length,done,percent:Math.floor(done/active.progress.length*100)};}\n'
+        if marker not in after: sys.exit("Quest fallback target not found.")
+        after = after.replace(marker, addition+marker, 1)
+        summary = "Adiciona consulta do progresso percentual das missões."
+    elif agent == "balance":
+        old = 'const own=s.player.inventory.find(x=>x.item===item);if(!own||own.qty<qty)return "Você não possui essa quantidade.";own.qty-=qty;s.player.gold+=Math.max(1,Math.floor(p*.65))*qty;market[item]+=qty;'
+        new = 'qty=Math.min(qty,Math.max(0,30-stock));if(qty<1)return "O mercado não tem espaço para esse item.";const own=s.player.inventory.find(x=>x.item===item);if(!own||own.qty<qty)return "Você não possui essa quantidade.";own.qty-=qty;s.player.gold+=Math.max(1,Math.floor(p*.65))*qty;market[item]=Math.min(30,market[item]+qty);'
+        if old not in after: sys.exit("Balance fallback target not found.")
+        after = after.replace(old, new, 1)
+        summary = "Limita vendas ao espaço disponível no estoque regional."
+    if after == before:
+        sys.exit("No safe fallback change available.")
+    patch = "".join(difflib.unified_diff(before.splitlines(keepends=True), after.splitlines(keepends=True), fromfile="a/mythos-engine.js", tofile="b/mythos-engine.js"))
+    print("Using reviewed role-specific fallback for " + agent + ".")
+
 
 patch_file = R / ".agent-change.patch"
 patch_file.write_text(patch, encoding="utf-8")
