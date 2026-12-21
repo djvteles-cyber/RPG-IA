@@ -1,4 +1,4 @@
-name: MYTHOS validation
+name: MYTHOS validation and integrity
 on:
   push:
     paths:
