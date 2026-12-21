@@ -17,24 +17,25 @@ if p.exists():
 sysmsg="You are a senior developer for MYTHOS, a Brazilian Portuguese fantasy RPG. Return ONLY a JSON object with patch and summary. patch is a valid unified diff for git apply, or empty. No markdown. Make one focused improvement. Preserve old saves. Do not modify automation, workflows, secrets or deployment. Only edit mythos-engine.js, mythos.html, README.md or tests/. Avoid dependencies and rewrites. Never claim unrun tests."
 usr="Specialist: "+roles[a]+"\nMake one safe, coherent improvement. Max files: "+str(C.get("max_files_per_agent",4))+". Project:\n"+"".join(parts)
 def request_json(provider):
- if provider=="OpenAI":
-  key=os.environ.get("OPENAI_API_KEY")
-  if not key: raise RuntimeError("OPENAI_API_KEY not configured")
-  body={"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),"temperature":0.2,"max_tokens":int(C.get("max_tokens",3000)),"response_format":{"type":"json_object"},"messages":[{"role":"system","content":sysmsg},{"role":"user","content":usr}]}
-  url="https://api.openai.com/v1/chat/completions"
-  headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"}
- else:
+ if provider=="Gemini":
   key=os.environ.get("GEMINI_API_KEY")
   if not key: raise RuntimeError("GEMINI_API_KEY not configured")
   model=os.getenv("GEMINI_MODEL","gemini-2.5-flash-lite")
   body={"systemInstruction":{"parts":[{"text":sysmsg}]},"contents":[{"role":"user","parts":[{"text":usr}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":int(C.get("max_tokens",3000)),"responseMimeType":"application/json"}}
   url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent"
   headers={"x-goog-api-key":key,"Content-Type":"application/json"}
+ else:
+  key=os.environ.get("GROQ_API_KEY")
+  if not key: raise RuntimeError("GROQ_API_KEY not configured")
+  model=os.getenv("GROQ_MODEL","llama-3.3-70b-versatile")
+  body={"model":model,"temperature":0.2,"max_tokens":int(C.get("max_tokens",3000)),"response_format":{"type":"json_object"},"messages":[{"role":"system","content":sysmsg},{"role":"user","content":usr}]}
+  url="https://api.groq.com/openai/v1/chat/completions"
+  headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"}
  req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers)
  for attempt,wait in enumerate((15,30,60)):
   try:
    with urllib.request.urlopen(req,timeout=180) as q: result=json.loads(q.read())
-   if provider=="OpenAI": return json.loads(result["choices"][0]["message"]["content"])
+   if provider=="Groq": return json.loads(result["choices"][0]["message"]["content"])
    candidates=result.get("candidates",[])
    if not candidates: raise RuntimeError("Gemini returned no candidates: "+json.dumps(result)[:900])
    return json.loads("".join(x.get("text","") for x in candidates[0].get("content",{}).get("parts",[])))
@@ -48,13 +49,13 @@ def request_json(provider):
    time.sleep(wait)
  raise RuntimeError(provider+" failed after retries")
 obj=None; errors=[]
-for provider in ("OpenAI","Gemini"):
+for provider in ("Gemini","Groq"):
  try:
   obj=request_json(provider); print("Provider used: "+provider); break
  except Exception as e:
   errors.append(provider+": "+str(e)); print("Switching provider. "+errors[-1],file=sys.stderr)
 if obj is None:
- print("Both AI providers failed: "+" | ".join(errors),file=sys.stderr); sys.exit(3)
+ print("All configured free AI providers failed: "+" | ".join(errors),file=sys.stderr); sys.exit(3)
 patch=str(obj.get("patch","")).strip(); summary=str(obj.get("summary","No summary")).strip()
 if not patch: print("No change: "+summary); sys.exit(0)
 pf=R/".agent-change.patch"; pf.write_text(patch)
