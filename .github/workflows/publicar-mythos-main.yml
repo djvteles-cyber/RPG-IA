@@ -1,7 +1,7 @@
 name: Validar e publicar MYTHOS 2D
 on:
   push:
-    branches: [main]
+    branches: [main, mythos-2d-final]
     paths:
       - 'index.html'
       - 'tests/**'
@@ -39,7 +39,7 @@ jobs:
         with:
           path: _site
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
