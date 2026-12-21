@@ -17,6 +17,9 @@ const required = [
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
+if (!html.includes('const VERSION="1.3.0";')) throw new Error("MYTHOS version must be 1.3.0.");
+if (!html.includes('mythos.save.v13') || !html.includes('mythos.save.v12"))')) throw new Error("Version 1.2 save migration is missing.");
+if (!html.includes('MYTHOS V1.3')) throw new Error("Visible version label is missing.");
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
 const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
@@ -30,5 +33,5 @@ if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found
 if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
-console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
