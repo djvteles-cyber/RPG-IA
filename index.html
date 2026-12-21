@@ -765,19 +765,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     "Celestial","Abissal","Feérico","Fada","Duende","Quimérico","Mutável","Metamorfo","Cronista","Viajante Estelar"
   ];
   if(raceNames.length!==80) throw new Error("Catálogo racial precisa conter exatamente 80 raças.");
-  const heritage=[
-    {name:"Vigor ancestral",desc:"+2 Força e +8 Vida máxima.",stats:{strength:2},hp:8,energy:0},
-    {name:"Passos ligeiros",desc:"+2 Agilidade e +5 Energia máxima.",stats:{agility:2},hp:0,energy:5},
-    {name:"Mente desperta",desc:"+2 Intelecto e +5 Energia máxima.",stats:{intellect:2},hp:0,energy:5},
-    {name:"Casca resistente",desc:"+2 Vitalidade e +10 Vida máxima.",stats:{vitality:2},hp:10,energy:0},
-    {name:"Presença marcante",desc:"+2 Charme e +1 Percepção.",stats:{charisma:2,perception:1},hp:0,energy:0},
-    {name:"Olhos atentos",desc:"+2 Percepção e +1 Agilidade.",stats:{perception:2,agility:1},hp:0,energy:0},
-    {name:"Sangue resiliente",desc:"+1 Força, +1 Vitalidade e +5 Vida.",stats:{strength:1,vitality:1},hp:5,energy:0},
-    {name:"Essência arcana",desc:"+1 Intelecto, +1 Charme e +8 Energia.",stats:{intellect:1,charisma:1},hp:0,energy:8},
-    {name:"Instinto caçador",desc:"+1 Agilidade, +1 Percepção e +4 Energia.",stats:{agility:1,perception:1},hp:0,energy:4},
-    {name:"Vontade inabalável",desc:"+1 em Força, Vitalidade e Intelecto.",stats:{strength:1,vitality:1,intellect:1},hp:0,energy:0}
-  ];
-  const races=raceNames.map((name,i)=>({name,heritage:heritage[i%heritage.length],lore:"Uma linhagem própria de Eldoria, com tradições, cultura e adaptação únicas."}));
+  const racialStats=["strength","agility","intellect","vitality","charisma","perception","luck"];
+  const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Charme",perception:"Percepção",luck:"Sorte"};
+  const races=raceNames.map((name,i)=>{
+    const code=i+1;
+    const stats=Object.fromEntries(racialStats.filter((key,bit)=>(code&(1<<bit))!==0).map(key=>[key,1]));
+    const hp=code%4===0?8:0,energy=code%4===1?8:0;
+    const bonuses=Object.keys(stats).map(key=>"+1 "+statLabels[key]);
+    if(hp)bonuses.push("+8 Vida máxima");
+    if(energy)bonuses.push("+8 Energia máxima");
+    return {name,code,heritage:{name:"Herança "+name,desc:bonuses.join(", ")+".",stats,hp,energy},lore:name+" possui tradições, capacidades e uma história própria entre os povos de Eldoria. Sua herança racial altera atributos desde o início da jornada."};
+  });
   window.MYTHOS_RACES=races;
   const raceSelect=document.getElementById("race");
   const search=document.getElementById("raceSearch");
@@ -824,6 +822,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       s.player.energy=Math.min(s.player.maxEnergy,(s.player.energy||100)+race.heritage.energy);
       s.player.raceBonusesApplied=true;
     }
+    s.player.racialCode=race.code;
     s.player.racialHeritage=race.heritage.name;
     s.player.racialDescription=race.heritage.desc;
     return s;
@@ -848,9 +847,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const engine=window.MYTHOS_INTERACTION_ENGINE;
   M.act=function(s,input){
     const raw=String(input||"").trim();
-    if(!raw)return "Escreva o que deseja fazer.";
+    if(!raw)return "Escreva uma ação para continuar.";
     if(!engine||typeof engine.interpret!=="function")return oldAct(s,raw);
-    return engine.interpret(s,raw);
+    try {
+      // Ações reais (explorar, viajar, conversar, lutar etc.) acionam seus próprios eventos.
+      // Consultas como status e inventário não avançam o contador do narrador.
+      return engine.interpret(s,raw);
+    } catch(error) {
+      console.error("MYTHOS interaction error:",error);
+      return "A ação não pôde ser concluída. Tente reformular o comando ou use os atalhos do menu.";
+    }
   };
   window.MYTHOS_DIFFICULTIES=profiles;
   window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
