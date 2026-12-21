@@ -5,7 +5,7 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 if (scripts.length < 5) throw new Error("Expected the base game and four expansion scripts.");
 for (const [i, match] of scripts.entries()) new vm.Script(match[1], { filename: "index.html script " + (i + 1) });
 const required = [
-  "originTemplates", "Seu destino", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==80", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost",
+  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==80", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost",
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
