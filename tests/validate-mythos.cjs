@@ -55,9 +55,14 @@ const mockState = {
   quests: { active: {}, completed: [] },
   journal: [{ text: "Mara Vell: A estrada para Nym está perigosa. Descubra o que aconteceu com meus carregamentos." }]
 };
+const helped = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "quero ajudar a Mara");
+if (!helped.includes("Você decidiu ajudar Mara") || !mockState.quests.active.route) throw new Error("The natural-language 'quero ajudar a Mara' command did not accept the route quest.");
 const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
 if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
 const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
 if (mockState.player.region !== "nym" || !investigated.includes("procure pistas")) throw new Error("The typo-tolerant 'ir proucurar' command did not start the Nym investigation.");
+const memoryState = { player:{region:"eldoria"}, world:{npcs:{mara:{name:"Mara Vell",role:"Comerciante",goal:"reabrir a rota",memory:[{day:1,text:"Encontrei marcas de carroça perto do rio"}]},aldren:{},sila:{}}}, social:{mara:{trust:0,affinity:0}} };
+const memoryReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(memoryState, "falar com Mara");
+if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
