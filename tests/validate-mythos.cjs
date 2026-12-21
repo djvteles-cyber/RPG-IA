@@ -8,6 +8,7 @@ const required = [
   "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==200", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
+  "const playerSnapshot=M.save(state);", "As cinco simulações não alteraram o salvamento principal.",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
   "MYTHOS_ARCHETYPES", "archetypeBonusesApplied", "archetypePassive",
   "Postura firme", "Lâmina precisa", "Foco arcano", "Olho atento",
