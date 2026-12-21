@@ -1,0 +1,56 @@
+name: MYTHOS — 5 autonomous specialists
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: mythos-autonomous-agents-\${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  specialist:
+    if: github.ref == 'refs/heads/mythos-autonomous-agents'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        agent: [narrative, npcs, world, quests, balance]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mythos-autonomous-agents
+          fetch-depth: 0
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare specialist branch
+        env:
+          AGENT: \${{ matrix.agent }}
+        run: |
+          git fetch origin
+          if git ls-remote --exit-code --heads origin "agents/$AGENT" >/dev/null 2>&1; then
+            git switch --track -C "agents/$AGENT" "origin/agents/$AGENT"
+          else
+            git switch -c "agents/$AGENT"
+          fi
+      - name: Run specialist
+        env:
+          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini
+          AGENT_NAME: \${{ matrix.agent }}
+          AGENT_BRANCH: agents/\${{ matrix.agent }}
+        run: python agents/run_agent.py
+      - name: Open review pull request
+        if: success()
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          AGENT: \${{ matrix.agent }}
+        run: |
+          if git log -1 --pretty=%B | grep -q "^MYTHOS agent ($AGENT):"; then
+            if ! gh pr list --state open --head "agents/$AGENT" --base mythos-autonomous-agents --json number --jq 'length > 0' | grep -q true; then
+              gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. Revise e teste antes de integrar."
+            fi
+          fi
