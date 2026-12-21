@@ -246,7 +246,7 @@ async function boot() {
       }
       status.textContent = ({ idle: "Postura de combate", slash: "Executando corte rápido", heavy: "Executando golpe pesado", magic: "Canalizando rajada arcana" })[type];
     };
-    controls.addEventListener("click", (event) => {
+    window.addEventListener("mythos:combat-action", (event) => {\n      const action = event.detail?.action;\n      trigger(action === "skill" ? "magic" : action === "guard" ? "heavy" : "slash");\n    });\n\n    controls.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-hero-action]");
       if (button) trigger(button.dataset.heroAction);
     });
