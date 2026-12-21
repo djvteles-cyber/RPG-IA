@@ -15,7 +15,8 @@ const required = [
   "Repouso restaurador", "Vínculo espiritual", "Negociante técnico",
   "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
 
-  "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
+  "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus",
+  "MYTHOS_LEXICON_500K", "BASE_COUNT = 419486", "EXTRA_LIMIT = 80514", "CAPACITY = 500000", "indexedDB", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT", "Dicionário Aberto", "Wikcionário"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.3.1";')) throw new Error("MYTHOS version must be 1.3.1.");
