@@ -172,7 +172,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     ];
     const reports=[];
     for(const spec of specs){
-      const sim=M.load(M.save(state));sim._silentAgents=true;
+      const sim=M.load(JSON.stringify(state));sim._silentAgents=true;
       const notes=[];let successes=0,failures=0;
       for(const step of spec.steps){
         let result="";
