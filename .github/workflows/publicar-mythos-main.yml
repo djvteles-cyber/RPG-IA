@@ -3,13 +3,19 @@ on:
   push:
     branches: [main, mythos-2d-final]
     paths:
-      - 'index.html'\n      - 'worker.mjs'\n      - 'wrangler.toml'\n      - 'README-GROQ.md'\n      - 'tests/**'
+      - 'index.html'
+      - 'worker.mjs'
+      - 'wrangler.toml'
+      - 'README-GROQ.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
     branches: [main]
     paths:
       - 'index.html'
+      - 'worker.mjs'
+      - 'wrangler.toml'
+      - 'README-GROQ.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   workflow_dispatch:
@@ -29,8 +35,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validar jogo
-        run: node tests/validate-mythos.cjs
+      - name: Validar jogo e servidor Groq
+        run: |
+          node --check worker.mjs
+          node tests/validate-mythos.cjs
       - name: Preparar jogo 2D
         run: |
           mkdir -p _site
