@@ -617,6 +617,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   }
   function npcReply(s,id,input){
     const npc=s.world.npcs[id],rel=s.social?.[id]||{trust:0,affinity:0};
+    const previousMemory=Array.isArray(npc.memory)?npc.memory[npc.memory.length-1]:null;
+    const rememberedText=previousMemory&&previousMemory.text&&normalize(previousMemory.text)!==normalize(input)?String(previousMemory.text).slice(0,150):"";
     const t=normalize(input);
     const opening=rel.trust>=8?"Você já conquistou a confiança":rel.trust>=3?"A conversa parece mais natural":"Ainda existe certa cautela";
     let answer="";
@@ -639,7 +641,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     }
     const talkResult=M.talk(s,id,input);
     if(talkResult==="Essa pessoa não está aqui.")return talkResult;
-    return talkResult+" "+opening+". "+answer;
+    const memoryLine=rememberedText?" Lembro que você comentou: “"+rememberedText+"”." : "";
+    return talkResult+" "+opening+". "+answer+memoryLine;
   }
   function getItem(text){
     for(const [id,aliases] of Object.entries(itemAliases))if(aliases.some(a=>text.includes(a)))return id;
@@ -657,6 +660,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const routeActive=!!s.quests?.active?.route;
     const recentMaraHook=(s.journal||[]).slice(0,14).some(entry=>/mara|carregamento|rota para nym|estrada para nym/i.test(entry.text||""));
     const routeSearch=includesAny(t,["procurar","investigar","carregamento","carregamentos","carga","cargas","estrada","rota","rastros","ir procurar","ir investigar","ir atras","ir atrás"]);
+    const helpMara=/(^|\\b)(ajudar|auxiliar|socorrer)(\\b|$)/.test(t)&&includesAny(t,["mara","mara vell","comerciante"]);\n    if(helpMara&&!s.quests.completed.includes("route")){\n      if(s.player.region!=="eldoria")return "Mara está no Vale de Eldoria. Volte para conversar com ela e aceitar a investigação dos carregamentos.";\n      if(!routeActive){M.accept(s,"route");progress(s,"route","talk");}\n      return "Você decidiu ajudar Mara. Missão aceita: descubra o que aconteceu com os carregamentos na Floresta de Nym. Diga ‘ir procurar’ ou ‘viajar para Nym’ para começar.";\n    }
     if(["ok","okay","certo","beleza","combinado","pode deixar","vou ajudar","vou procurar","vou investigar"].includes(t)&&(maraTrust>0||recentMaraHook)&&s.player.region==="eldoria"&&!s.quests.completed.includes("route")){
       M.accept(s,"route");progress(s,"route","talk");
       return "Você aceitou ajudar Mara. Missão atualizada: investigue a estrada e os carregamentos na Floresta de Nym. Diga \"ir procurar\" ou \"viajar para Nym\".";
