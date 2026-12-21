@@ -49,3 +49,10 @@ O projeto usa Capacitor para abrir o jogo em uma janela nativa Android, sem depe
 4. Extraia o ZIP do artefato e instale `app-debug.apk no Android.
 
 O APK é assinado para teste. O workflow mantém uma chave de assinatura de depuração em cache para permitir atualizações sobre a instalação anterior enquanto essa chave permanecer disponível. Não limpe os dados do aplicativo ao atualizar. O progresso permanece salvo localmente no aparelho.
+
+
+## Visualização 3D e pipeline de personagens
+- `mythos-3d.js`: visualizador 3D Babylon.js com câmera orbitável, iluminação e carregamento de personagem GLB.
+- `assets/3d/hero.glb`: caminho esperado para o protagonista gerado no Hunyuan3D e preparado para o jogo.
+- `assets/3d/README.md`: instruções para gerar, preparar e exportar os modelos.
+- Sem o GLB final, o visualizador apresenta um manequim temporário; isso permite testar a integração sem fingir que um modelo Hunyuan3D já foi gerado.
