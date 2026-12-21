@@ -802,7 +802,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const raceSelect=document.getElementById("race");
   const search=document.getElementById("raceSearch");
   const raceInfo=document.getElementById("raceInfo");
-  const roleSelect=document.getElementById("role");\n  const archetypeInfo=document.getElementById("archetypeInfo");\n  const difficulty=document.getElementById("difficulty");
+  const roleSelect=document.getElementById("role");
+  const archetypeInfo=document.getElementById("archetypeInfo");
+  const difficulty=document.getElementById("difficulty");
   const difficultyInfo=document.getElementById("difficultyInfo");
   const profiles={
     story:{name:"História",desc:"Inimigos mais fracos, necessidades mais lentas e foco na narrativa.",hp:.72,attack:.72,xp:1.2,gold:1.15},
@@ -834,7 +836,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   fillRaces();
   search.addEventListener("input",()=>fillRaces(search.value));
   raceSelect.addEventListener("change",updateRace);
-  difficulty.addEventListener("change",updateDifficulty);\n  roleSelect.addEventListener("change",updateArchetype);\n  updateArchetype();
+  difficulty.addEventListener("change",updateDifficulty);
+  roleSelect.addEventListener("change",updateArchetype);
+  updateArchetype();
   updateDifficulty();
   const oldCreate=M.create,oldMigrate=M.migrate,oldLoad=M.load,oldBegin=M.beginCombat,oldCombat=M.combat,oldAct=M.act;
   function applyArchetype(s){
