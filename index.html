@@ -636,7 +636,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     }else{
       answer=npc.name+": "+(id==="mara"?"Se descobrir algo sobre a rota, volte para conversar comigo.":id==="sila"?"Observe o terreno antes de avançar. Pequenos sinais costumam revelar muito.":"Disciplina mantém as pessoas vivas, mas também precisamos ouvir os moradores.");
     }
-    return M.talk(s,id,input)+" "+opening+". "+answer;
+    const talkResult=M.talk(s,id,input);
+    if(talkResult==="Essa pessoa não está aqui.")return talkResult;
+    return talkResult+" "+opening+". "+answer;
   }
   function getItem(text){
     for(const [id,aliases] of Object.entries(itemAliases))if(aliases.some(a=>text.includes(a)))return id;
@@ -665,7 +667,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if(includesAny(t,["descansar","dormir","recuperar energia","fazer uma pausa"])){
       return M.rest(s);
     }
-    if(includesAny(t,["viajar","ir para","seguir para","quero ir","partir para","caminhar ate"])){
+    if(includesAny(t,["viajar","ir para","ir ate","seguir para","seguir ate","quero ir","partir para","caminhar ate","andar para"])){
       const destination=getRegion(t);
       if(destination)return M.travel(s,destination);
       return "Não identifiquei o destino. As rotas conhecidas incluem Vale de Eldoria, Floresta de Nym e Fronteira Cinzenta.";
@@ -685,6 +687,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       if(item)return M.useItem(s,item);
       if(includesAny(t,["pocao","cura"]))return "Não há poções disponíveis no inventário. Você pode usar ervas ou ataduras.";
       return "Diga qual item deseja usar: pão, água, ervas ou atadura.";
+    }
+    if(includesAny(t,["equipar","empunhar","usar como arma"])){
+      const item=getItem(t);
+      if(item&&M.DATA.items[item]?.type==="weapon")return M.equip(s,item);
+      return "Qual arma deseja equipar? Diga, por exemplo, 'equipar espada'.";
     }
     if(includesAny(t,["fabricar","criar item","produzir","craft"])){
       if(includesAny(t,["atadura","curativo"]))return M.craft(s,"bandage");
@@ -715,6 +722,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if(npc){
       if(includesAny(t,["falar","conversar","perguntar","dizer","contar","oi","ola","bom dia","boa tarde","boa noite","obrigado","ajuda","missao","rumor","quem"]))return npcReply(s,npc,input);
       return npcReply(s,npc,input);
+    }
+    if(includesAny(t,["falar com","conversar com","perguntar a","perguntar para"])){
+      return "Com quem deseja conversar? Personagens conhecidos: Mara, Aldren e Sila. Nem todos estão na mesma região.";
     }
     if(includesAny(t,["oi","ola","bom dia","boa tarde","boa noite","olá"])){
       const here=Object.entries(s.world.npcs).find(([,n])=>n.region===s.player.region);
