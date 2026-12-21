@@ -1,1 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b13">
+<title>RPG IA | Infinite Worlds</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b13;color:#e9edfa;
+ font-family:Inter,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:18px 20px;background:#101522;
+ border-bottom:1px solid #252d40;
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-size:22px;font-weight:900;color:#9b8cff}
+.logo span{color:#fff}
+.status{font-size:12px;color:#7cdaa9}
+main{max-width:1100px;margin:auto;padding:18px}
+.panel{
+ background:#111827;border:1px solid #29334a;
+ border-radius:15px;padding:17px;margin-bottom:15px
+}
+h2,h3{margin-top:0}
+.muted{color:#8995ad;font-size:13px}
+input,select{
+ width:100%;padding:13px;background:#090f1c;
+ border:1px solid #303b53;border-radius:9px;
+ color:white;margin:7px 0
+}
+button{
+ border:0;border-radius:9px;padding:12px;
+ background:#7564ed;color:white;font-weight:bold
+}
+button:active{transform:scale(.98)}
+.secondary{background:#222d43}
+.danger{background:#a33c50}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+ background:#0b1220;padding:12px;border-radius:10px;
+ font-size:13px
+}
+.bar{height:8px;background:#28334a;border-radius:10px;margin-top:8px;overflow:hidden}
+.fill{height:100%;transition:width .3s}
+.hp{background:#ef6277}.mp{background:#7785ff}.st{background:#53d6a0}
+nav{
+ display:flex;gap:7px;overflow-x:auto;margin-bottom:15px;
+ padding-bottom:5px
+}
+nav button{white-space:nowrap;background:#182237}
+nav button.active{background:#7564ed}
+.tab{display:none}
+.tab.active{display:block}
+#messages{
+ height:330px;overflow-y:auto;background:#080e19;
+ border-radius:10px;padding:12px;margin-bottom:10px
+}
+.msg{padding:11px;background:#182237;border-radius:9px;margin-bottom:9px;line-height:1.5;font-size:14px}
+.msg b{color:#a99bff}
+.msg.user{background:#24213b}
+.item{
+ padding:12px;background:#0c1423;border-radius:9px;
+ margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+.item button{padding:8px}
+.skill{border:1px solid #35415c;padding:12px;border-radius:10px;margin:9px 0}
+.skill button{margin-top:8px}
+.hidden{display:none!important}
+#creation{max-width:600px;margin:35px auto}
+.footer{text-align:center;color:#67738b;font-size:11px;padding:20px}
+@media(max-width:600px){
+ main{padding:12px}
+ .stats{grid-template-columns:1fr 1fr}
+ header{padding:15px}
+ #messages{height:300px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">RPG<span> IA</span></div>
+ <div class="status">● SISTEMA ONLINE</div>
+</header>
+
+<main>
+
+<section id="creation" class="panel">
+ <h2>✦ Criar seu personagem</h2>
+ <p class="muted">Construa seu personagem e escolha o destino do seu mundo.</p>
+
+ <label>Nome do personagem</label>
+ <input id="pname" placeholder="Nome do herói">
+
+ <label>Raça</label>
+ <select id="race">
+  <option>Humano</option>
+  <option>Elfo</option>
+  <option>Demônio</option>
+  <option>Vampiro</option>
+  <option>Dragão</option>
+  <option>Deus</option>
+  <option>Personalizada</option>
+ </select>
+
+ <label>Classe</label>
+ <select id="class">
+  <option>Guerreiro</option>
+  <option>Mago</option>
+  <option>Assassino</option>
+  <option>Arqueiro</option>
+  <option>Cavaleiro</option>
+  <option>Invocador</option>
+  <option>Personalizada</option>
+ </select>
+
+ <label>Nome do mundo</label>
+ <input id="world" placeholder="Ex: Reino de Eldoria">
+
+ <label>Descrição do mundo</label>
+ <input id="description" placeholder="Descreva seu universo">
+
+ <label>Dificuldade</label>
+ <select id="difficulty">
+  <option>Pacífico</option>
+  <option>Fácil</option>
+  <option selected>Médio</option>
+  <option>Difícil</option>
+  <option>Muito difícil</option>
+  <option>Extremo</option>
+  <option>Impossível</option>
+ </select>
+
+ <button style="width:100%;margin-top:12px" onclick="createCharacter()">CRIAR MEU MUNDO</button>
+ <button class="secondary" style="width:100%" onclick="loadGame()">CARREGAR JOGO SALVO</button>
+</section>
+
+<section id="game" class="hidden">
+
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;gap:10px">
+   <div>
+    <h2 id="heroName">Personagem</h2>
+    <div class="muted" id="heroInfo"></div>
+   </div>
+   <div style="text-align:right">
+    <div style="color:#a99bff;font-weight:bold" id="level">Nível 1</div>
+    <div class="muted" id="xp">0 XP</div>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    ❤️ Vida <b id="hpText">100/100</b>
+    <div class="bar"><div id="hpBar" class="fill hp"></div></div>
+   </div>
+   <div class="stat">
+    🔮 Mana <b id="manaText">100/100</b>
+    <div class="bar"><div id="manaBar" class="fill mp"></div></div>
+   </div>
+   <div class="stat">
+    ⚡ Energia <b id="stText">100/100</b>
+    <div class="bar"><div id="stBar" class="fill st"></div></div>
+   </div>
+  </div>
+ </div>
+
+ <nav>
+  <button class="active" onclick="tab('adventure',this)">🌎 Aventura</button>
+  <button onclick="tab('character',this)">👤 Status</button>
+  <button onclick="tab('skills',this)">✨ Habilidades</button>
+  <button onclick="tab('inventory',this)">🎒 Inventário</button>
+  <button onclick="tab('quests',this)">📜 Missões</button>
+ </nav>
+
+ <div id="adventure" class="tab active">
+  <div class="panel">
+   <h3>📖 Narrativa</h3>
+   <div id="messages"></div>
+   <input id="action" placeholder="O que você deseja fazer?"
+    onkeydown="if(event.key==='Enter')sendAction()">
+   <button style="width:100%" onclick="sendAction()">Enviar ação</button>
+   <p class="muted">Descreva suas ações livremente.</p>
+  </div>
+ </div>
+
+ <div id="character" class="tab">
+  <div class="panel">
+   <h3>📊 Atributos</h3>
+   <div id="attributes"></div>
+   <p class="muted">Seus atributos aumentam conforme você evolui.</p>
+  </div>
+ </div>
+
+ <div id="skills" class="tab">
+  <div class="panel">
+   <h3>✨ Habilidades</h3>
+   <div id="skillList"></div>
+  </div>
+ </div>
+
+ <div id="inventory" class="tab">
+  <div class="panel">
+   <h3>🎒 Inventário</h3>
+   <div id="itemList"></div>
+  </div>
+ </div>
+
+ <div id="quests" class="tab">
+  <div class="panel">
+   <h3>📜 Missões</h3>
+   <div id="questList"></div>
+  </div>
+ </div>
+
+ <button class="danger" style="width:100%" onclick="resetGame()">Apagar personagem e reiniciar</button>
+</section>
+
+<div class="footer">RPG IA • INFINITE WORLDS • VERSÃO 2.0</div>
+</main>
+
+<script>
+let p=null;
+
+const defaultSkills=[
+ {name:"Golpe poderoso",desc:"Um ataque físico reforçado.",mana:0,damage:15,unlocked:true},
+ {name:"Explosão arcana",desc:"Libera energia mágica.",mana:20,damage:25,unlocked:true},
+ {name:"Defesa absoluta",desc:"Recupera parte da vida.",mana:15,damage:0,unlocked:true},
+ {name:"Corte dimensional",desc:"Uma técnica de alto nível.",mana:40,damage:55,unlocked:false}
+];
+
+function createCharacter(){
+ const name=document.getElementById("pname").value.trim();
+ if(!name)return alert("Digite o nome do personagem.");
+
+ p={
+ name,
+ race:document.getElementById("race").value,
+ classe:document.getElementById("class").value,
+ world:document.getElementById("world").value||"Mundo desconhecido",
+ description:document.getElementById("description").value,
+ difficulty:document.getElementById("difficulty").value,
+ hp:100,maxHp:100,mana:100,maxMana:100,
+ stamina:100,maxStamina:100,
+ level:1,xp:0,
+ attributes:{Força:10,Defesa:10,Agilidade:10,Inteligência:10},
+ skills:JSON.parse(JSON.stringify(defaultSkills)),
+ items:["Poção de vida","Espada simples"],
+ quests:["Explore o mundo e descubra sua primeira missão."],
+ messages:[]
+ };
+ begin();
+ addMessage("Sistema","Bem-vindo, "+p.name+". Sua jornada em "+p.world+" começa agora. Você está em uma região desconhecida. O que deseja fazer?");
+ save();
+}
+
+function begin(){
+ document.getElementById("creation").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ render();
+}
+
+function tab(id,btn){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ btn.classList.add("active");
+}
+
+function addMessage(author,text){
+ p.messages.push({author,text});
+ renderMessages();
+ save();
+}
+
+function renderMessages(){
+ const box=document.getElementById("messages");
+ box.innerHTML="";
+ p.messages.forEach(m=>{
+  const div=document.createElement("div");
+  div.className="msg"+(m.author==="Você"?" user":"");
+  const b=document.createElement("b");
+  b.textContent=m.author+": ";
+  div.append(b,document.createTextNode(m.text));
+  box.appendChild(div);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+
+function sendAction(){
+ const input=document.getElementById("action");
+ const text=input.value.trim();
+ if(!text)return;
+ input.value="";
+ addMessage("Você",text);
+ simulate(text);
+}
+
+function simulate(action){
+ let a=action.toLowerCase();
+ let response="Você decide agir. O ambiente reage às suas escolhas. Observe tudo ao seu redor e pense no próximo passo.";
+
+ if(a.includes("explorar")||a.includes("procurar")){
+  response="Você explora a região e encontra alguns materiais úteis. Um caminho misterioso aparece adiante.";
+  p.items.push("Material misterioso");
+  gainXP(10);
+ }
+ else if(a.includes("atacar")||a.includes("lutar")){
+  if(p.stamina>=10){
+   p.stamina-=10;
+   response="Você realiza um movimento de combate. Seus reflexos melhoram com a experiência.";
+   gainXP(15);
+  }else{
+   response="Você está sem energia suficiente para realizar essa ação.";
+  }
+ }
+ else if(a.includes("descansar")||a.includes("dormir")){
+  p.hp=Math.min(p.maxHp,p.hp+30);
+  p.mana=Math.min(p.maxMana,p.mana+30);
+  p.stamina=p.maxStamina;
+  response="Você descansa e recupera parte das suas energias.";
+ }
+ else if(a.includes("inventário")||a.includes("itens")){
+  response="Você possui: "+p.items.join(", ")+".";
+ }
+ else if(a.includes("status")||a.includes("atributos")){
+  response="Nível "+p.level+". Força "+p.attributes.Força+", Defesa "+p.attributes.Defesa+", Agilidade "+p.attributes.Agilidade+" e Inteligência "+p.attributes.Inteligência+".";
+ }
+ else if(a.includes("missão")){
+  response="O sistema registra seu interesse em missões. Continue explorando para descobrir novas oportunidades.";
+ }
+ else{
+  gainXP(5);
+ }
+ addMessage("Narrador",response);
+ render();
+ save();
+}
+
+function gainXP(value){
+ p.xp+=value;
+ while(p.xp>=p.level*100){
+  p.xp-=p.level*100;
+  p.level++;
+  p.maxHp+=10;
+  p.maxMana+=10;
+  p.maxStamina+=5;
+  p.hp=p.maxHp;
+  p.mana=p.maxMana;
+  p.stamina=p.maxStamina;
+  Object.keys(p.attributes).forEach(k=>p.attributes[k]+=2);
+  addMessage("Sistema","NÍVEL AUMENTADO! Agora você está no nível "+p.level+". Seus atributos melhoraram.");
+ }
+}
+
+function useSkill(index){
+ const s=p.skills[index];
+ if(!s.unlocked)return;
+ if(p.mana<s.mana)return alert("Mana insuficiente.");
+ p.mana-=s.mana;
+ if(s.name==="Defesa absoluta"){
+  p.hp=Math.min(p.maxHp,p.hp+35);
+  addMessage("Sistema","Você utilizou Defesa absoluta e recuperou vida.");
+ }else{
+  addMessage("Sistema","Você utilizou "+s.name+". Poder: "+s.damage+".");
+  gainXP(10);
+ }
+ render();
+ save();
+}
+
+function render(){
+ document.getElementById("heroName").textContent=p.name;
+ document.getElementById("heroInfo").textContent=p.race+" • "+p.classe+" • "+p.world+" • "+p.difficulty;
+ document.getElementById("level").textContent="Nível "+p.level;
+ document.getElementById("xp").textContent=p.xp+" XP";
+
+ const bars=[
+  ["hp",p.hp,p.maxHp],["mana",p.mana,p.maxMana],["st",p.stamina,p.maxStamina]
+ ];
+ bars.forEach(([id,v,max])=>{
+  document.getElementById(id+"Text").textContent=v+"/"+max;
+  document.getElementById(id+"Bar").style.width=(v/max*100)+"%";
+ });
+
+ document.getElementById("attributes").innerHTML="";
+ Object.entries(p.attributes).forEach(([k,v])=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=k+": "+v;
+  document.getElementById("attributes").appendChild(div);
+ });
+
+ document.getElementById("skillList").innerHTML="";
+ p.skills.forEach((s,i)=>{
+  const div=document.createElement("div");
+  div.className="skill";
+  const title=document.createElement("b");
+  title.textContent=s.name;
+  const desc=document.createElement("p");
+  desc.className="muted";
+  desc.textContent=s.desc+" Mana: "+s.mana;
+  const button=document.createElement("button");
+  button.textContent=s.unlocked?"Usar habilidade":"Bloqueada";
+  button.disabled=!s.unlocked;
+  button.onclick=()=>useSkill(i);
+  div.append(title,desc,button);
+  document.getElementById("skillList").appendChild(div);
+ });
+
+ document.getElementById("itemList").innerHTML="";
+ p.items.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent="🎁 "+item;
+  document.getElementById("itemList").appendChild(div);
+ });
+
+ document.getElementById("questList").innerHTML="";
+ p.quests.forEach(q=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent="📜 "+q;
+  document.getElementById("questList").appendChild(div);
+ });
+ renderMessages();
+}
+
+function save(){
+ if(p)localStorage.setItem("rpg_ia_save",JSON.stringify(p));
+}
+
+function loadGame(){
+ try{
+  const data=localStorage.getItem("rpg_ia_save");
+  if(!data)return alert("Nenhum jogo salvo encontrado neste aparelho.");
+  p=JSON.parse(data);
+  if(!p||!p.name||!Array.isArray(p.skills)||!Array.isArray(p.messages))throw Error();
+  begin();
+ }catch(e){
+  alert("Não foi possível carregar o jogo salvo.");
+ }
+}
+
+function resetGame(){
+ if(!confirm("Tem certeza que deseja apagar seu personagem?"))return;
+ localStorage.removeItem("rpg_ia_save");
+ location.reload();
+}
+</script>
+</body>
+</html>
