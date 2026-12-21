@@ -9,9 +9,19 @@ const required = [
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
+  "MYTHOS_ARCHETYPES", "archetypeBonusesApplied", "archetypePassive",
+  "Postura firme", "Lâmina precisa", "Foco arcano", "Olho atento",
+  "Repouso restaurador", "Vínculo espiritual", "Negociante técnico",
+  "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
+
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
+const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
+if (!archetypeMatch) throw new Error("Missing archetype profiles.");
+const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
+if (archetypeNames.length !== 10 || new Set(archetypeNames).size !== 10) throw new Error("Expected ten unique archetypes.");
+if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
 const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
@@ -20,5 +30,5 @@ if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found
 if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
-console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 unique races and stat profiles, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
