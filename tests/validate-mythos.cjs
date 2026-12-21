@@ -33,5 +33,6 @@ if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found
 if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
+if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
