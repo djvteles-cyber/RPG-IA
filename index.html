@@ -1246,4 +1246,341 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
 })();
 </script>
+
+<style id="mythos-lexicon-style">
+.lexicon-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.lexicon-number{padding:12px;background:#0a1320;border:1px solid #30415a;border-radius:11px}
+.lexicon-number b{display:block;font-size:20px;color:#e8d39d;margin-top:4px}
+.lexicon-search{display:flex;gap:8px;align-items:center}
+.lexicon-search input{flex:1;min-width:0}
+.lexicon-list{max-height:440px;overflow:auto}
+.lexicon-entry{padding:12px;background:#0b1422;border:1px solid #2d3d54;border-radius:10px;margin:8px 0}
+.lexicon-entry b{color:#e8d39d}
+.lexicon-entry p{margin:6px 0;color:#b9c5d5;line-height:1.5;font-size:13px}
+.lexicon-status{font-size:12px;color:#91a0b6;line-height:1.5;margin-top:8px}
+@media(max-width:520px){.lexicon-summary{grid-template-columns:1fr}.lexicon-search{flex-wrap:wrap}.lexicon-search button{width:100%}}
+</style>
+<script id="MYTHOS_LEXICON_500K">
+(() => {
+  "use strict";
+  const DB_NAME = "mythos-vocabulary-500k";
+  const DB_VERSION = 1;
+  const BASE_COUNT = 419486;
+  const EXTRA_LIMIT = 80514;
+  const CAPACITY = 500000;
+  const BASE_URL = "https://raw.githubusercontent.com/fserb/pt-br/master/icf";
+  const DICTIONARY_URL = "https://api.dicionario-aberto.net/word/";
+  const WIKI_URL = "https://pt.wiktionary.org/w/api.php";
+  const ignored = new Set(("para com por uma uns umas dos das nos nas que quem qual quais como quando onde porque pois mas mais menos muito muita muitos muitas também tambem então entao isso isto esse essa este esta aquele aquela aqui ali lá la sim não nao você voces vocês eu ele ela eles elas meu minha meus minhas seu sua seus suas nosso nossa seus suas ao aos de da do em no na pelo pela pelos pelas ser ter estar fazer dizer ir vir ver dar falar quero queria posso pode podem vai vou numa num nas nos ao aos um uma os as o a e ou não nao sim seu isso aquilo com sobre entre após antes desde pelo para").split(" "));
+  let dbPromise = null;
+  let basePromise = null;
+  let baseSet = null;
+  let active = false;
+  const pending = new Set();
+  const queue = [];
+  let processing = false;
+  let db = null;
+
+  function fold(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("Este navegador não oferece armazenamento IndexedDB."));
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = () => {
+        const d = request.result;
+        if (!d.objectStoreNames.contains("words")) {
+          const store = d.createObjectStore("words", { keyPath: "word" });
+          store.createIndex("lastSeen", "lastSeen", { unique: false });
+        }
+        if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta", { keyPath: "key" });
+      };
+      request.onsuccess = () => { db = request.result; resolve(db); };
+      request.onerror = () => reject(request.error || new Error("Falha ao abrir o dicionário local."));
+    });
+    return dbPromise;
+  }
+  function requestStore(name, mode, method, value) {
+    return openDB().then(d => new Promise((resolve, reject) => {
+      const tx = d.transaction(name, mode);
+      const store = tx.objectStore(name);
+      const request = method === "get" ? store.get(value)
+        : method === "put" ? store.put(value)
+        : method === "count" ? store.count()
+        : store.getAll(value, 60);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("Falha no armazenamento."));
+      tx.onabort = () => reject(tx.error || new Error("Transação cancelada."));
+    }));
+  }
+  const getWord = word => requestStore("words", "readonly", "get", word);
+  const putWord = entry => requestStore("words", "readwrite", "put", entry);
+  const getMeta = key => requestStore("meta", "readonly", "get", key).then(x => x?.value);
+  const putMeta = (key, value) => requestStore("meta", "readwrite", "put", { key, value });
+  const countWords = () => requestStore("words", "readonly", "count");
+  function getRecent(limit = 45) {
+    return openDB().then(d => new Promise((resolve, reject) => {
+      const tx = d.transaction("words", "readonly");
+      const index = tx.objectStore("words").index("lastSeen");
+      const items = [];
+      const req = index.openCursor(null, "prev");
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (cursor && items.length < limit) {
+          items.push(cursor.value);
+          cursor.continue();
+        } else resolve(items);
+      };
+      req.onerror = () => reject(req.error);
+    }));
+  }
+  async function ensureBase() {
+    if (baseSet) return baseSet;
+    if (basePromise) return basePromise;
+    basePromise = (async () => {
+      const cached = await getMeta("base-icf-text").catch(() => null);
+      let raw = cached;
+      if (!raw) {
+        const response = await fetch(BASE_URL, { cache: "force-cache" });
+        if (!response.ok) throw new Error("A lista-base respondeu HTTP " + response.status);
+        raw = await response.text();
+        await putMeta("base-icf-text", raw);
+      }
+      const set = new Set();
+      for (const line of raw.split(/\r?\n/)) {
+        const comma = line.indexOf(",");
+        const word = (comma < 0 ? line : line.slice(0, comma)).trim();
+        if (word) set.add(fold(word));
+      }
+      baseSet = set;
+      updateStatus("Catálogo-base carregado: " + set.size.toLocaleString("pt-BR") + " palavras.");
+      return set;
+    })().catch(error => {
+      basePromise = null;
+      updateStatus("Não foi possível baixar a lista-base agora. O registro automático continuará funcionando.");
+      throw error;
+    });
+    return basePromise;
+  }
+  function updateStatus(message) {
+    const el = document.getElementById("lexiconStatus");
+    if (el) el.textContent = message;
+  }
+  async function lookupMeaning(word) {
+    try {
+      const response = await fetch(DICTIONARY_URL + encodeURIComponent(word));
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.xml) {
+          const xml = new DOMParser().parseFromString(data.xml, "application/xml");
+          const definitions = Array.from(xml.getElementsByTagName("def"))
+            .map(node => node.textContent.replace(/\s+/g, " ").trim())
+            .filter(Boolean).slice(0, 4);
+          const grammar = Array.from(xml.getElementsByTagName("gramGrp"))
+            .map(node => node.textContent.replace(/\s+/g, " ").trim()).filter(Boolean)[0] || "";
+          if (definitions.length) return { definition: definitions.join(" / "), grammar, source: "Dicionário Aberto", status: "found" };
+        }
+      }
+    } catch (_) {}
+    try {
+      const url = WIKI_URL + "?action=query&prop=extracts&explaintext=1&exsectionformat=plain&format=json&origin=*&titles=" + encodeURIComponent(word);
+      const response = await fetch(url);
+      if (response.ok) {
+        const data = await response.json();
+        const page = Object.values(data?.query?.pages || {})[0];
+        const extract = String(page?.extract || "").replace(/\r/g, "").trim();
+        if (extract && !page.missing) {
+          const parts = extract.split(/\n(?==)/);
+          const snippet = (parts[0] || extract).replace(/\n+/g, " ").replace(/\s+/g, " ").slice(0, 650).trim();
+          if (snippet) return { definition: snippet, grammar: "", source: "Wikcionário", status: "found" };
+        }
+      }
+    } catch (_) {}
+    return {
+      definition: "Não encontrei um verbete nos dicionários consultados. Pode ser gíria, nome próprio, termo regional ou palavra de fantasia.",
+      grammar: "",
+      source: "Consulta pública sem resultado",
+      status: "not-found"
+    };
+  }
+  async function registerWord(display, forceRetry = false) {
+    const word = fold(display);
+    if (!/^[\p{L}][\p{L}'’-]{2,}$/u.test(word)) return;
+    if (pending.has(word)) return;
+    pending.add(word);
+    try {
+      const existing = await getWord(word);
+      if (existing && !forceRetry) {
+        existing.seenCount = (existing.seenCount || 1) + 1;
+        existing.lastSeen = Date.now();
+        await putWord(existing);
+        return;
+      }
+      if (existing && forceRetry && existing.status === "found") return;
+      let isBase = false;
+      try { isBase = (await ensureBase()).has(word); } catch (_) {}
+      const extraCount = Number((await getMeta("extra-count").catch(() => 0)) || 0);
+      const isNewExtra = !isBase && !existing;
+      if (isNewExtra && extraCount >= EXTRA_LIMIT) {
+        updateStatus("Limite de 500.000 palavras alcançado. A base está cheia.");
+        return;
+      }
+      const entry = existing || {
+        word,
+        display: String(display).trim(),
+        definition: "Consultando dicionários públicos...",
+        grammar: "",
+        source: "Em consulta",
+        status: "pending",
+        firstSeen: Date.now(),
+        seenCount: 0,
+        isBaseWord: isBase,
+        isExpansionWord: isNewExtra
+      };
+      entry.display = entry.display || String(display).trim();
+      entry.seenCount = (entry.seenCount || 0) + 1;
+      entry.lastSeen = Date.now();
+      entry.isBaseWord = isBase;
+      entry.isExpansionWord = isNewExtra || !!entry.isExpansionWord;
+      await putWord(entry);
+      if (isNewExtra) await putMeta("extra-count", extraCount + 1);
+      queue.push({ word, display: entry.display });
+      updatePanel().catch(() => {});
+      processQueue();
+    } catch (error) {
+      updateStatus("Não foi possível registrar '" + display + "': " + String(error.message || error));
+    } finally {
+      pending.delete(word);
+    }
+  }
+  async function processQueue() {
+    if (processing) return;
+    processing = true;
+    try {
+      while (queue.length) {
+        const batch = queue.splice(0, 3);
+        await Promise.all(batch.map(async item => {
+          try {
+            const current = await getWord(item.word);
+            if (!current || current.status === "found") return;
+            const meaning = await lookupMeaning(item.word);
+            current.definition = meaning.definition;
+            current.grammar = meaning.grammar;
+            current.source = meaning.source;
+            current.status = meaning.status;
+            current.lastSeen = Date.now();
+            await putWord(current);
+          } catch (error) {
+            const current = await getWord(item.word).catch(() => null);
+            if (current) {
+              current.definition = "A consulta falhou. Você pode tentar novamente na busca do Vocabulário.";
+              current.source = "Falha de conexão";
+              current.status = "error";
+              await putWord(current).catch(() => {});
+            }
+          }
+        }));
+        await updatePanel();
+      }
+    } finally {
+      processing = false;
+    }
+  }
+  function extractTerms(text) {
+    const words = String(text || "").match(/[\p{L}][\p{L}'’-]{2,}/gu) || [];
+    const unique = new Map();
+    for (const display of words) {
+      const word = fold(display);
+      if (word.length < 4 || ignored.has(word) || unique.has(word)) continue;
+      unique.set(word, display);
+    }
+    return Array.from(unique.values());
+  }
+  async function learnFromAction(text) {
+    const terms = extractTerms(text);
+    if (!terms.length) return;
+    try { await ensureBase(); } catch (_) {}
+    for (const term of terms) await registerWord(term);
+  }
+  async function updatePanel() {
+    const button = document.getElementById("lexiconStats");
+    if (!button) return;
+    try {
+      const [count, extra] = await Promise.all([countWords(), getMeta("extra-count")]);
+      const baseLabel = BASE_COUNT.toLocaleString("pt-BR");
+      const extraLabel = Number(extra || 0).toLocaleString("pt-BR");
+      const seenLabel = Number(count || 0).toLocaleString("pt-BR");
+      button.innerHTML =
+        '<div class="lexicon-summary">' +
+          '<div class="lexicon-number"><span class="tiny muted">Palavras na base</span><b>' + baseLabel + '</b></div>' +
+          '<div class="lexicon-number"><span class="tiny muted">Novas palavras adicionadas</span><b>' + extraLabel + ' / 80.514</b></div>' +
+          '<div class="lexicon-number"><span class="tiny muted">Termos consultados</span><b>' + seenLabel + '</b></div>' +
+        '</div>';
+      const recent = await getRecent(45);
+      const list = document.getElementById("lexiconList");
+      if (list) list.innerHTML = recent.length ? recent.map(entry =>
+        '<article class="lexicon-entry"><div class="row"><b>' + esc(entry.display || entry.word) + '</b><span class="tag">' +
+        (entry.status === "found" ? "Significado encontrado" : entry.status === "pending" ? "Consultando" : entry.status === "error" ? "Falha na consulta" : "Sem verbete") +
+        '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p><span class="tiny muted">' +
+        esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
+      ).join("") : '<p class="muted">As palavras novas aparecerão aqui automaticamente quando você escrever comandos.</p>';
+      updateStatus("Capacidade do catálogo: 500.000 palavras. Base de referência: " + baseLabel + ". O catálogo pessoal é salvo neste navegador.");
+    } catch (error) {
+      updateStatus("Erro ao abrir o Vocabulário: " + String(error.message || error));
+    }
+  }
+  async function searchWord() {
+    const input = document.getElementById("lexiconQuery");
+    const word = String(input?.value || "").trim();
+    if (!word) return;
+    await registerWord(word, true);
+    updatePanel();
+  }
+  const nav = document.querySelector(".nav");
+  const journal = document.getElementById("tab-journal");
+  if (!nav || !journal) return;
+  const navButton = document.createElement("button");
+  navButton.dataset.tab = "lexicon";
+  navButton.textContent = "📚 Vocabulário";
+  nav.appendChild(navButton);
+  const section = document.createElement("section");
+  section.className = "tabs";
+  section.id = "tab-lexicon";
+  section.innerHTML =
+    '<div class="panel"><div class="eyebrow">Memória de palavras · PT-BR</div><h2>Vocabulário expansível</h2>' +
+    '<p class="muted">O sistema registra automaticamente palavras inéditas que aparecem nos seus comandos, consulta significados e guarda os resultados no navegador.</p>' +
+    '<div id="lexiconStats"></div><div class="lexicon-search"><input id="lexiconQuery" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
+    '<div id="lexiconStatus" class="lexicon-status">Carregue a base pública para começar.</div></div>' +
+    '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div id="lexiconList" class="lexicon-list"></div></div>' +
+    '<div class="panel"><p class="tiny muted">Base de palavras: projeto fserb/pt-br, com 419.486 formas e licença MIT. Definições consultadas no Dicionário Aberto e no Wikcionário. A base externa é carregada sob demanda; os registros aprendidos ficam no IndexedDB deste navegador.</p></div>';
+  journal.parentNode.insertBefore(section, journal.nextSibling);
+  navButton.addEventListener("click", () => {
+    document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
+    section.classList.add("active");
+    navButton.classList.add("active");
+    ensureBase().then(() => updatePanel()).catch(() => updatePanel());
+  });
+  document.getElementById("lexiconSearch").addEventListener("click", searchWord);
+  document.getElementById("lexiconQuery").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchWord();
+  });
+  const originalAction = action;
+  action = async function(text) {
+    learnFromAction(text).catch(error => updateStatus("Aprendizado automático: " + String(error.message || error)));
+    return originalAction(text);
+  };
+  window.MYTHOS_LEXICON = {
+    capacity: CAPACITY,
+    baseWords: BASE_COUNT,
+    expansionSlots: EXTRA_LIMIT,
+    search: word => registerWord(word, true),
+    refresh: updatePanel
+  };
+  openDB().then(updatePanel).catch(error => updateStatus(String(error.message || error)));
+})();
+</script>
+
 </body></html>
