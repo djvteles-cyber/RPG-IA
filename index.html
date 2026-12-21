@@ -876,9 +876,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const archetypeOf=s=>archetypes[s.player.role]||archetypes["Guardião"];
   const baseExplore=M.explore,baseTravel=M.travel,baseRest=M.rest,baseTalk=M.talk,baseTrade=M.trade;
   M.explore=function(s,...args){
-    const before=s.player.inventory.reduce((n,x)=>n+x.qty,0),energy=s.player.energy;
+    const before=new Map(s.player.inventory.map(x=>[x.item,x.qty])),energy=s.player.energy;
     const result=baseExplore(s,...args),role=s.player.role;
-    if(role==="Batedor"&&s.player.inventory.reduce((n,x)=>n+x.qty,0)>before){const item=s.player.inventory[s.player.inventory.length-1];if(item)item.qty++;}
+    if(role==="Batedor"){const found=s.player.inventory.find(x=>x.qty>(before.get(x.item)||0));if(found)found.qty++;}
     if(role==="Druida"&&s.player.energy<energy)s.player.energy=Math.min(s.player.maxEnergy,s.player.energy+3);
     return result;
   };
@@ -886,7 +886,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   M.talk=function(s,...args){const result=baseTalk(s,...args);if(s.player.role==="Diplomata"&&!result.startsWith("Essa pessoa não está aqui.")){const npc=Object.values(s.world.npcs).find(n=>n.region===s.player.region&&n.memory?.length);if(npc)npc.trust++;}return result;};
   if(typeof baseTrade==="function")M.trade=function(s,side,item,qty=1){const before=s.player.gold,result=baseTrade(s,side,item,qty);if(s.player.role==="Diplomata"||s.player.role==="Artífice"){if(side==="buy"&&s.player.gold<before&&result.startsWith("Compra")){const spent=before-s.player.gold,rebate=Math.max(1,Math.floor(spent*.08));s.player.gold+=rebate;return result+" Especialidade: desconto de "+rebate+" ouro.";}if(side==="sell"&&s.player.gold>before&&result.startsWith("Venda")){s.player.gold+=Math.max(1,Math.floor((s.player.gold-before)*.08));}}return result;};
   const roleCombat=M.combat;
-  M.combat=function(s,action="attack"){const c=s.combat,role=s.player.role,oldHp=c?.hp;let result=roleCombat(s,action);if(c&&s.combat&&oldHp!=null&&c.hp<oldHp){let bonus=0;if(role==="Espadachim"&&action==="attack")bonus=3;if(role==="Arcanista"&&action==="skill")bonus=4;if(role==="Invocador"&&action==="skill")bonus=5;if(role==="Caçador"&&DATA.regions[s.player.region].danger>=3)bonus+=3;if(bonus){c.hp=Math.max(0,c.hp-bonus);result+=" Passiva do arquétipo: +"+bonus+" de dano.";}if(role==="Guardião"&&s.player.hp>0&&s.player.hp< s.player.maxHp){s.player.hp=Math.min(s.player.maxHp,s.player.hp+1);}}return result;};
+  M.combat=function(s,action="attack"){
+    const role=s.player.role,stats=s.player.stats;
+    const boost=role==="Espadachim"&&action==="attack"?Math.ceil(3/1.4):role==="Arcanista"&&action==="skill"?2:role==="Invocador"&&action==="skill"?3:role==="Caçador"&&DATA.regions[s.player.region].danger>=3?Math.ceil(3/1.4):0;
+    const key=action==="skill"?"intellect":"strength",before=stats[key];
+    if(boost)stats[key]+=boost;
+    const hpBefore=s.player.hp,result=roleCombat(s,action);
+    if(boost)stats[key]=before;
+    if(role==="Guardião"&&s.player.hp<hpBefore)s.player.hp=Math.min(s.player.maxHp,s.player.hp+1);
+    return boost&&result.startsWith("Você causou")?result+" Passiva do arquétipo ativada.":result;
+  };
   const needCost={story:.65,normal:1,veteran:1.2,hard:1.4,nightmare:1.75};
   for(const method of ["explore","travel","rest","talk","combat"]){
     const original=M[method];
