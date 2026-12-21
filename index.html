@@ -162,7 +162,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   }
   function runAgents(){
     if(!state)return;
-    const playerSnapshot=M.save(state);
+    const playerSnapshot=JSON.stringify(state);
     const specs=[
       {id:"explorador",label:"Explorador",goal:"Exploração e descoberta",steps:["explore","travel","explore","rest","explore","travel","explore","explore"]},
       {id:"aventureiro",label:"Aventureiro",goal:"Combate e sobrevivência",steps:["combat","combat","rest","explore","combat","rest","combat","explore"]},
@@ -193,7 +193,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     }
     const checks=[];
     const check=(name,ok,detail)=>checks.push({name,ok,detail});
-    check("Isolamento dos agentes",M.save(state)===playerSnapshot,"As cinco simulações não alteraram o salvamento principal.");
+    check("Isolamento dos agentes",JSON.stringify(state)===playerSnapshot,"As cinco simulações não alteraram o salvamento principal.");
     check("Estado do personagem",Number.isFinite(state.player.hp)&&state.player.hp<=state.player.maxHp,"Vida e limites numéricos");
     check("Inventário",Array.isArray(state.player.inventory)&&state.player.inventory.every(x=>x.qty>0),"Itens com quantidade positiva");
     check("Mapa",!!M.DATA.regions[state.player.region],"Região atual válida");
