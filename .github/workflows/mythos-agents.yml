@@ -43,8 +43,8 @@ jobs:
           fi
       - name: Run specialist
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4.1-mini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
           AGENT_NAME: ${{ matrix.agent }}
           AGENT_BRANCH: agents/${{ matrix.agent }}
         run: python agents/run_agent.py
