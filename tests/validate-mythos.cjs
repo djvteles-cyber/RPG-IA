@@ -17,9 +17,12 @@ const required = [
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
-if (!html.includes('const VERSION="1.3.0";')) throw new Error("MYTHOS version must be 1.3.0.");
+if (!html.includes('const VERSION="1.3.1";')) throw new Error("MYTHOS version must be 1.3.1.");
 if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
 if (!html.includes('MYTHOS V1.3')) throw new Error("Visible version label is missing.");
+if (!html.includes('entries.length>10000') || !html.includes('slice(-10000)')) throw new Error("Long-term dialogue memory limit is missing.");
+if (!html.includes('recentMaraHook') || !html.includes('"proucurar":"procurar"')) throw new Error("Contextual quest and typo-tolerant commands are missing.");
+
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
 const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
@@ -34,5 +37,27 @@ if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique."
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
+// Exercise the real narrative parser for the Mara quest, including the typo shown in the player report.
+const engineScript = scripts.map(x => x[1]).find(code => code.includes("MYTHOS interactive intent engine"));
+if (!engineScript) throw new Error("Interactive intent engine script is missing.");
+const mockM = {
+  act() {},
+  DATA: { regions: { nym: { name: "Floresta de Nym" } }, quests: { route: { title: "Rota interrompida" } } },
+  accept(s) { s.quests.active.route = { progress: [] }; },
+  travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
+  explore() { return "Você encontrou pistas."; }
+};
+const mockWindow = {};
+vm.runInNewContext(engineScript, { M: mockM, window: mockWindow, progress() {} });
+const mockState = {
+  player: { region: "eldoria" },
+  world: { npcs: { mara: { trust: 0 } } },
+  quests: { active: {}, completed: [] },
+  journal: [{ text: "Mara Vell: A estrada para Nym está perigosa. Descubra o que aconteceu com meus carregamentos." }]
+};
+const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
+if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
+const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
+if (mockState.player.region !== "nym" || !investigated.includes("procure pistas")) throw new Error("The typo-tolerant 'ir proucurar' command did not start the Nym investigation.");
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
