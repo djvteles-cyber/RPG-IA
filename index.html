@@ -90,7 +90,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 </style>
 <script>
 (() => {
-  const originalCreate=M.create, originalMigrate=M.migrate, originalTalk=M.talk;
+  const originalCreate=M.create, originalMigrate=M.migrate, originalLoad=M.load, originalTalk=M.talk;
   const originalExplore=M.explore, originalTravel=M.travel, originalRest=M.rest;
   const originalCombat=M.combat, originalAct=M.act;
   const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -114,6 +114,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   ];
   M.create=function(opts){const s=originalCreate(opts);const base=pick(originTemplates);s.origin={age:18+Math.floor(Math.random()*18),family:base.status,sibling:base.child,background:base.past,realmType:pick(["um reino costeiro","um reino montanhoso","um reino de planícies","um reino de fronteira","um reino de florestas"]) };s.social={};s.narrative={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma=5+Math.floor(Math.random()*3);return s;};
   M.migrate=function(s){s=originalMigrate(s);s.origin||={age:22,family:"uma família de trabalhadores",sibling:"filho único",background:"Seu passado ainda guarda partes desconhecidas.",realmType:"um reino distante"};s.social||={};s.narrative||={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma??=5;return s;};
+  M.load=function(raw){const s=originalLoad(raw);s.origin||={age:22,family:"uma família de trabalhadores",sibling:"filho único",background:"Seu passado ainda guarda partes desconhecidas.",realmType:"um reino distante"};s.social||={};s.narrative||={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma??=5;return s;};
   function pulse(s,reason){
     if(!s||s._silentAgents)return;
     s.narrative||={actionCount:0,lastEventDay:0,events:[]};
@@ -141,7 +142,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   journalSection.parentNode.insertBefore(agentSection,journalSection.nextSibling);
   navButton.addEventListener("click",()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));agentSection.classList.add("active");navButton.classList.add("active");renderAgentDetails();});
   const oldRender=render;
-  render=function(){oldRender();renderAgentDetails();};
+  render=function(){oldRender();const attr=document.getElementById("attributes");if(attr)attr.innerHTML=attr.innerHTML.replace(">charisma<",">Charme<");renderAgentDetails();};
   function renderAgentDetails(){
     if(!state)return;
     const o=state.origin;
