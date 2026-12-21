@@ -1,4 +1,4 @@
-name: MYTHOS validation, racial and interaction checks
+name: MYTHOS validation, race and dialogue checks
 on:
   push:
     paths:
