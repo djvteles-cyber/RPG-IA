@@ -198,6 +198,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     check("Origem",!!state.origin&&state.origin.age>=18&&!!state.origin.background,"Histórico inicial presente");
     check("Charme",Number.isFinite(state.player.stats.charisma),"Atributo Charme numérico");
     check("Emblemas de identidade",document.querySelectorAll("#heroEmblems .identity-emblem").length===2,"Emblemas da raça e da classe visíveis no perfil");
+    check("Arquétipo e passiva",!!window.MYTHOS_ARCHETYPES?.[state.player.role]&&!!state.player.archetypePassive,"Classe registrada e passiva carregada no personagem");
     check("Relações",!!state.social&&typeof state.social==="object","Registro social disponível");
     check("Fome e sede",!!state.needs&&Number.isFinite(state.needs.hunger)&&Number.isFinite(state.needs.thirst),"Necessidades de sobrevivência numéricas");
     check("Ciclo do dia",!!state.world.timeOfDay&&["Madrugada","Manhã","Tarde","Noite"].includes(state.world.timeOfDay),"Período do dia válido");
