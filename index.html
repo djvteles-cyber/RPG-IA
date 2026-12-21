@@ -832,7 +832,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   M.migrate=function(s){return applyHeritage(oldMigrate(s));};
   M.load=function(raw){return applyHeritage(oldLoad(raw));};
   M.beginCombat=function(s,enemy){const result=oldBegin(s,enemy);if(s.combat){const p=profiles[s.difficulty]||profiles.normal,d= M.DATA.regions[s.player.region].danger;s.combat.maxHp=Math.max(1,Math.round((24+d*12)*p.hp));s.combat.hp=s.combat.maxHp;s.combat.attack=Math.max(1,Math.round((5+d*2)*p.attack));}return result;};
-  M.combat=function(s,...args){const beforeGold=s.player.gold,beforeXp=s.player.xp,beforeLevel=s.player.level;const result=oldCombat(s,...args);const p=profiles[s.difficulty]||profiles.normal;if(!s.combat&&s.player.gold>beforeGold){const goldGain=s.player.gold-beforeGold;s.player.gold+=Math.max(0,Math.floor(goldGain*(p.gold-1)));const xpGain=s.player.xp-beforeXp+(s.player.level-beforeLevel)*100;s.player.xp+=Math.max(0,Math.floor(xpGain*(p.xp-1)));}return result;};
+  M.combat=function(s,...args){const beforeGold=s.player.gold;const result=oldCombat(s,...args);const p=profiles[s.difficulty]||profiles.normal;if(result.startsWith("Vitória!")){const goldGain=s.player.gold-beforeGold;s.player.gold+=Math.max(0,Math.floor(goldGain*(p.gold-1)));s.player.xp+=Math.max(0,Math.floor(35*(p.xp-1)));while(s.player.xp>=s.player.next){s.player.xp-=s.player.next;s.player.level++;s.player.skillPoints=(s.player.skillPoints||0)+2;s.player.next=Math.floor(s.player.next*1.28);s.player.maxHp+=8;s.player.hp=s.player.maxHp;s.player.maxEnergy+=4;s.player.energy=s.player.maxEnergy;}}return result;};
+  const needCost={story:.65,normal:1,veteran:1.2,hard:1.4,nightmare:1.75};
+  for(const method of ["explore","travel","rest","talk","combat"]){
+    const original=M[method];
+    M[method]=function(s,...args){
+      const before=s.needs?{hunger:s.needs.hunger,thirst:s.needs.thirst}:null;
+      const result=original(s,...args);
+      if(before&&s.needs){const factor=needCost[s.difficulty]||1;s.needs.hunger=Math.max(0,Math.min(100,before.hunger-Math.round((before.hunger-s.needs.hunger)*factor)));s.needs.thirst=Math.max(0,Math.min(100,before.thirst-Math.round((before.thirst-s.needs.thirst)*factor)));}
+      return result;
+    };
+  }
   // Do not run the legacy parser with a fake "status" command before the real intent.
   // Each resolved game action already triggers its own world/narrator hooks.
   const engine=window.MYTHOS_INTERACTION_ENGINE;
