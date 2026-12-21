@@ -1,6 +1,12 @@
-name: Publicar MYTHOS para jogar
+name: Validar e publicar MYTHOS 2D
 on:
   push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'tests/**'
+      - '.github/workflows/publicar-mythos-main.yml'
+  pull_request:
     branches: [main]
     paths:
       - 'index.html'
@@ -33,6 +39,7 @@ jobs:
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
