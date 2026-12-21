@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json,os,pathlib,subprocess,sys,urllib.request
+import json,os,pathlib,subprocess,sys,time,urllib.error,urllib.request
 R=pathlib.Path.cwd(); C=json.loads((R/"agents/control.json").read_text())
 if not C.get("enabled",False): print("Paused."); sys.exit(0)
 a=os.environ["AGENT_NAME"]; key=os.environ.get("OPENAI_API_KEY")
@@ -19,9 +19,24 @@ sysmsg="You are a senior developer for MYTHOS, a Brazilian Portuguese fantasy RP
 usr="Specialist: "+roles[a]+"\nMake one safe, coherent improvement. Max files: "+str(C.get("max_files_per_agent",4))+". Project:\n"+"".join(parts)
 body={"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),"temperature":0.2,"max_tokens":int(C.get("max_tokens",5000)),"response_format":{"type":"json_object"},"messages":[{"role":"system","content":sysmsg},{"role":"user","content":usr}]}
 req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(body).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-try:
- with urllib.request.urlopen(req,timeout=180) as q: obj=json.loads(q.read())["choices"][0]["message"]["content"]; obj=json.loads(obj)
-except Exception as e: print("API error: "+str(e),file=sys.stderr); sys.exit(3)
+obj=None
+for attempt in range(4):
+ try:
+  with urllib.request.urlopen(req,timeout=180) as q: obj=json.loads(q.read())["choices"][0]["message"]["content"]; obj=json.loads(obj)
+  break
+ except urllib.error.HTTPError as e:
+  detail=e.read().decode("utf-8","replace")
+  try:
+   parsed=json.loads(detail); detail=parsed.get("error",{}).get("message",detail)
+  except Exception: pass
+  print("OpenAI HTTP "+str(e.code)+": "+detail[:1200],file=sys.stderr)
+  if e.code not in (429,500,502,503,504) or attempt==3: sys.exit(3)
+  time.sleep((20,45,90)[attempt])
+ except Exception as e:
+  print("API connection error: "+str(e),file=sys.stderr)
+  if attempt==3: sys.exit(3)
+  time.sleep((20,45,90)[attempt])
+if obj is None: sys.exit(3)
 patch=str(obj.get("patch","")).strip(); summary=str(obj.get("summary","No summary")).strip()
 if not patch: print("No change: "+summary); sys.exit(0)
 pf=R/".agent-change.patch"; pf.write_text(patch)
