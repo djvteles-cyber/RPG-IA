@@ -76,6 +76,8 @@ jobs:
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
           OLLAMA_MODEL: qwen2.5-coder:3b
+          OLLAMA_NUM_PARALLEL: "1"
+          OLLAMA_MAX_LOADED_MODELS: "1"
           AGENT_NAME: ${{ steps.pick.outputs.agent }}
           AGENT_BRANCH: agents/${{ steps.pick.outputs.agent }}
         run: python agents/run_agent.py
