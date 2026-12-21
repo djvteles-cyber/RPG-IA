@@ -823,6 +823,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   function applyHeritage(s){
     const race=races.find(r=>r.name===s.player.race)||races[0];
     s.player.race=race.name;
+    s.player.stats.luck??=5;
     if(!s.player.raceBonusesApplied){
       for(const [key,value] of Object.entries(race.heritage.stats))s.player.stats[key]=(s.player.stats[key]||5)+value;
       s.player.maxHp=(s.player.maxHp||100)+race.heritage.hp;
