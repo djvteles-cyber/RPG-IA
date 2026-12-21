@@ -12,5 +12,9 @@ const required = [
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
-const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);\nif (!raceMatch) throw new Error("Missing race catalog.");\nconst raceCount = (raceMatch[1].match(/"/g) || []).length / 2;\nif (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");\nconsole.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 races, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
+if (!raceMatch) throw new Error("Missing race catalog.");
+const raceCount = (raceMatch[1].match(/"/g) || []).length / 2;
+if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; 80 races, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
