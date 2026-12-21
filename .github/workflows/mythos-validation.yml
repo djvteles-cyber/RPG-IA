@@ -1,0 +1,24 @@
+name: MYTHOS validation, race and dialogue checks
+on:
+  push:
+    paths:
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/mythos-validation.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/mythos-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tests/validate-mythos.cjs

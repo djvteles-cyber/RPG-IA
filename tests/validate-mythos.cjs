@@ -1,0 +1,37 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const html = fs.readFileSync("index.html", "utf8");
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+if (scripts.length < 5) throw new Error("Expected the base game and four expansion scripts.");
+for (const [i, match] of scripts.entries()) new vm.Script(match[1], { filename: "index.html script " + (i + 1) });
+const required = [
+  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==80", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
+  "Explorador", "Aventureiro", "Social", "Comerciante",
+  "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
+  "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
+  "MYTHOS_ARCHETYPES", "archetypeBonusesApplied", "archetypePassive",
+  "Postura firme", "Lâmina precisa", "Foco arcano", "Olho atento",
+  "Repouso restaurador", "Vínculo espiritual", "Negociante técnico",
+  "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
+
+  "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus"
+];
+for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
+if (!html.includes('const VERSION="1.3.0";')) throw new Error("MYTHOS version must be 1.3.0.");
+if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
+if (!html.includes('MYTHOS V1.3')) throw new Error("Visible version label is missing.");
+const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
+if (!archetypeMatch) throw new Error("Missing archetype profiles.");
+const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
+if (archetypeNames.length !== 10 || new Set(archetypeNames).size !== 10) throw new Error("Expected ten unique archetypes.");
+if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
+const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
+if (!raceMatch) throw new Error("Missing race catalog.");
+const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
+const raceCount = raceNames.length;
+if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");
+if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
+if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
+if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
