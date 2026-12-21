@@ -1,0 +1,68 @@
+name: Build MYTHOS Android APK
+
+on:
+  push:
+    branches: [mythos-v1.2]
+    paths:
+      - 'mythos.html'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restaurar chave de assinatura de atualização
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: mythos-android-debug-keystore-v1
+
+      - name: Preparar arquivos do aplicativo
+        run: |
+          mkdir -p www
+          cp mythos.html www/index.html
+
+      - name: Instalar Capacitor
+        run: |
+          npm install
+          npm install --no-save @capacitor/android@^7.4.3
+
+      - name: Criar projeto Android
+        run: npx cap add android
+
+      - name: Sincronizar aplicativo
+        run: npx cap sync android
+
+      - name: Gerar APK instalável
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: MYTHOS-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
