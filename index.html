@@ -76,7 +76,7 @@ function persist(){if(!state)return;localStorage.setItem("mythos.save.v13",M.sav
 function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,500),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
 const GROQ_ENDPOINT="https://mythos-groq-narrator.djvteles.workers.dev";
 function getGroqEndpoint(){return GROQ_ENDPOINT;}
-function refreshNarratorStatus(){$("narratorStatus").textContent="Narrador IA: conectado automaticamente à Groq · O motor do jogo controla as regras.";}
+function refreshNarratorStatus(){$("narratorStatus").textContent="Narrador IA: aguardando a primeira resposta da Groq · O motor do jogo controla as regras.";}
 async function action(text){
   if(!text.trim()||!state)return;
   say("Você",text);
@@ -92,13 +92,17 @@ async function action(text){
       character:{name:p.name,race:p.race,role:p.role,level:p.level,hp:p.hp,maxHp:p.maxHp,energy:p.energy,maxEnergy:p.maxEnergy,gold:p.gold,region:M.DATA.regions[p.region]?.name||p.region,day:p.day,stats:p.stats,inventory:p.inventory,quests:state.quests,weather:state.world.weather,npcs:Object.fromEntries(Object.entries(state.world.npcs).map(([id,n])=>[id,{name:n.name,role:n.role,region:M.DATA.regions[n.region]?.name||n.region,goal:n.goal,trust:n.trust,memory:(n.memory||[]).slice(-3)}]))},
       recent:state.journal.slice(0,8).map(x=>String(x.text).slice(0,350))
     })});
-    if(!response.ok)throw new Error("Servidor Groq respondeu HTTP "+response.status);
-    const data=await response.json();
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||data.error||("Servidor Groq respondeu HTTP "+response.status));
     const story=typeof data.story==="string"?data.story.trim():"";
-    say("Narrador",story||outcome);
+    if(!story)throw new Error("A Groq respondeu sem texto narrativo.");
+    $("narratorStatus").textContent="Narrador IA: conectado à Groq · O motor do jogo controla as regras.";
+    say("Narrador",story);
   }catch(error){
     console.warn("MYTHOS Groq narrator:",error);
-    say("Mundo",outcome+" (Narrador IA indisponível; o resultado do jogo foi mantido.)");
+    const reason=String(error?.message||"falha de conexão").slice(0,180);
+    $("narratorStatus").textContent="Narrador IA: falha na conexão · "+reason;
+    say("Mundo",outcome+" (Narrador IA indisponível: "+reason+". O resultado do jogo foi mantido.)");
   }finally{
     $("send").disabled=false;
     $("saveState").textContent="● Progresso salvo";
@@ -712,7 +716,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     let t=normalize(input);
     for(const [wrong,right] of Object.entries(typoFixes))t=t.replace(new RegExp("\\b"+wrong+"\\b","g"),right);
     t=expandNaturalIntent(t,s);
-    if(!t)return "Escreva uma ação para continuar."; 
+    if(!t)return "Escreva uma ação para continuar.";
+    if(["continuar","continue","proximo","proxima","e agora","seguir","prosseguir","avancar","avançar"].includes(t)){
+      const active=Object.keys(s.quests?.active||{});
+      if(active.includes("route")){
+        if(s.player.region==="nym")return "A investigação está em andamento. Examine os arredores e procure sinais dos carregamentos: diga \"investigar a rota\" ou \"explorar a floresta\".";
+        if(s.player.region==="eldoria")return "A missão de Mara está ativa. O próximo passo é seguir para a Floresta de Nym: diga \"viajar para Nym\".";
+        return "A missão da rota interrompida está ativa. Consulte o mapa e siga em direção à Floresta de Nym.";
+      }
+      if(active.includes("watch"))return "Sua missão está em andamento. Consulte \"missões\" para ver o próximo objetivo.";
+      if(s.player.region==="eldoria"&&s.world?.npcs?.mara?.region==="eldoria")return "Mara Vell ainda pode explicar o problema dos carregamentos. Diga \"falar com Mara\" ou \"perguntar a Mara sobre a rota\".";
+      return "Sua jornada continua. Você pode explorar a região, consultar o mapa ou conversar com alguém por perto. Diga \"ajuda\" para ver os comandos.";
+    }
     const maraTrust=s.world?.npcs?.mara?.trust||0;
     const routeActive=!!s.quests?.active?.route;
     const recentMaraHook=(s.journal||[]).slice(0,14).some(entry=>/mara|carregamento|rota para nym|estrada para nym/i.test(entry.text||""));
