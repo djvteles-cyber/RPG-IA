@@ -45,7 +45,7 @@ const mockM = {
   DATA: { regions: { nym: { name: "Floresta de Nym" } }, quests: { route: { title: "Rota interrompida" } } },
   accept(s) { s.quests.active.route = { progress: [] }; },
   travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
-  explore() { return "Você encontrou pistas."; }
+  explore() { return "Você encontrou pistas."; },
   talk(s,id,input) { s.world.npcs[id].memory.push({day:1,text:input}); return "Mara escuta você."; }
 };
 const mockWindow = {};
