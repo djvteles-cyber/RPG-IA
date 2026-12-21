@@ -58,6 +58,16 @@ const mockState = {
 };
 const helped = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "quero ajudar a Mara");
 if (!helped.includes("Você decidiu ajudar Mara") || !mockState.quests.active.route) throw new Error("The natural-language 'quero ajudar a Mara' command did not accept the route quest.");
+const naturalState = {
+  player: { region: "eldoria" },
+  world: { npcs: { mara: { name:"Mara Vell", role:"Comerciante", goal:"reabrir a rota", region:"eldoria", trust:0, memory:[] } } },
+  quests: { active: {}, completed: [] }, journal: []
+};
+const naturalHelp = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(naturalState, "quero dar uma mao");
+if (!naturalHelp.includes("Você decidiu ajudar Mara") || !naturalState.quests.active.route) throw new Error("Contextual 'quero dar uma mao' did not identify the nearby quest giver.");
+const exploreState = { player:{region:"eldoria"}, world:{npcs:{}}, quests:{active:{},completed:[]}, journal:[] };
+const naturalExplore = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(exploreState, "dar uma olhada nos arredores");
+if (!naturalExplore.includes("Você encontrou pistas")) throw new Error("Natural exploration phrase was not mapped to exploration.");
 const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
 if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
 const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
