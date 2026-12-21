@@ -31,7 +31,7 @@ subprocess.run(["git","apply",str(pf)],check=True)
 changed=subprocess.check_output(["git","diff","--name-only"],text=True).splitlines()
 if len(changed)>int(C.get("max_files_per_agent",4)) or any(not(x in {"mythos-engine.js","mythos.html","README.md"} or x.startswith("tests/")) for x in changed):
  subprocess.run(["git","checkout","--","."],check=False); sys.exit("Out-of-scope diff rejected.")
-q=subprocess.run(["node","--check","mythos-engine.js"],capture_output=True,text=True)
+q=subprocess.run(["node","--input-type=module","--check"],capture_output=True,text=True)
 if q.returncode:
  subprocess.run(["git","checkout","--","."],check=False); sys.exit("Syntax check failed: "+q.stderr)
 subprocess.run(["git","config","user.name","MYTHOS Agent"],check=True)
