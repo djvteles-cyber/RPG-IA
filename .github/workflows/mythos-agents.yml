@@ -1,7 +1,7 @@
-name: MYTHOS — autonomous agent rotation + inspector
+name: MYTHOS — local autonomous specialists + inspector
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,7 +17,7 @@ jobs:
   specialist:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
     outputs:
       agent: ${{ steps.pick.outputs.agent }}
     steps:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Select next specialist (one API task per hourly run)
+      - name: Select next specialist
         id: pick
         shell: bash
         run: |
@@ -38,7 +38,7 @@ jobs:
           AGENTS=(narrative npcs world quests balance)
           AGENT="${AGENTS[$INDEX]}"
           echo "agent=$AGENT" >> "$GITHUB_OUTPUT"
-          echo "Selected specialist: $AGENT"
+          echo "Selected local specialist: $AGENT"
       - name: Prepare isolated specialist branch
         env:
           AGENT: ${{ steps.pick.outputs.agent }}
@@ -49,12 +49,33 @@ jobs:
           else
             git switch -c "agents/$AGENT"
           fi
-      - name: Run specialist with free-provider fallback
+      - name: Cache local model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: mythos-ollama-qwen2.5-coder-3b-v1
+      - name: Install and start Ollama
+        shell: bash
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &)
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null || {
+            cat "$RUNNER_TEMP/ollama.log"
+            echo "Ollama server did not start."
+            exit 1
+          }
+      - name: Load local coding model
+        run: ollama pull qwen2.5-coder:3b
+      - name: Run specialist without external AI API
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash-lite
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || vars.GROQ_API_KEY }}
-          GROQ_MODEL: llama-3.3-70b-versatile
+          OLLAMA_HOST: http://127.0.0.1:11434
+          OLLAMA_MODEL: qwen2.5-coder:3b
           AGENT_NAME: ${{ steps.pick.outputs.agent }}
           AGENT_BRANCH: agents/${{ steps.pick.outputs.agent }}
         run: python agents/run_agent.py
@@ -66,7 +87,7 @@ jobs:
         run: |
           if git log -1 --pretty=%B | grep -q "^MYTHOS agent ($AGENT):"; then
             if ! gh pr list --state open --head "agents/$AGENT" --base mythos-autonomous-agents --json number --jq 'length > 0' | grep -q true; then
-              gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. O Inspector executa verificações básicas; revise o diff e os testes antes de integrar."
+              gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS local agent: $AGENT" --body "Proposta gerada localmente pelo Qwen2.5-Coder via Ollama, sem chamadas a Gemini/Groq. O Inspector executa verificações básicas; revise o diff e os testes antes de integrar."
             fi
           fi
 
