@@ -158,7 +158,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       {id:"aventureiro",label:"Aventureiro",goal:"Combate e sobrevivência",steps:["combat","combat","rest","explore","combat","rest","combat","explore"]},
       {id:"social",label:"Social",goal:"Diálogo, Charme e confiança",steps:["talk","talk","travel","talk","rest","talk","talk","explore"]},
       {id:"mercador",label:"Comerciante",goal:"Economia e inventário",steps:["trade","explore","trade","travel","trade","rest","trade","explore"]},
-      {id:"sobrevivente",label:"Sobrevivente",goal:"Energia, vida e recursos",steps:["explore","rest","explore","rest","travel","rest","explore","rest"]}
+      {id:"sobrevivente",label:"Sobrevivente",goal:"Fome, sede, energia e recursos",steps:["explore","eat","drink","rest","explore","drink","rest","explore"]}
     ];
     const reports=[];
     for(const spec of specs){
@@ -172,6 +172,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
           else if(step==="rest")result=M.rest(sim);
           else if(step==="combat"){if(!sim.combat)M.beginCombat(sim,"Oponente de teste");result=M.combat(sim,"attack");}
           else if(step==="talk"){const here=Object.entries(sim.world.npcs).find(([id,n])=>n.region===sim.player.region);if(here)result=M.talk(sim,here[0],"Teste social do agente");else result="Nenhum personagem disponível nesta região.";}
+          else if(step==="eat"){const own=sim.player.inventory.find(x=>x.item==="bread"&&x.qty>0);result=own?M.useItem(sim,"bread"):"Sem pão no inventário.";}
+          else if(step==="drink"){const own=sim.player.inventory.find(x=>x.item==="water"&&x.qty>0);result=own?M.useItem(sim,"water"):"Sem água no inventário.";}
           else if(step==="trade"){const item=Object.keys(sim.world.markets[sim.player.region]||{})[0];result=item?M.trade(sim,"buy",item,1):"Sem mercado nesta região.";}
           if(result&&(/insuficiente|não há|não está|indisponível|precisa|inválido|sem rota|nenhum personagem/i.test(result)))failures++;else successes++;
           notes.push(step+": "+(result||"executado"));
@@ -187,6 +189,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     check("Origem",!!state.origin&&state.origin.age>=18&&!!state.origin.background,"Histórico inicial presente");
     check("Charme",Number.isFinite(state.player.stats.charisma),"Atributo Charme numérico");
     check("Relações",!!state.social&&typeof state.social==="object","Registro social disponível");
+    check("Fome e sede",!!state.needs&&Number.isFinite(state.needs.hunger)&&Number.isFinite(state.needs.thirst),"Necessidades de sobrevivência numéricas");
+    check("Ciclo do dia",!!state.world.timeOfDay&&["Madrugada","Manhã","Tarde","Noite"].includes(state.world.timeOfDay),"Período do dia válido");
     const total=reports.reduce((a,x)=>a+x.successes+x.failures,0),passed=checks.filter(x=>x.ok).length;
     window.MYTHOS_AGENT_REPORT={createdAt:new Date().toISOString(),agents:reports,inspector:{checks,passed,total:checks.length},actionsTested:total};
     document.getElementById("agentStatus").textContent="Rodada concluída: "+reports.length+" agentes · "+total+" ações simuladas · Inspetor: "+passed+"/"+checks.length+" verificações.";
