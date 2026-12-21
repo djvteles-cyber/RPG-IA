@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPG IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px;background:#111827;border-bottom:1px solid #263248}
+h1{margin:0;color:#8b9cff}
+small{color:#8995aa}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#111827;border:1px solid #263248;border-radius:14px;padding:18px;margin:15px 0}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #34445e;background:#0b1220;color:white}
+button{background:#5865df;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#7580ff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:9px;background:#263248;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:#53d68b;width:100%}
+#chat{height:260px;overflow:auto;background:#090d16;padding:12px;border-radius:8px}
+.msg{padding:10px;margin:8px 0;background:#192438;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>RPG IA</h1>
+<small>Seu mundo. Suas escolhas. Sua aventura.</small>
+</header>
+<main>
+<div class="card" id="creation">
+<h2>Criar personagem</h2>
+<input id="name" placeholder="Nome do personagem">
+<select id="race">
+<option>Humano</option><option>Elfo</option><option>Demônio</option>
+<option>Dragão</option><option>Vampiro</option><option>Personalizada</option>
+</select>
+<input id="world" placeholder="Nome do mundo">
+<select id="difficulty">
+<option>Pacífico</option><option>Fácil</option><option selected>Médio</option>
+<option>Difícil</option><option>Muito difícil</option>
+<option>Extremo</option><option>Impossível</option>
+</select>
+<button onclick="startGame()">Começar aventura</button>
+</div>
+<div id="game" style="display:none">
+<div class="card">
+<h2 id="character"></h2>
+<p id="worldInfo"></p>
+<div class="stats">
+<div>❤️ Vida <div class="bar"><div class="fill" id="hp"></div></div><span id="hpText">100/100</span></div>
+<div>🔵 Mana <div class="bar"><div class="fill" id="mana"></div></div><span id="manaText">100/100</span></div>
+</div>
+<p>Nível: <span id="level">1</span> | XP: <span id="xp">0</span></p>
+</div>
+<div class="card">
+<h2>📖 Aventura</h2>
+<div id="chat"><div class="msg">Sua aventura está prestes a começar...</div></div>
+<input id="message" placeholder="O que você deseja fazer?">
+<button onclick="sendMessage()">Enviar ação</button>
+</div>
+<div class="card">
+<h3>⚔️ Atributos</h3>
+<p>Força: 10 | Defesa: 10 | Agilidade: 10 | Inteligência: 10</p>
+<h3>🎒 Inventário</h3>
+<p id="inventory">Inventário vazio</p>
+<h3>✨ Habilidades</h3>
+<p>Habilidade inicial: Nenhuma</p>
+</div>
+</div>
+</main>
+<script>
+let player={hp:100,mana:100,xp:0,level:1};
+function startGame(){
+let name=document.getElementById('name').value.trim();
+if(!name)return alert('Digite um nome!');
+let world=document.getElementById('world').value.trim()||'Mundo desconhecido';
+document.getElementById('character').textContent=name+' — '+document.getElementById('race').value;
+document.getElementById('worldInfo').textContent='Mundo: '+world+' | Dificuldade: '+document.getElementById('difficulty').value;
+document.getElementById('creation').style.display='none';
+document.getElementById('game').style.display='block';
+addMessage('Sistema','Bem-vindo, '+name+'. Sua jornada em '+world+' começa agora. Você está diante de uma estrada desconhecida. O que fará?');
+}
+function addMessage(author,text){
+let div=document.createElement('div');
+div.className='msg';
+let strong=document.createElement('b');
+strong.textContent=author+': ';
+div.append(strong,document.createTextNode(text));
+document.getElementById('chat').appendChild(div);
+document.getElementById('chat').scrollTop=99999;
+}
+function sendMessage(){
+let input=document.getElementById('message');
+let msg=input.value.trim();
+if(!msg)return;
+addMessage('Você',msg);
+input.value='';
+addMessage('Narrador','Sua ação foi registrada. A inteligência artificial será conectada na próxima etapa.');
+}
+</script>
+</body>
+</html>
