@@ -18,7 +18,7 @@ const required = [
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.3.0";')) throw new Error("MYTHOS version must be 1.3.0.");
-if (!html.includes('mythos.save.v13') || !html.includes('mythos.save.v12"))')) throw new Error("Version 1.2 save migration is missing.");
+if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
 if (!html.includes('MYTHOS V1.3')) throw new Error("Visible version label is missing.");
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
