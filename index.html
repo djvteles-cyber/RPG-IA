@@ -1141,6 +1141,20 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if(role==="Guardião"&&s.player.hp<hpBefore)s.player.hp=Math.min(s.player.maxHp,s.player.hp+1);
     return boost&&result.startsWith("Você causou")?result+" Passiva do arquétipo ativada.":result;
   };
+  const priorClassCombat=M.combat;
+  M.combat=function(s,action="attack"){
+    if(s.player.role!=="Guardião Astral"||!s.combat)return priorClassCombat(s,action);
+    const originalAttack=s.combat.attack;
+    const discounted=action==="skill"&&s.player.energy>=12;
+    if(discounted)s.player.energy+=3;
+    if(action==="guard")s.combat.attack=Math.max(1,Math.floor(originalAttack*.75));
+    let result;
+    try{result=priorClassCombat(s,action);}
+    finally{if(s.combat)s.combat.attack=originalAttack;}
+    if(discounted&&result.startsWith("Você causou"))return result+" Égide astral: custo reduzido em 3 de energia.";
+    if(action==="guard"&&result.includes("Você ergue a guarda"))return result+" Égide astral: proteção reforçada.";
+    return result;
+  };
   const needCost={story:.65,normal:1,veteran:1.2,hard:1.4,nightmare:1.75};
   for(const method of ["explore","travel","rest","talk","combat"]){
     const original=M[method];
