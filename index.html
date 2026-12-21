@@ -660,7 +660,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const routeActive=!!s.quests?.active?.route;
     const recentMaraHook=(s.journal||[]).slice(0,14).some(entry=>/mara|carregamento|rota para nym|estrada para nym/i.test(entry.text||""));
     const routeSearch=includesAny(t,["procurar","investigar","carregamento","carregamentos","carga","cargas","estrada","rota","rastros","ir procurar","ir investigar","ir atras","ir atrás"]);
-    const helpMara=/(^|\\b)(ajudar|auxiliar|socorrer)(\\b|$)/.test(t)&&includesAny(t,["mara","mara vell","comerciante"]);\n    if(helpMara&&!s.quests.completed.includes("route")){\n      if(s.player.region!=="eldoria")return "Mara está no Vale de Eldoria. Volte para conversar com ela e aceitar a investigação dos carregamentos.";\n      if(!routeActive){M.accept(s,"route");progress(s,"route","talk");}\n      return "Você decidiu ajudar Mara. Missão aceita: descubra o que aconteceu com os carregamentos na Floresta de Nym. Diga ‘ir procurar’ ou ‘viajar para Nym’ para começar.";\n    }
+    const helpMara=includesAny(t,["ajudar mara","ajudar a mara","quero ajudar mara","quero ajudar a mara","auxiliar mara","ajudar mara vell","quero auxiliar mara"]);
+    if(helpMara&&!s.quests.completed.includes("route")){
+      if(s.player.region!=="eldoria")return "Mara está no Vale de Eldoria. Volte para conversar com ela e aceitar a investigação dos carregamentos.";
+      if(!routeActive){M.accept(s,"route");progress(s,"route","talk");}
+      return "Você decidiu ajudar Mara. Missão aceita: descubra o que aconteceu com os carregamentos na Floresta de Nym. Diga ‘ir procurar’ ou ‘viajar para Nym’ para começar.";
+    }
     if(["ok","okay","certo","beleza","combinado","pode deixar","vou ajudar","vou procurar","vou investigar"].includes(t)&&(maraTrust>0||recentMaraHook)&&s.player.region==="eldoria"&&!s.quests.completed.includes("route")){
       M.accept(s,"route");progress(s,"route","talk");
       return "Você aceitou ajudar Mara. Missão atualizada: investigue a estrada e os carregamentos na Floresta de Nym. Diga \"ir procurar\" ou \"viajar para Nym\".";
