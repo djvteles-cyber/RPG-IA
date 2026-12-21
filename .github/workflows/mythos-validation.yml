@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "index.html"
+      - "worker.mjs"
+      - "wrangler.toml"
+      - "README-GROQ.md"
       - "tests/**"
       - ".github/workflows/mythos-validation.yml"
   pull_request:
@@ -21,4 +24,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node --check worker.mjs
       - run: node tests/validate-mythos.cjs

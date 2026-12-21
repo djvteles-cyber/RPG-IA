@@ -95,3 +95,13 @@ const memoryReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(memoryState, 
 if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 200 unique races, eighty archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
+
+const groqWorker = fs.readFileSync("worker.mjs", "utf8");
+if (!html.includes('id="configureNarrator"') || !html.includes('id="narratorStatus"')) throw new Error("Groq narrator connection controls are missing.");
+if (!html.includes('GROQ_ENDPOINT_KEY') || !html.includes('fetch(endpoint')) throw new Error("The adventure action is not connected to the narrator endpoint.");
+if (html.includes("GROQ_API_KEY")) throw new Error("Groq secret must never be present in browser code.");
+if (!groqWorker.includes("api.groq.com/openai/v1/chat/completions") || !groqWorker.includes("env.GROQ_API_KEY")) throw new Error("The server-side Groq request or protected API secret is missing.");
+if (!groqWorker.includes("resultado_mecanico") || !groqWorker.includes("Nunca diga que uma compra")) throw new Error("Narrator must respect deterministic game outcomes.");
+if (!groqWorker.includes("Access-Control-Allow-Origin") || !groqWorker.includes("14000")) throw new Error("Worker CORS or request size guard is missing.");
+if (!fs.existsSync("wrangler.toml") || !fs.existsSync("README-GROQ.md")) throw new Error("Worker deployment configuration or guide is missing.");
+console.log("Groq narrator integration checks passed: frontend has no API key; server-side Worker uses Groq and treats game outcomes as authoritative.");
