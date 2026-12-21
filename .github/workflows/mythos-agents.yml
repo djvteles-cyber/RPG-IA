@@ -1,4 +1,4 @@
-name: MYTHOS — 5 developers + provider test + inspector
+name: MYTHOS — autonomous agent rotation + inspector
 on:
   schedule:
     - cron: "0 * * * *"
@@ -17,11 +17,9 @@ jobs:
   specialist:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        agent: [narrative, npcs, world, quests, balance]
+    timeout-minutes: 12
+    outputs:
+      agent: ${{ steps.pick.outputs.agent }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,9 +29,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Prepare specialist branch
+      - name: Select next specialist (one API task per hourly run)
+        id: pick
+        shell: bash
+        run: |
+          HOUR=$(date -u +%H)
+          INDEX=$((10#$HOUR % 5))
+          AGENTS=(narrative npcs world quests balance)
+          AGENT="${AGENTS[$INDEX]}"
+          echo "agent=$AGENT" >> "$GITHUB_OUTPUT"
+          echo "Selected specialist: $AGENT"
+      - name: Prepare isolated specialist branch
         env:
-          AGENT: ${{ matrix.agent }}
+          AGENT: ${{ steps.pick.outputs.agent }}
         run: |
           git fetch origin
           if git ls-remote --exit-code --heads origin "agents/$AGENT" >/dev/null 2>&1; then
@@ -41,52 +49,33 @@ jobs:
           else
             git switch -c "agents/$AGENT"
           fi
-      - name: Run specialist with automatic provider fallback
+      - name: Run specialist with free-provider fallback
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash-lite
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || vars.GROQ_API_KEY }}
           GROQ_MODEL: llama-3.3-70b-versatile
-          AGENT_NAME: ${{ matrix.agent }}
-          AGENT_BRANCH: agents/${{ matrix.agent }}
+          AGENT_NAME: ${{ steps.pick.outputs.agent }}
+          AGENT_BRANCH: agents/${{ steps.pick.outputs.agent }}
         run: python agents/run_agent.py
       - name: Open review pull request
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AGENT: ${{ matrix.agent }}
+          AGENT: ${{ steps.pick.outputs.agent }}
         run: |
           if git log -1 --pretty=%B | grep -q "^MYTHOS agent ($AGENT):"; then
             if ! gh pr list --state open --head "agents/$AGENT" --base mythos-autonomous-agents --json number --jq 'length > 0' | grep -q true; then
-              gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. Revise e teste antes de integrar."
+              gh pr create --base mythos-autonomous-agents --head "agents/$AGENT" --title "MYTHOS agent: $AGENT" --body "Proposta automática do especialista $AGENT. O Inspector executa verificações básicas; revise o diff e os testes antes de integrar."
             fi
           fi
 
-
-  provider-smoke-test:
-    name: Test free API providers
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: mythos-autonomous-agents
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Test Gemini and Groq (one small request each)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash-lite
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: llama-3.3-70b-versatile
-        run: python agents/test_providers.py
-
   inspector:
-    name: Inspector — health checks
+    name: Inspector — independent health checks
     if: always() && github.ref == 'refs/heads/main'
     needs: specialist
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,13 +84,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Inspect base project and agent branches
+      - name: Inspect base project and specialist branches
         shell: bash
         run: |
           set +e
           REPORT="$GITHUB_STEP_SUMMARY"
           echo "## MYTHOS Inspector" >> "$REPORT"
-          echo "Read-only checks; this job does not call any paid AI API." >> "$REPORT"
+          echo "Independent read-only validation. No AI API calls." >> "$REPORT"
           BASE_OK=0
           if [ -f mythos-engine.js ]; then
             node --input-type=module --check < mythos-engine.js
