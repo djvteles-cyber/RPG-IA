@@ -31,6 +31,7 @@ if (!html.includes("function emblemMarkup(name,kind)")) throw new Error("Unique 
 if (!html.includes('emblemMarkup(r.name,"race")') || !html.includes('emblemMarkup(roleSelect.value,"class")')) throw new Error("Race and class selection previews must display their emblems.");
 if (!html.includes('emblemMarkup(p.race,"race")+emblemMarkup(p.role,"class")')) throw new Error("Character profile must display both identity emblems.");
 if (!html.includes('roleSelect.innerHTML=Object.keys(archetypes)')) throw new Error("Class selector must load the complete class catalog.");
+if (!html.includes('"Guardião Astral":{stats:') || !html.includes('s.player.role!=="Guardião Astral"') || !html.includes("Égide astral")) throw new Error("The 80th class must have a wired, testable passive.");
 if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
