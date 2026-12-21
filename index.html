@@ -1020,7 +1020,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     "Guardião Astral":{stats:{"intellect":2,"vitality":1,"perception":1},hp:8,energy:18,passive:"Égide astral: reduz o custo de técnicas defensivas e amplia a proteção.",desc:"Guardião Astral: combina proteção, percepção e magia defensiva."}
   };
 
-  roleSelect.innerHTML=Object.keys(archetypes).map(name=>'<option value="'+name+'">'+name+'</option>').join("");
   function emblemMarkup(name,kind){
     let hash=kind==="race"?2166136261:2246822519;
     for(let i=0;i<name.length;i++){hash^=name.charCodeAt(i);hash=Math.imul(hash,16777619);}
@@ -1047,6 +1046,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const search=document.getElementById("raceSearch");
   const raceInfo=document.getElementById("raceInfo");
   const roleSelect=document.getElementById("role");
+  roleSelect.innerHTML=Object.keys(archetypes).map(name=>'<option value="'+name+'">'+name+'</option>').join("");
   const archetypeInfo=document.getElementById("archetypeInfo");
   const difficulty=document.getElementById("difficulty");
   const difficultyInfo=document.getElementById("difficultyInfo");
