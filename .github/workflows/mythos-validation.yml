@@ -1,4 +1,4 @@
-name: MYTHOS validation, integrity and gameplay rules
+name: MYTHOS validation, racial and interaction checks
 on:
   push:
     paths:
