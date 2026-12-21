@@ -1266,8 +1266,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const DB_NAME = "mythos-vocabulary-500k";
   const DB_VERSION = 1;
   const BASE_COUNT = 419486;
-  const EXTRA_LIMIT = 80514;
-  const CAPACITY = 500000;
+  const EXTRA_LIMIT = 2000000;
+  const CAPACITY = 2000000;
+  const VOLUME_CAPACITY = 1000000;
+  let currentVolume = 1;
   const BASE_URL = "https://raw.githubusercontent.com/fserb/pt-br/master/icf";
   const DICTIONARY_URL = "https://api.dicionario-aberto.net/word/";
   const WIKI_URL = "https://pt.wiktionary.org/w/api.php";
@@ -1423,12 +1425,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
       try { isBase = (await ensureBase()).has(word); } catch (_) {}
       const extraCount = Number((await getMeta("extra-count").catch(() => 0)) || 0);
       const isNewExtra = !isBase && !existing;
-      if (isNewExtra && extraCount >= EXTRA_LIMIT) {
-        updateStatus("Limite de 500.000 palavras alcançado. A base está cheia.");
+      if (isNewExtra && (await countWords()) >= CAPACITY) {
+        updateStatus("Limite de 2.000.000 de verbetes alcançado. A biblioteca está cheia.");
         return;
       }
       const entry = existing || {
         word,
+        volume: Math.min(2, Math.floor(Number(await countWords()) / VOLUME_CAPACITY) + 1),
         display: String(display).trim(),
         definition: "Consultando dicionários públicos...",
         grammar: "",
@@ -1518,7 +1521,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
           '<div class="lexicon-number"><span class="tiny muted">Novas palavras adicionadas</span><b>' + extraLabel + ' / 80.514</b></div>' +
           '<div class="lexicon-number"><span class="tiny muted">Termos consultados</span><b>' + seenLabel + '</b></div>' +
         '</div>';
-      const recent = await getRecent(45);
+      const allRecent = await getRecent(90);
+      const recent = allRecent.filter(entry => Number(entry.volume || 1) === currentVolume).slice(0, 45);
       window.MYTHOS_LEXICON_CONTEXT = recent.filter(entry => entry.status === "found").slice(0, 6)
         .map(entry => "Vocabulário aprendido: " + entry.word + " — " + entry.definition.slice(0, 220));
       const list = document.getElementById("lexiconList");
@@ -1528,7 +1532,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
         '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p><span class="tiny muted">' +
         esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
       ).join("") : '<p class="muted">As palavras novas aparecerão aqui automaticamente quando você escrever comandos.</p>';
-      updateStatus("Capacidade do catálogo: 500.000 palavras. Base de referência: " + baseLabel + ". O catálogo pessoal é salvo neste navegador.");
+      updateStatus("Capacidade total: 2.000.000 de verbetes, divididos em dois volumes de 1.000.000. Os registros e definições aprendidos são salvos neste navegador.");
     } catch (error) {
       updateStatus("Erro ao abrir o Vocabulário: " + String(error.message || error));
     }
@@ -1551,11 +1555,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   section.className = "tabs";
   section.id = "tab-lexicon";
   section.innerHTML =
-    '<div class="panel"><div class="eyebrow">Memória de palavras · PT-BR</div><h2>Vocabulário expansível</h2>' +
+    '<div class="panel"><div class="eyebrow">Memória de palavras · PT-BR</div><h2>Biblioteca de conhecimento · 2 milhões de verbetes</h2>' +
     '<p class="muted">O sistema registra automaticamente palavras inéditas que aparecem nos seus comandos, consulta significados e guarda os resultados no navegador.</p>' +
-    '<div id="lexiconStats"></div><div class="lexicon-search"><input id="lexiconQuery" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
+    '<div id="lexiconStats"></div><div class="row" style="gap:8px;margin:10px 0"><button id="lexiconVolume1" class="primary">Volume I · 1 milhão</button><button id="lexiconVolume2">Volume II · 1 milhão</button></div><div class="lexicon-search"><input id="lexiconQuery" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
     '<div id="lexiconStatus" class="lexicon-status">Carregue a base pública para começar.</div></div>' +
-    '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div id="lexiconList" class="lexicon-list"></div></div>' +
+    '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div class="tiny muted" id="lexiconVolumeLabel">Volume I · posições 1 a 1.000.000</div><div id="lexiconList" class="lexicon-list"></div></div>' +
     '<div class="panel"><p class="tiny muted">Base de palavras: projeto fserb/pt-br, com 419.486 formas e licença MIT. Definições consultadas no Dicionário Aberto e no Wikcionário. A base externa é carregada sob demanda; os registros aprendidos ficam no IndexedDB deste navegador.</p></div>';
   journal.parentNode.insertBefore(section, journal.nextSibling);
   navButton.addEventListener("click", () => {
@@ -1574,8 +1578,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     learnFromAction(text).catch(error => updateStatus("Aprendizado automático: " + String(error.message || error)));
     return originalAction(text);
   };
+  document.getElementById("lexiconVolume1")?.addEventListener("click", () => { currentVolume = 1; document.getElementById("lexiconVolume1").classList.add("primary"); document.getElementById("lexiconVolume2").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume I · posições 1 a 1.000.000"; updatePanel(); });
+  document.getElementById("lexiconVolume2")?.addEventListener("click", () => { currentVolume = 2; document.getElementById("lexiconVolume2").classList.add("primary"); document.getElementById("lexiconVolume1").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume II · posições 1.000.001 a 2.000.000"; updatePanel(); });
   window.MYTHOS_LEXICON = {
     capacity: CAPACITY,
+    volumeCapacity: VOLUME_CAPACITY,
+    volumes: 2,
     baseWords: BASE_COUNT,
     expansionSlots: EXTRA_LIMIT,
     search: word => registerWord(word, true),
