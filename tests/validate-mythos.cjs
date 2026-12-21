@@ -5,9 +5,10 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 if (scripts.length < 5) throw new Error("Expected the base game and four expansion scripts.");
 for (const [i, match] of scripts.entries()) new vm.Script(match[1], { filename: "index.html script " + (i + 1) });
 const required = [
-  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==80", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
+  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==200", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
+  "const playerSnapshot=JSON.stringify(state);", "const sim=M.load(JSON.stringify(state));", "JSON.stringify(state)===playerSnapshot", "As cinco simulações não alteraram o salvamento principal.",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
   "MYTHOS_ARCHETYPES", "archetypeBonusesApplied", "archetypePassive",
   "Postura firme", "Lâmina precisa", "Foco arcano", "Olho atento",
@@ -26,14 +27,19 @@ if (!html.includes('recentMaraHook') || !html.includes('"proucurar":"procurar"')
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
 const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
-if (archetypeNames.length !== 10 || new Set(archetypeNames).size !== 10) throw new Error("Expected ten unique archetypes.");
+if (archetypeNames.length !== 80 || new Set(archetypeNames).size !== 80) throw new Error("Expected exactly eighty unique archetypes.");
+if (!html.includes("function emblemMarkup(name,kind)")) throw new Error("Unique race/class emblem generator is missing.");
+if (!html.includes('emblemMarkup(r.name,"race")') || !html.includes('emblemMarkup(roleSelect.value,"class")')) throw new Error("Race and class selection previews must display their emblems.");
+if (!html.includes('emblemMarkup(p.race,"race")+emblemMarkup(p.role,"class")')) throw new Error("Character profile must display both identity emblems.");
+if (!html.includes('roleSelect.innerHTML=Object.keys(archetypes)')) throw new Error("Class selector must load the complete class catalog.");
+if (!html.includes('"Guardião Astral":{stats:') || !html.includes('s.player.role!=="Guardião Astral"') || !html.includes("Égide astral")) throw new Error("The 80th class must have a wired, testable passive.");
 if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
 const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
 const raceCount = raceNames.length;
-if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");
-if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
+if (raceCount !== 200) throw new Error("Expected exactly 200 playable races, found " + raceCount + ".");
+if (new Set(raceNames).size !== 200) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
@@ -45,7 +51,8 @@ const mockM = {
   DATA: { regions: { nym: { name: "Floresta de Nym" } }, quests: { route: { title: "Rota interrompida" } } },
   accept(s) { s.quests.active.route = { progress: [] }; },
   travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
-  explore() { return "Você encontrou pistas."; }
+  explore() { return "Você encontrou pistas."; },
+  talk(s,id,input) { s.world.npcs[id].memory.push({day:1,text:input}); return "Mara escuta você."; }
 };
 const mockWindow = {};
 vm.runInNewContext(engineScript, { M: mockM, window: mockWindow, progress() {} });
@@ -55,9 +62,24 @@ const mockState = {
   quests: { active: {}, completed: [] },
   journal: [{ text: "Mara Vell: A estrada para Nym está perigosa. Descubra o que aconteceu com meus carregamentos." }]
 };
+const helped = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "quero ajudar a Mara");
+if (!helped.includes("Você decidiu ajudar Mara") || !mockState.quests.active.route) throw new Error("The natural-language 'quero ajudar a Mara' command did not accept the route quest.");
+const naturalState = {
+  player: { region: "eldoria" },
+  world: { npcs: { mara: { name:"Mara Vell", role:"Comerciante", goal:"reabrir a rota", region:"eldoria", trust:0, memory:[] } } },
+  quests: { active: {}, completed: [] }, journal: []
+};
+const naturalHelp = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(naturalState, "quero dar uma mao");
+if (!naturalHelp.includes("Você decidiu ajudar Mara") || !naturalState.quests.active.route) throw new Error("Contextual 'quero dar uma mao' did not identify the nearby quest giver.");
+const exploreState = { player:{region:"eldoria"}, world:{npcs:{}}, quests:{active:{},completed:[]}, journal:[] };
+const naturalExplore = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(exploreState, "dar uma olhada nos arredores");
+if (!naturalExplore.includes("Você encontrou pistas")) throw new Error("Natural exploration phrase was not mapped to exploration.");
 const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
 if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
 const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
 if (mockState.player.region !== "nym" || !investigated.includes("procure pistas")) throw new Error("The typo-tolerant 'ir proucurar' command did not start the Nym investigation.");
-console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+const memoryState = { player:{region:"eldoria"}, world:{npcs:{mara:{name:"Mara Vell",role:"Comerciante",goal:"reabrir a rota",memory:[{day:1,text:"Encontrei marcas de carroça perto do rio"}]},aldren:{},sila:{}}}, social:{mara:{trust:0,affinity:0}} };
+const memoryReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(memoryState, "falar com Mara");
+if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 200 unique races, eighty archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
