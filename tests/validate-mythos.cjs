@@ -9,7 +9,7 @@ const required = [
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
-  "Fome e sede", "Montar acampamento", "needsBoard", "Água potável"
+  "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; origin, narrator, charm, five agents, inspector, contracts, bestiary, achievements and survival systems found.");
