@@ -12,3 +12,4 @@ const required = [
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; origin, narrator, charm, five agents, inspector, contracts, bestiary and achievements found.");
+console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
