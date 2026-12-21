@@ -572,4 +572,165 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 })();
 </script>
 
+
+<script>
+(() => {
+  // MYTHOS interactive intent engine
+  const previousAct=M.act;
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+  const includesAny=(text,words)=>words.some(word=>text.includes(word));
+  const regionAliases={
+    eldoria:["eldoria","vale","vale de eldoria","cidade","capital"],
+    nym:["nym","floresta","floresta de nym"],
+    cinzas:["cinzas","fronteira","fronteira cinzenta"]
+  };
+  const itemAliases={
+    bread:["pao","comida","pao de viagem"],
+    herb:["erva","ervas","erva medicinal","ervas medicinais"],
+    bandage:["atadura","curativo"],
+    iron:["ferro","minerio","minerio de ferro"],
+    wood:["madeira"],
+    leather:["couro"],
+    silver:["prata"],
+    relic:["reliquia"],
+    sword:["espada","lamina"],
+    water:["agua","agua potavel"]
+  };
+  const npcAliases={
+    mara:["mara","mara vell","comerciante"],
+    aldren:["aldren","capitao","capitao aldren","guarda"],
+    sila:["sila","batedora"]
+  };
+  function matchAlias(text,map){
+    for(const [id,aliases] of Object.entries(map))if(aliases.some(a=>text===a||text.includes(a)))return id;
+    return null;
+  }
+  function npcReply(s,id,input){
+    const npc=s.world.npcs[id],rel=s.social?.[id]||{trust:0,affinity:0};
+    const t=normalize(input);
+    const opening=rel.trust>=8?"Você já conquistou a confiança":rel.trust>=3?"A conversa parece mais natural":"Ainda existe certa cautela";
+    let answer="";
+    if(includesAny(t,["missao","trabalho","ajuda","servico","precisa de","precisam de"])){
+      answer=npc.name+": "+npc.goal+". "+(id==="mara"?"A rota de Nym continua sendo o principal problema.":"Posso compartilhar o que sei se você investigar a região.");
+    }else if(includesAny(t,["rumor","noticia","aconteceu","perigo","problema","boato"])){
+      answer=npc.name+": "+(id==="mara"?"Caravanas estão evitando a estrada e os preços começaram a subir.":id==="sila"?"Há rastros recentes perto das ruínas. Não parecem antigos.":"O conselho recebeu relatos conflitantes sobre a fronteira.");
+    }else if(includesAny(t,["quem e voce","seu nome","sobre voce","quem voce e"])){
+      answer=npc.name+": Sou "+npc.role.toLowerCase()+". "+npc.goal+".";
+    }else if(includesAny(t,["obrigado","obrigada","valeu","agradeco"])){
+      answer=npc.name+": Gentileza não resolve tudo, mas é um bom começo.";
+    }else if(includesAny(t,["tchau","adeus","ate logo","vou embora"])){
+      answer=npc.name+": Até mais. Tome cuidado nas estradas.";
+    }else if(includesAny(t,["sim","concordo","aceito","vou ajudar"])){
+      answer=npc.name+": Então está combinado. Suas ações vão mostrar se podemos confiar um no outro.";
+    }else if(includesAny(t,["nao","recuso","discordo"])){
+      answer=npc.name+": Entendo. A decisão é sua, mas a situação não vai desaparecer.";
+    }else{
+      answer=npc.name+": "+(id==="mara"?"Se descobrir algo sobre a rota, volte para conversar comigo.":id==="sila"?"Observe o terreno antes de avançar. Pequenos sinais costumam revelar muito.":"Disciplina mantém as pessoas vivas, mas também precisamos ouvir os moradores.");
+    }
+    return M.talk(s,id,input)+" "+opening+". "+answer;
+  }
+  function getItem(text){
+    for(const [id,aliases] of Object.entries(itemAliases))if(aliases.some(a=>text.includes(a)))return id;
+    return null;
+  }
+  function getRegion(text){
+    for(const [id,aliases] of Object.entries(regionAliases))if(aliases.some(a=>text.includes(a)))return id;
+    return null;
+  }
+  function response(s,input){
+    const t=normalize(input);
+    if(!t)return "Escreva uma ação para continuar.";
+    if(includesAny(t,["ajuda","comandos","o que posso","como jogar","opcoes"])){
+      return "Você pode: explorar, viajar para Nym ou Fronteira Cinzenta, conversar com Mara/Sila/Aldren, comprar ou vender itens, usar pão/água/ervas, fabricar ataduras, aceitar missão, consultar status, treinar atributos, descansar ou lutar. Também pode escrever frases naturais, como 'quero comprar 2 pães'.";
+    }
+    if(includesAny(t,["status","como estou","minha situacao","meu personagem"])){
+      const p=s.player,n=s.needs||{hunger:100,thirst:100};
+      return "Nível "+p.level+" · Vida "+p.hp+"/"+p.maxHp+" · Energia "+p.energy+"/"+p.maxEnergy+" · Ouro "+p.gold+" · Charme "+(p.stats.charisma||5)+" · Fome "+n.hunger+" · Sede "+n.thirst+" · Região "+M.DATA.regions[p.region].name+".";
+    }
+    if(includesAny(t,["inventario","o que carrego","meus itens","itens que tenho"])){
+      return s.player.inventory.length?"No inventário: "+s.player.inventory.map(x=>(M.DATA.items[x.item]?.name||x.item)+" × "+x.qty).join(", ")+".":"Seu inventário está vazio.";
+    }
+    if(includesAny(t,["explorar","investigar","procurar recursos","vasculhar"])){
+      return M.explore(s);
+    }
+    if(includesAny(t,["descansar","dormir","recuperar energia","fazer uma pausa"])){
+      return M.rest(s);
+    }
+    if(includesAny(t,["viajar","ir para","seguir para","quero ir","partir para","caminhar ate"])){
+      const destination=getRegion(t);
+      if(destination)return M.travel(s,destination);
+      return "Não identifiquei o destino. As rotas conhecidas incluem Vale de Eldoria, Floresta de Nym e Fronteira Cinzenta.";
+    }
+    if(includesAny(t,["comprar","quero comprar","adquirir"])){
+      const item=getItem(t);if(!item)return "Qual item deseja comprar? Exemplos: pão, água, ervas, madeira ou ferro.";
+      const qtyMatch=t.match(/\b(\d{1,2})\b/),qty=qtyMatch?Number(qtyMatch[1]):1;
+      return M.trade(s,"buy",item,qty);
+    }
+    if(includesAny(t,["vender","quero vender","negociar venda"])){
+      const item=getItem(t);if(!item)return "Qual item deseja vender? Diga o nome do item e a quantidade.";
+      const qtyMatch=t.match(/\b(\d{1,2})\b/),qty=qtyMatch?Number(qtyMatch[1]):1;
+      return M.trade(s,"sell",item,qty);
+    }
+    if(includesAny(t,["usar","comer","beber","consumir","tomar"])){
+      const item=getItem(t);
+      if(item)return M.useItem(s,item);
+      if(includesAny(t,["pocao","cura"]))return "Não há poções disponíveis no inventário. Você pode usar ervas ou ataduras.";
+      return "Diga qual item deseja usar: pão, água, ervas ou atadura.";
+    }
+    if(includesAny(t,["fabricar","criar item","produzir","craft"])){
+      if(includesAny(t,["atadura","curativo"]))return M.craft(s,"bandage");
+      if(includesAny(t,["espada","lamina"]))return M.craft(s,"iron_blade");
+      if(includesAny(t,["kit","viagem"]))return M.craft(s,"travel_kit");
+      return "Receitas disponíveis: atadura (2 ervas), kit de viagem (2 pães + 1 madeira) e lâmina reforçada (4 ferros + 2 madeiras).";
+    }
+    if(includesAny(t,["aceitar missao","pegar missao","iniciar missao","quero a missao"])){
+      if(includesAny(t,["rota","mara","comercio"]))return M.accept(s,"route"),"Missão da rota interrompida aceita.";
+      if(includesAny(t,["vigia","fronteira","sila"]))return M.accept(s,"watch"),"Missão dos Vigias aceita.";
+      return "Qual missão? A rota interrompida (Mara) ou Olhos na fronteira (Sila).";
+    }
+    if(includesAny(t,["missao","missoes","tarefas","objetivos"])){
+      const active=Object.entries(s.quests.active).map(([id,q])=>M.DATA.quests[id].title+": "+q.progress.map(x=>x.current+"/"+x.target+" "+x.text).join("; "));
+      return active.length?"Missões ativas: "+active.join(" | "):"Você não tem missões ativas. Converse com Mara ou Sila e peça uma missão.";
+    }
+    if(includesAny(t,["treinar","aumentar atributo","melhorar atributo"])){
+      const stat=includesAny(t,["charme","carisma","persuasao"])?"charisma":includesAny(t,["forca","força"])?"strength":includesAny(t,["agilidade","rapidez"])?"agility":includesAny(t,["inteligencia","intelecto","magia"])?"intellect":includesAny(t,["vitalidade","vida"])?"vitality":includesAny(t,["percepcao","percepção"])?"perception":null;
+      return stat?M.train(s,stat):"Qual atributo deseja treinar? Força, Agilidade, Intelecto, Vitalidade, Percepção ou Charme.";
+    }
+    if(includesAny(t,["atacar","lutar","combater","iniciar combate","procurar inimigo"])){
+      if(!s.combat)M.beginCombat(s);
+      return M.combat(s,"attack");
+    }
+    if(includesAny(t,["defender","proteger","bloquear"]))return M.combat(s,"guard");
+    if(includesAny(t,["tecnica","habilidade especial","golpe especial"]))return M.combat(s,"skill");
+    const npc=matchAlias(t,npcAliases);
+    if(npc){
+      if(includesAny(t,["falar","conversar","perguntar","dizer","contar","oi","ola","bom dia","boa tarde","boa noite","obrigado","ajuda","missao","rumor","quem"]))return npcReply(s,npc,input);
+      return npcReply(s,npc,input);
+    }
+    if(includesAny(t,["oi","ola","bom dia","boa tarde","boa noite","olá"])){
+      const here=Object.entries(s.world.npcs).find(([,n])=>n.region===s.player.region);
+      return here?npcReply(s,here[0],input):"O vento atravessa a região. Não há ninguém próximo, mas você pode explorar ou viajar.";
+    }
+    if(includesAny(t,["mercado","loja","precos","estoque"])){
+      const stock=s.world.markets[s.player.region]||{};
+      return "Mercado local: "+Object.entries(stock).map(([id,n])=>(M.DATA.items[id]?.name||id)+" ("+n+" em estoque, "+M.price(s,id)+" ouro)").join("; ")+".";
+    }
+    if(includesAny(t,["mapa","regioes","onde estou","localizacao"])){
+      return "Você está em "+M.DATA.regions[s.player.region].name+". Regiões alcançáveis: "+M.DATA.regions[s.player.region].links.map(id=>M.DATA.regions[id].name).join(", ")+".";
+    }
+    if(includesAny(t,["quem sou","minha origem","meu passado"])){
+      const o=s.origin;
+      return o?"Você tem "+o.age+" anos e veio de "+o.realmType+", "+o.family+". Sua posição familiar: "+o.sibling+". "+o.background:"Seu passado ainda está sendo descoberto.";
+    }
+    return "Não entendi essa ação com segurança. Tente 'ajuda' para ver comandos, ou seja mais específico: viajar para Nym, falar com Mara, comprar pão, explorar ou consultar status.";
+  }
+  M.act=function(s,input){
+    // Preserve the narrator's action pulse without executing the old generic parser twice.
+    previousAct(s,"status");
+    return response(s,input);
+  };
+  window.MYTHOS_INTERACTION_ENGINE={version:"2.0",normalize,interpret:response};
+})();
+</script>
+
 </body></html>
