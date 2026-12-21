@@ -593,22 +593,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   function expandNaturalIntent(text,s){
     let t=text;
     const groups=[
-      [/\\b(vasculhar|dar uma olhada|olhar ao redor|examinar os arredores|observar a regiao|procurar pistas|investigar os arredores)\\b/g," explorar "],
-      [/\\b(recuperar minhas forcas|tirar um descanso|fazer uma pausa|repor as energias|me recuperar)\\b/g," descansar "],
-      [/\\b(rumar para|partir rumo a|seguir viagem para|me deslocar para|quero chegar em|quero chegar a)\\b/g," viajar para "],
-      [/\\b(comer alguma coisa|estou com fome|matar a fome)\\b/g," comer pao "],
-      [/\\b(matar a sede|estou com sede|beber alguma coisa)\\b/g," beber agua "],
-      [/\\b(conversar|bater papo|trocar uma ideia|puxar conversa)\\b/g," falar "],
-      [/\\b(ajudar|dar uma mao|prestar ajuda|socorrer|auxiliar)\\b/g," ajudar "],
-      [/\\b(quanto custa|ver os precos|consultar os precos)\\b/g," mercado "],
-      [/\\b(o que tenho|o que esta comigo|minhas coisas)\\b/g," inventario "]
+      [/\b(vasculhar|dar uma olhada|olhar ao redor|examinar os arredores|observar a regiao|procurar pistas|investigar os arredores)\b/g," explorar "],
+      [/\b(recuperar minhas forcas|tirar um descanso|fazer uma pausa|repor as energias|me recuperar)\b/g," descansar "],
+      [/\b(rumar para|partir rumo a|seguir viagem para|me deslocar para|quero chegar em|quero chegar a)\b/g," viajar para "],
+      [/\b(comer alguma coisa|estou com fome|matar a fome)\b/g," comer pao "],
+      [/\b(matar a sede|estou com sede|beber alguma coisa)\b/g," beber agua "],
+      [/\b(conversar|bater papo|trocar uma ideia|puxar conversa)\b/g," falar "],
+      [/\b(ajudar|dar uma mao|prestar ajuda|socorrer|auxiliar)\b/g," ajudar "],
+      [/\b(quanto custa|ver os precos|consultar os precos)\b/g," mercado "],
+      [/\b(o que tenho|o que esta comigo|minhas coisas)\b/g," inventario "]
     ];
     for(const [pattern,replacement] of groups)t=t.replace(pattern,replacement);
     if(includesAny(t,["ajudar","socorrer","auxiliar"])&&!includesAny(t,["mara","sila","aldren"])){
       const nearby=Object.entries(s.world?.npcs||{}).find(([,npc])=>npc.region===s.player.region);
       if(nearby)t+=" "+nearby[0];
     }
-    return t.replace(/\\s+/g," ").trim();
+    return t.replace(/\s+/g," ").trim();
   }
   const regionAliases={
     eldoria:["eldoria","vale","vale de eldoria","cidade","capital"],
