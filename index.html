@@ -12,7 +12,7 @@
     <div class="creation-form"><div class="eyebrow">Criação de personagem · 01</div><label for="name">Nome do personagem</label><input id="name" maxlength="24" placeholder="Nome do aventureiro" value="Aventureiro">
       <label for="raceSearch">Encontrar uma raça</label><input id="raceSearch" placeholder="Digite para filtrar as 80 raças...">
       <label for="race">Raça</label><select id="race"></select><div id="raceInfo" class="selection-info">Escolha uma raça para ver sua herança.</div>
-      <div class="formgrid"><div><label for="role">Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option><option>Invocador</option><option>Artífice</option><option>Druida</option><option>Diplomata</option><option>Caçador</option></select></div><div><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="story">História</option><option value="normal" selected>Aventureiro</option><option value="veteran">Veterano</option><option value="hard">Implacável</option><option value="nightmare">Pesadelo</option></select></div></div>
+      <div class="formgrid"><div><label for="role">Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option><option>Invocador</option><option>Artífice</option><option>Druida</option><option>Diplomata</option><option>Caçador</option></select><div id="archetypeInfo" class="selection-info">Escolha um arquétipo para ver sua especialidade.</div></div><div><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="story">História</option><option value="normal" selected>Aventureiro</option><option value="veteran">Veterano</option><option value="hard">Implacável</option><option value="nightmare">Pesadelo</option></select></div></div>
       <div id="difficultyInfo" class="selection-info">Desafio equilibrado, recomendado para a primeira jornada.</div>
       <div class="creation-actions"><button class="primary" id="newGame">Começar minha jornada</button><button id="loadGame">Continuar salvamento</button></div><p class="tiny muted">O salvamento continua local neste navegador e aparelho.</p>
     </div>
@@ -776,6 +776,19 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   if(raceNames.length!==80) throw new Error("Catálogo racial precisa conter exatamente 80 raças.");
   const racialStats=["strength","agility","intellect","vitality","charisma","perception","luck"];
   const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Charme",perception:"Percepção",luck:"Sorte"};
+  const archetypes={
+    "Guardião":{stats:{vitality:2,strength:1},hp:16,energy:0,passive:"Postura firme: recebe menos dano em combate.",desc:"Resistente e protetor. +2 Vitalidade, +1 Força e +16 Vida máxima."},
+    "Espadachim":{stats:{strength:2,agility:1},hp:0,energy:0,passive:"Lâmina precisa: ataques básicos causam dano adicional.",desc:"Especialista em combate direto. +2 Força e +1 Agilidade."},
+    "Arcanista":{stats:{intellect:2,perception:1},hp:0,energy:18,passive:"Foco arcano: técnicas custam menos energia.",desc:"Domina conhecimento e energia. +2 Intelecto, +1 Percepção e +18 Energia."},
+    "Batedor":{stats:{agility:2,perception:1},hp:0,energy:8,passive:"Olho atento: encontra mais recursos ao explorar.",desc:"Rápido e observador. +2 Agilidade, +1 Percepção e +8 Energia."},
+    "Curandeiro":{stats:{vitality:2,intellect:1},hp:12,energy:8,passive:"Repouso restaurador: descansar recupera mais vida.",desc:"Mantém o grupo de pé. +2 Vitalidade, +1 Intelecto, +12 Vida e +8 Energia."},
+    "Invocador":{stats:{intellect:2,charisma:1},hp:0,energy:12,passive:"Vínculo espiritual: técnicas causam dano adicional.",desc:"Canaliza forças aliadas. +2 Intelecto, +1 Charme e +12 Energia."},
+    "Artífice":{stats:{perception:2,intellect:1},hp:0,energy:0,passive:"Negociante técnico: compra materiais por menos.",desc:"Cria e avalia recursos. +2 Percepção e +1 Intelecto."},
+    "Druida":{stats:{vitality:1,intellect:1,perception:1},hp:8,energy:8,passive:"Sintonia natural: explorações recuperam um pouco de energia.",desc:"Equilibra natureza e conhecimento. +1 Vitalidade, +1 Intelecto, +1 Percepção, +8 Vida e +8 Energia."},
+    "Diplomata":{stats:{charisma:2,intellect:1},hp:0,energy:0,passive:"Boa conversa: aumenta confiança de NPCs e melhora vendas.",desc:"Constrói alianças. +2 Charme e +1 Intelecto."},
+    "Caçador":{stats:{agility:1,strength:1,perception:1},hp:0,energy:8,passive:"Instinto predador: causa mais dano contra ameaças perigosas.",desc:"Rastreia e enfrenta ameaças. +1 Agilidade, +1 Força, +1 Percepção e +8 Energia."}
+  };
+
   const races=raceNames.map((name,i)=>{
     const code=i+1;
     const stats=Object.fromEntries(racialStats.filter((key,bit)=>(code&(1<<bit))!==0).map(key=>[key,1]));
@@ -789,7 +802,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const raceSelect=document.getElementById("race");
   const search=document.getElementById("raceSearch");
   const raceInfo=document.getElementById("raceInfo");
-  const difficulty=document.getElementById("difficulty");
+  const roleSelect=document.getElementById("role");\n  const archetypeInfo=document.getElementById("archetypeInfo");\n  const difficulty=document.getElementById("difficulty");
   const difficultyInfo=document.getElementById("difficultyInfo");
   const profiles={
     story:{name:"História",desc:"Inimigos mais fracos, necessidades mais lentas e foco na narrativa.",hp:.72,attack:.72,xp:1.2,gold:1.15},
@@ -810,6 +823,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const r=races.find(x=>x.name===raceSelect.value)||races[0];
     raceInfo.innerHTML="<b>"+r.heritage.name+"</b><br>"+r.heritage.desc+"<br><span class='muted'>"+r.lore+"</span>";
   }
+  function updateArchetype(){
+    const a=archetypes[roleSelect.value]||archetypes["Guardião"];
+    archetypeInfo.innerHTML="<b>"+roleSelect.value+"</b><br>"+a.desc+"<br><span class='muted'>Passiva: "+a.passive+"</span>";
+  }
   function updateDifficulty(){
     const p=profiles[difficulty.value]||profiles.normal;
     difficultyInfo.innerHTML="<b>"+p.name+"</b><br>"+p.desc;
@@ -817,9 +834,23 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   fillRaces();
   search.addEventListener("input",()=>fillRaces(search.value));
   raceSelect.addEventListener("change",updateRace);
-  difficulty.addEventListener("change",updateDifficulty);
+  difficulty.addEventListener("change",updateDifficulty);\n  roleSelect.addEventListener("change",updateArchetype);\n  updateArchetype();
   updateDifficulty();
   const oldCreate=M.create,oldMigrate=M.migrate,oldLoad=M.load,oldBegin=M.beginCombat,oldCombat=M.combat,oldAct=M.act;
+  function applyArchetype(s){
+    const role=archetypes[s.player.role]||archetypes["Guardião"];
+    s.player.role=archetypes[s.player.role]?s.player.role:"Guardião";
+    if(!s.player.archetypeBonusesApplied){
+      for(const [key,value] of Object.entries(role.stats))s.player.stats[key]=(s.player.stats[key]||5)+value;
+      s.player.maxHp=(s.player.maxHp||100)+role.hp;
+      s.player.hp=Math.min(s.player.maxHp,(s.player.hp||100)+role.hp);
+      s.player.maxEnergy=(s.player.maxEnergy||100)+role.energy;
+      s.player.energy=Math.min(s.player.maxEnergy,(s.player.energy||100)+role.energy);
+      s.player.archetypeBonusesApplied=true;
+    }
+    s.player.archetypePassive=role.passive;
+    return s;
+  }
   function applyHeritage(s){
     const race=races.find(r=>r.name===s.player.race)||races[0];
     s.player.race=race.name;
@@ -837,11 +868,25 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     s.player.racialDescription=race.heritage.desc;
     return s;
   }
-  M.create=function(opts={}){const s=oldCreate({...opts,race:raceNames.includes(opts.race)?opts.race:"Humano"});return applyHeritage(s);};
-  M.migrate=function(s){return applyHeritage(oldMigrate(s));};
-  M.load=function(raw){return applyHeritage(oldLoad(raw));};
+  M.create=function(opts={}){const s=oldCreate({...opts,race:raceNames.includes(opts.race)?opts.race:"Humano"});return applyArchetype(applyHeritage(s));};
+  M.migrate=function(s){return applyArchetype(applyHeritage(oldMigrate(s)));};
+  M.load=function(raw){return applyArchetype(applyHeritage(oldLoad(raw)));};
   M.beginCombat=function(s,enemy){const result=oldBegin(s,enemy);if(s.combat){const p=profiles[s.difficulty]||profiles.normal,d= M.DATA.regions[s.player.region].danger;s.combat.maxHp=Math.max(1,Math.round((24+d*12)*p.hp));s.combat.hp=s.combat.maxHp;s.combat.attack=Math.max(1,Math.round((5+d*2)*p.attack));}return result;};
   M.combat=function(s,...args){const beforeGold=s.player.gold;const result=oldCombat(s,...args);const p=profiles[s.difficulty]||profiles.normal;if(result.startsWith("Vitória!")){const goldGain=s.player.gold-beforeGold;s.player.gold+=Math.max(0,Math.floor(goldGain*(p.gold-1)));s.player.xp+=Math.max(0,Math.floor(35*(p.xp-1)));while(s.player.xp>=s.player.next){s.player.xp-=s.player.next;s.player.level++;s.player.skillPoints=(s.player.skillPoints||0)+2;s.player.next=Math.floor(s.player.next*1.28);s.player.maxHp+=8;s.player.hp=s.player.maxHp;s.player.maxEnergy+=4;s.player.energy=s.player.maxEnergy;}}return result;};
+  const archetypeOf=s=>archetypes[s.player.role]||archetypes["Guardião"];
+  const baseExplore=M.explore,baseTravel=M.travel,baseRest=M.rest,baseTalk=M.talk,baseTrade=M.trade;
+  M.explore=function(s,...args){
+    const before=s.player.inventory.reduce((n,x)=>n+x.qty,0),energy=s.player.energy;
+    const result=baseExplore(s,...args),role=s.player.role;
+    if(role==="Batedor"&&s.player.inventory.reduce((n,x)=>n+x.qty,0)>before){const item=s.player.inventory[s.player.inventory.length-1];if(item)item.qty++;}
+    if(role==="Druida"&&s.player.energy<energy)s.player.energy=Math.min(s.player.maxEnergy,s.player.energy+3);
+    return result;
+  };
+  M.rest=function(s,...args){const before=s.player.hp,result=baseRest(s,...args);if(s.player.role==="Curandeiro")s.player.hp=Math.min(s.player.maxHp,s.player.hp+12);return result;};
+  M.talk=function(s,...args){const result=baseTalk(s,...args);if(s.player.role==="Diplomata"&&!result.startsWith("Essa pessoa não está aqui.")){const npc=Object.values(s.world.npcs).find(n=>n.region===s.player.region&&n.memory?.length);if(npc)npc.trust++;}return result;};
+  if(typeof baseTrade==="function")M.trade=function(s,side,item,qty=1){const before=s.player.gold,result=baseTrade(s,side,item,qty);if(s.player.role==="Diplomata"||s.player.role==="Artífice"){if(side==="buy"&&s.player.gold<before&&result.startsWith("Compra")){const spent=before-s.player.gold,rebate=Math.max(1,Math.floor(spent*.08));s.player.gold+=rebate;return result+" Especialidade: desconto de "+rebate+" ouro.";}if(side==="sell"&&s.player.gold>before&&result.startsWith("Venda")){s.player.gold+=Math.max(1,Math.floor((s.player.gold-before)*.08));}}return result;};
+  const roleCombat=M.combat;
+  M.combat=function(s,action="attack"){const c=s.combat,role=s.player.role,oldHp=c?.hp;let result=roleCombat(s,action);if(c&&s.combat&&oldHp!=null&&c.hp<oldHp){let bonus=0;if(role==="Espadachim"&&action==="attack")bonus=3;if(role==="Arcanista"&&action==="skill")bonus=4;if(role==="Invocador"&&action==="skill")bonus=5;if(role==="Caçador"&&DATA.regions[s.player.region].danger>=3)bonus+=3;if(bonus){c.hp=Math.max(0,c.hp-bonus);result+=" Passiva do arquétipo: +"+bonus+" de dano.";}if(role==="Guardião"&&s.player.hp>0&&s.player.hp< s.player.maxHp){s.player.hp=Math.min(s.player.maxHp,s.player.hp+1);}}return result;};
   const needCost={story:.65,normal:1,veteran:1.2,hard:1.4,nightmare:1.75};
   for(const method of ["explore","travel","rest","talk","combat"]){
     const original=M[method];
@@ -880,7 +925,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const profile=profiles[state.difficulty]||profiles.normal;
     card.innerHTML="<b>Herança racial · "+(race?.heritage.name||"Desconhecida")+"</b><br>"+(race?.heritage.desc||state.player.racialDescription||"Sem descrição disponível.")+"<br><b>Dificuldade:</b> "+profile.name+"<br><b>Origem:</b> "+(state.origin?.realmType||"Ainda desconhecida");
   };
-  window.MYTHOS_DIFFICULTIES=profiles;
+  window.MYTHOS_DIFFICULTIES=profiles;\n  window.MYTHOS_ARCHETYPES=archetypes;
   window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
 })();
 </script>
