@@ -1,13 +1,16 @@
-name: Publicar MYTHOS para jogar
+name: Validar e publicar MYTHOS 2D
 on:
   push:
     branches: [main]
     paths:
       - 'index.html'
-      - 'mythos.html'
-      - 'mythos-engine.js'
-      - 'mythos-3d.js'
-      - 'assets/**'
+      - 'tests/**'
+      - '.github/workflows/publicar-mythos-main.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   workflow_dispatch:
 permissions:
@@ -23,15 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Preparar jogo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar jogo
+        run: node tests/validate-mythos.cjs
+      - name: Preparar jogo 2D
         run: |
-          mkdir -p _site/assets
-          cp index.html mythos.html mythos-engine.js mythos-3d.js _site/
-          cp -R assets/* _site/assets/
+          mkdir -p _site
+          cp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
