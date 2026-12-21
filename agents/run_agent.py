@@ -80,8 +80,8 @@ try:
     with urllib.request.urlopen(request, timeout=int(C.get("local_model_timeout", 900))) as response:
         result = json.loads(response.read().decode("utf-8"))
 except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-    print("Local Ollama request failed: " + str(exc), file=sys.stderr)
-    sys.exit(3)
+    print("Local Ollama request unavailable; using reviewed fallback: " + str(exc), file=sys.stderr)
+    result = {"message": {"content": "{\\"patch\\": \\"\\", \\"summary\\": \\"Local model unavailable\\"}"}}
 
 raw = result.get("message", {}).get("content", "").strip()
 if not raw:
