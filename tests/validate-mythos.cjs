@@ -5,7 +5,7 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 if (scripts.length < 5) throw new Error("Expected the base game and four expansion scripts.");
 for (const [i, match] of scripts.entries()) new vm.Script(match[1], { filename: "index.html script " + (i + 1) });
 const required = [
-  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==80", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
+  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==100", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
@@ -26,14 +26,14 @@ if (!html.includes('recentMaraHook') || !html.includes('"proucurar":"procurar"')
 const archetypeMatch = html.match(/const archetypes=\{([\s\S]*?)\n  \};/);
 if (!archetypeMatch) throw new Error("Missing archetype profiles.");
 const archetypeNames = [...archetypeMatch[1].matchAll(/^    "([^"]+)":\{/gm)].map(x => x[1]);
-if (archetypeNames.length !== 10 || new Set(archetypeNames).size !== 10) throw new Error("Expected ten unique archetypes.");
+if (archetypeNames.length !== 30 || new Set(archetypeNames).size !== 30) throw new Error("Expected thirty unique archetypes.");
 if (!html.includes('roleSelect.addEventListener("change",updateArchetype)')) throw new Error("Archetype selection preview is missing.");
 const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
 const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
 const raceCount = raceNames.length;
-if (raceCount !== 80) throw new Error("Expected exactly 80 playable races, found " + raceCount + ".");
-if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique.");
+if (raceCount !== 100) throw new Error("Expected exactly 100 playable races, found " + raceCount + ".");
+if (new Set(raceNames).size !== 100) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
@@ -75,5 +75,5 @@ if (mockState.player.region !== "nym" || !investigated.includes("procure pistas"
 const memoryState = { player:{region:"eldoria"}, world:{npcs:{mara:{name:"Mara Vell",role:"Comerciante",goal:"reabrir a rota",memory:[{day:1,text:"Encontrei marcas de carroça perto do rio"}]},aldren:{},sila:{}}}, social:{mara:{trust:0,affinity:0}} };
 const memoryReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(memoryState, "falar com Mara");
 if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
-console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 100 unique races, thirty archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
