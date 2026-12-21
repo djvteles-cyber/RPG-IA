@@ -5,10 +5,19 @@
 </style></head><body>
 <header class="top"><div><div class="brand">MYTHOS<span> ✦</span></div><div class="sub">CRÔNICAS DE ELDORIA · V1.2 · CRIADO POR GABRIEL · by J.M3squita</div></div><div class="tiny muted" id="saveState">● Salvamento local</div></header>
 <main class="wrap">
-<section id="creation" class="panel" style="max-width:720px;margin:35px auto">
-<div class="eyebrow">Uma era está prestes a começar</div><h1>Seu destino ainda não foi escrito.</h1><p class="muted">Entre em um mundo de reinos, facções, personagens com memória e escolhas que deixam consequências.</p>
-<div class="formgrid"><div><label>Nome do personagem</label><input id="name" maxlength="24" placeholder="Nome do aventureiro" value="Aventureiro"></div><div><label>Raça</label><select id="race"><option>Humano</option><option>Elfo</option><option>Anão</option><option>Meio-orc</option><option>Personalizada</option></select></div><div><label>Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option></select></div><div><label>Dificuldade</label><select id="difficulty"><option value="normal">Aventureiro</option><option value="hard">Implacável</option><option value="story">Narrativa</option></select></div></div>
-<div class="row" style="margin-top:16px"><button class="primary" id="newGame">Iniciar jornada</button><button id="loadGame">Carregar salvamento</button></div><p class="tiny muted" style="margin:14px 0 0">O progresso fica salvo neste navegador e aparelho.</p></section>
+<section id="creation" class="creation-shell">
+  <div class="creation-banner"><div class="eyebrow">MYTHOS · CRÔNICAS DE ELDORIA</div><h1>Escolha quem você será.</h1><p>O mundo não escolhe seu destino. Sua origem, raça e decisões vão moldar a jornada.</p><div class="creation-pills"><span>80 raças jogáveis</span><span>5 dificuldades</span><span>Origem procedural</span></div></div>
+  <div class="creation-grid">
+    <div class="creation-lore"><div class="eyebrow">Antes da primeira página</div><h2>Uma vida, inúmeras possibilidades.</h2><p>Escolha uma herança, defina seu caminho e entre em um mundo que reage às suas decisões.</p><div class="creation-feature"><b>Raças e heranças</b><span>Passivas raciais, bônus e estilos diferentes.</span></div><div class="creation-feature"><b>Dificuldade real</b><span>Os perigos, recompensas e sobrevivência mudam conforme o desafio.</span></div><div class="creation-feature"><b>Seu passado</b><span>Família, idade, reino natal e infância são gerados para cada personagem.</span></div></div>
+    <div class="creation-form"><div class="eyebrow">Criação de personagem · 01</div><label for="name">Nome do personagem</label><input id="name" maxlength="24" placeholder="Nome do aventureiro" value="Aventureiro">
+      <label for="raceSearch">Encontrar uma raça</label><input id="raceSearch" placeholder="Digite para filtrar as 80 raças...">
+      <label for="race">Raça</label><select id="race"></select><div id="raceInfo" class="selection-info">Escolha uma raça para ver sua herança.</div>
+      <div class="formgrid"><div><label for="role">Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option><option>Invocador</option><option>Artífice</option><option>Druida</option><option>Diplomata</option><option>Caçador</option></select></div><div><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="story">História</option><option value="normal" selected>Aventureiro</option><option value="veteran">Veterano</option><option value="hard">Implacável</option><option value="nightmare">Pesadelo</option></select></div></div>
+      <div id="difficultyInfo" class="selection-info">Desafio equilibrado, recomendado para a primeira jornada.</div>
+      <div class="creation-actions"><button class="primary" id="newGame">Começar minha jornada</button><button id="loadGame">Continuar salvamento</button></div><p class="tiny muted">O salvamento continua local neste navegador e aparelho.</p>
+    </div>
+  </div>
+</section>
 <section id="game" class="hidden">
 <div class="hero panel"><div class="eyebrow">O mundo continua mesmo quando você não olha</div><div class="row"><div><h1 id="heroName">Aventureiro</h1><p id="heroMeta"></p></div><div style="text-align:right"><div class="goldtext" id="level">Nível 1</div><div class="tiny muted" id="xp">0 / 100 XP</div><div class="tiny muted" id="day">Dia 1</div></div></div>
 <div class="stats"><div class="stat"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar"><i id="hpBar"></i></div></div><div class="stat"><span class="tiny muted">ENERGIA</span><b id="energy">100/100</b><div class="bar"><i id="energyBar"></i></div></div><div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div><div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Eldoria</b><span class="tiny muted" id="weather">Tempo claro</span></div></div></div>
@@ -733,4 +742,108 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 })();
 </script>
 
+
+<style>
+/* MYTHOS lobby and navigation refresh */
+.creation-shell{max-width:1040px!important;margin:28px auto!important;padding:0!important;overflow:hidden;background:#0d1523;border:1px solid #35435a;border-radius:22px;box-shadow:0 24px 70px #0006}
+.creation-banner{padding:30px 34px;background:radial-gradient(ellipse at 85% 0%,#6756a744,transparent 45%),linear-gradient(120deg,#1c2b42,#121b2b 70%,#30233b);border-bottom:1px solid #39465d}
+.creation-banner h1{font-size:clamp(30px,5vw,48px);margin:10px 0}.creation-banner p{max-width:660px;color:#c1cada;line-height:1.6}.creation-pills{display:flex;gap:8px;flex-wrap:wrap}.creation-pills span{font-size:11px;padding:7px 11px;border:1px solid #66728a;border-radius:99px;background:#0c142188;color:#e6d9b6}
+.creation-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;padding:26px}.creation-lore{padding:18px 8px}.creation-lore h2{font-size:25px;line-height:1.25;margin:12px 0}.creation-lore>p{color:#9eacc0;line-height:1.7}.creation-feature{display:flex;flex-direction:column;gap:5px;padding:13px 0;border-bottom:1px solid #29374c}.creation-feature b{color:#e4c77f}.creation-feature span{font-size:13px;color:#9eacc0;line-height:1.5}.creation-form{padding:20px;background:#111c2c;border:1px solid #2e4058;border-radius:16px}.creation-form label{color:#c3ccda;font-size:12px;font-weight:700}.creation-form input,.creation-form select{background:#091321;border-color:#394a63}.creation-form .formgrid{margin-top:5px}.selection-info{font-size:12px;line-height:1.5;color:#b7c4d6;background:#0b1422;border:1px solid #2c3c53;border-radius:10px;padding:10px;margin:7px 0 12px;min-height:38px}.creation-actions{display:flex;gap:10px;margin-top:17px}.creation-actions button{flex:1}.creation-form .tiny{margin-top:13px}
+.layout{grid-template-columns:235px minmax(0,1fr);gap:14px}.side{gap:10px}.side>section:first-child{padding:14px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{width:100%;padding:10px 12px;border-radius:9px;border-color:transparent;background:transparent;color:#aebbd0;font-size:13px;transition:background .15s,border-color .15s}.nav button:hover{background:#1a2940}.nav button.active{background:linear-gradient(90deg,#403522,#29263a);border-color:#8e774d;color:#f2dba8}.top{background:#0a111dee;border-bottom-color:#33445b}.hero{border-radius:18px}.panel{border-radius:14px}
+@media(max-width:800px){.creation-grid{grid-template-columns:1fr;padding:16px;gap:8px}.creation-lore{padding:8px}.creation-banner{padding:24px 20px}.layout{grid-template-columns:1fr}.side{position:static}.side>section:first-child{padding:10px}.nav{flex-direction:row;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.nav button{width:auto;min-width:max-content;flex:0 0 auto}.creation-actions{flex-direction:column}}
+</style>
+<script>
+(() => {
+  const raceNames = [
+    "Humano","Alto Elfo","Elfo Silvestre","Elfo Lunar","Elfo Solar","Elfo Umbral","Anão da Montanha","Anão da Forja","Anão das Profundezas","Halfling",
+    "Gnomo","Orc","Meio-orc","Goblin","Hobgoblin","Bugbear","Tiefling","Aasimar","Draconato","Kobold",
+    "Tritão","Sereiano","Nereida","Sílfide","Ondina","Salamandra","Ígneo","Gélido","Gigante","Meio-gigante",
+    "Firbolg","Centauro","Sátiro","Minotauro","Fauno","Harpia","Grifoide","Feral","Licantropo","Felino",
+    "Lupino","Raposino","Corvino","Serpentino","Lagartoide","Tartarugo","Insetoide","Aracnídeo","Mantis","Formicário",
+    "Fúngico","Micélio","Plantae","Silvano","Dríade","Ent","Elemental de Fogo","Elemental de Água","Elemental de Terra","Elemental de Ar",
+    "Elemental de Gelo","Elemental de Raio","Sombra-viva","Espectral","Revenante","Autômato","Golem","Cristalino","Rúnico","Astral",
+    "Celestial","Abissal","Feérico","Fada","Duende","Quimérico","Mutável","Metamorfo","Cronista","Viajante Estelar"
+  ];
+  if(raceNames.length!==80) throw new Error("Catálogo racial precisa conter exatamente 80 raças.");
+  const heritage=[
+    {name:"Vigor ancestral",desc:"+2 Força e +8 Vida máxima.",stats:{strength:2},hp:8,energy:0},
+    {name:"Passos ligeiros",desc:"+2 Agilidade e +5 Energia máxima.",stats:{agility:2},hp:0,energy:5},
+    {name:"Mente desperta",desc:"+2 Intelecto e +5 Energia máxima.",stats:{intellect:2},hp:0,energy:5},
+    {name:"Casca resistente",desc:"+2 Vitalidade e +10 Vida máxima.",stats:{vitality:2},hp:10,energy:0},
+    {name:"Presença marcante",desc:"+2 Charme e +1 Percepção.",stats:{charisma:2,perception:1},hp:0,energy:0},
+    {name:"Olhos atentos",desc:"+2 Percepção e +1 Agilidade.",stats:{perception:2,agility:1},hp:0,energy:0},
+    {name:"Sangue resiliente",desc:"+1 Força, +1 Vitalidade e +5 Vida.",stats:{strength:1,vitality:1},hp:5,energy:0},
+    {name:"Essência arcana",desc:"+1 Intelecto, +1 Charme e +8 Energia.",stats:{intellect:1,charisma:1},hp:0,energy:8},
+    {name:"Instinto caçador",desc:"+1 Agilidade, +1 Percepção e +4 Energia.",stats:{agility:1,perception:1},hp:0,energy:4},
+    {name:"Vontade inabalável",desc:"+1 em Força, Vitalidade e Intelecto.",stats:{strength:1,vitality:1,intellect:1},hp:0,energy:0}
+  ];
+  const races=raceNames.map((name,i)=>({name,heritage:heritage[i%heritage.length],lore:"Uma linhagem própria de Eldoria, com tradições, cultura e adaptação únicas."}));
+  window.MYTHOS_RACES=races;
+  const raceSelect=document.getElementById("race");
+  const search=document.getElementById("raceSearch");
+  const raceInfo=document.getElementById("raceInfo");
+  const difficulty=document.getElementById("difficulty");
+  const difficultyInfo=document.getElementById("difficultyInfo");
+  const profiles={
+    story:{name:"História",desc:"Inimigos mais fracos, necessidades mais lentas e foco na narrativa.",hp:.72,attack:.72,xp:1.2,gold:1.15},
+    normal:{name:"Aventureiro",desc:"Desafio equilibrado, recomendado para a primeira jornada.",hp:1,attack:1,xp:1,gold:1},
+    veteran:{name:"Veterano",desc:"Inimigos mais resistentes e agressivos, com recompensas maiores.",hp:1.2,attack:1.18,xp:1.1,gold:1.08},
+    hard:{name:"Implacável",desc:"Combates perigosos, recursos mais importantes e recompensas elevadas.",hp:1.48,attack:1.38,xp:1.25,gold:1.18},
+    nightmare:{name:"Pesadelo",desc:"Ameaças extremas, pouca margem para erro e grandes recompensas.",hp:1.9,attack:1.72,xp:1.5,gold:1.35}
+  };
+  function fillRaces(filter=""){
+    const selected=raceSelect.value;
+    const q=filter.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const matches=races.filter(r=>r.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q));
+    raceSelect.innerHTML=matches.map(r=>'<option value="'+r.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+r.name+'</option>').join("");
+    if(matches.some(r=>r.name===selected))raceSelect.value=selected;
+    updateRace();
+  }
+  function updateRace(){
+    const r=races.find(x=>x.name===raceSelect.value)||races[0];
+    raceInfo.innerHTML="<b>"+r.heritage.name+"</b><br>"+r.heritage.desc+"<br><span class='muted'>"+r.lore+"</span>";
+  }
+  function updateDifficulty(){
+    const p=profiles[difficulty.value]||profiles.normal;
+    difficultyInfo.innerHTML="<b>"+p.name+"</b><br>"+p.desc;
+  }
+  fillRaces();
+  search.addEventListener("input",()=>fillRaces(search.value));
+  raceSelect.addEventListener("change",updateRace);
+  difficulty.addEventListener("change",updateDifficulty);
+  updateDifficulty();
+  const oldCreate=M.create,oldMigrate=M.migrate,oldLoad=M.load,oldBegin=M.beginCombat,oldCombat=M.combat,oldAct=M.act;
+  function applyHeritage(s){
+    const race=races.find(r=>r.name===s.player.race)||races[0];
+    s.player.race=race.name;
+    if(!s.player.raceBonusesApplied){
+      for(const [key,value] of Object.entries(race.heritage.stats))s.player.stats[key]=(s.player.stats[key]||5)+value;
+      s.player.maxHp=(s.player.maxHp||100)+race.heritage.hp;
+      s.player.hp=Math.min(s.player.maxHp,(s.player.hp||100)+race.heritage.hp);
+      s.player.maxEnergy=(s.player.maxEnergy||100)+race.heritage.energy;
+      s.player.energy=Math.min(s.player.maxEnergy,(s.player.energy||100)+race.heritage.energy);
+      s.player.raceBonusesApplied=true;
+    }
+    s.player.racialHeritage=race.heritage.name;
+    s.player.racialDescription=race.heritage.desc;
+    return s;
+  }
+  M.create=function(opts={}){const s=oldCreate({...opts,race:raceNames.includes(opts.race)?opts.race:"Humano"});return applyHeritage(s);};
+  M.migrate=function(s){return applyHeritage(oldMigrate(s));};
+  M.load=function(raw){return applyHeritage(oldLoad(raw));};
+  M.beginCombat=function(s,enemy){const result=oldBegin(s,enemy);if(s.combat){const p=profiles[s.difficulty]||profiles.normal,d= M.DATA.regions[s.player.region].danger;s.combat.maxHp=Math.max(1,Math.round((24+d*12)*p.hp));s.combat.hp=s.combat.maxHp;s.combat.attack=Math.max(1,Math.round((5+d*2)*p.attack));}return result;};
+  M.combat=function(s,...args){const beforeGold=s.player.gold,beforeXp=s.player.xp,beforeLevel=s.player.level;const result=oldCombat(s,...args);const p=profiles[s.difficulty]||profiles.normal;if(!s.combat&&s.player.gold>beforeGold){const goldGain=s.player.gold-beforeGold;s.player.gold+=Math.max(0,Math.floor(goldGain*(p.gold-1)));const xpGain=s.player.xp-beforeXp+(s.player.level-beforeLevel)*100;s.player.xp+=Math.max(0,Math.floor(xpGain*(p.xp-1)));}return result;};
+  // Do not run the legacy parser with a fake "status" command before the real intent.
+  // Each resolved game action already triggers its own world/narrator hooks.
+  const engine=window.MYTHOS_INTERACTION_ENGINE;
+  M.act=function(s,input){
+    const raw=String(input||"").trim();
+    if(!raw)return "Escreva o que deseja fazer.";
+    if(!engine||typeof engine.interpret!=="function")return oldAct(s,raw);
+    return engine.interpret(s,raw);
+  };
+  window.MYTHOS_DIFFICULTIES=profiles;
+  window.MYTHOS_INTERACTION_ENGINE_FIX={version:"3.0",duplicateStatusPulseRemoved:true};
+})();
+</script>
 </body></html>
