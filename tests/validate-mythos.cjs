@@ -37,5 +37,27 @@ if (new Set(raceNames).size !== 80) throw new Error("Race names must be unique."
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
+// Exercise the real narrative parser for the Mara quest, including the typo shown in the player report.
+const engineScript = scripts.map(x => x[1]).find(code => code.includes("MYTHOS interactive intent engine"));
+if (!engineScript) throw new Error("Interactive intent engine script is missing.");
+const mockM = {
+  act() {},
+  DATA: { regions: { nym: { name: "Floresta de Nym" } }, quests: { route: { title: "Rota interrompida" } } },
+  accept(s) { s.quests.active.route = { progress: [] }; },
+  travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
+  explore() { return "Você encontrou pistas."; }
+};
+const mockWindow = {};
+vm.runInNewContext(engineScript, { M: mockM, window: mockWindow, progress() {} });
+const mockState = {
+  player: { region: "eldoria" },
+  world: { npcs: { mara: { trust: 0 } } },
+  quests: { active: {}, completed: [] },
+  journal: [{ text: "Mara Vell: A estrada para Nym está perigosa. Descubra o que aconteceu com meus carregamentos." }]
+};
+const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
+if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
+const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
+if (mockState.player.region !== "nym" || !investigated.includes("procure pistas")) throw new Error("The typo-tolerant 'ir proucurar' command did not start the Nym investigation.");
 console.log("MYTHOS validation passed: " + scripts.length + " scripts parsed; MYTHOS 1.3 save migration, 80 unique races, ten archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
