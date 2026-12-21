@@ -72,6 +72,8 @@ jobs:
           }
       - name: Load local coding model
         run: ollama pull qwen2.5-coder:3b
+      - name: Validate specialist Python script
+        run: python -m py_compile agents/run_agent.py
       - name: Run specialist without external AI API
         env:
           OLLAMA_HOST: http://127.0.0.1:11434
