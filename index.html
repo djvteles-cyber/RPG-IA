@@ -321,18 +321,27 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     M.DATA.items.water={name:"Água potável",price:4,type:"consumable",effect:{energy:0}};
   };
   addWaterData();
+  function migrateSurvival(s){
+    safeDefaults(s);
+    s.meta||={};
+    s.meta.migrations=Array.isArray(s.meta.migrations)?s.meta.migrations:[];
+    if(!s.meta.migrations.includes("survival-v1")){
+      if(!s.player.inventory.some(x=>x.item==="water"))s.player.inventory.push({item:"water",qty:2});
+      s.meta.migrations.push("survival-v1");
+    }
+    for(const market of Object.values(s.world.markets||{}))market.water??=8;
+    return s;
+  }
   M.create=function(opts){
     const s=safeDefaults(prevCreate(opts));
     s.player.inventory.push({item:"water",qty:2});
+    s.meta.migrations=Array.isArray(s.meta.migrations)?s.meta.migrations:[];
+    s.meta.migrations.push("survival-v1");
     for(const market of Object.values(s.world.markets||{}))market.water??=8;
     return s;
   };
-  M.migrate=function(s){
-    s=safeDefaults(prevMigrate(s));
-    for(const market of Object.values(s.world.markets||{}))market.water??=8;
-    return s;
-  };
-  M.load=function(raw){return safeDefaults(prevLoad(raw));};
+  M.migrate=function(s){return migrateSurvival(prevMigrate(s));};
+  M.load=function(raw){return migrateSurvival(prevLoad(raw));};
   function consumeNeeds(s,kind){
     if(!s||s._silentAgents)return;
     safeDefaults(s);
