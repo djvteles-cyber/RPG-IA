@@ -46,6 +46,7 @@ const mockM = {
   accept(s) { s.quests.active.route = { progress: [] }; },
   travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
   explore() { return "Você encontrou pistas."; }
+  talk(s,id,input) { s.world.npcs[id].memory.push({day:1,text:input}); return "Mara escuta você."; }
 };
 const mockWindow = {};
 vm.runInNewContext(engineScript, { M: mockM, window: mockWindow, progress() {} });
