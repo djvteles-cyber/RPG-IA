@@ -101,7 +101,7 @@ if (!html.includes('id="narratorStatus"') || !html.includes('GROQ_ENDPOINT=') ||
 if (!html.includes('aguardando a primeira resposta da Groq') || !html.includes('falha na conexão')) throw new Error("Narrator connection status must reflect actual responses.");
 const continueState = { player:{region:"nym"}, world:{npcs:{}}, quests:{active:{route:{progress:[]}},completed:[]}, journal:[] };
 const continueReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(continueState, "continuar");
-if (!continueReply.includes("investigue a rota") || !continueReply.includes("explorar a floresta")) throw new Error("The continue command must guide the player to the next quest action.");
+if (!continueReply.includes("investigar a rota") || !continueReply.includes("explorar a floresta")) throw new Error("The continue command must guide the player to the next quest action.");
 if (html.includes("GROQ_API_KEY")) throw new Error("Groq secret must never be present in browser code.");
 if (!groqWorker.includes("api.groq.com/openai/v1/chat/completions") || !groqWorker.includes("env.GROQ_API_KEY")) throw new Error("The server-side Groq request or protected API secret is missing.");
 if (!groqWorker.includes("resultado_mecanico") || !groqWorker.includes("Nunca diga que uma compra")) throw new Error("Narrator must respect deterministic game outcomes.");
