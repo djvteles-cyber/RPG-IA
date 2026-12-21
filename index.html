@@ -6,13 +6,13 @@
 <header class="top"><div><div class="brand">MYTHOS<span> ✦</span></div><div class="sub">CRÔNICAS DE ELDORIA · V1.3.1 · CRIADO POR GABRIEL · by J.M3squita</div></div><div class="tiny muted" id="saveState">● Salvamento local</div></header>
 <main class="wrap">
 <section id="creation" class="creation-shell">
-  <div class="creation-banner"><div class="eyebrow">MYTHOS · CRÔNICAS DE ELDORIA</div><h1>Escolha quem você será.</h1><p>O mundo não escolhe seu destino. Sua origem, raça e decisões vão moldar a jornada.</p><div class="creation-pills"><span>80 raças jogáveis</span><span>5 dificuldades</span><span>Origem procedural</span></div></div>
+  <div class="creation-banner"><div class="eyebrow">MYTHOS · CRÔNICAS DE ELDORIA</div><h1>Escolha quem você será.</h1><p>O mundo não escolhe seu destino. Sua origem, raça e decisões vão moldar a jornada.</p><div class="creation-pills"><span>100 raças jogáveis</span><span>5 dificuldades</span><span>Origem procedural</span></div></div>
   <div class="creation-grid">
     <div class="creation-lore"><div class="eyebrow">Antes da primeira página</div><h2>Uma vida, inúmeras possibilidades.</h2><p>Escolha uma herança, defina seu caminho e entre em um mundo que reage às suas decisões.</p><div class="creation-feature"><b>Raças e heranças</b><span>Passivas raciais, bônus e estilos diferentes.</span></div><div class="creation-feature"><b>Dificuldade real</b><span>Os perigos, recompensas e sobrevivência mudam conforme o desafio.</span></div><div class="creation-feature"><b>Seu passado</b><span>Família, idade, reino natal e infância são gerados para cada personagem.</span></div></div>
     <div class="creation-form"><div class="eyebrow">Criação de personagem · 01</div><label for="name">Nome do personagem</label><input id="name" maxlength="24" placeholder="Nome do aventureiro" value="Aventureiro">
-      <label for="raceSearch">Encontrar uma raça</label><input id="raceSearch" placeholder="Digite para filtrar as 80 raças...">
+      <label for="raceSearch">Encontrar uma raça</label><input id="raceSearch" placeholder="Digite para filtrar as 100 raças...">
       <label for="race">Raça</label><select id="race"></select><div id="raceInfo" class="selection-info">Escolha uma raça para ver sua herança.</div>
-      <div class="formgrid"><div><label for="role">Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option><option>Invocador</option><option>Artífice</option><option>Druida</option><option>Diplomata</option><option>Caçador</option></select><div id="archetypeInfo" class="selection-info">Escolha um arquétipo para ver sua especialidade.</div></div><div><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="story">História</option><option value="normal" selected>Aventureiro</option><option value="veteran">Veterano</option><option value="hard">Implacável</option><option value="nightmare">Pesadelo</option></select></div></div>
+      <div class="formgrid"><div><label for="role">Arquétipo</label><select id="role"><option>Guardião</option><option>Espadachim</option><option>Arcanista</option><option>Batedor</option><option>Curandeiro</option><option>Invocador</option><option>Artífice</option><option>Druida</option><option>Diplomata</option><option>Caçador</option><option>Cavaleiro</option><option>Paladino</option><option>Assassino</option><option>Ladino</option><option>Feiticeiro</option><option>Necromante</option><option>Bruxo</option><option>Monge</option><option>Berserker</option><option>Samurai</option><option>Arqueiro</option><option>Templário</option><option>Runomante</option><option>Espadachim Arcano</option><option>Caçador de Monstros</option><option>Bardo</option><option>Alquimista</option><option>Ilusionista</option><option>Oráculo</option></select><div id="archetypeInfo" class="selection-info">Escolha um arquétipo para ver sua especialidade.</div></div><div><label for="difficulty">Dificuldade</label><select id="difficulty"><option value="story">História</option><option value="normal" selected>Aventureiro</option><option value="veteran">Veterano</option><option value="hard">Implacável</option><option value="nightmare">Pesadelo</option></select></div></div>
       <div id="difficultyInfo" class="selection-info">Desafio equilibrado, recomendado para a primeira jornada.</div>
       <div class="creation-actions"><button class="primary" id="newGame">Começar minha jornada</button><button id="loadGame">Continuar salvamento</button></div><p class="tiny muted">O salvamento continua local neste navegador e aparelho.</p>
     </div>
@@ -827,9 +827,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     "Lupino","Raposino","Corvino","Serpentino","Lagartoide","Tartarugo","Insetoide","Aracnídeo","Mantis","Formicário",
     "Fúngico","Micélio","Plantae","Silvano","Dríade","Ent","Elemental de Fogo","Elemental de Água","Elemental de Terra","Elemental de Ar",
     "Elemental de Gelo","Elemental de Raio","Sombra-viva","Espectral","Revenante","Autômato","Golem","Cristalino","Rúnico","Astral",
-    "Celestial","Abissal","Feérico","Fada","Duende","Quimérico","Mutável","Metamorfo","Cronista","Viajante Estelar"
+    "Celestial","Abissal","Feérico","Fada","Duende","Quimérico","Mutável","Metamorfo","Cronista","Viajante Estelar",
+    "Draconiano Ancestral","Elfo das Estrelas","Anão Rúnico","Orc das Cinzas","Vampírico","Dhampir","Linhagem Fênix","Nascido do Vazio","Náyade","Taurino","Coralino","Ciborgue Arcano","Homúnculo","Espírito da Floresta","Filho da Tempestade","Serafim Caído","Demônio Menor","Kitsune","Oni","Tengu"
   ];
-  if(raceNames.length!==80) throw new Error("Catálogo racial precisa conter exatamente 80 raças.");
+  if(raceNames.length!==100) throw new Error("Catálogo racial precisa conter exatamente 100 raças.");
   const racialStats=["strength","agility","intellect","vitality","charisma","perception","luck"];
   const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Charme",perception:"Percepção",luck:"Sorte"};
   const archetypes={
@@ -842,7 +843,26 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     "Artífice":{stats:{perception:2,intellect:1},hp:0,energy:0,passive:"Negociante técnico: compra materiais por menos.",desc:"Cria e avalia recursos. +2 Percepção e +1 Intelecto."},
     "Druida":{stats:{vitality:1,intellect:1,perception:1},hp:8,energy:8,passive:"Sintonia natural: explorações recuperam um pouco de energia.",desc:"Equilibra natureza e conhecimento. +1 Vitalidade, +1 Intelecto, +1 Percepção, +8 Vida e +8 Energia."},
     "Diplomata":{stats:{charisma:2,intellect:1},hp:0,energy:0,passive:"Boa conversa: aumenta confiança de NPCs e melhora vendas.",desc:"Constrói alianças. +2 Charme e +1 Intelecto."},
-    "Caçador":{stats:{agility:1,strength:1,perception:1},hp:0,energy:8,passive:"Instinto predador: causa mais dano contra ameaças perigosas.",desc:"Rastreia e enfrenta ameaças. +1 Agilidade, +1 Força, +1 Percepção e +8 Energia."}
+    "Caçador":{stats:{agility:1,strength:1,perception:1},hp:0,energy:8,passive:"Instinto predador: causa mais dano contra ameaças perigosas.",desc:"Rastreia e enfrenta ameaças. +1 Agilidade, +1 Força, +1 Percepção e +8 Energia."},
+    "Cavaleiro":{stats:{strength:2,vitality:2,charisma:1},hp:20,energy:0,passive:"Juramento de aço: maior resistência e presença em combate.",desc:"Guerreiro montado ou a pé, treinado em armas e proteção. +2 Força, +2 Vitalidade, +1 Charme e +20 Vida."},
+    "Paladino":{stats:{vitality:2,charisma:2,intellect:1},hp:12,energy:10,passive:"Voto sagrado: combina defesa, cura e energia luminosa.",desc:"Defensor consagrado que protege aliados e enfrenta corrupção."},
+    "Assassino":{stats:{agility:3,perception:2},hp:0,energy:4,passive:"Golpe calculado: vantagem narrativa ao agir com furtividade.",desc:"Especialista em infiltração, precisão e mobilidade."},
+    "Ladino":{stats:{agility:2,charisma:1,perception:2},hp:0,energy:6,passive:"Mãos ligeiras: melhor desempenho em exploração e negociação.",desc:"Versátil, furtivo e habilidoso com fechaduras e armadilhas."},
+    "Feiticeiro":{stats:{intellect:3,charisma:1},hp:0,energy:24,passive:"Sangue arcano: grande reserva de energia mágica.",desc:"Magia inata moldada por uma linhagem extraordinária."},
+    "Necromante":{stats:{intellect:3,perception:1},hp:0,energy:22,passive:"Estudo do véu: domina magia espiritual e conhecimento proibido.",desc:"Pesquisa os limites entre vida, memória e espírito."},
+    "Bruxo":{stats:{intellect:2,charisma:2},hp:0,energy:20,passive:"Pacto arcano: poder obtido por vínculos e escolhas.",desc:"Canaliza dons de entidades e pactos misteriosos."},
+    "Monge":{stats:{agility:2,vitality:2,perception:1},hp:12,energy:8,passive:"Disciplina interior: equilíbrio entre resistência e velocidade.",desc:"Combatente disciplinado que aperfeiçoa corpo e mente."},
+    "Berserker":{stats:{strength:3,vitality:1},hp:18,energy:0,passive:"Fúria controlada: prioriza força e resistência.",desc:"Guerreiro feroz que transforma pressão em poder."},
+    "Samurai":{stats:{strength:2,agility:2,perception:1},hp:4,energy:4,passive:"Caminho da lâmina: precisão e disciplina marcial.",desc:"Espadachim de código próprio e técnica refinada."},
+    "Arqueiro":{stats:{agility:2,perception:3},hp:0,energy:4,passive:"Mira paciente: percepção elevada para ameaças distantes.",desc:"Especialista em ataques à distância e rastreamento."},
+    "Templário":{stats:{vitality:3,strength:1,charisma:1},hp:18,energy:4,passive:"Muralha juramentada: defesa e liderança.",desc:"Protetor de ordens antigas e guardião de relíquias."},
+    "Runomante":{stats:{intellect:2,perception:2},hp:0,energy:18,passive:"Inscrição rúnica: conhecimento para magia e fabricação.",desc:"Grava símbolos que canalizam forças elementais."},
+    "Espadachim Arcano":{stats:{strength:1,agility:1,intellect:2},hp:0,energy:16,passive:"Lâmina encantada: une técnica física e magia.",desc:"Combina esgrima e feitiços em um único estilo."},
+    "Caçador de Monstros":{stats:{strength:1,agility:2,perception:2},hp:6,energy:8,passive:"Preparação de campo: conhece fraquezas e rastros.",desc:"Estuda criaturas e adapta seu estilo a cada ameaça."},
+    "Bardo":{stats:{charisma:3,intellect:1,agility:1},hp:0,energy:12,passive:"Inspiração: influência social e expressão.",desc:"Artista viajante que inspira, negocia e confunde."},
+    "Alquimista":{stats:{intellect:2,perception:2,vitality:1},hp:4,energy:8,passive:"Mistura precisa: conhecimento de reagentes e preparo.",desc:"Pesquisa poções, compostos e transmutação."},
+    "Ilusionista":{stats:{intellect:2,charisma:2,perception:1},hp:0,energy:18,passive:"Véu ilusório: criatividade e manipulação de percepções.",desc:"Especialista em ilusões, disfarces e truques arcanos."},
+    "Oráculo":{stats:{intellect:2,perception:2,charisma:1},hp:0,energy:16,passive:"Vislumbre: interpreta sinais e presságios.",desc:"Lê padrões, presságios e possibilidades do mundo."}
   };
 
   const races=raceNames.map((name,i)=>{
