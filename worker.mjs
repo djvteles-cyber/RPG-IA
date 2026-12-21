@@ -26,7 +26,12 @@ export default {
       return new Response("Origin not allowed", { status: 403 });
     }
     if (request.method === "OPTIONS") {
-      return json({}, 204, origin);
+      return new Response(null, { status: 204, headers: {
+        "Access-Control-Allow-Origin": origin || "https://djvteles-cyber.github.io",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Vary": "Origin"
+      }});
     }
     if (request.method !== "POST") {
       return json({ error: "Use POST." }, 405, origin);
