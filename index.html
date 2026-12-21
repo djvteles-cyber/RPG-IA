@@ -1543,26 +1543,24 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const button = document.getElementById("lexiconStats");
     if (!button) return;
     try {
-      const [count, extra] = await Promise.all([countWords(), getMeta("extra-count")]);
-      const baseLabel = BASE_COUNT.toLocaleString("pt-BR");
-      const extraLabel = Number(extra || 0).toLocaleString("pt-BR");
-      const seenLabel = Number(count || 0).toLocaleString("pt-BR");
+      const [count, defined] = await Promise.all([countWords(), countByStatus("found")]);
+      const remaining = Math.max(0, CAPACITY - Number(count || 0));
       button.innerHTML =
         '<div class="lexicon-summary">' +
-          '<div class="lexicon-number"><span class="tiny muted">Palavras na base</span><b>' + baseLabel + '</b></div>' +
-          '<div class="lexicon-number"><span class="tiny muted">Novas palavras adicionadas</span><b>' + extraLabel + ' / 80.514</b></div>' +
-          '<div class="lexicon-number"><span class="tiny muted">Termos consultados</span><b>' + seenLabel + '</b></div>' +
+          '<div class="lexicon-number"><span class="tiny muted">Verbetes registrados</span><b>' + Number(count || 0).toLocaleString("pt-BR") + ' / 2.000.000</b></div>' +
+          '<div class="lexicon-number"><span class="tiny muted">Definições concluídas</span><b>' + Number(defined || 0).toLocaleString("pt-BR") + '</b></div>' +
+          '<div class="lexicon-number"><span class="tiny muted">Espaços disponíveis</span><b>' + remaining.toLocaleString("pt-BR") + '</b></div>' +
         '</div>';
-      const allRecent = await getRecent(90);
-      const recent = allRecent.filter(entry => Number(entry.volume || 1) === currentVolume).slice(0, 45);
+      const recent = await getRecent(45, currentVolume);
       window.MYTHOS_LEXICON_CONTEXT = recent.filter(entry => entry.status === "found").slice(0, 6)
         .map(entry => "Vocabulário aprendido: " + entry.word + " — " + entry.definition.slice(0, 220));
       const list = document.getElementById("lexiconList");
       if (list) list.innerHTML = recent.length ? recent.map(entry =>
         '<article class="lexicon-entry"><div class="row"><b>' + esc(entry.display || entry.word) + '</b><span class="tag">' +
         (entry.status === "found" ? "Significado encontrado" : entry.status === "pending" ? "Consultando" : entry.status === "error" ? "Falha na consulta" : "Sem verbete") +
-        '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p><span class="tiny muted">' +
-        esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
+        '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p>' +
+        (entry.example ? '<p><i>Exemplo: ' + esc(entry.example) + '</i></p>' : '') +
+        '<span class="tiny muted">' + esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
       ).join("") : '<p class="muted">As palavras novas aparecerão aqui automaticamente quando você escrever comandos.</p>';
       updateStatus("Volume " + currentVolume + " aberto. Meta de 500.000 verbetes com definições originais; capacidade total de 2.000.000. Salvamento local neste navegador.");
     } catch (error) {
