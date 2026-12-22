@@ -2360,7 +2360,7 @@ window.ALTERION_GAME_BRIDGE = {
    const visible=filtered.slice(0,page*pageSize);
    $("exploreList").innerHTML=visible.map(x=>{
      const complete=done.has(x.id);
-     return '<article class="entry"><div class="row"><b>'+esc(x.name)+'</b><span class="tag">'+esc(x.kindLabel)+' · Perigo '+x.danger+'/10</span></div><p>'+esc(x.region)+' · Criatura: <b>'+esc(x.creature.name)+'</b></p><p>'+esc(x.description)+' Desafio: '+esc(x.challenge)+'.</p><p>Recompensa: <b>'+esc(x.reward.name)+'</b> · '+esc(x.reward.rarity)+' · '+esc(x.reward.slotLabel)+'</p><button data-explore-site="'+x.id+'" '+(complete?'disabled':'')+'>'+(complete?'Local concluído':'Explorar e obter recompensa')+'</button></article>';
+     return '<article class="entry"><div class="row"><b>'+esc(x.name)+'</b><span class="tag">'+esc(x.kindLabel)+' · Perigo '+x.danger+'/10</span></div><p>'+esc(x.region)+' · Criatura: <b>'+esc(x.creature.name)+'</b> ('+esc(x.creature.kind)+')</p><p>'+esc(x.description)+' Desafio: '+esc(x.challenge)+'.</p><p>Habilidade: '+esc(x.creature.ability)+' · Ponto fraco: '+esc(x.creature.weakness)+' · Comportamento: '+esc(x.creature.temperament)+'.</p><p>Recompensa: <b>'+esc(x.reward.name)+'</b> · '+esc(x.reward.rarity)+' · '+esc(x.reward.slotLabel)+'</p><button data-explore-site="'+x.id+'" '+(complete?'disabled':'')+'>'+(complete?'Local concluído':'Explorar e obter recompensa')+'</button></article>';
    }).join("")||'<p class="muted">Nenhum local corresponde à pesquisa.</p>';
    $("explorePageInfo").textContent="Exibindo "+visible.length+" de "+filtered.length+" locais";
    $("exploreMore").classList.toggle("hidden",visible.length>=filtered.length);
