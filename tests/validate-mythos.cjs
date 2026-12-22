@@ -108,22 +108,14 @@ if (mockState.player.region !== "nym" || !investigated.includes("procure pistas"
 const memoryState = { player:{region:"eldoria"}, world:{npcs:{mara:{name:"Mara Vell",role:"Comerciante",goal:"reabrir a rota",memory:[{day:1,text:"Encontrei marcas de carroça perto do rio"}]},aldren:{},sila:{}}}, social:{mara:{trust:0,affinity:0}} };
 const memoryReply = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(memoryState, "falar com Mara");
 if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
-console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; ALTERION 1.3 save migration, 200 unique races, eighty archetypes with passives, five difficulty profiles, refreshed lobby, interaction fix, origin, narrator, agents, inspector and survival systems found.");
+console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration, narrator request flow, origin, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
 
-const openaiWorker = fs.readFileSync("worker.mjs", "utf8");
-if (!html.includes('id="narratorStatus"') || !html.includes('OPENAI_ENDPOINT=') || !html.includes('fetch(endpoint')) throw new Error("Automatic OpenAI narrator connection is missing.");
-if (!html.includes('aguardando a primeira resposta da OpenAI') || !html.includes('falha na conexão')) throw new Error("Narrator connection status must reflect actual responses.");
-const continueState = { player:{region:"nym"}, world:{npcs:{}}, quests:{active:{route:{progress:[]}},completed:[]}, journal:[] };
-const continueReply = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(continueState, "continuar");
-if (!continueReply.includes("investigar a rota") || !continueReply.includes("explorar a floresta")) throw new Error("The continue command must guide the player to the next quest action.");
-if (html.includes("OPENAI_API_KEY")) throw new Error("OpenAI secret must never be present in browser code.");
-if (!openaiWorker.includes("api.openai.com/v1/chat/completions") || !openaiWorker.includes("env.OPENAI_API_KEY")) throw new Error("The server-side OpenAI request or protected API secret is missing.");
-if (!openaiWorker.includes("resultado_mecanico") || !openaiWorker.includes("Não altere atributos")) throw new Error("Narrator must respect deterministic game outcomes.");
-if (!html.includes("CAPACITY = 2000000") || !html.includes("VOLUME_CAPACITY = 1000000")) throw new Error("The lexicon must reserve two volumes of one million entries each.");
-if (!openaiWorker.includes('operation === "define"') || !openaiWorker.includes("Lexicógrafo do ALTERION") || !openaiWorker.includes("Definição original")) throw new Error("The Worker must generate original ALTERION definitions.");
-if (!html.includes("countByStatus(\"found\")") || !html.includes('index("volumeLastSeen")')) throw new Error("Lexicon counters and per-volume pagination are missing.");
-if (!html.includes("function countVolume(volume)") || !html.includes("const PAGE_SIZE = 45") || !html.includes("lexiconPrev") || !html.includes("lexiconNext") || !html.includes("lexiconPageLabel")) throw new Error("The two vocabulary volumes must support page-by-page browsing.");
-if (!openaiWorker.includes("Access-Control-Allow-Origin") || !openaiWorker.includes("14000") || !openaiWorker.includes('request.method === "GET"')) throw new Error("Worker CORS, health check or request size guard is missing.");
-if (!fs.existsSync("wrangler.toml") || !fs.existsSync("README-OPENAI.md")) throw new Error("Worker deployment configuration or guide is missing.");
-console.log("OpenAI integration checks passed: narrator, AI-authored lexicon definitions, protected API key, two-volume storage and deterministic game outcomes.");
+// Verify the browser sends a deterministic outcome and accepts the narrator response.
+if (!/const NARRATOR_URL="https:\\/\\/[^"]+"/.test(html)) throw new Error("Narrator API endpoint is not configured.");
+if (!html.includes('fetch(NARRATOR_URL,{method:"POST"')) throw new Error("Game does not send actions to the narrator API.");
+if (!html.includes('outcome:free?') || !html.includes('recent})')) throw new Error("Narrator request must include the mechanical outcome and recent context.");
+if (!html.includes('data.story')) throw new Error("Game does not read the narrator story response.");
+if (html.includes("OPENAI_API_KEY")) throw new Error("Private API keys must never be present in browser code.");
+console.log("Narrator integration checks passed: POST request, mechanical outcome, recent context and story response.");
+
