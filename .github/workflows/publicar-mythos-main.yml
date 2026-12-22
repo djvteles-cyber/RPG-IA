@@ -4,18 +4,12 @@ on:
     branches: [main, mythos-2d-final]
     paths:
       - 'index.html'
-      - 'worker.mjs'
-      - 'wrangler.toml'
-      - 'README-OPENAI.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
     branches: [main]
     paths:
       - 'index.html'
-      - 'worker.mjs'
-      - 'wrangler.toml'
-      - 'README-OPENAI.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   workflow_dispatch:
@@ -35,10 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validar jogo e fluxo do narrador
-        run: |
-          node --check worker.mjs
-          node tests/validate-mythos.cjs
+      - name: Validar jogo e narrativa local
+        run: node tests/validate-mythos.cjs
       - name: Preparar jogo 2D
         run: |
           mkdir -p _site
