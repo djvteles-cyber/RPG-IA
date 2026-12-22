@@ -162,7 +162,7 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
 
 (async()=>{
   const exploration=await import("../alterion-exploration.mjs");
-  const {LOCATIONS,EQUIPMENT,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,getCounts}=exploration;
+  const {LOCATIONS,EQUIPMENT,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,startEncounter,resolveEncounter,retreatEncounter,getCounts}=exploration;
   if(LOCATIONS.length!==650||COUNTS.total!==650)throw new Error("Exploration must contain exactly 650 optional locations.");
   const expected={mysterious:50,caves:100,dungeons:200,ruins:300};
   for(const [kind,count] of Object.entries(expected)){
@@ -182,6 +182,14 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   const bonuses=totalEquipmentStats(player);
   if(!Object.values(bonuses).some(x=>x>0))throw new Error("Equipped gear must contribute attribute bonuses.");
   if(!unequip(player,first.reward.slot).ok)throw new Error("Equipment must be removable.");
+  const nextSite=LOCATIONS[1],started=startEncounter(player,nextSite.id);
+  if(!started.ok||player.exploration.activeSite!==nextSite.id)throw new Error("A location must begin a creature encounter.");
+  let battle={won:false};
+  for(let turn=0;turn<30&&!battle.won;turn++)battle=resolveEncounter(player,"attack");
+  if(!battle.won||!player.exploration.completed.includes(nextSite.id))throw new Error("Defeating a unique creature must complete the location and grant its reward.");
+  const thirdSite=LOCATIONS[2];
+  if(!startEncounter(player,thirdSite.id).ok||!retreatEncounter(player).ok)throw new Error("Exploration encounters must support retreating without losing the location.");
+
   const counts=getCounts(player);
   if(counts.completed!==1||counts.remaining!==649)throw new Error("Exploration progress must persist and count correctly.");
   console.log("ALTERION exploration passed: 50 mysterious places, 100 caves, 200 dungeons, 300 ruins, 650 unique creatures and rewards; equipment and attribute totals verified.");
