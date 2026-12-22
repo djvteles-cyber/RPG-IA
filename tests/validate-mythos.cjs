@@ -109,9 +109,9 @@ const continueReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(continueSta
 if (!continueReply.includes("investigar a rota") || !continueReply.includes("explorar a floresta")) throw new Error("The continue command must guide the player to the next quest action.");
 if (html.includes("OPENAI_API_KEY")) throw new Error("OpenAI secret must never be present in browser code.");
 if (!openaiWorker.includes("api.openai.com/v1/chat/completions") || !openaiWorker.includes("env.OPENAI_API_KEY")) throw new Error("The server-side OpenAI request or protected API secret is missing.");
-if (!openaiWorker.includes("resultado_mecanico") || !openaiWorker.includes("Nunca diga que uma compra")) throw new Error("Narrator must respect deterministic game outcomes.");
+if (!openaiWorker.includes("resultado_mecanico") || !openaiWorker.includes("Não altere atributos")) throw new Error("Narrator must respect deterministic game outcomes.");
 if (!html.includes("CAPACITY = 2000000") || !html.includes("VOLUME_CAPACITY = 1000000")) throw new Error("The lexicon must reserve two volumes of one million entries each.");
-if (!openaiWorker.includes('operation === "define"') || !openaiWorker.includes("definitionSystem") || !openaiWorker.includes("Definição original")) throw new Error("The Worker must generate original MYTHOS definitions.");
+if (!openaiWorker.includes('operation === "define"') || !openaiWorker.includes("Lexicógrafo do MYTHOS") || !openaiWorker.includes("Definição original")) throw new Error("The Worker must generate original MYTHOS definitions.");
 if (!html.includes("countByStatus(\"found\")") || !html.includes('index("volumeLastSeen")')) throw new Error("Lexicon counters and per-volume pagination are missing.");
 if (!html.includes("function countVolume(volume)") || !html.includes("const PAGE_SIZE = 45") || !html.includes("lexiconPrev") || !html.includes("lexiconNext") || !html.includes("lexiconPageLabel")) throw new Error("The two vocabulary volumes must support page-by-page browsing.");
 if (!openaiWorker.includes("Access-Control-Allow-Origin") || !openaiWorker.includes("14000") || !openaiWorker.includes('request.method === "GET"')) throw new Error("Worker CORS, health check or request size guard is missing.");
