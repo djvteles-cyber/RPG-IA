@@ -144,7 +144,7 @@ $("items").innerHTML=p.inventory.map(x=>'<div class="entry row"><div><b>'+esc(M.
 $("crafting").innerHTML=Object.entries(M.RECIPES).map(([k,r])=>'<div class="entry"><b>'+esc(r.name)+'</b><p>Materiais: '+Object.entries(r.needs).map(([item,qty])=>qty+' × '+esc(M.DATA.items[item].name)).join(', ')+'</p><p>'+esc(r.note)+'</p><button data-craft="'+k+'">Fabricar</button></div>').join("");
 $("journal").innerHTML=state.journal.map(x=>'<div class="log"><b>Dia '+x.day+'</b><br>'+esc(x.text)+'</div>').join("")||'<p class="muted">Sua jornada ainda não deixou registros.</p>';
 $("combatInfo").textContent=state.combat?"Inimigo: "+state.combat.enemy+" · Vida "+state.combat.hp+"/"+state.combat.maxHp:"Nenhum combate ativo.";renderChat();}
-$("newGame").onclick=start;$("loadGame").onclick=load;$("send").onclick=()=>{const text=$("command").value;$("command").value="";action(text);};$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});$("explore").onclick=()=>{say("Mundo",M.explore(state));render();persist();};$("rest").onclick=()=>{say("Mundo",M.rest(state));render();persist();};$("startCombat").onclick=()=>{say("Mundo",M.beginCombat(state));render();persist();};document.querySelectorAll("[data-combat]").forEach(b=>b.addEventListener("click",()=>{say("Combate",M.combat(state,b.dataset.combat));render();persist();}));$("saveNow").onclick=()=>{persist();alert("Progresso salvo.");};$("reset").onclick=()=>{if(confirm("Apagar permanentemente o salvamento deste aparelho?")){localStorage.removeItem("mythos.save.v13");localStorage.removeItem("mythos.save.v12");location.reload();}};
+$("newGame").onclick=()=>{start();window.ALTERION_CAMPAIGN_UI?.boot(true);};$("loadGame").onclick=()=>{load();window.ALTERION_CAMPAIGN_UI?.boot(false);};$("send").onclick=()=>{const text=$("command").value;$("command").value="";action(text);};$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});$("explore").onclick=()=>{say("Mundo",M.explore(state));render();persist();};$("rest").onclick=()=>{say("Mundo",M.rest(state));render();persist();};$("startCombat").onclick=()=>{say("Mundo",M.beginCombat(state));render();persist();};document.querySelectorAll("[data-combat]").forEach(b=>b.addEventListener("click",()=>{say("Combate",M.combat(state,b.dataset.combat));render();persist();}));$("saveNow").onclick=()=>{persist();alert("Progresso salvo.");};$("reset").onclick=()=>{if(confirm("Apagar permanentemente o salvamento deste aparelho?")){localStorage.removeItem("mythos.save.v13");localStorage.removeItem("mythos.save.v12");location.reload();}};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));$("tab-"+b.dataset.tab).classList.add("active");b.classList.add("active");});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!state)return;let msg;if(b.dataset.travel)msg=M.travel(state,b.dataset.travel);else if(b.dataset.quest){M.accept(state,b.dataset.quest);msg="Missão aceita."; }else if(b.dataset.talk)msg=M.talk(state,b.dataset.talk);else if(b.dataset.buy)msg=M.trade(state,"buy",b.dataset.buy);else if(b.dataset.sell)msg=M.trade(state,"sell",b.dataset.sell);else if(b.dataset.use)msg=M.useItem(state,b.dataset.use);else if(b.dataset.equip)msg=M.equip(state,b.dataset.equip);else if(b.dataset.craft)msg=M.craft(state,b.dataset.craft);else if(b.dataset.train)msg=M.train(state,b.dataset.train);else return;say("Mundo",msg);render();persist();});
 
@@ -2279,22 +2279,14 @@ window.ALTERION_GAME_BRIDGE = {
     }
   });
 
-  // Os listeners originais guardam a referência direta às funções start/load.
-  // Por isso, sobrescrever window.start/window.load não inicializa a campanha ao clicar.
-  // Estes listeners são registrados depois dos originais e executam após criar/carregar o personagem.
-  document.getElementById("newGame")?.addEventListener("click", () => boot(true));
-  document.getElementById("loadGame")?.addEventListener("click", () => boot(false));
-  const originalStart = window.start;
-  if (typeof originalStart === "function") window.start = function() { originalStart(); boot(true); };
-  const originalLoad = window.load;
-  if (typeof originalLoad === "function") window.load = function() { originalLoad(); boot(false); };
+  // A inicialização é chamada diretamente pelos handlers dos botões após start/load concluírem.
   const saveButton = document.getElementById("saveNow");
   saveButton?.addEventListener("click", persistCampaign);
   const resetButton = document.getElementById("reset");
   resetButton?.addEventListener("click", () => {
     if (saveKey) localStorage.removeItem(saveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "2.0.0", getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "2.0.0", boot, getCampaign: () => campaign, refresh: render };
 })();
 </script>
 
