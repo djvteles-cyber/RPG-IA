@@ -1,38 +1,36 @@
-# Narrador Groq do MYTHOS
+# Narrador e Lexicógrafo IA do MYTHOS
 
-O site continua hospedado no GitHub Pages. Este Worker é o servidor intermediário: a chave da Groq fica em um secret do Cloudflare e nunca é enviada ao navegador.
+O site do MYTHOS usa um Cloudflare Worker para conversar com a Groq. A chave fica no secret do Worker e nunca é enviada ao navegador.
 
-## Publicar o servidor
+## Atualizar o Worker
 
-1. Crie uma conta no Cloudflare e abra **Workers & Pages**.
-2. No seu computador, instale o Wrangler: `npm install -g wrangler`.
-3. Na pasta do projeto, faça login: `npx wrangler login`.
-4. Cadastre sua chave da Groq como secret (não a coloque em arquivos nem no chat):
+A versão atual do Worker oferece duas funções:
+- narração de ações do jogo, sem alterar as regras;
+- criação de verbetes com definição, classe gramatical e exemplo.
 
-   `npx wrangler secret put GROQ_API_KEY`
+Sempre que o Worker mudar no GitHub, publique novamente o código no painel do Cloudflare:
 
-5. Publique o Worker:
+1. Abra o Worker `mythos-groq-narrator`.
+2. Entre em **Edit code**.
+3. Substitua todo o conteúdo pelo arquivo [worker.mjs atualizado](https://raw.githubusercontent.com/djvteles-cyber/RPG-IA/main/worker.mjs).
+4. Clique em **Deploy**.
+5. Em **Settings → Variables and Secrets**, confirme que existe um Secret chamado `GROQ_API_KEY` com sua chave da Groq.
 
-   `npx wrangler deploy`
+Não coloque a chave em `index.html`, no GitHub ou em mensagens.
 
-6. O terminal mostrará um endereço parecido com `https://mythos-groq-narrator.SEUSUBDOMINIO.workers.dev`.
+## Verificar o Worker
 
-## Conectar no jogo
+Abra o endereço do Worker. Uma resposta válida deve mostrar `ok: true` e `configured: true`.
 
-1. Abra https://djvteles-cyber.github.io/RPG-IA/.
-2. Na aba de aventura, clique em **Conectar IA**.
-3. Cole o endereço HTTPS do Worker e confirme.
+## Biblioteca de vocabulário
 
-A URL fica salva somente no navegador desse aparelho. A chave da Groq permanece no Cloudflare.
+Na aba **Vocabulário**, o MYTHOS registra palavras novas encontradas nos comandos e nas consultas. O Worker pode escrever para cada palavra:
+- definição em português brasileiro;
+- classe gramatical;
+- exemplo de uso.
 
-## Segurança e funcionamento
+Os verbetes ficam no IndexedDB do navegador. A biblioteca foi configurada para dois volumes de até 1.000.000 de registros cada, com meta editorial de 500.000 verbetes originais. A capacidade configurada não significa que os 500.000 verbetes já estejam preenchidos: eles são criados conforme palavras são encontradas e processadas. A disponibilidade de armazenamento efetivo depende do navegador e do aparelho.
 
-- O Worker aceita chamadas do domínio oficial do MYTHOS e de localhost para testes.
-- O motor local resolve primeiro a ação e aplica as regras. A Groq só transforma o resultado confirmado em narrativa; ela não concede itens, ouro, XP nem altera atributos.
-- Se a Groq estiver fora do ar, o jogo mostra o resultado normal do motor e o salvamento continua funcionando.
-- Configure uma regra de rate limiting no Cloudflare para limitar chamadas ao Worker. CORS sozinho não impede chamadas diretas por outros clientes.
-- Nunca compartilhe sua chave da Groq. Se ela for exposta, revogue-a no painel da Groq e crie outra.
+## Regras do jogo
 
-## Modelo
-
-O modelo padrão fica em `GROQ_MODEL` no `wrangler.toml`. Você pode alterá-lo para outro modelo de chat disponível na sua conta Groq antes de publicar novamente.
+O motor local resolve primeiro as ações. A Groq apenas narra o resultado ou escreve definições; ela não concede itens, ouro, XP nem altera atributos, missões ou localização.
