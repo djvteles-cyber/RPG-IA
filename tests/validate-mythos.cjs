@@ -16,7 +16,7 @@ const required = [
   "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
 
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus",
-  "MYTHOS_LEXICON_500K", "BASE_COUNT = 419486", "EXTRA_LIMIT = 80514", "CAPACITY = 500000", "indexedDB", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT", "Dicionário Aberto", "Wikcionário"
+  "MYTHOS_LEXICON_500K", "DB_VERSION = 2", "CAPACITY = 2000000", "VOLUME_CAPACITY = 1000000", "volumeLastSeen", "countByStatus", "operation: \"define\"", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT", "Definição original · MYTHOS IA", "Dicionário Aberto", "Wikcionário"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.3.1";')) throw new Error("MYTHOS version must be 1.3.1.");
@@ -106,6 +106,9 @@ if (!continueReply.includes("investigar a rota") || !continueReply.includes("exp
 if (html.includes("GROQ_API_KEY")) throw new Error("Groq secret must never be present in browser code.");
 if (!groqWorker.includes("api.groq.com/openai/v1/chat/completions") || !groqWorker.includes("env.GROQ_API_KEY")) throw new Error("The server-side Groq request or protected API secret is missing.");
 if (!groqWorker.includes("resultado_mecanico") || !groqWorker.includes("Nunca diga que uma compra")) throw new Error("Narrator must respect deterministic game outcomes.");
+if (!html.includes("CAPACITY = 2000000") || !html.includes("VOLUME_CAPACITY = 1000000")) throw new Error("The lexicon must reserve two volumes of one million entries each.");
+if (!groqWorker.includes('operation === "define"') || !groqWorker.includes("definitionSystem") || !groqWorker.includes("Definição original")) throw new Error("The Worker must generate original MYTHOS definitions.");
+if (!html.includes("countByStatus(\"found\")") || !html.includes('index("volumeLastSeen")')) throw new Error("Lexicon counters and per-volume pagination are missing.");
 if (!groqWorker.includes("Access-Control-Allow-Origin") || !groqWorker.includes("14000") || !groqWorker.includes('request.method === "GET"')) throw new Error("Worker CORS, health check or request size guard is missing.");
 if (!fs.existsSync("wrangler.toml") || !fs.existsSync("README-GROQ.md")) throw new Error("Worker deployment configuration or guide is missing.");
-console.log("Groq narrator integration checks passed: frontend has no API key; server-side Worker uses Groq and treats game outcomes as authoritative.");
+console.log("Groq integration checks passed: narrator, AI-authored lexicon definitions, protected API key, two-volume storage and deterministic game outcomes.");
