@@ -127,3 +127,31 @@ if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version 
 if (html.includes("mythos-groq-narrator.djvteles.workers.dev")) throw new Error("Old paid narrator endpoint remains in the page.");
 console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration and local authored story resolver found.");
 console.log("Validation scope: syntax and static feature checks; browser gameplay still requires manual playtesting.");
+
+// Validate the complete, deterministic, locally authored ALTERION campaign.
+(async()=>{
+  const campaignModule=await import("../alterion-campaign.mjs");
+  const first=campaignModule.createCampaign("validation-seed-one");
+  const second=campaignModule.createCampaign("validation-seed-two");
+  const missions=Object.values(first.missions);
+  if(missions.length!==500)throw new Error("ALTERION campaign must contain exactly 500 missions.");
+  if(campaignModule.CHAPTERS.length!==10)throw new Error("ALTERION campaign must contain ten chapters.");
+  if(new Set(missions.map(m=>m.id)).size!==500)throw new Error("Campaign mission IDs must be unique.");
+  if(first.missionOrder.join("|")===second.missionOrder.join("|"))throw new Error("New saves must produce different mission sequences.");
+  if(first.opening.id===second.opening.id&&first.origin===second.origin)throw new Error("New saves must vary their opening or personal origin.");
+  for(const mission of missions){
+    const choices=mission.firstDecision.choices;
+    if(choices.length!==3)throw new Error("Every mission must offer exactly three first choices: "+mission.id);
+    const outcomes=choices.flatMap(choice=>choice.followups);
+    if(choices.some(choice=>choice.followups.length!==3))throw new Error("Every first choice must open exactly three follow-up choices: "+mission.id);
+    if(outcomes.length!==9||new Set(outcomes.map(x=>x.outcome.id)).size!==9)throw new Error("Every mission must have nine distinct outcomes: "+mission.id);
+    if(outcomes.some(x=>!x.outcome.text||x.outcome.text.includes("undefined")))throw new Error("Every branch needs authored outcome text: "+mission.id);
+  }
+  const mission=campaignModule.getMission(first);
+  const choice=mission.firstDecision.choices[0];
+  const follow=choice.followups[0];
+  const result=campaignModule.resolveChoice(first,mission.id,choice.id,follow.id);
+  if(result.completed!==1||first.completed[0]!==mission.id||!first.decisions[mission.id])throw new Error("Campaign choices must persist in the save state.");
+  if(!result.nextMission)throw new Error("The campaign must advance after a resolved mission.");
+  console.log("ALTERION campaign passed: 500 missions, 10 chapters, 4,500 branch outcomes, seeded save variation and persistent consequences.");
+})().catch(error=>{console.error(error);process.exitCode=1;});
