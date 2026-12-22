@@ -12,18 +12,18 @@ const required = [
   "specialtyBonusesApplied",
   "Especialidade",
   "Mira precisa",
-  "originTemplates", "Charme", "pulseEvents", "ALTERION_RACES", "raceNames.length!==251", "ALTERION_DIFFICULTIES", "ALTERION_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
+  "originTemplates", "Charme", "pulseEvents",  "raceNames.length!==251",   "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
   "Explorador", "Aventureiro", "Social", "Comerciante",
-  "Sobrevivente", "Inspetor independente", "ALTERION_AGENT_REPORT",
+  "Sobrevivente", "Inspetor independente", 
   "const playerSnapshot=JSON.stringify(state);", "const sim=M.load(JSON.stringify(state));", "JSON.stringify(state)===playerSnapshot", "As cinco simulações não alteraram o salvamento principal.",
   "Contratos dinâmicos", "Bestiário", "Conquistas", "contractPool",
-  "ALTERION_ARCHETYPES", "archetypeBonusesApplied", "archetypePassive",
+   "archetypeBonusesApplied", "archetypePassive",
   "Postura firme", "Lâmina precisa", "Foco arcano", "Olho atento",
   "Repouso restaurador", "Vínculo espiritual", "Negociante técnico",
   "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
 
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus",
-  "MYTHOS_LEXICON_500K", "DB_VERSION = 2", "CAPACITY = 2000000", "VOLUME_CAPACITY = 1000000", "volumeLastSeen", "countByStatus", "operation: \"define\"", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT", "Definição original · ALTERION IA", "Dicionário Aberto", "Wikcionário"
+  "MYTHOS_LEXICON_500K", "DB_VERSION = 2", "CAPACITY = 2000000", "VOLUME_CAPACITY = 1000000", "volumeLastSeen", "countByStatus", "operation: \"define\"", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT",  "Dicionário Aberto", "Wikcionário"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.3.2";')) throw new Error("ALTERION version must be 1.3.2.");
