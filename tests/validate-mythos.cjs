@@ -5,7 +5,8 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 if (scripts.length < 5) throw new Error("Expected the base game and four expansion scripts.");
 for (const [i, match] of scripts.entries()) new vm.Script(match[1], { filename: "index.html script " + (i + 1) });
 const required = [
-  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==200", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
+  "Descendente do Rei Demônio", "Sangue do Rei Demônio", "racialRandomStats", "+10 Beleza (representada por Charme)",
+  "originTemplates", "Charme", "pulseEvents", "MYTHOS_RACES", "raceNames.length!==201", "MYTHOS_DIFFICULTIES", "MYTHOS_INTERACTION_ENGINE_FIX", "creation-shell", "raceSearch", "needCost", "talkResult===\"Essa pessoa não está aqui.\"", "equipar", "s.player.stats.luck??=5;",
   "Explorador", "Aventureiro", "Social", "Comerciante",
   "Sobrevivente", "Inspetor independente", "MYTHOS_AGENT_REPORT",
   "const playerSnapshot=JSON.stringify(state);", "const sim=M.load(JSON.stringify(state));", "JSON.stringify(state)===playerSnapshot", "As cinco simulações não alteraram o salvamento principal.",
@@ -45,14 +46,14 @@ const raceMatch = html.match(/const raceNames = \[([\s\S]*?)\];/);
 if (!raceMatch) throw new Error("Missing race catalog.");
 const raceNames = vm.runInNewContext("[" + raceMatch[1] + "]");
 const raceCount = raceNames.length;
-if (raceCount !== 200) throw new Error("Expected exactly 200 playable races, found " + raceCount + ".");
+if (raceCount !== 201) throw new Error("Expected exactly 201 playable races, found " + raceCount + ".");
 const raceSelectMarkup = html.match(/<select id="race">([\s\S]*?)<\/select>/)?.[1] || "";
 const fallbackRaceOptions = [...raceSelectMarkup.matchAll(/<option value=/g)].length;
-if (fallbackRaceOptions !== 200) throw new Error("Race selector must contain 200 fallback options before JavaScript runs.");
+if (fallbackRaceOptions !== 201) throw new Error("Race selector must contain 201 fallback options before JavaScript runs.");
 const roleSelectMarkup = html.match(/<select id="role">([\s\S]*?)<\/select>/)?.[1] || "";
 const fallbackRoleOptions = [...roleSelectMarkup.matchAll(/<option value=/g)].length;
 if (fallbackRoleOptions !== 80) throw new Error("Archetype selector must contain 80 fallback options before JavaScript runs.");
-if (new Set(raceNames).size !== 200) throw new Error("Race names must be unique.");
+if (new Set(raceNames).size !== 201) throw new Error("Race names must be unique.");
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
