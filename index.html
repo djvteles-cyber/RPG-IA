@@ -2297,9 +2297,8 @@ window.ALTERION_GAME_BRIDGE = {
 </script>
 
 
-<script type="module" id="alterion-exploration-system">
-import {LOCATIONS,EQUIPMENT,SLOTS,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,getCounts} from "./alterion-exploration.mjs";
-(()=>{
+<script id="alterion-exploration-system">
+(()=>{ import("./alterion-exploration.mjs").then(({LOCATIONS,EQUIPMENT,SLOTS,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,getCounts})=>{
  const $=id=>document.getElementById(id);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const nav=document.querySelector(".nav");
@@ -2408,6 +2407,6 @@ import {LOCATIONS,EQUIPMENT,SLOTS,COUNTS,ensureProgress,totalEquipmentStats,equi
  const originalCombat=window.MYTHOS_COMBAT_BRIDGE;
  document.addEventListener("click",()=>{});
  window.ALTERION_EXPLORATION={version:"1.0.0",counts:COUNTS,locations:LOCATIONS,equipment:EQUIPMENT,refresh};
-})();
+}); })();
 </script>
 </body></html>
