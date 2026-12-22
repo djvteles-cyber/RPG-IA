@@ -1269,6 +1269,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const CAPACITY = 2000000;
   const VOLUME_CAPACITY = 1000000;
   let currentVolume = 1;
+  let currentPage = 0;
+  const PAGE_SIZE = 45;
   const BASE_URL = "https://raw.githubusercontent.com/fserb/pt-br/master/icf";
   const DICTIONARY_URL = "https://api.dicionario-aberto.net/word/";
   const WIKI_URL = "https://pt.wiktionary.org/w/api.php";
@@ -1336,21 +1338,31 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     request.onsuccess = () => resolve(request.result || 0);
     request.onerror = () => reject(request.error);
   }));
-  function getRecent(limit = 45, volume = currentVolume) {
+  function getRecent(limit = PAGE_SIZE, volume = currentVolume, page = currentPage) {
     return openDB().then(d => new Promise((resolve, reject) => {
       const tx = d.transaction("words", "readonly");
       const index = tx.objectStore("words").index("volumeLastSeen");
       const range = IDBKeyRange.bound([volume, 0], [volume, Number.MAX_SAFE_INTEGER]);
       const items = [];
+      let skipped = 0;
+      const offset = Math.max(0, page) * limit;
       const req = index.openCursor(range, "prev");
       req.onsuccess = () => {
         const cursor = req.result;
-        if (cursor && items.length < limit) {
-          items.push(cursor.value);
-          cursor.continue();
-        } else resolve(items);
+        if (!cursor) return resolve(items);
+        if (skipped < offset) { skipped++; cursor.continue(); return; }
+        if (items.length < limit) { items.push(cursor.value); cursor.continue(); }
+        else resolve(items);
       };
       req.onerror = () => reject(req.error);
+    }));
+  }
+  function countVolume(volume) {
+    return openDB().then(d => new Promise((resolve, reject) => {
+      const range = IDBKeyRange.bound([volume, 0], [volume, Number.MAX_SAFE_INTEGER]);
+      const request = d.transaction("words", "readonly").objectStore("words").index("volumeLastSeen").count(range);
+      request.onsuccess = () => resolve(request.result || 0);
+      request.onerror = () => reject(request.error);
     }));
   }
   async function ensureBase() {
@@ -1552,7 +1564,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
           '<div class="lexicon-number"><span class="tiny muted">Definições concluídas</span><b>' + Number(defined || 0).toLocaleString("pt-BR") + '</b></div>' +
           '<div class="lexicon-number"><span class="tiny muted">Espaços disponíveis</span><b>' + remaining.toLocaleString("pt-BR") + '</b></div>' +
         '</div>';
-      const recent = await getRecent(45, currentVolume);
+      const volumeCount = await countVolume(currentVolume);
+      const totalPages = Math.max(1, Math.ceil(volumeCount / PAGE_SIZE));
+      currentPage = Math.min(currentPage, totalPages - 1);
+      const recent = await getRecent(PAGE_SIZE, currentVolume, currentPage);
+      const pageLabel = document.getElementById("lexiconPageLabel");
+      const previous = document.getElementById("lexiconPrev");
+      const next = document.getElementById("lexiconNext");
+      if (pageLabel) pageLabel.textContent = "Página " + (currentPage + 1).toLocaleString("pt-BR") + " de " + totalPages.toLocaleString("pt-BR") + " · " + volumeCount.toLocaleString("pt-BR") + " palavras neste volume";
+      if (previous) previous.disabled = currentPage <= 0;
+      if (next) next.disabled = currentPage >= totalPages - 1;
       window.MYTHOS_LEXICON_CONTEXT = recent.filter(entry => entry.status === "found").slice(0, 6)
         .map(entry => "Vocabulário aprendido: " + entry.word + " — " + entry.definition.slice(0, 220));
       const list = document.getElementById("lexiconList");
@@ -1573,6 +1594,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const word = String(input?.value || "").trim();
     if (!word) return;
     await registerWord(word, true);
+    currentPage = 0;
     updatePanel();
   }
   const nav = document.querySelector(".nav");
@@ -1590,7 +1612,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     '<p class="muted">Cada palavra nova dos seus comandos é registrada automaticamente. O Lexicógrafo MYTHOS escreve a definição e um exemplo; a biblioteca comporta até 2 milhões de verbetes em dois volumes.</p>' +
     '<div id="lexiconStats"></div><div class="row" style="gap:8px;margin:10px 0"><button id="lexiconVolume1" class="primary">Volume I · 1 milhão</button><button id="lexiconVolume2">Volume II · 1 milhão</button></div><div class="lexicon-search"><input id="lexiconQuery" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
     '<div id="lexiconStatus" class="lexicon-status">Novos verbetes serão escritos automaticamente quando você enviar comandos ou consultar palavras.</div></div>' +
-    '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div class="tiny muted" id="lexiconVolumeLabel">Volume I · posições 1 a 1.000.000</div><div id="lexiconList" class="lexicon-list"></div></div>' +
+    '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div class="tiny muted" id="lexiconVolumeLabel">Volume I · posições 1 a 1.000.000</div><div class="row" style="gap:8px;margin:8px 0"><button id="lexiconPrev" disabled>Anterior</button><span id="lexiconPageLabel" class="tiny muted">Página 1</span><button id="lexiconNext" disabled>Próxima</button></div><div id="lexiconList" class="lexicon-list"></div></div>' +
     '<div class="panel"><p class="tiny muted">Objetivo editorial: construir 500.000 verbetes originais, com significado, classe gramatical e exemplo. A capacidade máxima é de 2.000.000 de registros, divididos em dois volumes de 1.000.000. Os dados ficam salvos no IndexedDB deste navegador.</p></div>';
   journal.parentNode.insertBefore(section, journal.nextSibling);
   navButton.addEventListener("click", () => {
@@ -1601,6 +1623,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     updatePanel();
   });
   document.getElementById("lexiconSearch").addEventListener("click", searchWord);
+  document.getElementById("lexiconPrev")?.addEventListener("click", () => { currentPage = Math.max(0, currentPage - 1); updatePanel(); });
+  document.getElementById("lexiconNext")?.addEventListener("click", () => { currentPage++; updatePanel(); });
   document.getElementById("lexiconQuery").addEventListener("keydown", event => {
     if (event.key === "Enter") searchWord();
   });
@@ -1609,8 +1633,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     learnFromAction(text).catch(error => updateStatus("Aprendizado automático: " + String(error.message || error)));
     return originalAction(text);
   };
-  document.getElementById("lexiconVolume1")?.addEventListener("click", () => { currentVolume = 1; document.getElementById("lexiconVolume1").classList.add("primary"); document.getElementById("lexiconVolume2").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume I · posições 1 a 1.000.000"; updatePanel(); });
-  document.getElementById("lexiconVolume2")?.addEventListener("click", () => { currentVolume = 2; document.getElementById("lexiconVolume2").classList.add("primary"); document.getElementById("lexiconVolume1").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume II · posições 1.000.001 a 2.000.000"; updatePanel(); });
+  document.getElementById("lexiconVolume1")?.addEventListener("click", () => { currentVolume = 1; currentPage = 0; document.getElementById("lexiconVolume1").classList.add("primary"); document.getElementById("lexiconVolume2").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume I · posições 1 a 1.000.000"; updatePanel(); });
+  document.getElementById("lexiconVolume2")?.addEventListener("click", () => { currentVolume = 2; currentPage = 0; document.getElementById("lexiconVolume2").classList.add("primary"); document.getElementById("lexiconVolume1").classList.remove("primary"); const label=document.getElementById("lexiconVolumeLabel"); if(label) label.textContent="Volume II · posições 1.000.001 a 2.000.000"; updatePanel(); });
   window.MYTHOS_LEXICON = {
     capacity: CAPACITY,
     volumeCapacity: VOLUME_CAPACITY,
