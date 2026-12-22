@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alterion-mundo-destruido.pages.dev/sitemap.xml
