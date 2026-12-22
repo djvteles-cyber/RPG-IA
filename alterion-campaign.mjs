@@ -3,12 +3,12 @@
  * Campanha canônica: A Última Memória
  * Conteúdo autoral e ramificações locais; sem serviço de IA externo.
  *
- * Estrutura: 10 capítulos × 10 etapas × 5 missões = 500 missões.
+ * Estrutura: 10 capítulos × 10 etapas × 10 missões = 1.000 missões.
  * Cada missão oferece 3 abordagens e cada abordagem abre 3 decisões:
- * 9 desfechos possíveis por missão, com efeitos persistentes no salvamento.
+ * 9 caminhos finais exclusivos por missão, com efeitos persistentes no salvamento.
  */
 
-export const CAMPAIGN_VERSION = "1.0.0";
+export const CAMPAIGN_VERSION = "2.0.0";
 export const CAMPAIGN_TITLE = "A Última Memória";
 
 export const WORLD = {
@@ -262,7 +262,9 @@ function makeSeed() {
 }
 function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
   const stage=STAGES[stageIndex];
-  const beat=chapter.stages[Math.floor(stageIndex/2)][beatIndex];
+  const baseBeat=chapter.stages[Math.floor(stageIndex/2)][beatIndex%5];
+  const branchBeat=beatIndex>=5?["A pista paralela","O testemunho complementar","A decisão adiada","A consequência oculta","O elo recuperado"][beatIndex-5]:"";
+  const beat=branchBeat?baseBeat+" — "+branchBeat:baseBeat;
   const approachOrder=[...APPROACHES];
   const choices=approachOrder.map((approach,choiceIndex)=>({
     id:approach.id,
@@ -274,6 +276,7 @@ function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
       outcome:{
         id:chapter.id+"-m"+String(globalIndex).padStart(3,"0")+"-"+approach.id+"-"+follow.id,
         text:ENDING_TEXT[approach.id][follow.id] + " " + follow.effect,
+        ending:{id:"final-"+chapter.id+"-"+String(globalIndex).padStart(4,"0")+"-"+approach.id+"-"+follow.id,title:({dialogue:"Desfecho do Acordo",investigate:"Desfecho da Verdade",intervene:"Desfecho da Proteção"})[approach.id]+" — "+follow.label,text:ENDING_TEXT[approach.id][follow.id]+" "+follow.effect},
         effects:{region:follow.world,trust:follow.trust, reputation:{...follow.rep}, stats:{...approach.stats}},
         flags:[chapter.id,stage.name.toLowerCase(),approach.id,follow.id]
       }
@@ -308,7 +311,7 @@ export function createCampaign(seed=makeSeed()) {
   let number=1;
   for(const chapter of CHAPTERS){
     for(let stage=0;stage<10;stage++){
-      const beatOrder=shuffle([0,1,2,3,4],rng);
+      const beatOrder=shuffle([0,1,2,3,4,5,6,7,8,9],rng);
       for(const beat of beatOrder){
         missionOrder.push(makeMission(chapter,stage,beat,number++));
       }
@@ -360,7 +363,7 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
   const next=campaign.missionOrder.find(id=>!campaign.completed.includes(id));
   campaign.currentMission=next||null;
   if(!next)campaign.ending=calculateEnding(campaign);
-  return {outcome:result,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,total:500,ending:campaign.ending};
+  return {outcome:result,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,total:1000,ending:campaign.ending};
 }
 
 export function calculateEnding(campaign) {
@@ -392,7 +395,7 @@ export function getCampaignSummary(campaign) {
     title:CAMPAIGN_TITLE,
     completed:campaign.completed.length,
     total:500,
-    percentage:Math.round(campaign.completed.length/500*100),
+    percentage:Math.round(campaign.completed.length/1000*100),
     current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",
     opening:campaign.opening.text,
     origin:campaign.origin,
