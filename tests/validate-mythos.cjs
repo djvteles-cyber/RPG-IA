@@ -80,7 +80,7 @@ const required = [
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version must be 1.4.0.");
 if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
-if (!html.includes('ALTERION V1.3.2')) throw new Error("Visible version label is missing.");
+if (!html.includes('ALTERION V1.4.0')) throw new Error("Visible version label is missing.");
 if (!html.includes("251 raças jogáveis") || !html.includes("filtrar as 251 raças")) throw new Error("Visible race count must match the 251-entry catalog.");
 if (!html.includes('<label for="role">Especialidade</label>')) throw new Error("The character creator must call the archetype selector Especialidade.");
 if (!html.includes('" · Especialidade: "+p.role+" · "')) throw new Error("Character profile must show the chosen specialty exactly once.");
