@@ -74,7 +74,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function persist(){if(!state)return;localStorage.setItem("mythos.save.v13",M.save(state));$("saveState").textContent="● Progresso salvo";}
 function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,500),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
-const OPENAI_ENDPOINT="https://mythos-openai-narrator.djvteles.workers.dev";
+const OPENAI_ENDPOINT="https://mythos-groq-narrator.djvteles.workers.dev";
 function getOpenAIEndpoint(){return OPENAI_ENDPOINT;}
 function refreshNarratorStatus(){$("narratorStatus").textContent="Narrador IA: aguardando a primeira resposta da OpenAI · O motor do jogo controla as regras.";}
 async function action(text){
