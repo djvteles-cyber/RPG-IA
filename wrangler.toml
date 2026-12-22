@@ -1,7 +1,0 @@
-name = "mythos-groq-narrator"
-main = "worker.mjs"
-keep_vars = true
-compatibility_date = "2026-12-21"
-
-[vars]
-GROQ_MODEL = "llama-3.3-70b-versatile"
