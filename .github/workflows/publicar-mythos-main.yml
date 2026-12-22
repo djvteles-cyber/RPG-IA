@@ -4,6 +4,8 @@ on:
     branches: [main, mythos-2d-final]
     paths:
       - 'index.html'
+      - 'alterion-campaign.mjs'
+      - 'ALTERION-CAMPANHA.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
@@ -35,6 +37,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp alterion-campaign.mjs _site/alterion-campaign.mjs
+          cp ALTERION-CAMPANHA.md _site/ALTERION-CAMPANHA.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
