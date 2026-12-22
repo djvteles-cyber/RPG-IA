@@ -191,6 +191,6 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   if(!startEncounter(player,thirdSite.id).ok||!retreatEncounter(player).ok)throw new Error("Exploration encounters must support retreating without losing the location.");
 
   const counts=getCounts(player);
-  if(counts.completed!==1||counts.remaining!==649)throw new Error("Exploration progress must persist and count correctly.");
+  if(counts.completed!==2||counts.remaining!==648)throw new Error("Exploration progress must persist and count correctly.");
   console.log("ALTERION exploration passed: 50 mysterious places, 100 caves, 200 dungeons, 300 ruins, 650 unique creatures and rewards; equipment and attribute totals verified.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
