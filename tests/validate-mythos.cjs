@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const readme = fs.readFileSync("README.md", "utf8");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
