@@ -58,7 +58,7 @@ export const LOCATIONS = [
 export const LOCATION_BY_ID = Object.fromEntries(LOCATIONS.map(x=>[x.id,x]));
 export const EQUIPMENT = Object.fromEntries(LOCATIONS.map(x=>[x.reward.id,{...x.reward,type:"equipment"}]));
 export function ensureProgress(player){
-  player.exploration ||= { found:[], completed:[], claimed:[] };
+  player.exploration ||= { found:[], completed:[], claimed:[], activeSite:null, encounter:null };
   player.gear ||= Object.fromEntries(SLOTS.map(([id])=>[id,null]));
   player.inventory ||= [];
   player.baseStats ||= null;
@@ -98,6 +98,52 @@ export function explore(player,siteId){
   player.gold=(player.gold||0)+Math.round(site.reward.value*.15);
   return {ok:true,site,reward:site.reward,message:"Exploração concluída: "+site.name+". Recompensa: "+site.reward.name+"."};
 }
+
+export function startEncounter(player,siteId){
+  const site=LOCATION_BY_ID[siteId]; if(!site)return {ok:false,message:"Local não encontrado."};
+  const progress=ensureProgress(player);
+  if(progress.completed.includes(siteId))return {ok:false,message:"Você já concluiu este local."};
+  if(progress.activeSite)return {ok:false,message:"Conclua ou abandone a exploração atual antes de entrar em outro local."};
+  progress.activeSite=siteId;
+  const hp=24+site.danger*13;
+  progress.encounter={hp,maxHp:hp,attack:3+site.danger*2};
+  if(!progress.found.includes(siteId))progress.found.push(siteId);
+  return {ok:true,site,message:"Você encontrou "+site.creature.name+". Supere o desafio para conquistar a recompensa."};
+}
+export function resolveEncounter(player,action="attack"){
+  const progress=ensureProgress(player),site=LOCATION_BY_ID[progress.activeSite],enemy=progress.encounter;
+  if(!site||!enemy)return {ok:false,message:"Não há criatura em confronto."};
+  const bonus=totalEquipmentStats(player),strength=(player.stats?.strength||0)+(bonus.strength||0),intellect=(player.stats?.intellect||0)+(bonus.intellect||0);
+  let damage=0,incoming=enemy.attack;
+  if(action==="skill"){
+    if((player.energy||0)<15)return {ok:false,message:"Energia insuficiente para usar técnica."};
+    player.energy-=15;damage=12+intellect*2+(bonus.attack||0);
+  }else if(action==="guard"){
+    incoming=Math.max(1,Math.ceil(incoming*.3/(1+(bonus.defense||0)*.05)));
+  }else{
+    damage=5+strength*1.4+(bonus.attack||0);
+  }
+  enemy.hp-=damage;
+  if(enemy.hp<=0){
+    const reward=site.reward;
+    const own=player.inventory.find(x=>x.item===reward.id);
+    if(own)own.qty++;else player.inventory.push({item:reward.id,qty:1});
+    player.gold=(player.gold||0)+Math.round(reward.value*.15);
+    progress.completed.push(site.id);progress.claimed.push(reward.id);
+    progress.activeSite=null;progress.encounter=null;
+    return {ok:true,won:true,site,reward,message:"Vitória em "+site.name+". Você conquistou "+reward.name+"."};
+  }
+  incoming=Math.max(1,Math.ceil(incoming/(1+(bonus.defense||0)*.05)));
+  player.hp=Math.max(1,(player.hp||1)-incoming);
+  return {ok:true,won:false,site,enemyHp:enemy.hp,maxHp:enemy.maxHp,message:"Você causou "+Math.max(0,Math.floor(damage))+" de dano. "+site.creature.name+" ainda tem "+enemy.hp+"/"+enemy.maxHp+" de energia. Você recebeu "+incoming+" de dano."};
+}
+export function retreatEncounter(player){
+  const progress=ensureProgress(player);
+  if(!progress.activeSite)return {ok:false,message:"Você não está explorando um local."};
+  progress.activeSite=null;progress.encounter=null;
+  return {ok:true,message:"Você recuou. O local continuará disponível para outra tentativa."};
+}
+
 export function getCounts(player){
   const done=new Set(player?.exploration?.completed||[]);
   return { ...COUNTS, completed:done.size, remaining:COUNTS.total-done.size,
