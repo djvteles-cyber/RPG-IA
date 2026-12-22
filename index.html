@@ -84,7 +84,7 @@ function combat(s,action="attack"){const c=s.combat;if(!c)return "Não há comba
 const RECIPES={bandage:{name:"Atadura",needs:{herb:2},gives:{item:"bandage",qty:1},note:"Um curativo simples que recupera vida."},travel_kit:{name:"Kit de viagem",needs:{bread:2,wood:1},gives:{item:"bread",qty:3},note:"Suprimentos preparados para a estrada."},iron_blade:{name:"Lâmina reforçada",needs:{iron:4,wood:2},gives:{item:"sword",qty:1},note:"Uma espada simples, firme e confiável."}}; 
 function craft(s,recipe){const r=RECIPES[recipe];if(!r)return "Receita desconhecida.";for(const [item,qty] of Object.entries(r.needs)){const own=s.player.inventory.find(x=>x.item===item);if(!own||own.qty<qty)return "Materiais insuficientes: "+DATA.items[item].name+" ("+qty+").";}for(const [item,qty] of Object.entries(r.needs)){const own=s.player.inventory.find(x=>x.item===item);own.qty-=qty;}s.player.inventory=s.player.inventory.filter(x=>x.qty>0);const out=s.player.inventory.find(x=>x.item===r.gives.item);if(out)out.qty+=r.gives.qty;else s.player.inventory.push({...r.gives});log(s,"Item fabricado: "+r.name+".");return "Você fabricou "+r.name+".";}
 function train(s,stat){if(!Object.hasOwn(s.player.stats,stat))return "Atributo inválido.";if((s.player.skillPoints||0)<1)return "Você não tem pontos de atributo disponíveis.";s.player.skillPoints--;s.player.stats[stat]++;if(stat==="vitality"){s.player.maxHp+=5;s.player.hp+=5;}if(stat==="intellect"){s.player.maxEnergy+=2;s.player.energy+=2;}return "Atributo "+stat+" aumentado para "+s.player.stats[stat]+".";}
-function act(s,text){const t=text.toLowerCase();if(/explor|investig|procur/.test(t))return explore(s);if(/descans|dorm/.test(t))return rest(s);if(/status|atribut/.test(t))return "Nível "+s.player.level+" · Vida "+s.player.hp+"/"+s.player.maxHp+" · Energia "+s.player.energy+"/"+s.player.maxEnergy+" · Ouro "+s.player.gold;if(/atacar|lutar|combate/.test(t)){if(!s.combat)beginCombat(s);return combat(s,"attack");}if(/mara|comerciante/.test(t))return talk(s,"mara",text);if(/sila|batedora/.test(t))return talk(s,"sila",text);if(/aldren|capitão/.test(t))return talk(s,"aldren",text);return "Ação registrada. Você pode explorar, conversar com personagens, viajar, negociar, descansar ou entrar em combate.";}
+function act(s,text){const t=text.toLowerCase();if(/explor|investig|procur/.test(t))return explore(s);if(/descans|dorm/.test(t))return rest(s);if(/status|atribut/.test(t))return "Nível "+s.player.level+" · Vida "+s.player.hp+"/"+s.player.maxHp+" · Energia "+s.player.energy+"/"+s.player.maxEnergy+" · Ouro "+s.player.gold;if(/atacar|lutar|combate/.test(t)){if(!s.combat)beginCombat(s);return combat(s,"attack");}if(/mara|comerci|mercador/.test(t))return talk(s,"mara",text);if(/sila|batedora/.test(t))return talk(s,"sila",text);if(/aldren|capitão/.test(t))return talk(s,"aldren",text);return "Ação registrada. Você pode explorar, conversar com personagens, viajar, negociar, descansar ou entrar em combate.";}
 function save(s){s.meta.updated=Date.now();return JSON.stringify(s);}
 function load(raw){return migrate(JSON.parse(raw));}
 
@@ -94,14 +94,33 @@ let state=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function persist(){if(!state)return;cleanLegacyNarrator(state);localStorage.setItem("mythos.save.v13",M.save(state));$("saveState").textContent="● Progresso salvo";}
-function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,500),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
-function action(text){
-  if(!text.trim()||!state)return;
+function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,900),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
+const NARRATOR_URL="https://mythos-groq-narrator.djvteles.workers.dev";
+let narrating=false;
+const label='Executar';
+async function action(text){
+  if(!text.trim()||!state||narrating)return;
+  narrating=true;
+  const game=state;
+  const recent=game.journal.slice(0,8).map(x=>x.text).reverse();
   say("Você",text);
-  const outcome=M.act(state,text);
-  say("Mundo",outcome);
-  render();
-  persist();
+  let outcome=M.act(game,text);
+  const free=/^(Ação registrada|Não entendi)/.test(outcome);
+  render();persist();
+  $("send").disabled=true;$("send").textContent="...";
+  try{
+    const p=game.player;
+    const res=await fetch(NARRATOR_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:text.slice(0,700),outcome:free?"Ação livre, sem efeito mecânico. Narre a tentativa sem alterar números, itens ou missões.":outcome,character:{nome:p.name,raca:p.race,especialidade:p.role,nivel:p.level,regiao:M.DATA.regions[p.region].name,clima:game.world.weather},recent})});
+    const data=await res.json();
+    if(!res.ok||!data.story)throw Error(data.detail||data.error||"sem resposta");
+    if(state===game){if(!free)say("Mundo",outcome);say("Narrador",data.story);}
+  }catch(e){
+    console.error("Narrador:",e);
+    if(state===game){say("Mundo",outcome);say("Sistema","O narrador não respondeu: "+String(e.message).slice(0,200));}
+  }finally{
+    narrating=false;$("send").disabled=false;$("send").textContent=label;
+    if(state===game){render();persist();}
+  }
 }
 function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("Mundo","Você desperta no Vale de Eldoria. O comércio está enfraquecido e rumores falam de uma rota interrompida. Mara Vell, uma comerciante local, parece procurar ajuda. Sua história começa agora.");render();persist();}
 function load(){try{const raw=localStorage.getItem("mythos.save.v13")||localStorage.getItem("mythos.save.v12");if(!raw)throw Error();state=M.load(raw);$("creation").classList.add("hidden");$("game").classList.remove("hidden");render();persist();say("Sistema","Salvamento carregado na versão 1.3.2.");}catch(e){alert("Nenhum salvamento ALTERION válido foi encontrado neste aparelho.");}}
