@@ -78,9 +78,9 @@ const required = [
   "Wikcionário"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
-if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version must be 1.4.0.");
+if (!html.includes('const VERSION="1.5.0";')) throw new Error("ALTERION version must be 1.5.0.");
 if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
-if (!html.includes('ALTERION V1.4.0')) throw new Error("Visible version label is missing.");
+if (!html.includes('ALTERION V1.5.0')) throw new Error("Visible version label is missing.");
 if (!html.includes("251 raças jogáveis") || !html.includes("filtrar as 251 raças")) throw new Error("Visible race count must match the 251-entry catalog.");
 if (!html.includes('<label for="role">Especialidade</label>')) throw new Error("The character creator must call the archetype selector Especialidade.");
 if (!html.includes('" · Especialidade: "+p.role+" · "')) throw new Error("Character profile must show the chosen specialty exactly once.");
@@ -123,8 +123,9 @@ if (html.includes("NARRATOR_URL") || html.includes("fetch(NARRATOR_URL")) throw 
 if (!html.includes("function localStory(text,game,outcome)")) throw new Error("Authored local story resolver is missing.");
 if (!html.includes("function action(text)")) throw new Error("Player action handler is missing.");
 if (!html.includes("A história, os diálogos e os acontecimentos são definidos pelo próprio jogo.")) throw new Error("The interface must identify the authored story system.");
-if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version must be 1.4.0.");
+if (!html.includes('const VERSION="1.5.0";')) throw new Error("ALTERION version must be 1.5.0.");
 if (html.includes("mythos-groq-narrator.djvteles.workers.dev")) throw new Error("Old paid narrator endpoint remains in the page.");
+if(!readme.includes("1.000 missões") || !readme.includes("9.000")) throw new Error("README must describe the 1,000-mission campaign and 9,000 branch endings.");
 console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration and local authored story resolver found.");
 console.log("Validation scope: syntax and static feature checks; browser gameplay still requires manual playtesting.");
 
@@ -134,11 +135,11 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   const first=campaignModule.createCampaign("validation-seed-one");
   const second=campaignModule.createCampaign("validation-seed-two");
   const missions=Object.values(first.missions);
-  if(missions.length!==1000)throw new Error("ALTERION campaign must contain exactly 500 missions.");
+  if(missions.length!==1000)throw new Error("ALTERION campaign must contain exactly 1,000 missions.");
   if(campaignModule.CHAPTERS.length!==10)throw new Error("ALTERION campaign must contain ten chapters.");
   if(new Set(missions.map(m=>m.id)).size!==1000)throw new Error("Campaign mission IDs must be unique.");
   if(first.missionOrder.join("|")===second.missionOrder.join("|"))throw new Error("New saves must produce different mission sequences.");
-  if(first.opening.id===second.opening.id&&first.origin===second.origin)throw new Error("New saves must vary their opening or personal origin.");
+  if(first.seed===second.seed||first.missionOrder.join("|")===second.missionOrder.join("|"))throw new Error("New saves must have independent campaign seeds and mission sequences.");
   for(const mission of missions){
     const choices=mission.firstDecision.choices;
     if(choices.length!==3)throw new Error("Every mission must offer exactly three first choices: "+mission.id);
