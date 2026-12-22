@@ -717,6 +717,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     for(const [wrong,right] of Object.entries(typoFixes))t=t.replace(new RegExp("\\b"+wrong+"\\b","g"),right);
     t=expandNaturalIntent(t,s);
     if(!t)return "Escreva uma ação para continuar.";
+    if(includesAny(t,["guilda","liga dos mercadores","sede da liga","sede dos mercadores"])){
+      if(s.player.region!=="eldoria")return "A sede da Liga dos Mercadores fica no Vale de Eldoria. Consulte o mapa e volte para Eldoria para visitá-la.";
+      return "Você entra na sede da Liga dos Mercadores. O salão está movimentado, com comerciantes negociando cargas e um mural de contratos na parede. Você pode dizer \"consultar contratos da guilda\" ou \"falar com o escrivão\".";
+    }
+    if(includesAny(t,["consultar contratos da guilda","contratos da guilda","mural da guilda"]))return "No mural da Liga há um contrato prioritário: ajudar Mara Vell a reabrir a rota comercial para a Floresta de Nym. Converse com Mara para aceitar a missão da rota interrompida.";
+    if(includesAny(t,["falar com o escrivao","falar com o escrivão","escrivao da guilda","escrivão da guilda"]))return "O escrivão da Liga consulta o registro: \"A rota de Nym continua interrompida. Mara Vell está reunindo aventureiros para investigar os carregamentos desaparecidos.\" Você pode procurar Mara no Vale de Eldoria.";
     if(["continuar","continue","proximo","proxima","e agora","seguir","prosseguir","avancar","avançar"].includes(t)){
       const active=Object.keys(s.quests?.active||{});
       if(active.includes("route")){
