@@ -24,7 +24,7 @@
 @media(max-width:520px){#mythosIntro .intro-wrap{padding:24px 12px}#mythosIntro .intro-mark{width:66px;height:66px}#mythosIntro .intro-mark span{font-size:32px}#mythosIntro .intro-copy{font-size:13px}}
 </style></head><body>
 <section id="mythosIntro" aria-label="Abertura de ALTERION"><div class="intro-wrap"><div class="intro-mark"><span>✦</span></div><div class="intro-kicker">Uma nova era está prestes a começar</div><h1>ALTERION</h1><div class="intro-sub">O Mundo Destruído</div><div class="intro-line"></div><p class="intro-copy">Além das fronteiras conhecidas, reinos esquecidos aguardam. Forje sua própria história, descubra seu destino e deixe sua marca em Eldoria.</p><button class="intro-start" id="introStart" type="button">COMEÇAR</button><div class="intro-foot">Um mundo. Infinitas jornadas.</div></div></section>
-<header class="top"><div><div class="brand">ALTERION<span> ✦</span></div><div class="sub">O MUNDO DESTRUÍDO · V1.3.2 · CRIADO POR GABRIEL · by J.M3squita</div></div><div class="tiny muted" id="saveState">● Salvamento local</div></header>
+<header class="top"><div><div class="brand">ALTERION<span> ✦</span></div><div class="sub">O MUNDO DESTRUÍDO · V1.4.0 · CRIADO POR GABRIEL · by J.M3squita</div></div><div class="tiny muted" id="saveState">● Salvamento local</div></header>
 <main class="wrap">
 <section id="creation" class="creation-shell">
   <div class="creation-banner"><div class="eyebrow">ALTERION · O MUNDO DESTRUÍDO</div><h1>Escolha quem você será.</h1><p>O mundo não escolhe seu destino. Sua origem, raça e decisões vão moldar a jornada.</p><div class="creation-pills"><span>251 raças jogáveis</span><span>5 dificuldades</span><span>Origem procedural</span></div></div>
@@ -44,7 +44,7 @@
 <div class="stats"><div class="stat"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar"><i id="hpBar"></i></div></div><div class="stat"><span class="tiny muted">ENERGIA</span><b id="energy">100/100</b><div class="bar"><i id="energyBar"></i></div></div><div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div><div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Eldoria</b><span class="tiny muted" id="weather">Tempo claro</span></div></div></div>
 <div class="layout"><aside class="side"><section class="panel"><div class="eyebrow">Menu do aventureiro</div><div class="nav"><button class="active" data-tab="adventure">✦ Aventura</button><button data-tab="world">⌖ Mundo</button><button data-tab="quests">♜ Missões</button><button data-tab="people">♧ Personagens</button><button data-tab="market">◇ Mercado</button><button data-tab="character">⚔ Personagem</button><button data-tab="inventory">▣ Inventário</button><button data-tab="journal">▤ Diário</button></div></section><section class="panel"><div class="eyebrow">Reputação</div><div id="reputation"></div></section><button id="saveNow">Salvar agora</button><button id="reset" class="danger">Apagar progresso</button></aside>
 <div class="main">
-<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><div id="chat" class="chat"></div><div class="composer"><input id="command" placeholder="Ex.: explorar a estrada, falar com Mara..."><button class="primary" id="send">Executar</button></div><div id="storyEngineSlot" class="story-engine-slot" aria-label="Espaço reservado para o futuro motor de histórias"></div><p class="tiny muted" style="margin:9px 0 0">Ações livres são interpretadas pelo motor do jogo. Use os sistemas do menu para comandos específicos.</p></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
+<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><div id="chat" class="chat"></div><div class="composer"><input id="command" placeholder="Ex.: explorar a estrada, falar com Mara..."><button class="primary" id="send">Executar</button></div><div id="storyEngineSlot" class="story-engine-slot" aria-label="Narrativa e campanha de Alterion"></div><p class="tiny muted" style="margin:9px 0 0">Ações livres são interpretadas pelo motor do jogo. A história, os diálogos e os acontecimentos são definidos pelo próprio jogo.</p></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
 <section class="tabs" id="tab-world"><div class="panel"><div class="eyebrow">Cartografia conhecida</div><h2>Terras de Eldoria</h2><div id="map" class="map"></div></div><div class="panel"><h3>Rumores e acontecimentos</h3><div id="events"></div></div><div class="panel"><h3>Facções</h3><div id="factions"></div></div></section>
 <section class="tabs" id="tab-quests"><div class="panel"><div class="eyebrow">Fios do destino</div><h2>Quadro de missões</h2><div id="questBoard"></div></div></section>
 <section class="tabs" id="tab-people"><div class="panel"><div class="eyebrow">Habitantes do mundo</div><h2>Personagens conhecidos</h2><div id="peopleList"></div></div></section>
@@ -52,10 +52,10 @@
 <section class="tabs" id="tab-character"><div class="panel"><div class="eyebrow">Progressão</div><h2>Características</h2><div id="attributes"></div><p class="muted tiny">Atributos representam capacidades-base e evoluem com a experiência.</p></div></section>
 <section class="tabs" id="tab-inventory"><div class="panel"><div class="eyebrow">Pertences</div><h2>Inventário</h2><div id="items"></div></div><div class="panel"><div class="eyebrow">Ofício e fabricação</div><h2>Receitas conhecidas</h2><div id="crafting"></div></div></section>
 <section class="tabs" id="tab-journal"><div class="panel"><div class="eyebrow">Memória da jornada</div><h2>Diário de acontecimentos</h2><div id="journal"></div></div></section>
-</div></div></section><div class="footer">ALTERION V1.3.2 · Criado por Gabriel · Mundo, personagens, economia e progresso persistente</div></main>
+</div></div></section><div class="footer">ALTERION V1.4.0 · Criado por Gabriel · Mundo, personagens, economia e progresso persistente</div></main>
 <script>
 const M = (() => {
-const VERSION="1.3.2";
+const VERSION="1.4.0";
 const DATA={
 regions:{eldoria:{name:"Vale de Eldoria",danger:1,links:["nym","cinzas"],resources:["bread","herb","iron"]},nym:{name:"Floresta de Nym",danger:2,links:["eldoria","cinzas"],resources:["herb","wood","leather"]},cinzas:{name:"Fronteira Cinzenta",danger:4,links:["eldoria","nym"],resources:["iron","silver","relic"]}},
 items:{bread:{name:"Pão de viagem",price:5,type:"consumable",effect:{energy:18}},herb:{name:"Ervas medicinais",price:12,type:"consumable",effect:{hp:22}},bandage:{name:"Atadura",price:18,type:"consumable",effect:{hp:15}},iron:{name:"Minério de ferro",price:9,type:"material"},wood:{name:"Madeira tratada",price:6,type:"material"},leather:{name:"Couro curtido",price:8,type:"material"},sword:{name:"Espada de guarda",price:65,type:"weapon",attack:4}},
@@ -103,32 +103,30 @@ function cleanLegacyNarrator(s){
 }
 function persist(){if(!state)return;cleanLegacyNarrator(state);localStorage.setItem("mythos.save.v13",M.save(state));$("saveState").textContent="● Progresso salvo";}
 function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,900),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
-const NARRATOR_URL="https://mythos-groq-narrator.djvteles.workers.dev";
-let narrating=false;
 const label='Executar';
-async function action(text){
-  if(!text.trim()||!state||narrating)return;
-  narrating=true;
-  const game=state;
-  const recent=game.journal.slice(0,8).map(x=>x.text).reverse();
-  say("Você",text);
-  let outcome=M.act(game,text);
-  const free=/^(Ação registrada|Não entendi)/.test(outcome);
-  render();persist();
-  $("send").disabled=true;$("send").textContent="...";
-  try{
-    const p=game.player;
-    const res=await fetch(NARRATOR_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:text.slice(0,700),outcome:free?"Ação livre, sem efeito mecânico. Narre a tentativa sem alterar números, itens ou missões.":outcome,character:{nome:p.name,raca:p.race,especialidade:p.role,nivel:p.level,regiao:M.DATA.regions[p.region].name,clima:game.world.weather},recent})});
-    const data=await res.json();
-    if(!res.ok||!data.story)throw Error(data.detail||data.error||"sem resposta");
-    if(state===game){if(!free)say("Mundo",outcome);say("Narrador",data.story);}
-  }catch(e){
-    console.error("Narrador:",e);
-    if(state===game){say("Mundo",outcome);say("Sistema","O narrador não respondeu: "+String(e.message).slice(0,200));}
-  }finally{
-    narrating=false;$("send").disabled=false;$("send").textContent=label;
-    if(state===game){render();persist();}
+function localStory(text,game,outcome){
+  const t=String(text||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const p=game.player;
+  if(/mara|comerci|mercador/.test(t)){
+    if(p.region==="eldoria")return "Mara Vell interrompe a contagem das moedas e observa você com atenção. “A estrada que liga Eldoria à Floresta de Nym foi tomada por acontecimentos estranhos. Minha última caravana não voltou. Se pretende ajudar, comece procurando sinais na trilha. Não confio em rumores; traga algo que possa ser comprovado.”";
+    return "Mara Vell não está nesta região. O caminho de volta para Eldoria ainda está aberto.";
   }
+  if(/sila|batedora/.test(t))return p.region==="nym"?"Sila mantém os olhos na linha das árvores. “Encontrei marcas perto das ruínas. Não parecem recentes, mas alguém tentou escondê-las. Se seguir por ali, observe o terreno antes de avançar.”":"Sila está patrulhando a Floresta de Nym. Você precisará encontrá-la por lá.";
+  if(/aldren|capitao/.test(t))return "Aldren cruza os braços diante do mapa da fronteira. “O conselho quer respostas rápidas. Eu quero provas. Não vou enviar soldados para uma trilha com base em boatos.”";
+  if(/investig|procur|explor/.test(t))return outcome;
+  if(/viaj|nym|floresta|eldoria|fronteira/.test(t))return "A jornada exige escolher uma rota no mapa. Observe o nível de perigo da região antes de partir.";
+  if(/status|atribut/.test(t))return outcome;
+  return "A ação foi registrada. Examine o mapa, converse com os habitantes e acompanhe as missões: os acontecimentos desta campanha são escritos e resolvidos pelo próprio jogo, sem narrador externo.";
+}
+function action(text){
+  if(!text.trim()||!state)return;
+  const game=state;
+  say("Você",text);
+  const outcome=M.act(game,text);
+  const free=/^(Ação registrada|Não entendi)/.test(outcome);
+  say("Mundo",free?localStory(text,game,outcome):outcome);
+  render();
+  persist();
 }
 function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("Mundo","Você desperta no Vale de Eldoria. O comércio está enfraquecido e rumores falam de uma rota interrompida. Mara Vell, uma comerciante local, parece procurar ajuda. Sua história começa agora.");render();persist();}
 function load(){try{const raw=localStorage.getItem("mythos.save.v13")||localStorage.getItem("mythos.save.v12");if(!raw)throw Error();state=M.load(raw);$("creation").classList.add("hidden");$("game").classList.remove("hidden");render();persist();say("Sistema","Salvamento carregado na versão 1.3.2.");}catch(e){alert("Nenhum salvamento ALTERION válido foi encontrado neste aparelho.");}}
