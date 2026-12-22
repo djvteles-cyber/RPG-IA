@@ -281,7 +281,7 @@ function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
   }));
   const storySeed=chapter.synopsis.split(". ")[stageIndex%Math.max(1,chapter.synopsis.split(". ").length)]||chapter.synopsis;
   return {
-    id:chapter.id+"-m"+String(globalIndex).padStart(3,"0"),
+    id:chapter.id+"-s"+String(stageIndex+1).padStart(2,"0")+"-b"+String(beatIndex+1),
     number:globalIndex,
     chapter:chapter.id,
     chapterTitle:chapter.title,
