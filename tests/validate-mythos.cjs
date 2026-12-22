@@ -87,6 +87,10 @@ if (!naturalHelp.includes("Você decidiu ajudar Mara") || !naturalState.quests.a
 const exploreState = { player:{region:"eldoria"}, world:{npcs:{}}, quests:{active:{},completed:[]}, journal:[] };
 const naturalExplore = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(exploreState, "dar uma olhada nos arredores");
 if (!naturalExplore.includes("Você encontrou pistas")) throw new Error("Natural exploration phrase was not mapped to exploration.");
+const guildVisit = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(exploreState, "ir numa guilda");
+if (!guildVisit.includes("sede da Liga dos Mercadores") || !guildVisit.includes("mural de contratos")) throw new Error("The natural-language guild visit command was not recognized.");
+const guildContracts = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(exploreState, "consultar contratos da guilda");
+if (!guildContracts.includes("Mara Vell") || !guildContracts.includes("Floresta de Nym")) throw new Error("Guild contract board did not return the route contract.");
 const accepted = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ok");
 if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
 const investigated = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
