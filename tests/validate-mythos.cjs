@@ -118,48 +118,15 @@ if (new Set(raceNames).size !== 251) throw new Error("Race names must be unique.
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
-// Exercise the real narrative parser for the Mara quest, including the typo shown in the player report.
-const engineScript = scripts.map(x => x[1]).find(code => code.includes("ALTERION interactive intent engine"));
-if (!engineScript) throw new Error("Interactive intent engine script is missing.");
-const mockM = {
-  act() {},
-  DATA: { regions: { nym: { name: "Floresta de Nym" } }, quests: { route: { title: "Rota interrompida" } } },
-  accept(s) { s.quests.active.route = { progress: [] }; },
-  travel(s, region) { s.player.region = region; return "Você viajou para Nym."; },
-  explore() { return "Você encontrou pistas."; },
-  talk(s,id,input) { s.world.npcs[id].memory.push({day:1,text:input}); return "Mara escuta você."; }
-};
-const mockWindow = {};
-vm.runInNewContext(engineScript, { M: mockM, window: mockWindow, progress() {} });
-const mockState = {
-  player: { region: "eldoria" },
-  world: { npcs: { mara: { trust: 0 } } },
-  quests: { active: {}, completed: [] },
-  journal: [{ text: "Mara Vell: A estrada para Nym está perigosa. Descubra o que aconteceu com meus carregamentos." }]
-};
-const helped = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(mockState, "quero ajudar a Mara");
-if (!helped.includes("Você decidiu ajudar Mara") || !mockState.quests.active.route) throw new Error("The natural-language 'quero ajudar a Mara' command did not accept the route quest.");
-const naturalState = {
-  player: { region: "eldoria" },
-  world: { npcs: { mara: { name:"Mara Vell", role:"Comerciante", goal:"reabrir a rota", region:"eldoria", trust:0, memory:[] } } },
-  quests: { active: {}, completed: [] }, journal: []
-};
-const naturalHelp = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(naturalState, "quero dar uma mao");
-if (!naturalHelp.includes("Você decidiu ajudar Mara") || !naturalState.quests.active.route) throw new Error("Contextual 'quero dar uma mao' did not identify the nearby quest giver.");
-const exploreState = { player:{region:"eldoria"}, world:{npcs:{}}, quests:{active:{},completed:[]}, journal:[] };
-const naturalExplore = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(exploreState, "dar uma olhada nos arredores");
-if (!naturalExplore.includes("Você encontrou pistas")) throw new Error("Natural exploration phrase was not mapped to exploration.");
-const guildVisit = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(exploreState, "ir numa guilda");
-if (!guildVisit.includes("sede da Liga dos Mercadores") || !guildVisit.includes("mural de contratos")) throw new Error("The natural-language guild visit command was not recognized.");
-const guildContracts = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(exploreState, "consultar contratos da guilda");
-if (!guildContracts.includes("Mara Vell") || !guildContracts.includes("Floresta de Nym")) throw new Error("Guild contract board did not return the route contract.");
-const accepted = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(mockState, "ok");
-if (!accepted.includes("aceitou ajudar Mara")) throw new Error("A short confirmation did not accept Mara's quest.");
-const investigated = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(mockState, "ir proucurar");
-if (mockState.player.region !== "nym" || !investigated.includes("procure pistas")) throw new Error("The typo-tolerant 'ir proucurar' command did not start the Nym investigation.");
-const memoryState = { player:{region:"eldoria"}, world:{npcs:{mara:{name:"Mara Vell",role:"Comerciante",goal:"reabrir a rota",memory:[{day:1,text:"Encontrei marcas de carroça perto do rio"}]},aldren:{},sila:{}}}, social:{mara:{trust:0,affinity:0}} };
-const memoryReply = mockWindow.ALTERION_INTERACTION_ENGINE.interpret(memoryState, "falar com Mara");
-if (!memoryReply.includes("Lembro que você comentou") || !memoryReply.includes("marcas de carroça")) throw new Error("NPC dialogue did not recall a previous player detail.");
+// Validate the narrator integration that is actually present in the current page.
+// The old ALTERION_INTERACTION_ENGINE global was removed; testing it here caused a false failure.
+if (!html.includes("const NARRATOR_URL=")) throw new Error("Narrator endpoint configuration is missing.");
+if (!html.includes("async function action(text)")) throw new Error("Player action handler is missing.");
+if (!html.includes("fetch(NARRATOR_URL")) throw new Error("Player actions are not sent to the configured narrator endpoint.");
+for (const field of ['action:text.slice(0,700)', 'outcome:', 'character:{', 'recent})', 'data.story']) {
+  if (!html.includes(field)) throw new Error("Narrator request/response contract is missing: " + field);
+}
+if (!html.includes('if(!res.ok||!data.story)throw Error')) throw new Error("Narrator HTTP and response validation is missing.");
 console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration, narrator request flow, origin, agents, inspector and survival systems found.");
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
 
