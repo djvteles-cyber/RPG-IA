@@ -118,23 +118,12 @@ if (new Set(raceNames).size !== 251) throw new Error("Race names must be unique.
 if (!html.includes("const code=i+1;") || !html.includes("const racialStats=")) throw new Error("Unique racial stat inheritance is missing.");
 if (html.includes('previousAct(s,"status")')) throw new Error("Fake status action still advances the narrator.");
 if (!html.includes('"proucurar":"procurar"') || !html.includes('const routeSearch=includesAny') || !html.includes('progress(s,"route","clue")')) throw new Error("Natural language route investigation handling is missing.");
-// Validate the narrator integration that is actually present in the current page.
-// The old ALTERION_INTERACTION_ENGINE global was removed; testing it here caused a false failure.
-if (!html.includes("const NARRATOR_URL=")) throw new Error("Narrator endpoint configuration is missing.");
-if (!html.includes("async function action(text)")) throw new Error("Player action handler is missing.");
-if (!html.includes("fetch(NARRATOR_URL")) throw new Error("Player actions are not sent to the configured narrator endpoint.");
-for (const field of ['action:text.slice(0,700)', 'outcome:', 'character:{', 'recent})', 'data.story']) {
-  if (!html.includes(field)) throw new Error("Narrator request/response contract is missing: " + field);
-}
-if (!html.includes('if(!res.ok||!data.story)throw Error')) throw new Error("Narrator HTTP and response validation is missing.");
-console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration, narrator request flow, origin, agents, inspector and survival systems found.");
-console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
-
-// Verify the browser sends a deterministic outcome and accepts the narrator response.
-if (!html.includes('const NARRATOR_URL="https://')) throw new Error("Narrator API endpoint is not configured.");
-if (!html.includes('fetch(NARRATOR_URL,{method:"POST"')) throw new Error("Game does not send actions to the narrator API.");
-if (!html.includes('outcome:free?') || !html.includes('recent})')) throw new Error("Narrator request must include the mechanical outcome and recent context.");
-if (!html.includes('data.story')) throw new Error("Game does not read the narrator story response.");
-if (html.includes("OPENAI_API_KEY")) throw new Error("Private API keys must never be present in browser code.");
-console.log("Narrator integration checks passed: POST request, mechanical outcome, recent context and story response.");
-
+// The browser game must resolve its story locally, without paid AI endpoints.
+if (html.includes("NARRATOR_URL") || html.includes("fetch(NARRATOR_URL")) throw new Error("External AI narrator is still wired into the game.");
+if (!html.includes("function localStory(text,game,outcome)")) throw new Error("Authored local story resolver is missing.");
+if (!html.includes("function action(text)")) throw new Error("Player action handler is missing.");
+if (!html.includes("A história, os diálogos e os acontecimentos são definidos pelo próprio jogo.")) throw new Error("The interface must identify the authored story system.");
+if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version must be 1.4.0.");
+if (html.includes("mythos-groq-narrator.djvteles.workers.dev")) throw new Error("Old paid narrator endpoint remains in the page.");
+console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration and local authored story resolver found.");
+console.log("Validation scope: syntax and static feature checks; browser gameplay still requires manual playtesting.\n
