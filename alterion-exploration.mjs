@@ -42,9 +42,9 @@ const build = (kind,count,offset) => Array.from({length:count},(_,i)=>{
   return {
     id:"site_"+pad(id), index:i+1, kind, kindLabel:title, name,
     region:pick(regions,seed*19), danger:Math.min(10,1+(seed%10)),
-    creature:{name:creature,kind:pick(["Bestial","Arcano","Elemental","Espiritual","Mecânico","Dracônico","Feérico","Abissal"],seed*23),temperament:pick(["territorial","vigilante","ilusório","errante","protetor","imprevisível"],seed*29)},
-    description:"Um lugar singular marcado por "+pick(["ecos de uma era esquecida","fenômenos de luz e gravidade","inscrições que mudam com a presença","uma arquitetura impossível","um antigo pacto local","fragmentos da Ruptura"],seed*31)+".",
-    challenge:pick(["decifrar o mecanismo central","encontrar a passagem oculta","resolver o enigma das inscrições","superar o guardião do local","reunir três selos dispersos","restaurar o mecanismo antigo"],seed*41),
+    creature:{name:creature,kind:pick(["Bestial","Arcano","Elemental","Espiritual","Mecânico","Dracônico","Feérico","Abissal"],seed*23),temperament:pick(["territorial","vigilante","ilusório","errante","protetor","imprevisível"],seed*29),ability:pick(["pulso de cristal","passo entre sombras","canto desorientador","barreira rúnica","sopro de névoa","salto dimensional","aura gravitacional","eco paralisante"],seed*43),weakness:pick(["luz constante","som harmônico","símbolos antigos","correntes de água","vento puro","minerais condutores","calor moderado","silêncio absoluto"],seed*47)},
+    description:name+" é um lugar singular marcado por "+pick(["ecos de uma era esquecida","fenômenos de luz e gravidade","inscrições que mudam com a presença","uma arquitetura impossível","um antigo pacto local","fragmentos da Ruptura"],seed*31)+". Cada visita revela sinais próprios da criatura que o protege.",
+    challenge:pick(["decifrar o mecanismo central","encontrar a passagem oculta","resolver o enigma das inscrições","superar o guardião do local","reunir três selos dispersos","restaurar o mecanismo antigo"],seed*41)+" em "+name,
     reward:{id:"gear_"+pad(id),name:lootName,rarity:pick(rarity,tier*7+seed),slot,slotLabel:slotNames[slot],stats,value:35+tier*55,description:"Equipamento singular recuperado em "+name+"."},
     discovered:false
   };
