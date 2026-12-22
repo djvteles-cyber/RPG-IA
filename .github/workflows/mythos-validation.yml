@@ -4,6 +4,7 @@ on:
     paths:
       - "index.html"
       - "alterion-campaign.mjs"
+      - "alterion-exploration.mjs"
       - "ALTERION-CAMPANHA.md"
       - "tests/**"
       - ".github/workflows/mythos-validation.yml"
