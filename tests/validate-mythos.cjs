@@ -108,7 +108,7 @@ const continueState = { player:{region:"nym"}, world:{npcs:{}}, quests:{active:{
 const continueReply = mockWindow.MYTHOS_INTERACTION_ENGINE.interpret(continueState, "continuar");
 if (!continueReply.includes("investigar a rota") || !continueReply.includes("explorar a floresta")) throw new Error("The continue command must guide the player to the next quest action.");
 if (html.includes("OPENAI_API_KEY")) throw new Error("OpenAI secret must never be present in browser code.");
-if (!openaiWorker.includes("api.openai.com/openai/v1/chat/completions") || !openaiWorker.includes("env.OPENAI_API_KEY")) throw new Error("The server-side OpenAI request or protected API secret is missing.");
+if (!openaiWorker.includes("api.openai.com/v1/chat/completions") || !openaiWorker.includes("env.OPENAI_API_KEY")) throw new Error("The server-side OpenAI request or protected API secret is missing.");
 if (!openaiWorker.includes("resultado_mecanico") || !openaiWorker.includes("Nunca diga que uma compra")) throw new Error("Narrator must respect deterministic game outcomes.");
 if (!html.includes("CAPACITY = 2000000") || !html.includes("VOLUME_CAPACITY = 1000000")) throw new Error("The lexicon must reserve two volumes of one million entries each.");
 if (!openaiWorker.includes('operation === "define"') || !openaiWorker.includes("definitionSystem") || !openaiWorker.includes("Definição original")) throw new Error("The Worker must generate original MYTHOS definitions.");
