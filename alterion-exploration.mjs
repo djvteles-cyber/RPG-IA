@@ -119,7 +119,7 @@ export function resolveEncounter(player,action="attack"){
     if((player.energy||0)<15)return {ok:false,message:"Energia insuficiente para usar técnica."};
     player.energy-=15;damage=12+intellect*2+(bonus.attack||0);
   }else if(action==="guard"){
-    incoming=Math.max(1,Math.ceil(incoming*.3/(1+(bonus.defense||0)*.05)));
+    incoming=Math.max(1,Math.ceil(incoming*.3));
   }else{
     damage=5+strength*1.4+(bonus.attack||0);
   }
