@@ -44,7 +44,7 @@
 <div class="stats"><div class="stat"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar"><i id="hpBar"></i></div></div><div class="stat"><span class="tiny muted">ENERGIA</span><b id="energy">100/100</b><div class="bar"><i id="energyBar"></i></div></div><div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div><div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Eldoria</b><span class="tiny muted" id="weather">Tempo claro</span></div></div></div>
 <div class="layout"><aside class="side"><section class="panel"><div class="eyebrow">Menu do aventureiro</div><div class="nav"><button class="active" data-tab="adventure">✦ Aventura</button><button data-tab="world">⌖ Mundo</button><button data-tab="quests">♜ Missões</button><button data-tab="people">♧ Personagens</button><button data-tab="market">◇ Mercado</button><button data-tab="character">⚔ Personagem</button><button data-tab="inventory">▣ Inventário</button><button data-tab="journal">▤ Diário</button></div></section><section class="panel"><div class="eyebrow">Reputação</div><div id="reputation"></div></section><button id="saveNow">Salvar agora</button><button id="reset" class="danger">Apagar progresso</button></aside>
 <div class="main">
-<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><div id="chat" class="chat"></div><div class="composer"><input id="command" placeholder="Ex.: explorar a estrada, falar com Mara..."><button class="primary" id="send">Executar</button></div><p id="narratorStatus" class="tiny muted" style="margin:6px 0 0">Narrador IA: conectado automaticamente · Narrativa por OpenAI.</p><p class="tiny muted" style="margin:9px 0 0">Ações livres são interpretadas pelo motor do jogo. Use os sistemas do menu para comandos específicos.</p></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
+<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><div id="chat" class="chat"></div><div class="composer"><input id="command" placeholder="Ex.: explorar a estrada, falar com Mara..."><button class="primary" id="send">Executar</button></div><div id="storyEngineSlot" class="story-engine-slot" aria-label="Espaço reservado para o futuro motor de histórias"></div><p class="tiny muted" style="margin:9px 0 0">Ações livres são interpretadas pelo motor do jogo. Use os sistemas do menu para comandos específicos.</p></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
 <section class="tabs" id="tab-world"><div class="panel"><div class="eyebrow">Cartografia conhecida</div><h2>Terras de Eldoria</h2><div id="map" class="map"></div></div><div class="panel"><h3>Rumores e acontecimentos</h3><div id="events"></div></div><div class="panel"><h3>Facções</h3><div id="factions"></div></div></section>
 <section class="tabs" id="tab-quests"><div class="panel"><div class="eyebrow">Fios do destino</div><h2>Quadro de missões</h2><div id="questBoard"></div></div></section>
 <section class="tabs" id="tab-people"><div class="panel"><div class="eyebrow">Habitantes do mundo</div><h2>Personagens conhecidos</h2><div id="peopleList"></div></div></section>
@@ -95,42 +95,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function persist(){if(!state)return;localStorage.setItem("mythos.save.v13",M.save(state));$("saveState").textContent="● Progresso salvo";}
 function say(author,text){const entry={day:state.player.day,region:state.player.region,author,text:String(text).slice(0,500),time:Date.now()};state.journal.unshift({day:entry.day,text:author+": "+entry.text});state.journal=state.journal.slice(0,80);state.memory=state.memory||{entries:[]};state.memory.entries.push(entry);if(state.memory.entries.length>10000)state.memory.entries.splice(0,state.memory.entries.length-10000);renderChat();persist();}
-const OPENAI_ENDPOINT="https://mythos-groq-narrator.djvteles.workers.dev";
-function getOpenAIEndpoint(){return OPENAI_ENDPOINT;}
-function refreshNarratorStatus(){$("narratorStatus").textContent="Narrador IA: aguardando a primeira resposta da OpenAI · O motor do jogo controla as regras.";}
-async function action(text){
+function action(text){
   if(!text.trim()||!state)return;
   say("Você",text);
   const outcome=M.act(state,text);
-  const endpoint=getOpenAIEndpoint();
-  if(!endpoint){say("Mundo",outcome);render();persist();return;}
-  $("send").disabled=true;
-  $("saveState").textContent="● Narrador IA pensando...";
-  try{
-    const p=state.player;
-    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-      action:text.slice(0,700),outcome:String(outcome).slice(0,1200),
-      character:{name:p.name,race:p.race,role:p.role,level:p.level,hp:p.hp,maxHp:p.maxHp,energy:p.energy,maxEnergy:p.maxEnergy,gold:p.gold,region:M.DATA.regions[p.region]?.name||p.region,day:p.day,stats:p.stats,inventory:p.inventory,quests:state.quests,weather:state.world.weather,npcs:Object.fromEntries(Object.entries(state.world.npcs).map(([id,n])=>[id,{name:n.name,role:n.role,region:M.DATA.regions[n.region]?.name||n.region,goal:n.goal,trust:n.trust,memory:(n.memory||[]).slice(-3)}]))},
-      recent:[...(window.MYTHOS_LEXICON_CONTEXT||[]).slice(0,2),...state.journal.slice(0,8).map(x=>String(x.text).slice(0,350))].slice(0,8)
-    })});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.detail||data.error||("Servidor OpenAI respondeu HTTP "+response.status));
-    const story=typeof data.story==="string"?data.story.trim():"";
-    if(!story)throw new Error("A OpenAI respondeu sem texto narrativo.");
-    $("narratorStatus").textContent="Narrador IA: conectado à OpenAI · O motor do jogo controla as regras.";
-    say("Narrador",story);
-  }catch(error){
-    console.warn("ALTERION OpenAI narrator:",error);
-    const reason=String(error?.message||"falha de conexão").slice(0,180);
-    $("narratorStatus").textContent="Narrador IA: falha na conexão · "+reason;
-    say("Mundo",outcome+" (Narrador IA indisponível: "+reason+". O resultado do jogo foi mantido.)");
-  }finally{
-    $("send").disabled=false;
-    $("saveState").textContent="● Progresso salvo";
-  }
-  render();persist();
+  say("Mundo",outcome);
+  render();
+  persist();
 }
-function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("Narrador","Você desperta no Vale de Eldoria. O comércio está enfraquecido e rumores falam de uma rota interrompida. Mara Vell, uma comerciante local, parece procurar ajuda. Sua história começa agora.");render();persist();}
+function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("Mundo","Você desperta no Vale de Eldoria. O comércio está enfraquecido e rumores falam de uma rota interrompida. Mara Vell, uma comerciante local, parece procurar ajuda. Sua história começa agora.");render();persist();}
 function load(){try{const raw=localStorage.getItem("mythos.save.v13")||localStorage.getItem("mythos.save.v12");if(!raw)throw Error();state=M.load(raw);$("creation").classList.add("hidden");$("game").classList.remove("hidden");render();persist();say("Sistema","Salvamento carregado na versão 1.3.2.");}catch(e){alert("Nenhum salvamento ALTERION válido foi encontrado neste aparelho.");}}
 function renderChat(){const logs=[...state.journal].reverse().slice(-35);$("chat").innerHTML=logs.map(x=>{const i=x.text.indexOf(":");return '<div class="bubble"><b>'+esc(i>0?x.text.slice(0,i):"Registro")+'</b>'+esc(i>0?x.text.slice(i+1).trim():x.text)+'</div>';}).join("");$("chat").scrollTop=$("chat").scrollHeight;}
 function render(){const p=state.player;$("heroName").textContent=p.name;$("heroMeta").textContent=p.race+" · Especialidade: "+p.role+" · "+p.level+"º nível";$("heroEmblems").innerHTML=emblemMarkup(p.race,"race")+emblemMarkup(p.role,"class");$("level").textContent="Nível "+p.level;$("xp").textContent=p.xp+" / "+p.next+" XP";$("day").textContent="Dia "+p.day;$("hp").textContent=p.hp+"/"+p.maxHp;$("energy").textContent=p.energy+"/"+p.maxEnergy;$("gold").textContent=p.gold;$("region").textContent=M.DATA.regions[p.region].name;$("weather").textContent=state.world.weather;$("hpBar").style.width=(p.hp/p.maxHp*100)+"%";$("energyBar").style.width=(p.energy/p.maxEnergy*100)+"%";$("reputation").innerHTML=Object.entries(state.world.factions).map(([k,f])=>'<div class="entry"><div class="row"><b>'+esc(f.name)+'</b><span class="goldtext">'+(p.rep[k]||0)+'</span></div></div>').join("");
@@ -188,7 +161,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     const record={day:s.player.day,reason,text:event,choices:["Investigar","Conversar","Ajudar","Ignorar"]};
     s.narrative.events.unshift(record);s.narrative.events=s.narrative.events.slice(0,12);
     s.world.events.unshift({day:s.player.day,text:"Acontecimento: "+event});s.world.events=s.world.events.slice(0,10);
-    s.journal.unshift({day:s.player.day,text:"Narrador: "+event});s.journal=s.journal.slice(0,100);
+    s.journal.unshift({day:s.player.day,text:"Mundo: "+event});s.journal=s.journal.slice(0,100);
   }
   M.talk=function(s,npc,text){const result=originalTalk(s,npc,text);if(result==="Essa pessoa não está aqui.")return result;const n=s.world.npcs[npc];if(n){const relation=s.social[npc]||(s.social[npc]={trust:0,affinity:0,firstImpression:0,history:[]});const charm=s.player.stats.charisma||5;const score=Math.max(1,Math.round(charm/3)+(relation.trust>0?1:0));relation.trust+=score;relation.affinity=Math.min(100,relation.affinity+Math.max(1,Math.round(score/2)));relation.firstImpression=relation.firstImpression||score;relation.history.push({day:s.player.day,text:String(text||"conversa").slice(0,100)});relation.history=relation.history.slice(-12);pulse(s,"conversa");return result+" Sua presença e seu Charme influenciam a confiança: +"+score+" de confiança.";}return result;};
   M.explore=function(s){const r=originalExplore(s);pulse(s,"exploração");return r;};
@@ -259,7 +232,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     check("Relações",!!state.social&&typeof state.social==="object","Registro social disponível");
     check("Fome e sede",!!state.needs&&Number.isFinite(state.needs.hunger)&&Number.isFinite(state.needs.thirst),"Necessidades de sobrevivência numéricas");
     check("Ciclo do dia",!!state.world.timeOfDay&&["Madrugada","Manhã","Tarde","Noite"].includes(state.world.timeOfDay),"Período do dia válido");
-    check("Narrador",!!state.narrative&&Array.isArray(state.narrative.events),"Eventos reativos disponíveis");
+    check("Mundo",!!state.narrative&&Array.isArray(state.narrative.events),"Eventos reativos disponíveis");
     const total=reports.reduce((a,x)=>a+x.successes+x.failures,0),passed=checks.filter(x=>x.ok).length;
     window.MYTHOS_AGENT_REPORT={createdAt:new Date().toISOString(),agents:reports,inspector:{checks,passed,total:checks.length},actionsTested:total};
     document.getElementById("agentStatus").textContent="Rodada concluída: "+reports.length+" agentes · "+total+" ações simuladas · Inspetor: "+passed+"/"+checks.length+" verificações.";
@@ -491,7 +464,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   const panel=document.createElement("div");
   panel.className="panel";
   panel.style.marginTop="12px";
-  panel.innerHTML='<div class="eyebrow">Narrador ativo</div><h3>Um acontecimento exige sua decisão</h3><div id="narratorChoiceBoard"></div>';
+  panel.innerHTML='<div class="eyebrow">Acontecimentos do mundo</div><h3>Um acontecimento exige sua decisão</h3><div id="narratorChoiceBoard"></div>';
   columns.parentNode.insertBefore(panel,columns);
   function renderNarratorChoice(){
     if(!state)return;
@@ -540,7 +513,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     }
     if(/insuficiente|não há ninguém|não tem pão/.test(result))return say("Narrador",result);
     event.resolved=true;event.outcome=result;
-    state.journal.unshift({day:state.player.day,text:"Decisão do narrador — "+event.reason+": "+result});
+    state.journal.unshift({day:state.player.day,text:"Decisão do mundo — "+event.reason+": "+result});
     say("Narrador",result);render();persist();
   }
   panel.addEventListener("click",e=>{
@@ -1302,7 +1275,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     };
   }
   // Do not run the legacy parser with a fake "status" command before the real intent.
-  // Each resolved game action already triggers its own world/narrator hooks.
+  // Each resolved game action already triggers its own world-event hooks.
   const engine=window.MYTHOS_INTERACTION_ENGINE;
   M.act=function(s,input){
     const raw=String(input||"").trim();
@@ -1310,7 +1283,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if(!engine||typeof engine.interpret!=="function")return oldAct(s,raw);
     try {
       // Ações reais (explorar, viajar, conversar, lutar etc.) acionam seus próprios eventos.
-      // Consultas como status e inventário não avançam o contador do narrador.
+      // Consultas como status e inventário não avançam o contador de eventos.
       return engine.interpret(s,raw);
     } catch(error) {
       console.error("ALTERION interaction error:",error);
@@ -1596,6 +1569,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   #game .wrap{padding-bottom:24px}
 }
 @media(min-width:801px){#game .alterion-menu-toggle,#game .alterion-menu-backdrop,#game .alterion-menu-close{display:none!important}}
+.story-engine-slot{min-height:76px;margin-top:10px;border:1px dashed rgba(173,190,214,.16);border-radius:12px;background:rgba(5,12,22,.18)}
 </style>
 <script id="MYTHOS_LEXICON_500K">
 (() => {
@@ -1735,29 +1709,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     if (el) el.textContent = message;
   }
   async function lookupMeaning(word) {
-    try {
-      const response = await fetch(getOpenAIEndpoint(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          operation: "define",
-          word,
-          context: "Verbete do vocabulário do ALTERION — O Mundo Destruído. Escreva um significado claro, com exemplo de uso."
-        })
-      });
-      const generated = await response.json().catch(() => ({}));
-      if (response.ok && generated.definition) {
-        return {
-          definition: generated.definition,
-          grammar: generated.grammar || "",
-          example: generated.example || "",
-          source: generated.source || "Definição original · ALTERION IA",
-          status: "found"
-        };
-      }
-    } catch (error) {
-      console.warn("ALTERION lexicographer unavailable; trying public dictionaries:", error);
-    }
     try {
       const response = await fetch(DICTIONARY_URL + encodeURIComponent(word));
       if (response.ok) {
