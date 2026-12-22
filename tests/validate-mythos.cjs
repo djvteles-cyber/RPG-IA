@@ -158,3 +158,30 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   if(!result.nextMission)throw new Error("The campaign must advance after a resolved mission.");
   console.log("ALTERION campaign passed: 1,000 missions, 10 chapters, 9,000 unique branch finals, seeded save variation and persistent consequences.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+
+(async()=>{
+  const exploration=await import("../alterion-exploration.mjs");
+  const {LOCATIONS,EQUIPMENT,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,getCounts}=exploration;
+  if(LOCATIONS.length!==650||COUNTS.total!==650)throw new Error("Exploration must contain exactly 650 optional locations.");
+  const expected={mysterious:50,caves:100,dungeons:200,ruins:300};
+  for(const [kind,count] of Object.entries(expected)){
+    const group=LOCATIONS.filter(x=>x.kind===kind);
+    if(group.length!==count)throw new Error("Incorrect location count for "+kind);
+    if(new Set(group.map(x=>x.name)).size!==count)throw new Error("Location names must be unique for "+kind);
+  }
+  if(new Set(LOCATIONS.map(x=>x.creature.name)).size!==650)throw new Error("Every optional location must have its own creature.");
+  if(new Set(LOCATIONS.map(x=>x.reward.id)).size!==650)throw new Error("Every location must have its own reward.");
+  const player={stats:{strength:5,agility:5,intellect:5,vitality:5,charisma:5,perception:5},inventory:[],gold:0};
+  ensureProgress(player);
+  const first=LOCATIONS[0],result=explore(player,first.id);
+  if(!result.ok||player.inventory.length!==1)throw new Error("Exploration must grant its unique equipment reward.");
+  const itemId=first.reward.id;
+  if(!equip(player,itemId).ok)throw new Error("A discovered equipment reward must be equippable.");
+  const bonuses=totalEquipmentStats(player);
+  if(!Object.values(bonuses).some(x=>x>0))throw new Error("Equipped gear must contribute attribute bonuses.");
+  if(!unequip(player,first.reward.slot).ok)throw new Error("Equipment must be removable.");
+  const counts=getCounts(player);
+  if(counts.completed!==1||counts.remaining!==649)throw new Error("Exploration progress must persist and count correctly.");
+  console.log("ALTERION exploration passed: 50 mysterious places, 100 caves, 200 dungeons, 300 ruins, 650 unique creatures and rewards; equipment and attribute totals verified.");
+})().catch(error=>{console.error(error);process.exitCode=1;});
