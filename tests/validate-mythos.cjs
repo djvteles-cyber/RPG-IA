@@ -109,6 +109,7 @@ if (!groqWorker.includes("resultado_mecanico") || !groqWorker.includes("Nunca di
 if (!html.includes("CAPACITY = 2000000") || !html.includes("VOLUME_CAPACITY = 1000000")) throw new Error("The lexicon must reserve two volumes of one million entries each.");
 if (!groqWorker.includes('operation === "define"') || !groqWorker.includes("definitionSystem") || !groqWorker.includes("Definição original")) throw new Error("The Worker must generate original MYTHOS definitions.");
 if (!html.includes("countByStatus(\"found\")") || !html.includes('index("volumeLastSeen")')) throw new Error("Lexicon counters and per-volume pagination are missing.");
+if (!html.includes("function countVolume(volume)") || !html.includes("const PAGE_SIZE = 45") || !html.includes("lexiconPrev") || !html.includes("lexiconNext") || !html.includes("lexiconPageLabel")) throw new Error("The two vocabulary volumes must support page-by-page browsing.");
 if (!groqWorker.includes("Access-Control-Allow-Origin") || !groqWorker.includes("14000") || !groqWorker.includes('request.method === "GET"')) throw new Error("Worker CORS, health check or request size guard is missing.");
 if (!fs.existsSync("wrangler.toml") || !fs.existsSync("README-GROQ.md")) throw new Error("Worker deployment configuration or guide is missing.");
 console.log("Groq integration checks passed: narrator, AI-authored lexicon definitions, protected API key, two-volume storage and deterministic game outcomes.");
