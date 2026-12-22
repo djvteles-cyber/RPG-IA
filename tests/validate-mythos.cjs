@@ -134,9 +134,9 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   const first=campaignModule.createCampaign("validation-seed-one");
   const second=campaignModule.createCampaign("validation-seed-two");
   const missions=Object.values(first.missions);
-  if(missions.length!==500)throw new Error("ALTERION campaign must contain exactly 500 missions.");
+  if(missions.length!==1000)throw new Error("ALTERION campaign must contain exactly 500 missions.");
   if(campaignModule.CHAPTERS.length!==10)throw new Error("ALTERION campaign must contain ten chapters.");
-  if(new Set(missions.map(m=>m.id)).size!==500)throw new Error("Campaign mission IDs must be unique.");
+  if(new Set(missions.map(m=>m.id)).size!==1000)throw new Error("Campaign mission IDs must be unique.");
   if(first.missionOrder.join("|")===second.missionOrder.join("|"))throw new Error("New saves must produce different mission sequences.");
   if(first.opening.id===second.opening.id&&first.origin===second.origin)throw new Error("New saves must vary their opening or personal origin.");
   for(const mission of missions){
@@ -145,7 +145,8 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
     const outcomes=choices.flatMap(choice=>choice.followups);
     if(choices.some(choice=>choice.followups.length!==3))throw new Error("Every first choice must open exactly three follow-up choices: "+mission.id);
     if(outcomes.length!==9||new Set(outcomes.map(x=>x.outcome.id)).size!==9)throw new Error("Every mission must have nine distinct outcomes: "+mission.id);
-    if(outcomes.some(x=>!x.outcome.text||x.outcome.text.includes("undefined")))throw new Error("Every branch needs authored outcome text: "+mission.id);
+    if(outcomes.some(x=>!x.outcome.text||x.outcome.text.includes("undefined")||!x.outcome.ending?.id||!x.outcome.ending?.title||!x.outcome.ending?.text))throw new Error("Every branch needs its own complete final: "+mission.id);
+    if(new Set(outcomes.map(x=>x.outcome.ending.id)).size!==9)throw new Error("Every mission must lead to nine unique branch finals: "+mission.id);
   }
   const mission=campaignModule.getMission(first);
   const choice=mission.firstDecision.choices[0];
@@ -153,5 +154,5 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   const result=campaignModule.resolveChoice(first,mission.id,choice.id,follow.id);
   if(result.completed!==1||first.completed[0]!==mission.id||!first.decisions[mission.id])throw new Error("Campaign choices must persist in the save state.");
   if(!result.nextMission)throw new Error("The campaign must advance after a resolved mission.");
-  console.log("ALTERION campaign passed: 500 missions, 10 chapters, 4,500 branch outcomes, seeded save variation and persistent consequences.");
+  console.log("ALTERION campaign passed: 1,000 missions, 10 chapters, 9,000 unique branch finals, seeded save variation and persistent consequences.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
