@@ -37,6 +37,8 @@ const build = (kind,count,offset) => Array.from({length:count},(_,i)=>{
   const pair=slotStats[slot];
   stats[pair[0]]=tier*2+(seed%4);
   stats[pair[1]]=tier+(seed%3);
+  if(slot==="weapon")stats.attack=tier*2+(seed%4);
+  else stats.defense=(["helmet","offhand","chest","gloves","legs","boots"].includes(slot)?tier*2+(seed%3):tier+(seed%2));
   if(seed%4===0)stats[pick(["charisma","vitality","intellect","perception","agility","strength"],seed*9)]=1+tier;
   const lootName = pick(itemN,seed*13)+" "+pick(itemA,seed*17)+" · "+pad(id);
   return {
@@ -63,7 +65,7 @@ export function ensureProgress(player){
   return player.exploration;
 }
 export function totalEquipmentStats(player){
-  const totals={strength:0,agility:0,intellect:0,vitality:0,charisma:0,perception:0};
+  const totals={strength:0,agility:0,intellect:0,vitality:0,charisma:0,perception:0,luck:0,attack:0,defense:0};
   for(const id of Object.values(player.gear||{})){
     const item=EQUIPMENT[id]; if(!item)continue;
     for(const [key,value] of Object.entries(item.stats))totals[key]=(totals[key]||0)+value;
