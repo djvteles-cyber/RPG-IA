@@ -126,4 +126,4 @@ if (!html.includes("A história, os diálogos e os acontecimentos são definidos
 if (!html.includes('const VERSION="1.4.0";')) throw new Error("ALTERION version must be 1.4.0.");
 if (html.includes("mythos-groq-narrator.djvteles.workers.dev")) throw new Error("Old paid narrator endpoint remains in the page.");
 console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 251 races, eighty archetypes, save migration and local authored story resolver found.");
-console.log("Validation scope: syntax and static feature checks; browser gameplay still requires manual playtesting.\n
+console.log("Validation scope: syntax and static feature checks; browser gameplay still requires manual playtesting.");
