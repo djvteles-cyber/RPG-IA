@@ -763,7 +763,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
     }
     if(["ok","okay","certo","beleza","entendi","ta bom"].includes(t))return "Certo. Você pode conversar com alguém, viajar, explorar ou consultar ajuda para ver as ações disponíveis.";
     if(includesAny(t,["ajuda","comandos","o que posso","como jogar","opcoes"])){
-      return "Você pode: explorar, viajar para Nym ou Fronteira Cinzenta, conversar com Mara/Sila/Aldren, comprar ou vender itens, usar pão/água/ervas, fabricar ataduras, aceitar missão, consultar status, treinar atributos, descansar ou lutar. Também pode escrever frases naturais, como 'quero comprar 2 pães'.";
+      return "Você pode: visitar a sede da guilda em Eldoria, consultar contratos, explorar, viajar para Nym ou Fronteira Cinzenta, conversar com Mara/Sila/Aldren, comprar ou vender itens, usar pão/água/ervas, fabricar ataduras, aceitar missão, consultar status, treinar atributos, descansar ou lutar. Também pode escrever frases naturais, como 'quero comprar 2 pães'.";
     }
     if(includesAny(t,["status","como estou","minha situacao","meu personagem"])){
       const p=s.player,n=s.needs||{hunger:100,thirst:100};
