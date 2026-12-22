@@ -112,7 +112,7 @@ console.log("ALTERION validation passed: " + scripts.length + " scripts parsed; 
 console.log("Validation scope: syntax only; browser gameplay still requires manual playtesting.");
 
 // Verify the browser sends a deterministic outcome and accepts the narrator response.
-if (!/const NARRATOR_URL="https:\\/\\/[^"]+"/.test(html)) throw new Error("Narrator API endpoint is not configured.");
+if (!html.includes('const NARRATOR_URL="https://')) throw new Error("Narrator API endpoint is not configured.");
 if (!html.includes('fetch(NARRATOR_URL,{method:"POST"')) throw new Error("Game does not send actions to the narrator API.");
 if (!html.includes('outcome:free?') || !html.includes('recent})')) throw new Error("Narrator request must include the mechanical outcome and recent context.");
 if (!html.includes('data.story')) throw new Error("Game does not read the narrator story response.");
