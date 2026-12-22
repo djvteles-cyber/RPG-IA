@@ -172,6 +172,7 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   }
   if(new Set(LOCATIONS.map(x=>x.creature.name)).size!==650)throw new Error("Every optional location must have its own creature.");
   if(new Set(LOCATIONS.map(x=>x.reward.id)).size!==650)throw new Error("Every location must have its own reward.");
+  if(!LOCATIONS.some(x=>x.reward.stats.attack>0)||!LOCATIONS.some(x=>x.reward.stats.defense>0))throw new Error("Weapons must add attack and armor must add defense.");
   const player={stats:{strength:5,agility:5,intellect:5,vitality:5,charisma:5,perception:5},inventory:[],gold:0};
   ensureProgress(player);
   const first=LOCATIONS[0],result=explore(player,first.id);
