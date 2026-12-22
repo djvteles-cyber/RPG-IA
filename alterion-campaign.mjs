@@ -394,7 +394,7 @@ export function getCampaignSummary(campaign) {
   return {
     title:CAMPAIGN_TITLE,
     completed:campaign.completed.length,
-    total:500,
+    total:1000,
     percentage:Math.round(campaign.completed.length/1000*100),
     current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",
     opening:campaign.opening.text,
