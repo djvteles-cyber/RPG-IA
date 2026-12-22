@@ -1,8 +1,8 @@
 # ALTERION — O MUNDO DESTRUÍDO
 ## Campanha principal: A Última Memória
 
-**Formato:** campanha única, dez capítulos, 500 missões.  
-**Ramificação por missão:** três abordagens iniciais; cada abordagem abre três decisões de consequência. São nove desfechos possíveis por missão.  
+**Formato:** campanha única, dez capítulos, 1.000 missões.  
+**Ramificação por missão:** três abordagens iniciais; cada abordagem abre três decisões de consequência. São nove caminhos finais exclusivos por missão.  
 **Regra de campanha:** decisões são locais e persistentes no salvamento. Não existe narrador externo nem dependência de API paga.
 
 ## Premissa
@@ -55,7 +55,7 @@ Nenhuma facção é inteiramente justa ou inteiramente corrupta. Todas podem aju
 9. **O Cerco do Último Dia — Cooperação.** A Maré Oca desfaz estradas, arquivos e vínculos. As facções precisam cooperar sem impor uma única versão do mundo.
 10. **O Mundo que Escolhemos — Legado.** As comunidades decidem se reconstroem a rede, mantêm os núcleos distribuídos ou desligam o Coração.
 
-Cada capítulo contém cinquenta missões, distribuídas em dez etapas com cinco variações narrativas. A ordem de pequenas investigações muda a cada novo salvamento, sem quebrar a progressão do arco principal.
+Cada capítulo contém cem missões, distribuídas em dez etapas com dez variações narrativas. A ordem das investigações muda a cada novo salvamento, sem quebrar a progressão do arco principal.
 
 ## Estrutura das decisões
 
@@ -71,7 +71,7 @@ Cada abordagem abre três decisões de consequência:
 - tornar as provas públicas;
 - firmar um acordo verificável.
 
-A combinação da abordagem com a decisão seguinte gera nove resultados por missão. Os resultados alteram reputação das facções, confiança dos personagens, condição das regiões, temas centrais da campanha e sinalizadores que podem ser consultados em missões posteriores.
+Cada uma das três abordagens abre três opções exclusivas. Assim, cada missão apresenta exatamente nove caminhos finais diferentes. Cada caminho possui seu próprio identificador, título e texto de encerramento, além de alterar reputação das facções, confiança dos personagens, condição das regiões, temas centrais e sinalizadores consultados em missões posteriores. As escolhas não se limitam a trocar uma frase: cada combinação fecha um desfecho próprio para aquela missão e influencia o final geral da campanha.
 
 ## Variação entre salvamentos
 
