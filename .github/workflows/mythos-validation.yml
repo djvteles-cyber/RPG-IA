@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - "index.html"
+      - "alterion-campaign.mjs"
+      - "ALTERION-CAMPANHA.md"
       - "tests/**"
       - ".github/workflows/mythos-validation.yml"
   pull_request:
