@@ -1534,6 +1534,68 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   #game .side{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
   #game .wrap{padding-bottom:100px}
 }
+
+/* ALTERION mobile navigation: compact menu drawer */
+@media(max-width:800px){
+  #game .layout{display:block}
+  #game .side{
+    display:none;
+    position:fixed;
+    z-index:12001;
+    inset:12px 12px auto;
+    width:auto;
+    max-height:calc(100dvh - 24px);
+    overflow-y:auto;
+    padding:12px;
+    border:1px solid #786344;
+    border-radius:16px;
+    background:linear-gradient(160deg,#111d2d,#080e18);
+    box-shadow:0 18px 70px #000d;
+  }
+  #game.alterion-menu-open .side{display:block}
+  #game .side>section:first-child{padding:12px;background:transparent}
+  #game .side>section:first-child>.eyebrow{display:block;margin:0 0 10px}
+  #game .side .nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    overflow:visible;
+    padding:0;
+  }
+  #game .side .nav button{
+    width:100%;
+    min-width:0;
+    min-height:43px;
+    padding:10px 8px;
+    border:1px solid #34445c;
+    border-radius:10px;
+    font-size:12px;
+    text-align:left;
+    white-space:normal;
+  }
+  #game .side>section:nth-child(2){display:block}
+  #game #saveNow,#game #reset{width:calc(50% - 5px);min-height:38px;margin:7px 3px 0 0;font-size:11px}
+  #game .main{min-width:0}
+  #game .alterion-menu-toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:34px;padding:7px 12px;margin:0 0 10px;
+    border:1px solid #8e774d;border-radius:10px;
+    background:linear-gradient(135deg,#302a20,#182235);
+    color:#f2dba8;font-size:11px;font-weight:700;letter-spacing:.06em;
+  }
+  #game .alterion-menu-backdrop{
+    display:none;position:fixed;inset:0;z-index:12000;
+    background:#02050bd9;backdrop-filter:blur(4px);
+  }
+  #game.alterion-menu-open .alterion-menu-backdrop{display:block}
+  #game .side .alterion-menu-close{
+    display:block;width:100%;margin:0 0 8px;padding:8px;
+    min-height:34px;background:#263247;border:1px solid #48566d;
+    border-radius:9px;color:#e6d7b7;font-size:11px;
+  }
+  #game .wrap{padding-bottom:24px}
+}
+@media(min-width:801px){#game .alterion-menu-toggle,#game .alterion-menu-backdrop,#game .alterion-menu-close{display:none!important}}
 </style>
 <script id="MYTHOS_LEXICON_500K">
 (() => {
@@ -2049,6 +2111,31 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   },true);
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)requested=false;});
   document.addEventListener("webkitfullscreenchange",()=>{if(!document.webkitFullscreenElement)requested=false;});
+})();
+</script>
+
+<script id="alterion-mobile-menu-drawer">
+(()=> {
+ const game=document.getElementById("game");
+ const side=game?.querySelector(".side");
+ const hero=game?.querySelector(".hero");
+ const nav=side?.querySelector(".nav");
+ if(!game||!side||!hero||!nav||document.getElementById("alterionMenuToggle"))return;
+ const toggle=document.createElement("button");
+ toggle.type="button";toggle.id="alterionMenuToggle";toggle.className="alterion-menu-toggle";
+ toggle.innerHTML="☰ <span>ABRIR MENU</span>";
+ hero.insertBefore(toggle,hero.firstChild);
+ const backdrop=document.createElement("div");backdrop.className="alterion-menu-backdrop";
+ game.appendChild(backdrop);
+ const close=document.createElement("button");close.type="button";close.className="alterion-menu-close";close.textContent="✕  FECHAR MENU";
+ side.insertBefore(close,side.firstChild);
+ const hide=()=>game.classList.remove("alterion-menu-open");
+ toggle.addEventListener("click",()=>game.classList.toggle("alterion-menu-open"));
+ close.addEventListener("click",hide);backdrop.addEventListener("click",hide);
+ nav.addEventListener("click",e=>{if(e.target.closest("button"))hide()});
+ side.querySelector("#saveNow")?.addEventListener("click",hide);
+ side.querySelector("#reset")?.addEventListener("click",hide);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
 })();
 </script>
 </body></html>
