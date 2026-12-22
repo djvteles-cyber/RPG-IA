@@ -2279,16 +2279,15 @@ window.ALTERION_GAME_BRIDGE = {
     }
   });
 
+  // Os listeners originais guardam a referência direta às funções start/load.
+  // Por isso, sobrescrever window.start/window.load não inicializa a campanha ao clicar.
+  // Estes listeners são registrados depois dos originais e executam após criar/carregar o personagem.
+  document.getElementById("newGame")?.addEventListener("click", () => boot(true));
+  document.getElementById("loadGame")?.addEventListener("click", () => boot(false));
   const originalStart = window.start;
-  if (typeof originalStart === "function") window.start = function() {
-    originalStart();
-    boot(true);
-  };
+  if (typeof originalStart === "function") window.start = function() { originalStart(); boot(true); };
   const originalLoad = window.load;
-  if (typeof originalLoad === "function") window.load = function() {
-    originalLoad();
-    boot(false);
-  };
+  if (typeof originalLoad === "function") window.load = function() { originalLoad(); boot(false); };
   const saveButton = document.getElementById("saveNow");
   saveButton?.addEventListener("click", persistCampaign);
   const resetButton = document.getElementById("reset");
