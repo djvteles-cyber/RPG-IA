@@ -16,7 +16,7 @@ A campanha é conteúdo local; não exige narrador de IA ou API paga.
 
 - Aba **Exploração** independente da campanha principal.
 - Catálogo com **650 locais**: 50 locais misteriosos, 100 cavernas, 200 dungeons e 300 ruínas antigas.
-- Cada local possui nome próprio, região, nível de perigo, desafio, criatura exclusiva com comportamento, habilidade e ponto fraco, além de uma recompensa exclusiva.
+- Cada local possui nome próprio, região, nível de perigo, desafio, criatura exclusiva com comportamento, habilidade e ponto fraco, além de uma recompensa exclusiva. Entrar em um local inicia um encontro com a criatura; o jogador pode atacar, usar técnica, defender ou recuar.
 - Cada recompensa é um equipamento único com raridade, espaço de uso e bônus de atributos; armas aumentam ataque e armaduras aumentam defesa.
 - Equipamentos: arma, mão secundária, capacete, peitoral, luvas, calças, botas, amuleto e dois espaços de anel.
 - A aba **Inventário** lista as peças encontradas e os espaços equipados. A aba **Status** calcula atributo-base + bônus do equipamento = atributo total, incluindo ataque e defesa; esses bônus também afetam o combate.
