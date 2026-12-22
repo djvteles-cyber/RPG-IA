@@ -23,11 +23,11 @@ const required = [
   "Sintonia natural", "Boa conversa", "Instinto predador", "archetypeInfo",
 
   "Fome e sede", "Montar acampamento", "needsBoard", "Água potável", "survival-v1", "migrateSurvival", "narratorChoiceBoard", "resolveNarratorChoice", "Patentes das facções", "factionRankBoard", "guildDiscount", "watchBonus", "crownBonus",
-  "ALTERION_LEXICON_500K", "DB_VERSION = 2", "CAPACITY = 2000000", "VOLUME_CAPACITY = 1000000", "volumeLastSeen", "countByStatus", "operation: \"define\"", "lookupMeaning", "learnFromAction", "ALTERION_LEXICON_CONTEXT", "Definição original · ALTERION IA", "Dicionário Aberto", "Wikcionário"
+  "MYTHOS_LEXICON_500K", "DB_VERSION = 2", "CAPACITY = 2000000", "VOLUME_CAPACITY = 1000000", "volumeLastSeen", "countByStatus", "operation: \"define\"", "lookupMeaning", "learnFromAction", "MYTHOS_LEXICON_CONTEXT", "Definição original · ALTERION IA", "Dicionário Aberto", "Wikcionário"
 ];
 for (const feature of required) if (!html.includes(feature)) throw new Error("Missing feature: " + feature);
 if (!html.includes('const VERSION="1.3.2";')) throw new Error("ALTERION version must be 1.3.2.");
-if (!html.includes('alterion.save.v13') || !html.includes('localStorage.getItem("alterion.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
+if (!html.includes('mythos.save.v13') || !html.includes('localStorage.getItem("mythos.save.v12")')) throw new Error("Version 1.2 save migration is missing.");
 if (!html.includes('ALTERION V1.3.2')) throw new Error("Visible version label is missing.");
 if (!html.includes("251 raças jogáveis") || !html.includes("filtrar as 251 raças")) throw new Error("Visible race count must match the 251-entry catalog.");
 if (!html.includes('<label for="role">Especialidade</label>')) throw new Error("The character creator must call the archetype selector Especialidade.");
