@@ -10,3 +10,15 @@ RPG de fantasia medieval para navegador.
 - Salvamentos usam sementes próprias para variar prólogo e ordem de investigações.
 
 A campanha é conteúdo local; não exige narrador de IA ou API paga.
+
+
+## Exploração opcional e equipamentos
+
+- Aba **Exploração** independente da campanha principal.
+- Catálogo com **650 locais**: 50 locais misteriosos, 100 cavernas, 200 dungeons e 300 ruínas antigas.
+- Cada local possui nome próprio, região, nível de perigo, desafio, criatura exclusiva com comportamento, habilidade e ponto fraco, além de uma recompensa exclusiva.
+- Cada recompensa é um equipamento único com raridade, espaço de uso e bônus de atributos.
+- Equipamentos: arma, mão secundária, capacete, peitoral, luvas, calças, botas, amuleto e dois espaços de anel.
+- A aba **Inventário** lista as peças encontradas e os espaços equipados. A aba **Status** calcula atributo-base + bônus do equipamento = atributo total.
+- O progresso de exploração e os equipamentos são gravados junto ao salvamento local do personagem.
+- Implementação: `alterion-exploration.mjs`.
