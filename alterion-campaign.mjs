@@ -268,7 +268,7 @@ function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
     id:approach.id,
     label:approach.label,
     description:approach.method,
-    followups:FOLLOWUPS.slice(choiceIndex*3,choiceIndex*3+3).map((follow,followIndex)=>({
+    followups:FOLLOWUPS.slice(0,3).map((follow,followIndex)=>({
       id:follow.id,
       label:follow.label,
       outcome:{
@@ -349,7 +349,7 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
   const result=structuredClone(follow.outcome);
   campaign.decisions[missionId]={approach:approachId,followup:followupId,outcome:result.id};
   campaign.completed.push(missionId);
-  campaign.flags.push(...result.effects?result.flags:[]);
+  campaign.flags.push(...result.flags);
   campaign.reputation=campaign.reputation||{};
   for(const [faction,value] of Object.entries(result.effects.reputation))campaign.reputation[faction]=(campaign.reputation[faction]||0)+value;
   campaign.worldState[CHAPTERS.find(c=>c.id===mission.chapter).coreId]+=result.effects.region;
