@@ -6,7 +6,7 @@ on:
       - 'index.html'
       - 'worker.mjs'
       - 'wrangler.toml'
-      - 'README-GROQ.md'
+      - 'README-OPENAI.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
@@ -15,7 +15,7 @@ on:
       - 'index.html'
       - 'worker.mjs'
       - 'wrangler.toml'
-      - 'README-GROQ.md'
+      - 'README-OPENAI.md'
       - 'tests/**'
       - '.github/workflows/publicar-mythos-main.yml'
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validar jogo e servidor Groq
+      - name: Validar jogo e servidor OpenAI
         run: |
           node --check worker.mjs
           node tests/validate-mythos.cjs
@@ -67,7 +67,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Publicar Worker da Groq automaticamente
+      - name: Publicar Worker da OpenAI automaticamente
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
