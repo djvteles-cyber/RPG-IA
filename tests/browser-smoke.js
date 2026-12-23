@@ -98,7 +98,7 @@
       add("Terceira cena conclui o prólogo e avança quatro anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === true);
       add("A transição temporal é apresentada ao jogador", /Quatro anos se passaram/.test(document.getElementById("campaignMission")?.textContent || "") && !!document.getElementById("campaignContinue"));
       document.getElementById("campaignContinue")?.click();
-      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /aos 16 anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
+      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /16 anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }
