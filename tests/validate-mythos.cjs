@@ -70,6 +70,7 @@ async function main() {
       }
     }
     assert.equal(new Set(endings).size, 9, "Each mission needs nine distinct authored outcomes: " + mission.id);
+    if (mission.chapter === "prologue") assert.equal(new Set(mission.firstDecision.choices.flatMap(choice => choice.followups.map(item => item.outcome.text))).size, 9, "Every opening choice needs its own alternative consequence.");
   }
 
   for (let index = 0; index < 53; index++) {
@@ -80,6 +81,7 @@ async function main() {
     const result = campaign.resolveChoice(save, mission.id, choice.id, followup.id);
     assert.equal(result.completed, index + 1);
     if (index < 52) assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
+    if (index === 0) assert.ok(result.nextMission.premise.includes("Consequência da escolha anterior"), "The next scene must reflect the chosen branch.");
     else assert.equal(result.nextMission, null);
     if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.transition.text, /Quatro anos se passaram/);
       assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
@@ -93,27 +95,22 @@ async function main() {
   assert.ok(save.pathScores.truth + save.pathScores.family + save.pathScores.alliance + save.pathScores.freedom > 0);
   assert.ok(save.ending && ["family", "truth", "alliance", "freedom"].includes(save.ending.id), "The final screen should be one of the alternate campaign endings.");
 
-  function finishWithRoute(seed, approachId, followupId) {
+  function finishWithRoute(seed, approachId, followupId, prologueApproach, prologueFollowup) {
     const routeSave = campaign.createCampaign(seed);
     while (routeSave.currentMission) {
       const mission = campaign.getMission(routeSave);
-      const approach = mission.firstDecision.choices.find(item => item.id === approachId);
-      const followup = approach.followups.find(item => item.id === followupId);
-      campaign.resolveChoice(routeSave, mission.id, approachId, followupId);
+      const selectedApproach = mission.chapter === "prologue" ? prologueApproach : approachId;
+      const selectedFollowup = mission.chapter === "prologue" ? prologueFollowup : followupId;
+      const approach = mission.firstDecision.choices.find(item => item.id === selectedApproach);
+      const followup = approach.followups.find(item => item.id === selectedFollowup);
+      campaign.resolveChoice(routeSave, mission.id, selectedApproach, selectedFollowup);
     }
     return routeSave.ending;
   }
-  const familyEnding = finishWithRoute("alt-family", "protect", "witnesses");
-  const truthEnding = finishWithRoute("alt-truth", "investigate", "records");
-  const allianceEnding = finishWithRoute("alt-alliance", "coordinate", "agreement");
-  const freedomSave = campaign.createCampaign("alt-freedom");
-  while (freedomSave.currentMission) {
-    const mission = campaign.getMission(freedomSave);
-    const approachId = mission.chapter === "prologue" ? "escape" : "investigate";
-    const followupId = mission.chapter === "prologue" ? "route" : "witnesses";
-    campaign.resolveChoice(freedomSave, mission.id, approachId, followupId);
-  }
-  const freedomEnding = freedomSave.ending;
+  const familyEnding = finishWithRoute("alt-family", "protect", "witnesses", "protect", "nearby");
+  const truthEnding = finishWithRoute("alt-truth", "investigate", "records", "investigate", "hold");
+  const allianceEnding = finishWithRoute("alt-alliance", "coordinate", "agreement", "escape", "route");
+  const freedomEnding = finishWithRoute("alt-freedom", "coordinate", "witnesses", "escape", "route");
   assert.equal(familyEnding.id, "family");
   assert.equal(truthEnding.id, "truth");
   assert.equal(allianceEnding.id, "alliance");
