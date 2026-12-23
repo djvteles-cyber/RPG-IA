@@ -307,13 +307,13 @@ export function createCampaign(seed=makeSeed()) {
     {id:"sila",text:"Sila encontra uma inscrição nas raízes de Nym. O símbolo muda quando você se aproxima e revela uma lembrança que ninguém contou em voz alta.",firstContact:"sila"}
   ];
   const opening=openings[Math.floor(rng()*openings.length)];
+  // Cria apenas a ordem das missões. O conteúdo de cada missão é gerado sob demanda.
   const missionOrder=[];
-  let number=1;
   for(const chapter of CHAPTERS){
     for(let stage=0;stage<10;stage++){
       const beatOrder=shuffle([0,1,2,3,4,5,6,7,8,9],rng);
       for(const beat of beatOrder){
-        missionOrder.push(makeMission(chapter,stage,beat,number++));
+        missionOrder.push(chapter.id+"-s"+String(stage+1).padStart(2,"0")+"-b"+String(beat+1));
       }
     }
   }
@@ -324,9 +324,9 @@ export function createCampaign(seed=makeSeed()) {
     title:CAMPAIGN_TITLE,
     opening,
     origin,
-    missionOrder:missionOrder.map(m=>m.id),
-    missions:Object.fromEntries(missionOrder.map(m=>[m.id,m])),
-    currentMission:missionOrder[0].id,
+    missionOrder,
+    missions:{},
+    currentMission:missionOrder[0],
     completed:[],
     decisions:{},
     flags:[],
@@ -339,7 +339,19 @@ export function createCampaign(seed=makeSeed()) {
 }
 
 export function getMission(campaign,missionId=campaign.currentMission) {
-  return campaign.missions[missionId]||null;
+  if(!missionId)return null;
+  campaign.missions=campaign.missions||{};
+  if(campaign.missions[missionId])return campaign.missions[missionId];
+  const match=String(missionId).match(/^(.+)-s(\\d{2})-b(\\d+)$/);
+  if(!match)return null;
+  const chapter=CHAPTERS.find(item=>item.id===match[1]);
+  const stageIndex=Number(match[2])-1;
+  const beatIndex=Number(match[3])-1;
+  const orderIndex=campaign.missionOrder.indexOf(missionId);
+  if(!chapter||stageIndex<0||stageIndex>=10||beatIndex<0||beatIndex>=10||orderIndex<0)return null;
+  const mission=makeMission(chapter,stageIndex,beatIndex,orderIndex+1);
+  campaign.missions[missionId]=mission;
+  return mission;
 }
 
 export function resolveChoice(campaign,missionId,approachId,followupId) {
