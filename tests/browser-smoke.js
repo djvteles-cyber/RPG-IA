@@ -59,11 +59,24 @@
         const id = button.dataset.tab;
         button.click();
         const panel = document.getElementById("tab-" + id);
-        add("Aba " + id + " abre", !!panel && panel.classList.contains("active"), panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
+        add("Aba " + id + " abre e contém conteúdo", !!panel && panel.classList.contains("active") && panel.textContent.trim().length > 20, panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
       }
       add("Exploração mantém 650 locais", window.ALTERION_EXPLORATION?.counts?.total === 650);
       add("Aba Campanha continua acessível", !!document.querySelector('.nav [data-tab="campaign"]') && !!document.getElementById("tab-campaign"));
       add("A aba Diário existe", !!document.getElementById("tab-journal"));
+
+      window.alert = () => {};
+      document.getElementById("saveNow")?.click();
+      const savedRaw = localStorage.getItem("alterion.save.v14");
+      add("Salvar cria um arquivo local de progresso", !!savedRaw);
+      const secondApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
+      secondApproach?.click();
+      document.querySelector("#tab-campaign [data-campaign-followup]")?.click();
+      add("O progresso avança antes de recarregar", campaign?.completed?.length === 2);
+      document.getElementById("loadGame")?.click();
+      await sleep(100);
+      const restored = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
+      add("Carregar restaura o progresso salvo", restored?.completed?.length === 1 && restored?.currentMission !== firstMission, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }
