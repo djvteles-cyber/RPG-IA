@@ -2303,7 +2303,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
           for (const [faction, value] of Object.entries(result.outcome.effects.reputation || {})) {
             if (player.rep && Object.prototype.hasOwnProperty.call(player.rep, faction)) player.rep[faction] += value;
           }
-          b.say("Campanha", "Missão concluída: " + mission.title + ". Desfecho: " + result.outcome.ending.title + ". Você recebeu 10 XP e 2 moedas.");
+          b.say("Campanha", "Escolha registrada: caminho " + (result.outcome.branch?.label || "alternativo") + ". Essa decisão poderá alterar as próximas cenas e o final da campanha. Você recebeu 10 XP e 2 moedas.");
           b.render();
           b.persist();
         }
