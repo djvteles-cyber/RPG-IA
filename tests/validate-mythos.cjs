@@ -80,9 +80,10 @@ async function main() {
     const followup = choice.followups[index % 3];
     const result = campaign.resolveChoice(save, mission.id, choice.id, followup.id);
     assert.equal(result.completed, index + 1);
-    if (index < 52) assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
-    if (index === 0) assert.ok(result.nextMission.premise.includes("Consequência da escolha anterior"), "The next scene must reflect the chosen branch.");
-    else assert.equal(result.nextMission, null);
+    if (index < 52) {
+      assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
+      if (index === 0) assert.ok(result.nextMission.premise.includes("Consequência da escolha anterior"), "The next scene must reflect the chosen branch.");
+    } else assert.equal(result.nextMission, null);
     if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.transition.text, /Quatro anos se passaram/);
       assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
   }
