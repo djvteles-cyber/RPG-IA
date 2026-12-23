@@ -31,6 +31,8 @@ async function main() {
   assert.ok(html.includes('section.className = "tabs campaign-embedded"'), "The campaign must be a real navigable tab.");
   assert.ok(html.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
   assert.ok(html.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
+  assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
+  assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP(p.race,\"race\")"), "The main renderer must call the exported emblem helper.");
   assert.ok(!html.includes("1.000 missões") && !html.includes("10 capítulos"), "The visible UI must match the 50-mission release.");
   assert.ok(!html.includes("storyEngineSlot"), "The campaign must not remain buried in the adventure panel.");
   assert.ok(browserSmoke.includes("ALTERION BROWSER TEST"), "Browser smoke test report is missing.");
