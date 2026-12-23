@@ -73,10 +73,14 @@
       secondApproach?.click();
       document.querySelector("#tab-campaign [data-campaign-followup]")?.click();
       add("O progresso avança antes de recarregar", campaign?.completed?.length === 2);
+      const missionBeforeLoad = campaign?.currentMission;
       document.getElementById("loadGame")?.click();
       await sleep(100);
       const restored = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
-      add("Carregar restaura o progresso salvo", restored?.completed?.length === 1 && restored?.currentMission !== firstMission, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
+      const loadedState = window.ALTERION_GAME_BRIDGE?.getState?.();
+      const loadMarker = loadedState?.journal?.some(entry => String(entry.text || "").includes("Salvamento carregado"));
+      add("Carregar executa a leitura do salvamento", !!loadMarker);
+      add("Carregar restaura o progresso autosalvo", restored?.completed?.length === 2 && restored?.currentMission === missionBeforeLoad, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }
