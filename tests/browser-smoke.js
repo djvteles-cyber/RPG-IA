@@ -1,0 +1,81 @@
+(() => {
+  const checks = [];
+  const errors = [];
+  const add = (name, ok, detail = "") => checks.push({ name, ok: !!ok, detail });
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const waitFor = async (predicate, timeout = 10000) => {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      try { if (predicate()) return true; } catch (_) {}
+      await sleep(25);
+    }
+    return false;
+  };
+  window.addEventListener("error", event => errors.push(String(event.message || event.error || "Erro de execução")));
+  window.addEventListener("unhandledrejection", event => errors.push(String(event.reason?.stack || event.reason || "Promise rejeitada")));
+
+  (async () => {
+    try {
+      const ready = await waitFor(() => window.ALTERION_CAMPAIGN_UI && window.ALTERION_EXPLORATION);
+      add("Módulos da campanha e exploração carregados", ready);
+      add("Criador de personagem disponível", !!document.getElementById("newGame") && !!document.getElementById("race") && !!document.getElementById("role"));
+      add("Catálogo de raças carregado", document.querySelectorAll("#race option").length === 251, document.querySelectorAll("#race option").length + " opções");
+      add("Catálogo de especialidades carregado", document.querySelectorAll("#role option").length === 80, document.querySelectorAll("#role option").length + " opções");
+
+      document.getElementById("mythosIntro")?.remove();
+      document.getElementById("newGame")?.click();
+      await sleep(100);
+      const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
+      add("Novo jogo inicia o personagem", gameStarted);
+      const ui = window.ALTERION_CAMPAIGN_UI;
+      const campaign = ui?.getCampaign?.();
+      add("Campanha inicial criada automaticamente", !!campaign);
+      add("Campanha contém exatamente 50 missões", campaign?.missionOrder?.length === 50, String(campaign?.missionOrder?.length ?? "ausente"));
+      add("A aba Campanha abre automaticamente", document.getElementById("tab-campaign")?.classList.contains("active"));
+
+      const firstMission = campaign?.currentMission;
+      const firstApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
+      add("Primeira missão apresenta escolhas", !!firstApproach);
+      if (firstApproach) {
+        firstApproach.click();
+        const followup = document.querySelector("#tab-campaign [data-campaign-followup]");
+        add("A abordagem abre as decisões finais", !!followup);
+        followup?.click();
+        add("A decisão conclui a primeira missão", campaign?.completed?.length === 1 && campaign?.completed?.[0] === firstMission);
+        const continueButton = document.getElementById("campaignContinue");
+        add("O desfecho oferece continuação", !!continueButton);
+        continueButton?.click();
+        add("A campanha avança para a missão seguinte", campaign?.completed?.length === 1 && campaign?.currentMission !== firstMission);
+      }
+
+      const navButtons = [...document.querySelectorAll(".nav [data-tab]")];
+      const tabCounts = navButtons.reduce((map, button) => {
+        const id = button.dataset.tab;
+        map[id] = (map[id] || 0) + 1;
+        return map;
+      }, {});
+      add("Nenhuma aba duplicada no menu", Object.values(tabCounts).every(count => count === 1), JSON.stringify(tabCounts));
+      for (const button of navButtons) {
+        const id = button.dataset.tab;
+        button.click();
+        const panel = document.getElementById("tab-" + id);
+        add("Aba " + id + " abre", !!panel && panel.classList.contains("active"), panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
+      }
+      add("Exploração mantém 650 locais", window.ALTERION_EXPLORATION?.counts?.total === 650);
+      add("Aba Campanha continua acessível", !!document.querySelector('.nav [data-tab="campaign"]') && !!document.getElementById("tab-campaign"));
+      add("A aba Diário existe", !!document.getElementById("tab-journal"));
+    } catch (error) {
+      add("Execução do teste sem exceção", false, String(error.stack || error));
+    }
+
+    for (const error of errors) add("Erro JavaScript durante interação", false, error);
+    const failed = checks.filter(check => !check.ok);
+    document.body.innerHTML =
+      '<main id="alterion-browser-test" style="max-width:900px;margin:30px auto;padding:24px;font:16px system-ui;background:#101827;color:#eef2f8;border:1px solid #40506a;border-radius:16px">' +
+      '<h1>ALTERION BROWSER TEST: ' + (failed.length ? "FALHOU" : "PASSOU") + '</h1>' +
+      '<h2>' + (checks.length - failed.length) + ' de ' + checks.length + ' verificações aprovadas</h2>' +
+      checks.map(check => '<p><b>' + (check.ok ? "PASS" : "FAIL") + '</b> — ' + check.name + (check.detail ? '<br><small>' + String(check.detail).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char])) + '</small>' : '') + '</p>').join("") +
+      '</main>';
+    document.title = "ALTERION Browser Test — " + (failed.length ? "FALHOU" : "PASSOU");
+  })();
+})();
