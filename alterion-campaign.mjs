@@ -31,7 +31,7 @@ const CHAPTERS=[
 ];
 const PROLOGUE=[
  {id:"prologue-1",title:"O céu ficou vermelho",region:"Cidade Natal",premise:"Você tem doze anos. O céu escurece e fica vermelho; criaturas invadem as ruas enquanto moradores tentam encontrar abrigo. Seus pais mandam você permanecer perto da família.",objective:"Atravessar a cidade e encontrar um lugar seguro com sua família."},
- {id:"prologue-2",title:"A última tentativa",region:"Praça da Cidade Natal",premise:"A cidade cai. Seus pais morrem diante de você durante o ataque. Sua mãe e sua irmã são capturadas pelas criaturas e levadas para longe. Você tenta alcançá-las, mas precisa decidir como sobreviver.",objective:"Tentar salvar sua família e escapar do ataque."},
+ {id:"prologue-2",title:"A última tentativa",region:"Praça da Cidade Natal",premise:"A cidade cai. Seus pais morrem diante de você durante o ataque. Sua mãe e sua irmã são capturadas pelas criaturas e levadas para longe. Você tenta alcançá-las, mas precisa decidir como sobreviver. O destino delas permanece desconhecido; mais tarde, surgirão indícios de violência e tortura durante o cativeiro, sem cenas explícitas.",objective:"Tentar salvar sua família e escapar do ataque."},
  {id:"prologue-3",title:"O Reino de Ferro",region:"Estrada para o Reino de Ferro",premise:"Depois de perder sua família, você tenta sobreviver entre as ruínas. Uma patrulha do Reino de Ferro captura você e leva o garoto para trabalhar sob vigilância. O tempo passa dentro do cativeiro.",objective:"Resistir ao cativeiro e aproveitar uma oportunidade para escapar."}
 ];
 const PROLOGUE_APPROACHES=[
