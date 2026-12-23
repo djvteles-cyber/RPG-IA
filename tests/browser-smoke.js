@@ -51,7 +51,8 @@
         const continueButton = document.getElementById("campaignContinue");
         add("A consequência da escolha oferece continuação", !!continueButton);
         continueButton?.click();
-        add("O prólogo avança para a segunda cena", campaign?.completed?.length === 1 && campaign?.currentMission === "prologue-2");\n        add("A próxima cena incorpora a escolha anterior", document.getElementById("tab-campaign")?.textContent.includes("Consequência da escolha anterior"));
+        add("O prólogo avança para a segunda cena", campaign?.completed?.length === 1 && campaign?.currentMission === "prologue-2");
+        add("A próxima cena incorpora a escolha anterior", document.getElementById("tab-campaign")?.textContent.includes("Consequência da escolha anterior"));
       }
 
       const navButtons = [...document.querySelectorAll(".nav [data-tab]")];
