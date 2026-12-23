@@ -12,12 +12,9 @@ Depois dessas cenas, o protagonista é capturado pelo Reino de Ferro. A históri
 Após o salto temporal, a campanha principal começa com o protagonista aos dezesseis anos, acompanhado por Maya, Leon e Nina, investigando as ruínas e os rastros das pessoas capturadas.
 
 ## Escolhas
-Cada missão oferece três abordagens:
-- Investigar e reunir provas.
-- Proteger os sobreviventes.
-- Coordenar os companheiros.
+As decisões oferecem caminhos alternativos. Cada escolha registra consequências, altera pistas, relações e alianças, e influencia o texto das cenas seguintes. Nenhuma escolha comum encerra a campanha com uma morte aleatória.
 
-Cada abordagem abre três decisões finais. As escolhas registram consequências em reputação, relações e estado do mundo.
+Os finais só aparecem no encerramento da campanha. O resultado depende do caminho acumulado: priorizar a família, investigar a verdade do Eclipse, construir alianças entre reinos ou abrir caminhos de liberdade para os sobreviventes.
 
 ## Desenvolvimento gradual
 A continuação será ampliada gradualmente depois que a abertura e o salto temporal estiverem funcionando corretamente.
