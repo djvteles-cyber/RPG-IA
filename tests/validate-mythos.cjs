@@ -36,21 +36,23 @@ async function main() {
   assert.ok(html.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
   assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
   assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP(p.race,\"race\")"), "The main renderer must call the exported emblem helper.");
-  assert.ok(!html.includes("1.000 missões") && !html.includes("10 capítulos"), "The visible UI must match the 50-mission release.");
+  assert.ok(!html.includes("50 missões") && !html.includes("/50") && !html.includes("missões concluídas"), "The player-facing UI must not reveal the total mission count.");
   assert.ok(!html.includes("storyEngineSlot"), "The campaign must not remain buried in the adventure panel.");
   assert.ok(browserSmoke.includes("ALTERION BROWSER TEST"), "Browser smoke test report is missing.");
-  assert.ok(readme.includes("50 missões") && !readme.includes("1.000 missões"), "README must match the current campaign scope.");
+  assert.ok(readme.includes("ALTERION") && !readme.includes("50 missões"), "README must not expose the mission total.");
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
-  assert.equal(campaign.CAMPAIGN_VERSION, "3.1.0");
+  assert.equal(campaign.CAMPAIGN_VERSION, "3.2.0");
   assert.equal(campaign.CHAPTERS.length, 1);
   assert.equal(campaign.CHAPTERS[0].stages.length, 5);
   assert.equal(campaign.CHAPTERS[0].beats.length, 10);
 
   const save = campaign.createCampaign("validation-seed");
   const otherSave = campaign.createCampaign("other-seed");
-  assert.equal(save.missionOrder.length, 50);
-  assert.equal(new Set(save.missionOrder).size, 50);
+  assert.equal(save.missionOrder.length, 53);
+  assert.deepEqual(save.missionOrder.slice(0, 3), ["prologue-1", "prologue-2", "prologue-3"]);
+  assert.equal(save.age, 12);
+  assert.equal(new Set(save.missionOrder).size, 53);
   assert.notDeepEqual(save.missionOrder, otherSave.missionOrder);
   assert.equal(Object.keys(save.missions).length, 0, "Mission content should be generated on demand.");
 
@@ -68,19 +70,21 @@ async function main() {
     assert.equal(new Set(endings).size, 9, "Each mission needs nine distinct authored outcomes: " + mission.id);
   }
 
-  for (let index = 0; index < 50; index++) {
+  for (let index = 0; index < 53; index++) {
     const mission = campaign.getMission(save);
     assert.ok(mission, "Mission " + (index + 1) + " should exist.");
     const choice = mission.firstDecision.choices[index % 3];
     const followup = choice.followups[index % 3];
     const result = campaign.resolveChoice(save, mission.id, choice.id, followup.id);
     assert.equal(result.completed, index + 1);
-    if (index < 49) assert.ok(result.nextMission, "Campaign should advance after mission " + (index + 1));
+    if (index < 52) assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
     else assert.equal(result.nextMission, null);
+    if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.ending.text, /Quatro anos se passaram/); }
   }
-  assert.equal(save.completed.length, 50);
-  assert.equal(campaign.getCampaignSummary(save).total, 50);
-  assert.equal(campaign.getCampaignSummary(save).percentage, 100);
+  assert.equal(save.completed.length, 53);
+  assert.equal(campaign.getCampaignSummary(save).age, 16);
+  assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "total"));
+  assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "percentage"));
   assert.ok(save.ending, "The campaign should calculate an ending after the final mission.");
 
   const exploration = await import(pathToFileURL(path.join(root, "alterion-exploration.mjs")));
@@ -107,7 +111,7 @@ async function main() {
 
   console.log("PASS: 18 inline scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
-  console.log("PASS: 1 chapter, 5 stages, 50 unique missions and all branch choices advance to a real ending.");
+  console.log("PASS: age-12 prologue, four-year time skip, main campaign and all branch choices advance to a real ending.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");
   console.log("PASS: browser smoke test covers the visible navigation tabs and the first campaign decision.");
 }
