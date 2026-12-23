@@ -143,7 +143,7 @@ function action(text){
   render();
   persist();
 }
-function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("O Eclipse Vermelho","Você tinha doze anos quando o céu ficou vermelho. Criaturas invadiram sua cidade e seus pais morreram diante de você. Sua mãe e sua irmã foram capturadas. Depois, você foi levado ao Reino de Ferro e passou quatro anos em cativeiro. Aos dezesseis, durante uma revolta, conseguiu escapar. Agora, entre as ruínas, precisa sobreviver e descobrir o destino de sua família.");render();persist();}
+function start(){state=M.create({name:$("name").value.trim()||"Aventureiro",race:$("race").value,role:$("role").value,difficulty:$("difficulty").value});$("creation").classList.add("hidden");$("game").classList.remove("hidden");say("O Eclipse Vermelho","Você tem doze anos. O céu começa a ficar vermelho e sons de pânico surgem nas ruas. Seus pais chamam você para perto. A história começa agora.");render();persist();}
 function load(){try{const raw=localStorage.getItem("alterion.save.v14");if(!raw)throw Error();state=M.load(raw);$("creation").classList.add("hidden");$("game").classList.remove("hidden");render();persist();say("Sistema","Salvamento carregado na versão 1.5.0.");}catch(e){alert("Nenhum salvamento ALTERION válido foi encontrado neste aparelho.");}}
 function renderChat(){const logs=[...state.journal].reverse().slice(-35);$("chat").innerHTML=logs.map(x=>{const i=x.text.indexOf(":");return '<div class="bubble"><b>'+esc(i>0?x.text.slice(0,i):"Registro")+'</b>'+esc(i>0?x.text.slice(i+1).trim():x.text)+'</div>';}).join("");$("chat").scrollTop=$("chat").scrollHeight;}
 function render(){const p=state.player;$("heroName").textContent=p.name;$("heroMeta").textContent=p.race+" · Especialidade: "+p.role+" · "+p.level+"º nível";$("heroEmblems").innerHTML=window.ALTERION_EMBLEM_MARKUP(p.race,"race")+window.ALTERION_EMBLEM_MARKUP(p.role,"class");$("level").textContent="Nível "+p.level;$("xp").textContent=p.xp+" / "+p.next+" XP";$("day").textContent="Dia "+p.day;$("hp").textContent=p.hp+"/"+p.maxHp;$("energy").textContent=p.energy+"/"+p.maxEnergy;$("gold").textContent=p.gold;$("region").textContent=M.DATA.regions[p.region].name;$("weather").textContent=state.world.weather;$("hpBar").style.width=(p.hp/p.maxHp*100)+"%";$("energyBar").style.width=(p.energy/p.maxEnergy*100)+"%";$("reputation").innerHTML=Object.entries(state.world.factions).map(([k,f])=>'<div class="entry"><div class="row"><b>'+esc(f.name)+'</b><span class="goldtext">'+(p.rep[k]||0)+'</span></div></div>').join("");
@@ -2171,7 +2171,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   }
   section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Uma história moldada por suas decisões</h2><p class="muted">1 capítulo · 50 missões · decisões que alteram as relações e o mundo.</p></div><span class="tag" id="campaignVersion">Campanha 3.1</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">A história acompanha sua jornada...</b><span class="tiny muted" id="campaignPercent">0%</span></div><div class="bar"><i id="campaignBar" style="width:0%"></i></div></div><div class="panel" id="campaignMission"><p class="muted">A história será iniciada junto com seu personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">As decisões serão registradas aqui.</div></div>';
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Uma história moldada por suas decisões</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 3.2</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos 12 anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A história será iniciada junto com seu personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">As decisões serão registradas aqui.</div></div>';
   main.appendChild(section);
   function activateCampaignTab() {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
@@ -2192,7 +2192,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     const b = bridge();
     const base = b?.getState?.();
     if (!campaign || !base || !b?.persist) return;
-    // As 50 missões são reconstruídas pela semente; só o progresso ocupa o localStorage.
+    // O conteúdo da campanha é reconstruído pela semente; só o progresso ocupa o localStorage.
     const { missions, ...savedProgress } = campaign;
     base.storyCampaign = savedProgress;
     b.persist();
@@ -2203,31 +2203,25 @@ window.ALTERION_CAMPAIGN = campaignApi;
   function render() {
     if (!campaign || !api) return;
     const summary = api.getCampaignSummary(campaign);
-    document.getElementById("campaignOpening").innerHTML =
-      '<div class="eyebrow">Prólogo · O Último Abrigo</div><h2>A noite do Eclipse Vermelho</h2>' +
-      '<p>Alterion era dividido em dez reinos. Quando o céu ficou vermelho, criaturas surgiram por todo o continente e cidades inteiras foram destruídas.</p>' +
-      '<p>O protagonista tinha doze anos quando sua cidade foi atacada. Seus pais morreram diante dele. Sua mãe e sua irmã foram capturadas pelas criaturas, e ele não conseguiu alcançá-las.</p>' +
-      '<h3>Quatro anos no Reino de Ferro</h3><p>Depois do ataque, o garoto foi levado ao Reino de Ferro e permaneceu em cativeiro durante quatro anos. Aos dezesseis, conseguiu escapar durante uma revolta entre os prisioneiros.</p>' +
-      '<h3>Os três companheiros</h3><p>Após a fuga, encontrou Maya, uma comerciante aventureira que conhece rotas escondidas; Leon, um ex-soldado que conhece as fortalezas do Reino de Ferro; e Nina, uma exploradora que investiga os sinais deixados pelo Eclipse.</p>' +
-      '<p>O protagonista ainda não tem nome definido. Sua jornada começa com uma busca: descobrir o destino de sua mãe e de sua irmã e encontrar a origem do Eclipse Vermelho.</p><div class="tag">Versão inicial · 1 capítulo · 50 missões</div>';
-    document.getElementById("campaignProgress").textContent =
-      summary.completed.toLocaleString("pt-BR") + " / 50 missões concluídas";
-    document.getElementById("campaignPercent").textContent = summary.percentage + "%";
-    document.getElementById("campaignBar").style.width = summary.percentage + "%";
+    document.getElementById("campaignOpening").innerHTML = campaign.age===12
+      ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O dia começa como qualquer outro, até o céu ficar vermelho e criaturas invadirem sua cidade. Seus pais tentam manter a família unida. Suas decisões começam aqui.</p>'
+      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. Agora, a busca pela mãe e pela irmã começa nas ruínas da cidade natal.</p>';
+    document.getElementById("campaignProgress").textContent = campaign.age===12 ? "Prólogo · aos 12 anos" : "Depois da fuga · aos 16 anos";
     const panel = document.getElementById("campaignMission");
     const mission = currentMission();
     if (campaign.lastOutcome) {
       const out = campaign.lastOutcome;
-      panel.innerHTML = '<div class="eyebrow">Desfecho da missão anterior</div><h2>' + escapeHTML(out.ending.title) + '</h2><p>' + escapeHTML(out.ending.text) + '</p><p class="muted tiny">Consequências registradas no salvamento.</p><button class="primary" id="campaignContinue">Continuar campanha</button>';
+      const timeSkip = !!campaign.timeSkipPending;
+      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'O tempo passou' : 'Consequência da sua escolha') + '</div><h2>' + escapeHTML(out.ending.title) + '</h2><p>' + escapeHTML(out.ending.text) + '</p><p class="muted tiny">Seu progresso foi salvo.</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar') + '</button>';
       return;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      panel.innerHTML = '<div class="eyebrow">Campanha concluída</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu as 50 missões de O Eclipse Vermelho.</p>';
+      panel.innerHTML = '<div class="eyebrow">Campanha concluída</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu esta jornada.</p>';
       return;
     }
     const choices = mission.firstDecision.choices;
-    let html = '<div class="eyebrow">Missão ' + mission.number + ' · ' + escapeHTML(mission.chapterTitle) + '</div><h2>' + escapeHTML(mission.title) + '</h2><p>' + escapeHTML(mission.premise) + '</p><div class="entry"><b>Objetivo</b><p>' + escapeHTML(mission.objective) + '</p><span class="tiny muted">Região: ' + escapeHTML(mission.region) + '</span></div><h3>Escolha como agir</h3>';
+    let html = '<div class="eyebrow">' + (campaign.age===12 ? "Prólogo" : "O Eclipse Vermelho") + ' · ' + escapeHTML(mission.chapterTitle) + '</div><h2>' + escapeHTML(mission.title) + '</h2><p>' + escapeHTML(mission.premise) + '</p><div class="entry"><b>Objetivo</b><p>' + escapeHTML(mission.objective) + '</p><span class="tiny muted">Região: ' + escapeHTML(mission.region) + '</span></div><h3>Escolha como agir</h3>';
     if (!selectedApproach) {
       html += choices.map((choice, index) => '<button class="entry" style="display:block;width:100%;text-align:left;margin:9px 0" data-campaign-approach="' + escapeHTML(choice.id) + '"><b>' + (index + 1) + '. ' + escapeHTML(choice.label) + '</b><p>' + escapeHTML(choice.description) + '</p></button>').join("");
     } else {
@@ -2240,11 +2234,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       }
     }
     panel.innerHTML = html;
-    const completed = campaign.completed.length;
-    const decisions = Object.keys(campaign.decisions || {}).length;
-    document.getElementById("campaignConsequences").textContent =
-      decisions.toLocaleString("pt-BR") + " decisões registradas · " +
-      (campaign.flags || []).length.toLocaleString("pt-BR") + " consequências ativas · Próxima missão: " + mission.number + "/50.";
+    document.getElementById("campaignConsequences").textContent = "Suas decisões e suas consequências ficam registradas no salvamento.";
   }
   function boot(isNew) {
     const b = bridge();
@@ -2331,6 +2321,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     if (event.target.closest("#campaignContinue")) {
       delete campaign.lastOutcome;
       delete campaign.lastOutcomeMission;
+      campaign.timeSkipPending = false;
       persistCampaign();
       render();
     }
@@ -2343,7 +2334,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "3.1.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "3.2.0", boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
