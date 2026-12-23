@@ -22,7 +22,12 @@
       add("Catálogo de raças carregado", document.querySelectorAll("#race option").length === 251, document.querySelectorAll("#race option").length + " opções");
       add("Catálogo de especialidades carregado", document.querySelectorAll("#role option").length === 80, document.querySelectorAll("#role option").length + " opções");
 
-      document.getElementById("mythosIntro")?.remove();
+      const introButton = document.getElementById("introStart");
+      add("Tela inicial apresenta o botão COMEÇAR", !!introButton);
+      introButton?.click();
+      const introClosed = await waitFor(() => !document.getElementById("mythosIntro"), 1800);
+      add("Botão COMEÇAR abre a criação de personagem", introClosed);
+      add("Criação de personagem fica visível", !document.getElementById("creation")?.classList.contains("hidden"));
       document.getElementById("newGame")?.click();
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
@@ -59,7 +64,9 @@
         const id = button.dataset.tab;
         button.click();
         const panel = document.getElementById("tab-" + id);
+        const visiblePanels = [...document.querySelectorAll("#game .main > .tabs")].filter(item => getComputedStyle(item).display !== "none");
         add("Aba " + id + " abre e contém conteúdo", !!panel && panel.classList.contains("active") && panel.textContent.trim().length > 20, panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
+        add("Aba " + id + " fica visível sem sobrepor outras abas", !!panel && visiblePanels.length === 1 && visiblePanels[0] === panel, visiblePanels.map(item => item.id).join(", "));
       }
       add("Exploração mantém 650 locais", window.ALTERION_EXPLORATION?.counts?.total === 650);
       add("Aba Campanha continua acessível", !!document.querySelector('.nav [data-tab="campaign"]') && !!document.getElementById("tab-campaign"));
