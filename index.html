@@ -27,7 +27,7 @@
 @media(max-width:520px){#mythosIntro .intro-wrap{padding:24px 12px}#mythosIntro .intro-mark{width:66px;height:66px}#mythosIntro .intro-mark span{font-size:32px}#mythosIntro .intro-copy{font-size:13px}}
 .campaign-embedded{display:block;margin-top:14px}.campaign-embedded .panel{margin-bottom:12px}.campaign-embedded button.entry{min-height:76px;border-color:#465a77;background:linear-gradient(120deg,#17243a,#111b2a)}.campaign-embedded button.entry:active{border-color:var(--gold)}
 </style></head><body>
-<section id="mythosIntro" aria-label="Abertura de ALTERION"><div class="intro-wrap"><div class="intro-mark"><span>✦</span></div><div class="intro-kicker">Uma nova era está prestes a começar</div><h1>ALTERION</h1><div class="intro-sub">O Mundo Destruído</div><div class="intro-line"></div><p class="intro-copy">Além das fronteiras conhecidas, reinos esquecidos aguardam. Forje sua própria história, descubra seu destino e deixe sua marca em Eldoria.</p><button class="intro-start" id="introStart" type="button">COMEÇAR</button><div class="intro-foot">Um mundo. Infinitas jornadas.</div></div></section>
+<section id="mythosIntro" aria-label="Abertura de ALTERION"><div class="intro-wrap"><div class="intro-mark"><span>✦</span></div><div class="intro-kicker">Uma nova era está prestes a começar</div><h1>ALTERION</h1><div class="intro-sub">O Mundo Destruído</div><div class="intro-line"></div><p class="intro-copy">Dez reinos. Um eclipse impossível. Um mundo tomado por criaturas. Sobreviva e descubra o que aconteceu em Alterion.</p><button class="intro-start" id="introStart" type="button">COMEÇAR</button><div class="intro-foot">Um mundo. Infinitas jornadas.</div></div></section>
 <header class="top"><div><div class="brand">ALTERION<span> ✦</span></div><div class="sub">O MUNDO DESTRUÍDO · V1.5.0 · CRIADO POR GABRIEL · by J.M3squita</div></div><div class="tiny muted" id="saveState">● Salvamento local</div></header>
 <main class="wrap">
 <section id="creation" class="creation-shell">
@@ -2144,15 +2144,15 @@ window.ALTERION_GAME_BRIDGE = {
  */
 
 const CAMPAIGN_VERSION = "2.0.0";
-const CAMPAIGN_TITLE = "A Última Memória";
+const CAMPAIGN_TITLE = "O Eclipse Vermelho";
 
 const WORLD = {
   name: "Alterion",
   subtitle: "O Mundo Destruído",
-  era: "Décimo sétimo ano depois da Ruptura",
-  premise: "Dezessete anos atrás, o Primeiro Sol se partiu. Montanhas se ergueram onde havia planícies, rios passaram a correr para o céu e cidades inteiras desapareceram sob camadas de cinza. Os sobreviventes chamaram o acontecimento de Ruptura. Desde então, o mundo continua vivo, mas suas partes já não concordam sobre o que é real.",
-  truth: "A Ruptura não foi causada por um monstro nem por uma guerra comum. Foi a ativação do Coração de Alvor, uma rede antiga que mantinha unidas as lembranças coletivas do mundo. Quando a rede começou a apagar as pessoas para impedir que uma força chamada Maré Oca atravessasse a realidade, os Guardiões dividiram o Coração em dez núcleos e espalharam as memórias que sustentavam Alterion. A divisão salvou os sobreviventes, mas condenou o mundo a esquecer a própria história.",
-  centralConflict: "O Coração pode ser reunido. Isso não significa que deva ser. Restaurar a memória pode reconstruir terras e vínculos, mas também devolver dores, culpas e verdades que comunidades inteiras escolheram esquecer.",
+  era: "Quatro anos depois do Eclipse Vermelho",
+  premise: "Alterion era dividido em dez reinos até o Eclipse Vermelho. Naquela noite, criaturas desconhecidas surgiram por todo o continente e destruíram cidades inteiras.",
+  truth: "A origem do Eclipse Vermelho ainda é desconhecida. Existem registros contraditórios nos dez reinos, e algumas criaturas parecem reconhecer símbolos que deveriam ser desconhecidos.",
+  centralConflict: "Os dez reinos tentam reconstruir suas fronteiras enquanto criaturas continuam surgindo. O protagonista procura respostas sobre sua família e sobre o que provocou o Eclipse Vermelho.",
   themes: ["memória e identidade", "confiança e responsabilidade", "sobrevivência sem crueldade", "poder compartilhado", "reconstrução e consequência"],
   rules: [
     "Nenhuma raça ou especialidade torna o protagonista escolhido por destino; suas decisões, alianças e ações constroem sua importância.",
@@ -2172,9 +2172,9 @@ const FACTIONS = {
 };
 
 const CAST = {
-  mara: { name: "Mara Vell", role: "comerciante e negociadora", voice: "prática, perspicaz e pouco paciente com promessas vazias", desire: "reabrir as rotas e devolver às comunidades o direito de negociar", hiddenTruth: "a carga desaparecida que procura levava um fragmento de mapa, não mercadorias", faction: "guild" },
-  aldren: { name: "Aldren", role: "capitão da fronteira", voice: "disciplinado, orgulhoso e protetor", desire: "impedir que a fronteira se transforme em uma guerra permanente", hiddenTruth: "recebeu ordens para abandonar um povoado durante a Ruptura e nunca revelou isso", faction: "crown" },
-  sila: { name: "Sila", role: "batedora da Ordem dos Vigias", voice: "curiosa, cautelosa e observadora", desire: "compreender os símbolos que surgiram nas ruínas", hiddenTruth: "as marcas encontradas por ela mudam quando alguém conta uma lembrança verdadeira", faction: "watch" },
+  mara: { name: "Maya", role: "comerciante aventureira", voice: "prática, perspicaz e desconfiada", desire: "manter rotas seguras entre os assentamentos", hiddenTruth: "conhece caminhos clandestinos que atravessam territórios dominados por criaturas", faction: "guild" },
+  aldren: { name: "Leon", role: "ex-soldado", voice: "reservado, disciplinado e desconfiado", desire: "impedir que os reinos usem sobreviventes como ferramentas de guerra", hiddenTruth: "abandonou o exército depois de descobrir operações secretas ligadas ao Eclipse", faction: "crown" },
+  sila: { name: "Nina", role: "exploradora", voice: "silenciosa, cautelosa e observadora", desire: "descobrir a origem das criaturas", hiddenTruth: "possui registros sobre o Eclipse que não deveriam existir", faction: "watch" },
   ivo: { name: "Ivo Renn", role: "cartógrafo das estradas partidas", voice: "metódico e gentil", desire: "desenhar um mapa que não minta sobre as distâncias", hiddenTruth: "seu mapa registra caminhos que ainda não existem" , faction: "free" },
   naira: { name: "Naira Sol", role: "curadora de uma casa de abrigo", voice: "serena e firme", desire: "impedir que a busca pelo passado destrua quem ainda está vivo", hiddenTruth: "ela reconhece o símbolo do Coração porque o viu em seus sonhos desde criança", faction: "free" },
   edrik: { name: "Edrik Voss", role: "arquivista exilado", voice: "preciso, reservado e irônico", desire: "reunir os registros anteriores à Ruptura", hiddenTruth: "alterou um registro para proteger centenas de refugiados", faction: "archive" },
@@ -2437,9 +2437,9 @@ function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
 function createCampaign(seed=makeSeed()) {
   const rng=rngFor(seed);
   const openings=[
-    {id:"mara",text:"Uma carta de Mara Vell chega sem remetente. Dentro há um mapa da estrada de Nym e uma frase: “Se você lembrar do que ainda não aconteceu, não conte isso ao sino.”",firstContact:"mara"},
-    {id:"aldren",text:"Aldren convoca você ao posto da fronteira. Uma patrulha encontrou seu nome em uma lista de evacuação escrita dezessete anos antes da Ruptura.",firstContact:"aldren"},
-    {id:"sila",text:"Sila encontra uma inscrição nas raízes de Nym. O símbolo muda quando você se aproxima e revela uma lembrança que ninguém contou em voz alta.",firstContact:"sila"}
+    {id:"mara",text:"Maya, uma comerciante aventureira, encontra você perto de um assentamento destruído e oferece abrigo temporário.",firstContact:"mara"},
+    {id:"aldren",text:"Leon, um ex-soldado, encontra você durante uma travessia perigosa e reconhece os sinais de alguém que escapou do cativeiro.",firstContact:"aldren"},
+    {id:"sila",text:"Nina encontra um símbolo ligado ao Eclipse Vermelho em um objeto que você carrega e afirma conhecer parte da história.",firstContact:"sila"}
   ];
   const opening=openings[Math.floor(rng()*openings.length)];
   // Guarda apenas os identificadores. O conteúdo completo de cada missão é
@@ -2590,7 +2590,14 @@ window.ALTERION_CAMPAIGN={CAMPAIGN_VERSION,CAMPAIGN_TITLE,WORLD,FACTIONS,CAST,CH
     if (!campaign || !api) return;
     const summary = api.getCampaignSummary(campaign);
     document.getElementById("campaignOpening").innerHTML =
-      '<b>' + escapeHTML(campaign.title) + ' · ' + escapeHTML(campaign.origin) + '</b><p>' + escapeHTML(campaign.opening.text) + '</p>';
+      '<div class="eyebrow">Prólogo · O último abrigo</div><h2>Quando o céu sangrou</h2>' +
+      '<p>Alterion era dividido em dez grandes reinos. Durante séculos, reis disputaram territórios e exércitos travaram guerras, mas a vida continuava. Até a noite em que o céu ficou vermelho.</p>' +
+      '<p>O Eclipse Vermelho cobriu o continente. Criaturas desconhecidas surgiram nas cidades, atravessaram muralhas e destruíram povoados. Em poucas horas, famílias foram separadas e os exércitos perderam o controle.</p>' +
+      '<h3>A última noite</h3><p>O protagonista tinha doze anos quando sua cidade foi atacada. Procurou sua família entre as ruas destruídas e encontrou seus pais enfrentando as criaturas. Não conseguiu salvá-los: ambos morreram diante dele.</p>' +
+      '<p>Sua mãe e sua irmã foram capturadas. Diante do garoto, as criaturas as submeteram a torturas e abusos. Ele tentou alcançá-las, mas foi impedido e levado para longe. A lembrança daquela noite se tornou uma ferida que nunca o abandonou.</p>' +
+      '<h3>Quatro anos no Reino de Ferro</h3><p>O garoto foi levado ao Reino de Ferro e mantido em cativeiro durante quatro anos. Foi obrigado a trabalhar e suportar treinamentos violentos. Aprendeu a observar, desconfiar e sobreviver. Aos dezesseis anos, aproveitou uma revolta entre os prisioneiros e conseguiu fugir.</p>' +
+      '<h3>Três estranhos</h3><p>Depois de escapar, encontrou Maya, uma comerciante aventureira que conhece rotas escondidas; Leon, um ex-soldado que não confia facilmente em ninguém; e Nina, uma exploradora que investiga a origem do Eclipse Vermelho.</p>' +
+      '<p>O protagonista ainda não tem nome definido. Seu primeiro objetivo é sobreviver. O segundo é descobrir se sua mãe e sua irmã continuam vivas — e quem está por trás do Eclipse.</p><div class="tag">Início da campanha · 5% da história</div>';
     document.getElementById("campaignProgress").textContent =
       summary.completed.toLocaleString("pt-BR") + " / 1.000 missões concluídas";
     document.getElementById("campaignPercent").textContent = summary.percentage + "%";
