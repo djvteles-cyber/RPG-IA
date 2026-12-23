@@ -2212,12 +2212,14 @@ window.ALTERION_CAMPAIGN = campaignApi;
     if (campaign.lastOutcome) {
       const out = campaign.lastOutcome;
       const timeSkip = !!campaign.timeSkipPending;
-      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'O tempo passou' : 'Consequência da sua escolha') + '</div><h2>' + escapeHTML(out.ending.title) + '</h2><p>' + escapeHTML(out.ending.text) + '</p><p class="muted tiny">Seu progresso foi salvo.</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar') + '</button>';
+      const transition = timeSkip ? out.transition : null;
+      const branchTitle = out.branch?.label ? "Caminho " + out.branch.label : "Consequência da decisão";
+      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'Salto temporal' : 'A história mudou') + '</div><h2>' + escapeHTML(transition?.title || branchTitle) + '</h2><p>' + escapeHTML(transition?.text || out.text) + '</p><p class="muted tiny">' + (timeSkip ? 'Sua jornada continua aos dezesseis anos.' : 'Essa escolha altera pistas, relações e os finais que poderão ser alcançados.') + '</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar história') + '</button>';
       return;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      panel.innerHTML = '<div class="eyebrow">Campanha concluída</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu esta jornada.</p>';
+      panel.innerHTML = '<div class="eyebrow">Final alternativo</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu esta jornada.</p>';
       return;
     }
     const choices = mission.firstDecision.choices;
@@ -2234,7 +2236,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       }
     }
     panel.innerHTML = html;
-    document.getElementById("campaignConsequences").textContent = "Suas decisões e suas consequências ficam registradas no salvamento.";
+    document.getElementById("campaignConsequences").textContent = "Cada escolha abre uma possibilidade e influencia as próximas cenas e o final da campanha.";
   }
   function boot(isNew) {
     const b = bridge();
@@ -2334,7 +2336,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "3.2.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "3.3.0", boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
