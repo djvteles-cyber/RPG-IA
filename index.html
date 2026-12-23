@@ -2562,10 +2562,13 @@ window.ALTERION_CAMPAIGN={CAMPAIGN_VERSION,CAMPAIGN_TITLE,WORLD,FACTIONS,CAST,CH
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const bridge = () => window.ALTERION_GAME_BRIDGE;
   function persistCampaign() {
-    const base = bridge()?.getState?.();
-    if (!campaign || !base) return;
-    base.storyCampaign = campaign;
-    bridge().persist();
+    const b = bridge();
+    const base = b?.getState?.();
+    if (!campaign || !base || !b?.persist) return;
+    // As 1.000 missões são reconstruídas pela semente; não precisam ocupar o localStorage.
+    const { missions, ...savedProgress } = campaign;
+    base.storyCampaign = savedProgress;
+    b.persist();
   }
   function currentMission() {
     return campaign && api ? api.getMission(campaign) : null;
@@ -2627,11 +2630,20 @@ window.ALTERION_CAMPAIGN={CAMPAIGN_VERSION,CAMPAIGN_TITLE,WORLD,FACTIONS,CAST,CH
       if (isNew) {
         campaign = api.createCampaign();
       } else {
-        campaign = base.storyCampaign || null;
-        if (!campaign) {
-          try { campaign = JSON.parse(localStorage.getItem(legacySaveKey) || "null"); } catch (_) { campaign = null; }
+        let saved = base.storyCampaign || null;
+        if (!saved) {
+          try { saved = JSON.parse(localStorage.getItem(legacySaveKey) || "null"); } catch (_) { saved = null; }
         }
-        if (!campaign || campaign.version !== api.CAMPAIGN_VERSION) campaign = api.createCampaign();
+        if (!saved || saved.version !== api.CAMPAIGN_VERSION) {
+          campaign = api.createCampaign();
+        } else if (saved.missions && Object.keys(saved.missions).length) {
+          // Compatibilidade com salvamentos antigos que continham todas as missões.
+          campaign = saved;
+        } else {
+          // Recria o conteúdo determinístico e reaplica somente o progresso do jogador.
+          campaign = api.createCampaign(saved.seed);
+          Object.assign(campaign, saved);
+        }
       }
       base.storyCampaign = campaign;
       selectedApproach = null;
