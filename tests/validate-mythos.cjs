@@ -42,7 +42,7 @@ async function main() {
   assert.ok(readme.includes("ALTERION") && !readme.includes("50 missões"), "README must not expose the mission total.");
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
-  assert.equal(campaign.CAMPAIGN_VERSION, "3.2.0");
+  assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
   assert.equal(campaign.CHAPTERS.length, 1);
   assert.equal(campaign.CHAPTERS[0].stages.length, 5);
   assert.equal(campaign.CHAPTERS[0].beats.length, 10);
@@ -63,7 +63,7 @@ async function main() {
     for (const choice of mission.firstDecision.choices) {
       assert.equal(choice.followups.length, 3, mission.id + " / " + choice.id);
       for (const followup of choice.followups) {
-        assert.ok(followup.outcome.text && followup.outcome.ending.title && followup.outcome.ending.text);
+        assert.ok(followup.outcome.text && followup.outcome.branch?.id && followup.outcome.nextSceneText);\n        assert.ok(!followup.outcome.ending, "A choice must not end the campaign.");\n        assert.ok(!/você morreu|fim de jogo/i.test(followup.outcome.text), "A branch must not randomly kill the protagonist.");
         endings.push(followup.outcome.id);
       }
     }
@@ -79,13 +79,43 @@ async function main() {
     assert.equal(result.completed, index + 1);
     if (index < 52) assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
     else assert.equal(result.nextMission, null);
-    if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.ending.text, /Quatro anos se passaram/); }
+    if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.transition.text, /Quatro anos se passaram/);\n      assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
   }
   assert.equal(save.completed.length, 53);
   assert.equal(campaign.getCampaignSummary(save).age, 16);
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "total"));
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "percentage"));
   assert.ok(save.ending, "The campaign should calculate an ending after the final mission.");
+  assert.equal(save.pathHistory.length, 53);
+  assert.ok(save.pathScores.truth + save.pathScores.family + save.pathScores.alliance + save.pathScores.freedom > 0);
+  assert.ok(save.ending && ["family", "truth", "alliance", "freedom"].includes(save.ending.id), "The final screen should be one of the alternate campaign endings.");
+
+  function finishWithRoute(seed, approachId, followupId) {
+    const routeSave = campaign.createCampaign(seed);
+    while (routeSave.currentMission) {
+      const mission = campaign.getMission(routeSave);
+      const approach = mission.firstDecision.choices.find(item => item.id === approachId);
+      const followup = approach.followups.find(item => item.id === followupId);
+      campaign.resolveChoice(routeSave, mission.id, approachId, followupId);
+    }
+    return routeSave.ending;
+  }
+  const familyEnding = finishWithRoute("alt-family", "protect", "witnesses");
+  const truthEnding = finishWithRoute("alt-truth", "investigate", "records");
+  const allianceEnding = finishWithRoute("alt-alliance", "coordinate", "agreement");
+  const freedomSave = campaign.createCampaign("alt-freedom");
+  while (freedomSave.currentMission) {
+    const mission = campaign.getMission(freedomSave);
+    const approachId = mission.chapter === "prologue" ? "escape" : "investigate";
+    const followupId = mission.chapter === "prologue" ? "route" : "witnesses";
+    campaign.resolveChoice(freedomSave, mission.id, approachId, followupId);
+  }
+  const freedomEnding = freedomSave.ending;
+  assert.equal(familyEnding.id, "family");
+  assert.equal(truthEnding.id, "truth");
+  assert.equal(allianceEnding.id, "alliance");
+  assert.equal(freedomEnding.id, "freedom");
+  assert.equal(new Set([familyEnding.id, truthEnding.id, allianceEnding.id, freedomEnding.id]).size, 4, "Distinct playstyles should lead to distinct alternate endings.");
 
   const exploration = await import(pathToFileURL(path.join(root, "alterion-exploration.mjs")));
   assert.equal(exploration.LOCATIONS.length, 650);
@@ -111,7 +141,7 @@ async function main() {
 
   console.log("PASS: 18 inline scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
-  console.log("PASS: age-12 prologue, four-year time skip, main campaign and all branch choices advance to a real ending.");
+  console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");
   console.log("PASS: browser smoke test covers the visible navigation tabs and the first campaign decision.");
 }
