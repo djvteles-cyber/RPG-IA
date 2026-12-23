@@ -2,6 +2,7 @@
 ## Campanha inicial: O Eclipse Vermelho
 
 **Estrutura da abertura:** prólogo jogável aos 12 anos, seguido por um salto temporal de quatro anos. A quantidade de missões não é exibida na interface do jogador.
+
 ## Premissa
 Durante o Eclipse Vermelho, o jogador controla o protagonista aos doze anos, desde o início do ataque à cidade natal. O jogador realiza algumas missões curtas: tenta atravessar a cidade, presencia a morte dos pais e vê sua mãe e sua irmã serem capturadas pelas criaturas.
 
