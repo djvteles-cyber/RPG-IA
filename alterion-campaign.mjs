@@ -76,7 +76,7 @@ function makePrologueMission(index,campaign){
 const APPROACHES=[
 {id:"investigate",label:"Investigar e reunir provas",description:"Você observa o local, compara pistas e entende a situação antes de decidir.",rep:"watch",route:"truth"},
 {id:"protect",label:"Proteger os sobreviventes",description:"Você prioriza abrigo, segurança e a retirada de quem está em risco.",rep:"survivors",route:"family"},
-{id:"coordinate",label:"Coordenar os companheiros",description:"Você divide tarefas, escuta os envolvidos e procura uma solução conjunta.",rep:"free",route:"alliance"}
+{id:"coordinate",label:"Coordenar os companheiros",description:"Você divide tarefas, escuta os envolvidos e procura uma solução conjunta.",rep:"free",route:"freedom"}
 ];
 const FOLLOWUPS=[
 {id:"witnesses",label:"Garantir a segurança das testemunhas",effect:"As testemunhas passam a confiar no grupo e ajudam a revelar o próximo caminho.",trust:2,world:1,rep:{survivors:2},route:"family"},
@@ -97,8 +97,8 @@ function makeMission(chapter,si,bi,number,campaign){
  const choices=APPROACHES.map(a=>({id:a.id,label:a.label,description:a.description,followups:FOLLOWUPS.map(f=>({id:f.id,label:f.label,outcome:{
   id:chapter.id+"-"+number+"-"+a.id+"-"+f.id,
   text:CONSEQUENCES[a.id][f.id]+" "+f.effect,
-  branch:{id:a.route,label:({truth:"Investigação",family:"Laços",alliance:"Aliança"})[a.route]},nextSceneText:CONSEQUENCES[a.id][f.id]+" "+f.effect,
-  effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1},routes:{[a.route]:1,[f.route]:1}},flags:[chapter.id,si,bi,a.id,f.id]
+  branch:{id:a.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[a.route]},nextSceneText:CONSEQUENCES[a.id][f.id]+" "+f.effect,
+  effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1},routes:{[a.route]:1,[f.route]:f.id==="agreement"?2:1}},flags:[chapter.id,si,bi,a.id,f.id]
  }}))}));
  return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
 }
@@ -151,10 +151,10 @@ export function resolveChoice(campaign,missionId,approachId,followupId){
 export function calculateEnding(campaign){
  const scores=campaign.pathScores||{};
  const options=[
+  {id:"freedom",score:scores.freedom||0,title:"O Caminho dos Livres",text:"As rotas e os contatos conquistados ajudam os sobreviventes a escapar do controle das fortalezas. Povoados independentes começam a decidir o próprio futuro."},
   {id:"family",score:scores.family||0,title:"O Caminho da Família",text:"As decisões que priorizaram pessoas e testemunhas abriram uma rota para descobrir o paradeiro da mãe e da irmã. A busca continua, agora com aliados dispostos a ajudar."},
   {id:"truth",score:scores.truth||0,title:"A Verdade do Eclipse",text:"As pistas e os registros reunidos revelam uma parte decisiva da origem do Eclipse Vermelho. O conhecimento conquistado muda o futuro de Alterion."},
-  {id:"alliance",score:scores.alliance||0,title:"Os Dez Reinos Unidos",text:"Os acordos construídos ao longo da jornada aproximam comunidades e reinos. Pela primeira vez, existe uma aliança capaz de enfrentar a ameaça em conjunto."},
-  {id:"freedom",score:scores.freedom||0,title:"O Caminho dos Livres",text:"As rotas e os contatos conquistados ajudam os sobreviventes a escapar do controle das fortalezas. Povoados independentes começam a decidir o próprio futuro."}
+  {id:"alliance",score:scores.alliance||0,title:"Os Dez Reinos Unidos",text:"Os acordos construídos ao longo da jornada aproximam comunidades e reinos. Pela primeira vez, existe uma aliança capaz de enfrentar a ameaça em conjunto."}
  ];
  options.sort((a,b)=>b.score-a.score);
  const selected=options[0];
