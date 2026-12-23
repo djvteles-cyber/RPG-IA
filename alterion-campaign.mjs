@@ -9,13 +9,13 @@
  */
 
 export const CAMPAIGN_VERSION = "2.0.0";
-export const CAMPAIGN_TITLE = "A Última Memória";
+export const CAMPAIGN_TITLE = "O Eclipse Vermelho";
 
 export const WORLD = {
   name: "Alterion",
   subtitle: "O Mundo Destruído",
-  era: "Décimo sétimo ano depois da Ruptura",
-  premise: "Dezessete anos atrás, o Primeiro Sol se partiu. Montanhas se ergueram onde havia planícies, rios passaram a correr para o céu e cidades inteiras desapareceram sob camadas de cinza. Os sobreviventes chamaram o acontecimento de Ruptura. Desde então, o mundo continua vivo, mas suas partes já não concordam sobre o que é real.",
+  era: "Quatro anos depois do Eclipse Vermelho",
+  premise: "Alterion era dividido em dez reinos até o Eclipse Vermelho. Naquela noite, criaturas desconhecidas surgiram por todo o continente e destruíram cidades inteiras.",
   truth: "A Ruptura não foi causada por um monstro nem por uma guerra comum. Foi a ativação do Coração de Alvor, uma rede antiga que mantinha unidas as lembranças coletivas do mundo. Quando a rede começou a apagar as pessoas para impedir que uma força chamada Maré Oca atravessasse a realidade, os Guardiões dividiram o Coração em dez núcleos e espalharam as memórias que sustentavam Alterion. A divisão salvou os sobreviventes, mas condenou o mundo a esquecer a própria história.",
   centralConflict: "O Coração pode ser reunido. Isso não significa que deva ser. Restaurar a memória pode reconstruir terras e vínculos, mas também devolver dores, culpas e verdades que comunidades inteiras escolheram esquecer.",
   themes: ["memória e identidade", "confiança e responsabilidade", "sobrevivência sem crueldade", "poder compartilhado", "reconstrução e consequência"],
@@ -37,9 +37,9 @@ export const FACTIONS = {
 };
 
 export const CAST = {
-  mara: { name: "Mara Vell", role: "comerciante e negociadora", voice: "prática, perspicaz e pouco paciente com promessas vazias", desire: "reabrir as rotas e devolver às comunidades o direito de negociar", hiddenTruth: "a carga desaparecida que procura levava um fragmento de mapa, não mercadorias", faction: "guild" },
-  aldren: { name: "Aldren", role: "capitão da fronteira", voice: "disciplinado, orgulhoso e protetor", desire: "impedir que a fronteira se transforme em uma guerra permanente", hiddenTruth: "recebeu ordens para abandonar um povoado durante a Ruptura e nunca revelou isso", faction: "crown" },
-  sila: { name: "Sila", role: "batedora da Ordem dos Vigias", voice: "curiosa, cautelosa e observadora", desire: "compreender os símbolos que surgiram nas ruínas", hiddenTruth: "as marcas encontradas por ela mudam quando alguém conta uma lembrança verdadeira", faction: "watch" },
+  mara: { name: "Maya", role: "comerciante aventureira", voice: "prática, perspicaz e desconfiada", desire: "manter rotas seguras entre os assentamentos", hiddenTruth: "conhece caminhos clandestinos que atravessam territórios dominados por criaturas", faction: "guild" },
+  aldren: { name: "Leon", role: "ex-soldado", voice: "reservado, disciplinado e desconfiado", desire: "impedir que os reinos usem sobreviventes como ferramentas de guerra", hiddenTruth: "abandonou o exército depois de descobrir operações secretas ligadas ao Eclipse", faction: "crown" },
+  sila: { name: "Nina", role: "exploradora", voice: "silenciosa, cautelosa e observadora", desire: "descobrir a origem das criaturas", hiddenTruth: "possui registros sobre o Eclipse que não deveriam existir", faction: "watch" },
   ivo: { name: "Ivo Renn", role: "cartógrafo das estradas partidas", voice: "metódico e gentil", desire: "desenhar um mapa que não minta sobre as distâncias", hiddenTruth: "seu mapa registra caminhos que ainda não existem" , faction: "free" },
   naira: { name: "Naira Sol", role: "curadora de uma casa de abrigo", voice: "serena e firme", desire: "impedir que a busca pelo passado destrua quem ainda está vivo", hiddenTruth: "ela reconhece o símbolo do Coração porque o viu em seus sonhos desde criança", faction: "free" },
   edrik: { name: "Edrik Voss", role: "arquivista exilado", voice: "preciso, reservado e irônico", desire: "reunir os registros anteriores à Ruptura", hiddenTruth: "alterou um registro para proteger centenas de refugiados", faction: "archive" },
@@ -51,11 +51,11 @@ export const CAST = {
 
 export const CHAPTERS = [
   {
-    id:"c01", title:"O Sino Sem Som", region:"Vale de Eldoria", core:"A primeira lembrança", coreId:"memory",
-    synopsis:"A campanha começa no Vale de Eldoria, onde um sino toca sem produzir som e todos os moradores esquecem o mesmo nome. O protagonista chega por uma rota diferente em cada novo salvamento: uma carta de Mara, uma ordem de Aldren ou um sinal encontrado por Sila. O fenômeno não ameaça apenas a memória; ele altera registros, mapas e promessas.",
-    revelation:"O sino não anuncia uma invasão. Ele marca o despertar de um dos dez núcleos do Coração de Alvor.",
-    dilemma:"Os moradores querem respostas imediatas, mas revelar tudo pode provocar pânico e quebrar a frágil cooperação local.",
-    climax:"O protagonista decide quem receberá a primeira prova da Ruptura e descobre que o próprio nome aparece em um registro escrito antes de seu nascimento.",
+    id:"c01", title:"O Eclipse Vermelho", region:"Vale de Eldoria", core:"A primeira lembrança", coreId:"memory",
+    synopsis:"Quatro anos depois de escapar do Reino de Ferro, o protagonista ainda carrega as lembranças da noite em que perdeu os pais e viu sua mãe e irmã serem capturadas. Ao lado de Maya, Leon e Nina, ele encontra indícios de que as criaturas do Eclipse não apareceram por acaso.",
+    revelation:"Algumas criaturas carregam marcas associadas ao Reino de Ferro, sugerindo que alguém conhecia o Eclipse antes de ele acontecer.",
+    dilemma:"A busca por respostas pode colocar os novos companheiros em perigo. O protagonista precisa decidir se confia neles ou segue sozinho.",
+    climax:"Uma pista leva o grupo a um posto abandonado onde há registros de prisioneiros capturados durante o Eclipse — incluindo informações sobre pessoas levadas pelas criaturas.",
     stages:[
       ["A carta sem remetente","O sino da praça","O nome apagado","A noite das janelas acesas","O primeiro registro"],
       ["A testemunha que esqueceu","O livro com páginas novas","A trilha atrás do moinho","A conversa interrompida","O mapa de três margens"],
@@ -302,9 +302,9 @@ function makeMission(chapter,stageIndex,beatIndex,globalIndex) {
 export function createCampaign(seed=makeSeed()) {
   const rng=rngFor(seed);
   const openings=[
-    {id:"mara",text:"Uma carta de Mara Vell chega sem remetente. Dentro há um mapa da estrada de Nym e uma frase: “Se você lembrar do que ainda não aconteceu, não conte isso ao sino.”",firstContact:"mara"},
-    {id:"aldren",text:"Aldren convoca você ao posto da fronteira. Uma patrulha encontrou seu nome em uma lista de evacuação escrita dezessete anos antes da Ruptura.",firstContact:"aldren"},
-    {id:"sila",text:"Sila encontra uma inscrição nas raízes de Nym. O símbolo muda quando você se aproxima e revela uma lembrança que ninguém contou em voz alta.",firstContact:"sila"}
+    {id:"mara",text:"Maya, uma comerciante aventureira, encontra você perto de um assentamento destruído e oferece abrigo temporário.",firstContact:"mara"},
+    {id:"aldren",text:"Leon, um ex-soldado, encontra você durante uma travessia perigosa e reconhece os sinais de alguém que escapou do cativeiro.",firstContact:"aldren"},
+    {id:"sila",text:"Nina encontra um símbolo ligado ao Eclipse Vermelho em um objeto que você carrega e afirma conhecer parte da história.",firstContact:"sila"}
   ];
   const opening=openings[Math.floor(rng()*openings.length)];
   // Cria apenas a ordem das missões. O conteúdo de cada missão é gerado sob demanda.
