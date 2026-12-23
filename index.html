@@ -2206,9 +2206,16 @@ window.ALTERION_GAME_BRIDGE = {
   }
   async function boot(isNew) {
     const b = bridge();
-    if (!b || !b.getState()) return;
+    if (!b || !b.getState()) {
+      const panel = document.getElementById("campaignMission");
+      if (panel) panel.innerHTML = '<p class="muted">Crie um personagem ou carregue seu salvamento para iniciar A Última Memória.</p>';
+      return;
+    }
     try {
       if (!api) api = await import("./alterion-campaign.mjs");
+      if (typeof api.createCampaign !== "function" || typeof api.getMission !== "function" || typeof api.getCampaignSummary !== "function") {
+        throw new Error("O módulo da campanha foi carregado, mas suas funções principais não estão disponíveis.");
+      }
       const base = b.getState();
       saveKey = "alterion.campaign.v2." + String(base.meta?.created || "default");
       if (isNew) {
@@ -2230,7 +2237,8 @@ window.ALTERION_GAME_BRIDGE = {
     document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
     document.getElementById("tab-adventure")?.classList.add("active");
     navButton.classList.add("active");
-    render();
+    if (!campaign) boot(false);
+    else render();
     document.getElementById("storyEngineSlot")?.scrollIntoView({behavior:"smooth",block:"start"});
   });
   section.addEventListener("click", event => {
