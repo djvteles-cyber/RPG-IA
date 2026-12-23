@@ -35,7 +35,8 @@
       const ui = window.ALTERION_CAMPAIGN_UI;
       const campaign = ui?.getCampaign?.();
       add("Campanha inicial criada automaticamente", !!campaign);
-      add("Campanha contém exatamente 50 missões", campaign?.missionOrder?.length === 50, String(campaign?.missionOrder?.length ?? "ausente"));
+      add("Campanha começa com o prólogo aos 12 anos", campaign?.age === 12 && campaign?.currentMission === "prologue-1");
+      add("A interface não revela a quantidade total de missões", !document.getElementById("tab-campaign")?.textContent.match(/\b\d+\s*missões\b|\/\s*\d+/i));
       add("A aba Campanha abre automaticamente", document.getElementById("tab-campaign")?.classList.contains("active"));
 
       const firstMission = campaign?.currentMission;
@@ -46,11 +47,11 @@
         const followup = document.querySelector("#tab-campaign [data-campaign-followup]");
         add("A abordagem abre as decisões finais", !!followup);
         followup?.click();
-        add("A decisão conclui a primeira missão", campaign?.completed?.length === 1 && campaign?.completed?.[0] === firstMission);
+        add("A decisão conclui a primeira missão", campaign?.completed?.length === 1 && campaign?.completed?.[0] === firstMission && campaign?.age === 12);
         const continueButton = document.getElementById("campaignContinue");
         add("O desfecho oferece continuação", !!continueButton);
         continueButton?.click();
-        add("A campanha avança para a missão seguinte", campaign?.completed?.length === 1 && campaign?.currentMission !== firstMission);
+        add("O prólogo avança para a segunda cena", campaign?.completed?.length === 1 && campaign?.currentMission === "prologue-2");
       }
 
       const navButtons = [...document.querySelectorAll(".nav [data-tab]")];
@@ -79,7 +80,7 @@
       const secondApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
       secondApproach?.click();
       document.querySelector("#tab-campaign [data-campaign-followup]")?.click();
-      add("O progresso avança antes de recarregar", campaign?.completed?.length === 2);
+      add("O progresso avança antes de recarregar", campaign?.completed?.length === 2 && campaign?.age === 12);
       const missionBeforeLoad = campaign?.currentMission;
       document.getElementById("loadGame")?.click();
       await sleep(100);
@@ -87,7 +88,7 @@
       const loadedState = window.ALTERION_GAME_BRIDGE?.getState?.();
       const loadMarker = loadedState?.journal?.some(entry => String(entry.text || "").includes("Salvamento carregado"));
       add("Carregar executa a leitura do salvamento", !!loadMarker);
-      add("Carregar restaura o progresso autosalvo", restored?.completed?.length === 2 && restored?.currentMission === missionBeforeLoad, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
+      add("Carregar restaura o progresso autosalvo", restored?.completed?.length === 2 && restored?.currentMission === missionBeforeLoad && restored?.age === 12, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }
