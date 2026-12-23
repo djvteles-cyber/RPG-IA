@@ -47,11 +47,11 @@
         const followup = document.querySelector("#tab-campaign [data-campaign-followup]");
         add("A abordagem abre as decisões finais", !!followup);
         followup?.click();
-        add("A decisão conclui a primeira missão", campaign?.completed?.length === 1 && campaign?.completed?.[0] === firstMission && campaign?.age === 12);
+        add("A escolha cria uma ramificação, sem encerrar a campanha", campaign?.completed?.length === 1 && campaign?.age === 12 && !!campaign?.lastOutcome?.branch && !campaign?.lastOutcome?.ending && document.getElementById("campaignMission")?.textContent.includes("A história mudou"));
         const continueButton = document.getElementById("campaignContinue");
-        add("O desfecho oferece continuação", !!continueButton);
+        add("A consequência da escolha oferece continuação", !!continueButton);
         continueButton?.click();
-        add("O prólogo avança para a segunda cena", campaign?.completed?.length === 1 && campaign?.currentMission === "prologue-2");
+        add("O prólogo avança para a segunda cena", campaign?.completed?.length === 1 && campaign?.currentMission === "prologue-2");\n        add("A próxima cena incorpora a escolha anterior", document.getElementById("tab-campaign")?.textContent.includes("Consequência da escolha anterior"));
       }
 
       const navButtons = [...document.querySelectorAll(".nav [data-tab]")];
@@ -95,7 +95,7 @@
       thirdApproach?.click();
       document.querySelector("#tab-campaign [data-campaign-followup]")?.click();
       const timeSkipCampaign = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
-      add("Terceira cena conclui o prólogo e avança quatro anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === true);
+      add("Terceira cena conclui o prólogo e avança quatro anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === true && !!timeSkipCampaign?.lastOutcome?.transition && !timeSkipCampaign?.lastOutcome?.ending);
       add("A transição temporal é apresentada ao jogador", /Quatro anos se passaram/.test(document.getElementById("campaignMission")?.textContent || "") && !!document.getElementById("campaignContinue"));
       document.getElementById("campaignContinue")?.click();
       add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /16 anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
