@@ -5,9 +5,9 @@
 RPG de fantasia medieval para navegador.
 
 - **Campanha principal: O Eclipse Vermelho** (`ALTERION-CAMPANHA.md`).
-- A versão jogável atual contém **1 capítulo, 5 etapas e 50 missões**.
+- A campanha começa com um prólogo jogável aos 12 anos e salta quatro anos após as primeiras cenas.
 - Cada salvamento recebe uma semente própria para variar a ordem das investigações.
-- História canônica: ataque à cidade natal aos 12 anos; morte dos pais; captura da mãe e da irmã pelas criaturas; quatro anos de cativeiro do protagonista no Reino de Ferro; fuga aos 16 anos durante uma revolta; jornada ao lado de Maya, Leon e Nina.
+- História canônica: o jogador controla o protagonista aos 12 anos durante o Eclipse Vermelho; depois de algumas cenas, ocorre um salto de quatro anos, e a jornada continua aos 16, após a fuga do Reino de Ferro.
 - O protagonista permanece sem nome até o jogador escolher.
 - A campanha é local e não exige serviço de IA ou API paga.
 
