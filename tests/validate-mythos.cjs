@@ -29,6 +29,7 @@ async function main() {
   }
   assert.ok(html.includes('campaignButton.dataset.tab = "campaign"'), "The campaign navigation tab must be created.");
   assert.ok(html.includes('section.className = "tabs campaign-embedded"'), "The campaign must be a real navigable tab.");
+  assert.ok(!html.includes(".campaign-embedded{display:block"), "Inactive campaign tab must obey the shared tab visibility rules.");
   assert.ok(html.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
   assert.ok(html.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
   assert.ok(html.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
