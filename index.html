@@ -48,7 +48,7 @@
 <div class="stats"><div class="stat"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar"><i id="hpBar"></i></div></div><div class="stat"><span class="tiny muted">ENERGIA</span><b id="energy">100/100</b><div class="bar"><i id="energyBar"></i></div></div><div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div><div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Alterion</b><span class="tiny muted" id="weather">Tempo claro</span></div></div></div>
 <div class="layout"><aside class="side"><section class="panel"><div class="eyebrow">Menu do aventureiro</div><div class="nav"><button class="active" data-tab="adventure">✦ Aventura</button><button data-tab="world">⌖ Mundo</button><button data-tab="quests">♜ Missões</button><button data-tab="people">♧ Personagens</button><button data-tab="market">◇ Mercado</button><button data-tab="character">⚔ Status</button><button data-tab="inventory">▣ Inventário</button><button data-tab="exploration">✧ Exploração</button><button data-tab="journal">▤ Diário</button></div></section><section class="panel"><div class="eyebrow">Reputação</div><div id="reputation"></div></section><button id="saveNow">Salvar agora</button><button id="reset" class="danger">Apagar progresso</button></aside>
 <div class="main">
-<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><p class="tiny muted">A história, os diálogos e os acontecimentos são definidos pelo próprio jogo.</p><div id="chat" class="chat hidden"></div><div class="composer hidden"><input id="command" placeholder="Ações livres desativadas durante a campanha"><button class="primary" id="send">Executar</button></div><div id="storyEngineSlot" class="story-engine-slot" aria-label="Missão atual e escolhas da campanha"></div></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
+<section class="tabs active" id="tab-adventure"><div class="panel"><div class="eyebrow">Narrativa interativa</div><h2>O que você fará?</h2><p class="tiny muted">A história, os diálogos e os acontecimentos são definidos pelo próprio jogo.</p><div id="chat" class="chat hidden"></div><div class="composer hidden"><input id="command" placeholder="Ações livres desativadas durante a campanha"><button class="primary" id="send">Executar</button></div></div><div class="columns"><div class="panel"><h3>Conflito</h3><div id="combatInfo" class="muted tiny">Nenhum combate ativo.</div><div class="row" style="margin-top:10px"><button data-combat="attack">Atacar</button><button data-combat="skill">Técnica</button><button data-combat="guard">Defender</button></div><button id="startCombat" class="danger" style="width:100%;margin-top:8px">Procurar confronto</button></div><div class="panel"><h3>Atalhos</h3><div class="row"><button id="explore">Explorar</button><button id="rest">Descansar</button></div><p class="tiny muted" style="margin:10px 0 0">Explorar consome energia e pode revelar recursos, pistas ou acontecimentos.</p></div></div></section>
 <section class="tabs" id="tab-world"><div class="panel"><div class="eyebrow">Cartografia conhecida</div><h2>Os Dez Reinos de Alterion</h2><div id="map" class="map"></div></div><div class="panel"><h3>Rumores e acontecimentos</h3><div id="events"></div></div><div class="panel"><h3>Facções</h3><div id="factions"></div></div></section>
 <section class="tabs" id="tab-quests"><div class="panel"><div class="eyebrow">Fios do destino</div><h2>Quadro de missões</h2><div id="questBoard"></div></div></section>
 <section class="tabs" id="tab-people"><div class="panel"><div class="eyebrow">Habitantes do mundo</div><h2>Personagens conhecidos</h2><div id="peopleList"></div></div></section>
@@ -158,7 +158,13 @@ $("items").innerHTML=p.inventory.map(x=>'<div class="entry row"><div><b>'+esc(M.
 $("crafting").innerHTML=Object.entries(M.RECIPES).map(([k,r])=>'<div class="entry"><b>'+esc(r.name)+'</b><p>Materiais: '+Object.entries(r.needs).map(([item,qty])=>qty+' × '+esc(M.DATA.items[item].name)).join(', ')+'</p><p>'+esc(r.note)+'</p><button data-craft="'+k+'">Fabricar</button></div>').join("");
 $("journal").innerHTML=state.journal.map(x=>'<div class="log"><b>Dia '+x.day+'</b><br>'+esc(x.text)+'</div>').join("")||'<p class="muted">Sua jornada ainda não deixou registros.</p>';
 $("combatInfo").textContent=state.combat?"Inimigo: "+state.combat.enemy+" · Vida "+state.combat.hp+"/"+state.combat.maxHp:"Nenhum combate ativo.";renderChat();}
-$("newGame").onclick=()=>{start();window.ALTERION_CAMPAIGN_UI?.boot(true);};$("loadGame").onclick=()=>{load();window.ALTERION_CAMPAIGN_UI?.boot(false);};$("send").onclick=()=>{const text=$("command").value;$("command").value="";action(text);};$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});$("explore").onclick=()=>{say("Mundo",M.explore(state));render();persist();};$("rest").onclick=()=>{say("Mundo",M.rest(state));render();persist();};$("startCombat").onclick=()=>{say("Mundo",M.beginCombat(state));render();persist();};document.querySelectorAll("[data-combat]").forEach(b=>b.addEventListener("click",()=>{say("Combate",M.combat(state,b.dataset.combat));render();persist();}));$("saveNow").onclick=()=>{persist();alert("Progresso salvo.");};$("reset").onclick=()=>{if(confirm("Apagar permanentemente o salvamento deste aparelho?")){localStorage.removeItem("alterion.save.v14");location.reload();}};
+function requestCampaignBoot(isNew){
+ const ui=window.ALTERION_CAMPAIGN_UI;
+ if(ui&&typeof ui.boot==="function"){ui.boot(isNew);return;}
+ window.ALTERION_PENDING_CAMPAIGN_BOOT={isNew};
+}
+$("newGame").onclick=()=>{start();requestCampaignBoot(true);};
+$("loadGame").onclick=()=>{load();requestCampaignBoot(false);};$("send").onclick=()=>{const text=$("command").value;$("command").value="";action(text);};$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});$("explore").onclick=()=>{say("Mundo",M.explore(state));render();persist();};$("rest").onclick=()=>{say("Mundo",M.rest(state));render();persist();};$("startCombat").onclick=()=>{say("Mundo",M.beginCombat(state));render();persist();};document.querySelectorAll("[data-combat]").forEach(b=>b.addEventListener("click",()=>{say("Combate",M.combat(state,b.dataset.combat));render();persist();}));$("saveNow").onclick=()=>{persist();alert("Progresso salvo.");};$("reset").onclick=()=>{if(confirm("Apagar permanentemente o salvamento deste aparelho?")){localStorage.removeItem("alterion.save.v14");location.reload();}};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));$("tab-"+b.dataset.tab).classList.add("active");b.classList.add("active");});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!state)return;let msg;if(b.dataset.travel)msg=M.travel(state,b.dataset.travel);else if(b.dataset.quest){M.accept(state,b.dataset.quest);msg="Missão aceita."; }else if(b.dataset.talk)msg=M.talk(state,b.dataset.talk);else if(b.dataset.buy)msg=M.trade(state,"buy",b.dataset.buy);else if(b.dataset.sell)msg=M.trade(state,"sell",b.dataset.sell);else if(b.dataset.use)msg=M.useItem(state,b.dataset.use);else if(b.dataset.equip)msg=M.equip(state,b.dataset.equip);else if(b.dataset.craft)msg=M.craft(state,b.dataset.craft);else if(b.dataset.train)msg=M.train(state,b.dataset.train);else return;say("Mundo",msg);render();persist();});
 
@@ -2144,19 +2150,37 @@ window.ALTERION_GAME_BRIDGE = {
 
 <script type="module" id="alterion-campaign-core">import * as campaignApi from "./alterion-campaign.mjs"; window.ALTERION_CAMPAIGN=campaignApi;</script>
 <script type="module" id="alterion-campaign-ui">
+import * as campaignApi from "./alterion-campaign.mjs";
+window.ALTERION_CAMPAIGN = campaignApi;
 (() => {
   const game = document.getElementById("game");
   if (!game || document.getElementById("tab-campaign")) return;
 
   const section = document.createElement("section");
-  section.className = "campaign-embedded";
+  const nav = game.querySelector(".nav");
+  const main = game.querySelector(".main");
+  if (!nav || !main) return;
+  let campaignButton = nav.querySelector('[data-tab="campaign"]');
+  if (!campaignButton) {
+    campaignButton = document.createElement("button");
+    campaignButton.type = "button";
+    campaignButton.dataset.tab = "campaign";
+    campaignButton.textContent = "✦ Campanha";
+    nav.appendChild(campaignButton);
+  }
+  section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Uma história moldada por suas decisões</h2><p class="muted">1.000 missões · 3 escolhas iniciais · 3 novas opções por caminho · 9 desfechos exclusivos em cada missão.</p></div><span class="tag" id="campaignVersion">Campanha 3.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">A história acompanha sua jornada...</b><span class="tiny muted" id="campaignPercent">0%</span></div><div class="bar"><i id="campaignBar" style="width:0%"></i></div></div><div class="panel" id="campaignMission"><p class="muted">A história será iniciada junto com seu personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">As decisões serão registradas aqui.</div></div>';
-  const storySlot = document.getElementById("storyEngineSlot");
-  if (storySlot) storySlot.appendChild(section);
-  else { const journal = document.getElementById("tab-journal"); journal.parentNode.insertBefore(section, journal.nextSibling); }
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Uma história moldada por suas decisões</h2><p class="muted">1 capítulo · 50 missões · decisões que alteram as relações e o mundo.</p></div><span class="tag" id="campaignVersion">Campanha 3.1</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">A história acompanha sua jornada...</b><span class="tiny muted" id="campaignPercent">0%</span></div><div class="bar"><i id="campaignBar" style="width:0%"></i></div></div><div class="panel" id="campaignMission"><p class="muted">A história será iniciada junto com seu personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">As decisões serão registradas aqui.</div></div>';
+  main.appendChild(section);
+  function activateCampaignTab() {
+    document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
+    section.classList.add("active");
+    campaignButton.classList.add("active");
+  }
+  campaignButton.addEventListener("click", activateCampaignTab);
 
-  const api = window.ALTERION_CAMPAIGN;
+  const api = campaignApi;
   let campaign = null;
   let legacySaveKey = null;
   let selectedApproach = null;
@@ -2167,7 +2191,7 @@ window.ALTERION_GAME_BRIDGE = {
     const b = bridge();
     const base = b?.getState?.();
     if (!campaign || !base || !b?.persist) return;
-    // As 1.000 missões são reconstruídas pela semente; não precisam ocupar o localStorage.
+    // As 50 missões são reconstruídas pela semente; só o progresso ocupa o localStorage.
     const { missions, ...savedProgress } = campaign;
     base.storyCampaign = savedProgress;
     b.persist();
@@ -2186,7 +2210,7 @@ window.ALTERION_GAME_BRIDGE = {
       '<h3>Os três companheiros</h3><p>Após a fuga, encontrou Maya, uma comerciante aventureira que conhece rotas escondidas; Leon, um ex-soldado que conhece as fortalezas do Reino de Ferro; e Nina, uma exploradora que investiga os sinais deixados pelo Eclipse.</p>' +
       '<p>O protagonista ainda não tem nome definido. Sua jornada começa com uma busca: descobrir o destino de sua mãe e de sua irmã e encontrar a origem do Eclipse Vermelho.</p><div class="tag">Versão inicial · 1 capítulo · 50 missões</div>';
     document.getElementById("campaignProgress").textContent =
-      summary.completed.toLocaleString("pt-BR") + " / 1.000 missões concluídas";
+      summary.completed.toLocaleString("pt-BR") + " / 50 missões concluídas";
     document.getElementById("campaignPercent").textContent = summary.percentage + "%";
     document.getElementById("campaignBar").style.width = summary.percentage + "%";
     const panel = document.getElementById("campaignMission");
@@ -2198,7 +2222,7 @@ window.ALTERION_GAME_BRIDGE = {
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      panel.innerHTML = '<div class="eyebrow">Campanha concluída</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu as 1.000 missões de O Eclipse Vermelho.</p>';
+      panel.innerHTML = '<div class="eyebrow">Campanha concluída</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu as 50 missões de O Eclipse Vermelho.</p>';
       return;
     }
     const choices = mission.firstDecision.choices;
@@ -2219,7 +2243,7 @@ window.ALTERION_GAME_BRIDGE = {
     const decisions = Object.keys(campaign.decisions || {}).length;
     document.getElementById("campaignConsequences").textContent =
       decisions.toLocaleString("pt-BR") + " decisões registradas · " +
-      (campaign.flags || []).length.toLocaleString("pt-BR") + " consequências ativas · Próxima missão: " + mission.number + "/1.000.";
+      (campaign.flags || []).length.toLocaleString("pt-BR") + " consequências ativas · Próxima missão: " + mission.number + "/50.";
   }
   function boot(isNew) {
     const b = bridge();
@@ -2256,6 +2280,7 @@ window.ALTERION_GAME_BRIDGE = {
       selectedApproach = null;
       persistCampaign();
       render();
+      activateCampaignTab();
     } catch (error) {
       document.getElementById("campaignMission").innerHTML =
         '<p class="danger">Não foi possível carregar a campanha: ' + escapeHTML(error.message || error) + '</p>';
@@ -2317,7 +2342,12 @@ window.ALTERION_GAME_BRIDGE = {
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "3.0.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "3.1.0", boot, getCampaign: () => campaign, refresh: render };
+  const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
+  if (pendingBoot) {
+    delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
+    boot(!!pendingBoot.isNew);
+  }
 })();
 </script>
 
@@ -2328,7 +2358,8 @@ window.ALTERION_GAME_BRIDGE = {
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const nav=document.querySelector(".nav");
  if(!nav||document.getElementById("tab-exploration"))return;
- const navButton=document.createElement("button");navButton.dataset.tab="exploration";navButton.textContent="✧ Exploração";nav.append(navButton);
+ const navButton=nav.querySelector('[data-tab="exploration"]')||document.createElement("button");
+ if(!navButton.parentNode){navButton.dataset.tab="exploration";navButton.textContent="✧ Exploração";nav.append(navButton);}
  const section=document.createElement("section");section.className="tabs";section.id="tab-exploration";
  section.innerHTML=`
  <div class="panel">
@@ -2440,7 +2471,7 @@ window.ALTERION_GAME_BRIDGE = {
  if(typeof originalStart==="function")window.start=function(){originalStart();refresh();};
  if(typeof originalLoad==="function")window.load=function(){originalLoad();refresh();};
  const originalCombat=window.MYTHOS_COMBAT_BRIDGE;
- document.addEventListener("click",()=>{});
+ 
  window.ALTERION_EXPLORATION={version:"1.0.0",counts:COUNTS,locations:LOCATIONS,equipment:EQUIPMENT,refresh};
 }); })();
 </script>
@@ -2597,4 +2628,11 @@ window.ALTERION_GAME_BRIDGE = {
 })();
 </script>
 
+<script id="alterion-browser-smoke-loader">
+if (new URLSearchParams(location.search).get("alterion-test") === "1") {
+  const testScript = document.createElement("script");
+  testScript.src = "/tests/browser-smoke.js";
+  document.head.appendChild(testScript);
+}
+</script>
 </body></html>
