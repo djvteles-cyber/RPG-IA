@@ -89,6 +89,8 @@
       const loadMarker = loadedState?.journal?.some(entry => String(entry.text || "").includes("Salvamento carregado"));
       add("Carregar executa a leitura do salvamento", !!loadMarker);
       add("Carregar restaura o progresso autosalvo", restored?.completed?.length === 2 && restored?.currentMission === missionBeforeLoad && restored?.age === 12, String(restored?.completed?.length ?? "ausente") + " missões concluídas");
+      document.getElementById("campaignContinue")?.click();
+      add("O desfecho salvo pode ser continuado após carregar", !document.getElementById("campaignContinue") && restored?.currentMission === "prologue-3");
       const thirdApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
       thirdApproach?.click();
       document.querySelector("#tab-campaign [data-campaign-followup]")?.click();
