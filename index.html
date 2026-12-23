@@ -2478,7 +2478,7 @@ function getMission(campaign,missionId=campaign.currentMission) {
   if(!missionId)return null;
   campaign.missions=campaign.missions||{};
   if(campaign.missions[missionId])return campaign.missions[missionId];
-  const match=String(missionId).match(/^(.+)-s(\\d{2})-b(\\d+)$/);
+  const match=String(missionId).match(/^(.+)-s(\d{2})-b(\d+)$/);
   if(!match)return null;
   const chapter=CHAPTERS.find(item=>item.id===match[1]);
   const stageIndex=Number(match[2])-1;
