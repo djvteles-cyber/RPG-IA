@@ -1,24 +1,14 @@
 # ALTERION — O MUNDO DESTRUÍDO
 ## Campanha inicial: O Eclipse Vermelho
 
-**Escopo desta versão:** 5% da campanha planejada — 1 capítulo, 5 etapas e 50 missões. O restante da campanha foi retirado do código ativo para ser desenvolvido e adicionado gradualmente após os testes.
-
+**Estrutura da abertura:** prólogo jogável aos 12 anos, seguido por um salto temporal de quatro anos. A quantidade de missões não é exibida na interface do jogador.
 ## Premissa
-Durante o Eclipse Vermelho, criaturas surgiram pelo continente e destruíram cidades. O protagonista tinha doze anos quando sua cidade foi atacada. Seus pais morreram diante dele, enquanto sua mãe e sua irmã foram capturadas. Ele foi levado ao Reino de Ferro e permaneceu em cativeiro por quatro anos.
+Durante o Eclipse Vermelho, o jogador controla o protagonista aos doze anos, desde o início do ataque à cidade natal. O jogador realiza algumas missões curtas: tenta atravessar a cidade, presencia a morte dos pais e vê sua mãe e sua irmã serem capturadas pelas criaturas.
 
-Aos dezesseis anos, escapou durante uma revolta entre prisioneiros. Depois da fuga, encontrou Maya, uma comerciante aventureira; Leon, um ex-soldado; e Nina, uma exploradora. O protagonista permanece sem nome até o jogador escolher um.
+Depois dessas cenas, o protagonista é capturado pelo Reino de Ferro. A história salta quatro anos, sem exigir que o jogador jogue cada ano do cativeiro. Aos dezesseis anos, ele escapa durante uma revolta entre prisioneiros e encontra Maya, uma comerciante aventureira; Leon, um ex-soldado; e Nina, uma exploradora. A busca pela mãe e pela irmã continua. O protagonista permanece sem nome até o jogador escolher um.
 
-## Capítulo 1 — O Eclipse Vermelho
-O protagonista retorna às ruínas da cidade natal com Maya, Leon e Nina. O grupo procura sobreviventes, recupera registros do ataque e tenta descobrir para onde as pessoas capturadas foram levadas.
-
-### Etapas disponíveis
-1. O retorno às ruínas
-2. A rua da infância
-3. Os últimos abrigos
-4. A marca vermelha
-5. A primeira pista
-
-Cada etapa contém dez missões, totalizando **50 missões jogáveis** nesta versão.
+## Continuação aos dezesseis anos
+Após o salto temporal, a campanha principal começa com o protagonista aos dezesseis anos, acompanhado por Maya, Leon e Nina, investigando as ruínas e os rastros das pessoas capturadas.
 
 ## Escolhas
 Cada missão oferece três abordagens:
