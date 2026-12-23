@@ -1,6 +1,6 @@
 /**
  * ALTERION — O MUNDO DESTRUÍDO
- * Campanha canônica: A Última Memória
+ * Campanha canônica: O Eclipse Vermelho
  * Conteúdo autoral e ramificações locais; sem serviço de IA externo.
  *
  * Estrutura: 10 capítulos × 10 etapas × 10 missões = 1.000 missões.
@@ -51,7 +51,7 @@ export const CAST = {
 
 export const CHAPTERS = [
   {
-    id:"c01", title:"O Eclipse Vermelho", region:"Vale de Eldoria", core:"A primeira lembrança", coreId:"memory",
+    id:"c01", title:"O Eclipse Vermelho", region:"Ruínas da Cidade Natal", core:"Sobrevivência", coreId:"memory",
     synopsis:"Quatro anos depois de escapar do Reino de Ferro, o protagonista ainda carrega as lembranças da noite em que perdeu os pais e viu sua mãe e irmã serem capturadas. Ao lado de Maya, Leon e Nina, ele encontra indícios de que as criaturas do Eclipse não apareceram por acaso.",
     revelation:"Algumas criaturas carregam marcas associadas ao Reino de Ferro, sugerindo que alguém conhecia o Eclipse antes de ele acontecer.",
     dilemma:"A busca por respostas pode colocar os novos companheiros em perigo. O protagonista precisa decidir se confia neles ou segue sozinho.",
