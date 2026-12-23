@@ -135,8 +135,9 @@ console.log("Validation scope: syntax and static feature checks; browser gamepla
   const campaignModule=await import("../alterion-campaign.mjs");
   const first=campaignModule.createCampaign("validation-seed-one");
   const second=campaignModule.createCampaign("validation-seed-two");
-  const missions=Object.values(first.missions);
-  if(missions.length!==1000)throw new Error("ALTERION campaign must contain exactly 1,000 missions.");
+  if(first.missionOrder.length!==1000)throw new Error("ALTERION campaign must contain exactly 1,000 mission identifiers.");
+  if(Object.keys(first.missions).length!==0)throw new Error("Campaign missions must be generated lazily.");
+  const missions=first.missionOrder.map(id=>campaignModule.getMission(first,id));
   if(campaignModule.CHAPTERS.length!==10)throw new Error("ALTERION campaign must contain ten chapters.");
   if(new Set(missions.map(m=>m.id)).size!==1000)throw new Error("Campaign mission IDs must be unique.");
   if(first.missionOrder.join("|")===second.missionOrder.join("|"))throw new Error("New saves must produce different mission sequences.");
