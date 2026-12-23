@@ -1,6 +1,6 @@
 # ALTERION — O MUNDO DESTRUÍDO
 
-**Versão do jogo: 1.5.0 · Campanha: 3.1.0**
+**Versão do jogo: 1.5.0 · Campanha: 3.2.0**
 
 RPG de fantasia medieval para navegador.
 
