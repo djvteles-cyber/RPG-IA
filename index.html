@@ -2424,4 +2424,156 @@ window.ALTERION_GAME_BRIDGE = {
  window.ALTERION_EXPLORATION={version:"1.0.0",counts:COUNTS,locations:LOCATIONS,equipment:EQUIPMENT,refresh};
 }); })();
 </script>
+
+<style id="alterion-character-picker-style">
+/* ALTERION — seletores de personagem em painel ilustrado, sem menus nativos cinzentos */
+#creation .alterion-native-select{display:none!important}
+#creation .alterion-picker-trigger{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;margin:7px 0 12px;text-align:left;border:1px solid #b88b45;border-radius:13px;background:linear-gradient(135deg,#fff8e8,#efe0c1);color:#202b3b;box-shadow:0 4px 12px #07111c18}
+#creation .alterion-picker-trigger:hover{border-color:#d3a44f;box-shadow:0 6px 18px #07111c25;transform:translateY(-1px)}
+#creation .alterion-picker-trigger .picker-trigger-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+#creation .alterion-picker-trigger small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a6936}
+#creation .alterion-picker-trigger strong{font-size:15px;color:#202b3b;overflow-wrap:anywhere}
+#creation .alterion-picker-trigger .picker-chevron{font-size:20px;color:#986b2b;flex:none}
+.alterion-picker-backdrop{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:#08111ddd;backdrop-filter:blur(9px);animation:alterionPickerFade .16s ease}
+.alterion-picker-backdrop[hidden]{display:none!important}
+.alterion-picker-dialog{width:min(940px,100%);max-height:min(850px,91vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid #c9a76a;border-radius:22px;background:#f5ecd9;color:#202b3b;box-shadow:0 28px 90px #0009;animation:alterionPickerRise .2s ease}
+.alterion-picker-head{padding:21px 24px 17px;background:linear-gradient(120deg,#15263a,#253c51 62%,#4c3b2c);color:#fff5df;border-bottom:3px solid #bd9656}
+.alterion-picker-headline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.alterion-picker-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e2c48c}
+.alterion-picker-head h2{margin:5px 0 4px;font-family:Georgia,serif;font-size:clamp(22px,4vw,30px);color:#fff4df}
+.alterion-picker-head p{margin:0;color:#d8d2c4;font-size:13px;line-height:1.45}
+.alterion-picker-close{width:38px;height:38px;flex:none;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:#fff;font-size:22px;line-height:1}
+.alterion-picker-tools{padding:14px 20px 10px;background:#f5ecd9}
+.alterion-picker-search{width:100%;padding:13px 15px!important;border:1px solid #c8b58f!important;border-radius:12px!important;background:#fffaf0!important;color:#263347!important;font-size:15px!important;outline:none}
+.alterion-picker-search:focus{border-color:#a87b37!important;box-shadow:0 0 0 3px #bd965633}
+.alterion-picker-count{display:flex;justify-content:space-between;gap:10px;padding:9px 2px 0;color:#806b4d;font-size:11px}
+.alterion-picker-options{padding:9px 20px 20px;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.alterion-picker-option{min-width:0;min-height:94px;display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #d6c6a6;border-radius:13px;background:linear-gradient(145deg,#fffaf0,#eee2ca);color:#263347;text-align:left;transition:transform .14s,border-color .14s,box-shadow .14s}
+.alterion-picker-option:hover{transform:translateY(-2px);border-color:#b98a42;box-shadow:0 6px 16px #49351b1b}
+.alterion-picker-option[aria-pressed="true"]{border:2px solid #a9782f;background:linear-gradient(145deg,#fff4d7,#ead4a6);box-shadow:inset 0 0 0 1px #fff}
+.alterion-picker-sigil{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:11px;background:linear-gradient(145deg,#253b50,#152338);color:#f2d49a;font-family:Georgia,serif;font-size:20px;box-shadow:inset 0 0 0 1px #c5a56b}
+.alterion-picker-option-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.alterion-picker-option-copy strong{font-size:13px;line-height:1.25;color:#263347;overflow-wrap:anywhere}
+.alterion-picker-option-copy span{font-size:11px;line-height:1.4;color:#75664f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.alterion-picker-empty{grid-column:1/-1;padding:30px 12px;text-align:center;color:#75664f}
+@keyframes alterionPickerFade{from{opacity:0}to{opacity:1}}
+@keyframes alterionPickerRise{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:680px){
+ .alterion-picker-backdrop{padding:0;align-items:stretch}
+ .alterion-picker-dialog{width:100%;height:100%;max-height:100%;border-radius:0;border:0}
+ .alterion-picker-head{padding:calc(17px + env(safe-area-inset-top)) 16px 15px}
+ .alterion-picker-tools{padding:12px 13px 7px}
+ .alterion-picker-options{padding:8px 13px calc(18px + env(safe-area-inset-bottom));grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .alterion-picker-option{min-height:88px;padding:10px;gap:8px}
+ .alterion-picker-sigil{width:32px;height:32px;font-size:17px}
+ .alterion-picker-option-copy strong{font-size:12px}
+ .alterion-picker-option-copy span{font-size:10px;-webkit-line-clamp:3}
+}
+</style>
+<script id="alterion-character-picker">
+(() => {
+  const creation=document.getElementById("creation");
+  if(!creation||document.getElementById("alterionPicker"))return;
+  const backdrop=document.createElement("div");
+  backdrop.className="alterion-picker-backdrop";
+  backdrop.id="alterionPicker";
+  backdrop.hidden=true;
+  backdrop.innerHTML='<section class="alterion-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="alterionPickerTitle"><header class="alterion-picker-head"><div class="alterion-picker-headline"><div><div class="alterion-picker-kicker">ALTERION · Forje sua identidade</div><h2 id="alterionPickerTitle">Escolha seu caminho</h2><p id="alterionPickerDescription">Cada escolha muda sua jornada.</p></div><button type="button" class="alterion-picker-close" aria-label="Fechar seleção">×</button></div></header><div class="alterion-picker-tools"><input class="alterion-picker-search" id="alterionPickerSearch" type="search" autocomplete="off" placeholder="Pesquisar..."><div class="alterion-picker-count"><span id="alterionPickerCount">0 opções</span><span>Toque em uma opção para selecionar</span></div></div><div class="alterion-picker-options" id="alterionPickerOptions"></div></section>';
+  document.body.appendChild(backdrop);
+  const search=backdrop.querySelector("#alterionPickerSearch");
+  const list=backdrop.querySelector("#alterionPickerOptions");
+  const count=backdrop.querySelector("#alterionPickerCount");
+  const title=backdrop.querySelector("#alterionPickerTitle");
+  const description=backdrop.querySelector("#alterionPickerDescription");
+  const close=()=>{backdrop.hidden=true;document.body.style.overflow="";active=null;};
+  let active=null,items=[];
+  const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const normalize=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const glyphs={race:"✦",role:"⚔",specialty:"✧",difficulty:"◈"};
+  const labels={race:"Raça",role:"Classe",specialty:"Especialidade",difficulty:"Dificuldade"};
+  function describe(select,value){
+    if(select.id==="race"){
+      const race=window.MYTHOS_RACES?.find(x=>x.name===value);
+      return race?[race.heritage?.desc,race.lore].filter(Boolean).join(" "):"Uma linhagem única de Alterion.";
+    }
+    if(select.id==="role"){
+      const role=window.MYTHOS_ARCHETYPES?.[value];
+      return role?[role.desc,role.passive].filter(Boolean).join(" "):"Um estilo próprio para enfrentar os desafios do mundo.";
+    }
+    if(select.id==="difficulty"){
+      const level=window.MYTHOS_DIFFICULTIES?.[value];
+      return level?.desc||"Define o nível de desafio da sua jornada.";
+    }
+    if(select.id==="specialty"){
+      const text=document.getElementById("specialtyInfo")?.innerText||"";
+      return text.replace(/\s+/g," ").slice(0,190)||"Uma especialização para definir seu estilo de jogo.";
+    }
+    return "Escolha para personalizar seu personagem.";
+  }
+  function readItems(){
+    if(active?.id==="race"&&window.MYTHOS_RACES?.length){
+      return window.MYTHOS_RACES.map(r=>({value:r.name,label:r.name,desc:describe(active,r.name)}));
+    }
+    return [...active.options].filter(o=>o.value).map(o=>({value:o.value,label:o.textContent.trim(),desc:describe(active,o.value)}));
+  }
+  function render(){
+    const q=normalize(search.value);
+    const filtered=items.filter(x=>normalize(x.label+" "+x.desc).includes(q));
+    count.textContent=filtered.length+" de "+items.length+" opções";
+    list.innerHTML=filtered.length?filtered.map((item,i)=>'<button type="button" class="alterion-picker-option" data-picker-value="'+escapeHTML(item.value)+'" aria-pressed="'+(active.value===item.value)+'"><span class="alterion-picker-sigil">'+glyphs[active.id]+'</span><span class="alterion-picker-option-copy"><strong>'+escapeHTML(item.label)+'</strong><span>'+escapeHTML(item.desc)+'</span></span></button>').join(""):'<div class="alterion-picker-empty">Nenhuma opção encontrada. Tente outra pesquisa.</div>';
+  }
+  function open(select){
+    active=select;
+    if(select.id==="race"){
+      const raceSearch=document.getElementById("raceSearch");
+      if(raceSearch&&raceSearch.value){raceSearch.value="";raceSearch.dispatchEvent(new Event("input",{bubbles:true}));}
+    }
+    items=readItems();
+    title.textContent=select.id==="race"?"Escolha sua raça":select.id==="role"?"Escolha sua classe":select.id==="specialty"?"Escolha sua especialidade":"Escolha a dificuldade";
+    description.textContent=select.id==="race"?"Descubra as linhagens, heranças e povos de Alterion.":select.id==="role"?"Defina seu estilo principal de combate e aventura.":select.id==="specialty"?"Refine suas habilidades e sua maneira de jogar.":"Escolha o desafio que combina com sua jornada.";
+    search.value="";
+    search.placeholder="Pesquisar "+labels[select.id].toLowerCase()+"...";
+    backdrop.hidden=false;
+    document.body.style.overflow="hidden";
+    render();
+    setTimeout(()=>search.focus(),30);
+  }
+  function enhance(select){
+    if(!select||select.dataset.alterionPicker==="1")return;
+    select.dataset.alterionPicker="1";
+    select.classList.add("alterion-native-select");
+    const trigger=document.createElement("button");
+    trigger.type="button";
+    trigger.className="alterion-picker-trigger";
+    trigger.innerHTML='<span class="picker-trigger-main"><small>'+labels[select.id]+'</small><strong></strong></span><span class="picker-chevron">⌄</span>';
+    const value=trigger.querySelector("strong");
+    const sync=()=>{value.textContent=select.selectedOptions[0]?.textContent?.trim()||"Selecionar";};
+    select.addEventListener("change",sync);
+    trigger.addEventListener("click",()=>open(select));
+    select.insertAdjacentElement("afterend",trigger);
+    sync();
+  }
+  ["race","role","difficulty","specialty"].forEach(id=>enhance(document.getElementById(id)));
+  const observer=new MutationObserver(()=>enhance(document.getElementById("specialty")));
+  observer.observe(creation,{childList:true,subtree:true});
+  list.addEventListener("click",event=>{
+    const option=event.target.closest("[data-picker-value]");
+    if(!option||!active)return;
+    const value=option.dataset.pickerValue;
+    if(active.id==="race"){
+      const raceSearch=document.getElementById("raceSearch");
+      if(raceSearch&&raceSearch.value){raceSearch.value="";raceSearch.dispatchEvent(new Event("input",{bubbles:true}));}
+    }
+    active.value=value;
+    active.dispatchEvent(new Event("change",{bubbles:true}));
+    active.dispatchEvent(new Event("input",{bubbles:true}));
+    close();
+  });
+  search.addEventListener("input",render);
+  backdrop.querySelector(".alterion-picker-close").addEventListener("click",close);
+  backdrop.addEventListener("click",event=>{if(event.target===backdrop)close();});
+  document.addEventListener("keydown",event=>{if(!backdrop.hidden&&event.key==="Escape")close();});
+})();
+</script>
+
 </body></html>
