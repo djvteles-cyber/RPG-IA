@@ -63,7 +63,9 @@ async function main() {
     for (const choice of mission.firstDecision.choices) {
       assert.equal(choice.followups.length, 3, mission.id + " / " + choice.id);
       for (const followup of choice.followups) {
-        assert.ok(followup.outcome.text && followup.outcome.branch?.id && followup.outcome.nextSceneText);\n        assert.ok(!followup.outcome.ending, "A choice must not end the campaign.");\n        assert.ok(!/você morreu|fim de jogo/i.test(followup.outcome.text), "A branch must not randomly kill the protagonist.");
+        assert.ok(followup.outcome.text && followup.outcome.branch?.id && followup.outcome.nextSceneText);
+        assert.ok(!followup.outcome.ending, "A choice must not end the campaign.");
+        assert.ok(!/você morreu|fim de jogo/i.test(followup.outcome.text), "A branch must not randomly kill the protagonist.");
         endings.push(followup.outcome.id);
       }
     }
@@ -79,7 +81,8 @@ async function main() {
     assert.equal(result.completed, index + 1);
     if (index < 52) assert.ok(result.nextMission, "Campaign should advance after step " + (index + 1));
     else assert.equal(result.nextMission, null);
-    if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.transition.text, /Quatro anos se passaram/);\n      assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
+    if (index === 2) { assert.equal(save.age, 16); assert.equal(save.timeSkipPending, true); assert.match(result.outcome.transition.text, /Quatro anos se passaram/);
+      assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
   }
   assert.equal(save.completed.length, 53);
   assert.equal(campaign.getCampaignSummary(save).age, 16);
