@@ -74,7 +74,7 @@
       '<main id="alterion-browser-test" style="max-width:900px;margin:30px auto;padding:24px;font:16px system-ui;background:#101827;color:#eef2f8;border:1px solid #40506a;border-radius:16px">' +
       '<h1>ALTERION BROWSER TEST: ' + (failed.length ? "FALHOU" : "PASSOU") + '</h1>' +
       '<h2>' + (checks.length - failed.length) + ' de ' + checks.length + ' verificações aprovadas</h2>' +
-      checks.map(check => '<p><b>' + (check.ok ? "PASS" : "FAIL") + '</b> — ' + check.name + (check.detail ? '<br><small>' + String(check.detail).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char])) + '</small>' : '') + '</p>').join("") +
+      checks.map(check => (check.ok ? '<p><b>PASS</b> — ' + check.name : '<h3>FAIL — ' + check.name + '</h3>') + (check.detail ? '<p><small>' + String(check.detail).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char])) + '</small></p>' : '')).join("") +
       '</main>';
     document.title = "ALTERION Browser Test — " + (failed.length ? "FALHOU" : "PASSOU");
   })();
