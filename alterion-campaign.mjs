@@ -61,7 +61,7 @@ const PROLOGUE_BRANCH_TEXT=[
   ["Você memoriza uma rota de serviço que pode ser usada na fuga.","Você encontra um mapa incompleto do Reino de Ferro.","Você espera a revolta começar para escapar junto dos outros."]
  ]
 ];
-function makePrologueMission(index){
+function makePrologueMission(index,campaign){
  const p=PROLOGUE[index];
  const choices=PROLOGUE_APPROACHES.map((approach,ai)=>({
   id:approach.id,label:approach.label,description:approach.description,
@@ -71,7 +71,7 @@ function makePrologueMission(index){
    return {id:follow.id,label:follow.label,outcome:{id:p.id+"-"+approach.id+"-"+follow.id,text,branch:{id:approach.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[approach.route]},nextSceneText:text,effects:{world:1,trust:1,reputation:{},routes:route},flags:[p.id,approach.id,follow.id]}};
   })
  }));
- return {id:p.id,number:index+1,chapter:"prologue",chapterTitle:"O Eclipse Vermelho",stage:p.title,region:p.region,title:p.title,premise:p.premise,objective:p.objective,characters:[],firstDecision:{prompt:"O que você faz?",choices}};
+ return {id:p.id,number:index+1,chapter:"prologue",chapterTitle:"O Eclipse Vermelho",stage:p.title,region:p.region,title:p.title,premise:p.premise+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:p.objective,characters:[],firstDecision:{prompt:"O que você faz?",choices}};
 }
 const APPROACHES=[
 {id:"investigate",label:"Investigar e reunir provas",description:"Você observa o local, compara pistas e entende a situação antes de decidir.",rep:"watch",route:"truth"},
@@ -100,9 +100,7 @@ function makeMission(chapter,si,bi,number,campaign){
   branch:{id:a.route,label:({truth:"Investigação",family:"Laços",alliance:"Aliança"})[a.route]},nextSceneText:CONSEQUENCES[a.id][f.id]+" "+f.effect,
   effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1},routes:{[a.route]:1,[f.route]:1}},flags:[chapter.id,si,bi,a.id,f.id]
  }}))}));
- return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"
-
-Consequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
+ return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
 }
 export function createCampaign(seed=makeSeed()){
  const rng=rngFor(seed),missionOrder=PROLOGUE.map(x=>x.id);
@@ -112,7 +110,7 @@ export function createCampaign(seed=makeSeed()){
 }
 export function getMission(campaign,missionId=campaign.currentMission){
  if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
- const prologueIndex=PROLOGUE.findIndex(x=>x.id===missionId);if(prologueIndex>=0)return campaign.missions[missionId]=makePrologueMission(prologueIndex);
+ const prologueIndex=PROLOGUE.findIndex(x=>x.id===missionId);if(prologueIndex>=0)return campaign.missions[missionId]=makePrologueMission(prologueIndex,campaign);
  const m=String(missionId).match(/^c(\d{2})-s(\d{2})-b(\d{2})$/);if(!m)return null;
  const c=CHAPTERS[Number(m[1])-1],si=Number(m[2])-1,bi=Number(m[3])-1,n=campaign.missionOrder.indexOf(missionId)+1;
  if(!c||si<0||si>=c.stages.length||bi<0||bi>=c.beats.length||n<1)return null;
