@@ -3,7 +3,7 @@
  * Campanha recriada: O Eclipse Vermelho.
  * 1 capítulo inicial × 5 etapas × 10 missões = 50 missões (5% da campanha planejada).
  */
-export const CAMPAIGN_VERSION="3.2.0";
+export const CAMPAIGN_VERSION="3.3.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino de Ferro"],
@@ -35,42 +35,55 @@ const PROLOGUE=[
  {id:"prologue-3",title:"O Reino de Ferro",region:"Estrada para o Reino de Ferro",premise:"Depois de perder sua família, você tenta sobreviver entre as ruínas. Uma patrulha do Reino de Ferro captura você e leva o garoto para trabalhar sob vigilância. O tempo passa dentro do cativeiro.",objective:"Resistir ao cativeiro e aproveitar uma oportunidade para escapar."}
 ];
 const PROLOGUE_APPROACHES=[
- {id:"investigate",label:"Observar e entender o perigo",description:"Você procura sinais, rotas e oportunidades antes de agir."},
- {id:"protect",label:"Ajudar quem está em risco",description:"Você prioriza proteger sua família e os sobreviventes próximos."},
- {id:"escape",label:"Procurar uma saída",description:"Você tenta encontrar um caminho seguro para atravessar a tragédia."}
+ {id:"investigate",label:"Observar e entender o perigo",description:"Você procura sinais, rotas e oportunidades antes de agir.",route:"truth"},
+ {id:"protect",label:"Ajudar quem está em risco",description:"Você prioriza proteger sua família e os sobreviventes próximos.",route:"family"},
+ {id:"escape",label:"Procurar uma saída",description:"Você tenta encontrar um caminho seguro para atravessar a tragédia.",route:"freedom"}
 ];
 const PROLOGUE_FOLLOWUPS=[
- {id:"nearby",label:"Agir perto de quem está ao seu lado"},
- {id:"route",label:"Seguir pela rota menos perigosa"},
- {id:"hold",label:"Esperar o momento certo"}
+ {id:"nearby",label:"Agir perto de quem está ao seu lado",route:"family"},
+ {id:"route",label:"Seguir pela rota menos perigosa",route:"freedom"},
+ {id:"hold",label:"Esperar o momento certo",route:"truth"}
+];
+const PROLOGUE_BRANCH_TEXT=[
+ [
+  ["Você guia dois vizinhos até o abrigo e ganha a confiança de quem estava lá.","Você encontra uma passagem lateral e memoriza um atalho entre as casas.","Você espera o tumulto diminuir e percebe por onde a multidão está fugindo."],
+  ["Você fica perto da família e ajuda sua irmã a atravessar a rua.","Você encontra uma rota menos movimentada para seus pais seguirem.","Você observa os sinais no céu e percebe que o ataque está se espalhando."],
+  ["Você ajuda um grupo a fechar a porta do abrigo.","Você encontra uma passagem segura entre as casas.","Você guarda na memória o caminho de volta ao bairro."]
+ ],
+ [
+  ["Você tenta alcançar sua mãe e sua irmã, mas as criaturas bloqueiam o caminho. Você guarda a direção em que foram levadas.","Você chama por elas e reconhece um símbolo marcado nas carroças que as levaram.","Você recua para sobreviver, mas memoriza a rota seguida pelas criaturas."],
+  ["Você tenta chegar até sua família; a multidão separa vocês quando as criaturas avançam.","Você vê seus pais permanecerem para ajudar outras pessoas antes de morrerem no ataque.","Você guarda um pequeno objeto da família antes de fugir da praça."],
+  ["Você procura uma passagem até sua mãe e sua irmã, mas não consegue impedir a captura.","Você segue os rastros até onde é seguro e encontra uma marca no chão.","Você ajuda uma criança a fugir e leva consigo a direção em que sua família desapareceu."]
+ ],
+ [
+  ["Você observa a rotina do posto e descobre uma falha na vigilância.","Você faz amizade com um prisioneiro que conhece os túneis antigos.","Você preserva uma informação sobre o transporte de prisioneiros."],
+  ["Você protege um prisioneiro mais novo e conquista um aliado.","Você ajuda outros cativos a organizar uma revolta silenciosa.","Você mantém um pequeno grupo unido durante os quatro anos de cativeiro."],
+  ["Você memoriza uma rota de serviço que pode ser usada na fuga.","Você encontra um mapa incompleto do Reino de Ferro.","Você espera a revolta começar para escapar junto dos outros."]
+ ]
 ];
 function makePrologueMission(index){
  const p=PROLOGUE[index];
  const choices=PROLOGUE_APPROACHES.map((approach,ai)=>({
   id:approach.id,label:approach.label,description:approach.description,
   followups:PROLOGUE_FOLLOWUPS.map((follow,fi)=>{
-   const details=[
-    ["Você guia os vizinhos até um abrigo enquanto o céu se torna vermelho.","Você encontra uma passagem entre as casas e conduz sua família para longe da multidão.","Você espera o tumulto diminuir antes de atravessar a rua."],
-    ["Você tenta alcançar sua mãe e sua irmã, mas as criaturas bloqueiam o caminho.","Você vê sua família ser levada e guarda a direção em que desapareceram.","Você recua para sobreviver, sem conseguir impedir a captura."],
-    ["Você observa os guardas e espera uma chance de escapar.","Você ajuda outros prisioneiros a permanecerem unidos durante o cativeiro.","Você resiste e aguarda a revolta que abre uma oportunidade de fuga."]
-   ][index];
-   const text=details[(ai+fi)%details.length];
-   return {id:follow.id,label:follow.label,outcome:{id:p.id+"-"+approach.id+"-"+follow.id,text,ending:{id:"end-"+p.id+"-"+approach.id+"-"+follow.id,title:p.title,text},effects:{world:1,trust:1,reputation:{}},flags:[p.id,approach.id,follow.id]}};
+   const text=PROLOGUE_BRANCH_TEXT[index][ai][fi];
+   const route=[PROLOGUE_APPROACHES[ai].route,PROLOGUE_FOLLOWUPS[fi].route];
+   return {id:follow.id,label:follow.label,outcome:{id:p.id+"-"+approach.id+"-"+follow.id,text,branch:{id:approach.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[approach.route]},nextSceneText:text,effects:{world:1,trust:1,reputation:{},routes:route},flags:[p.id,approach.id,follow.id]}};
   })
  }));
  return {id:p.id,number:index+1,chapter:"prologue",chapterTitle:"O Eclipse Vermelho",stage:p.title,region:p.region,title:p.title,premise:p.premise,objective:p.objective,characters:[],firstDecision:{prompt:"O que você faz?",choices}};
 }
 const APPROACHES=[
-{id:"investigate",label:"Investigar e reunir provas",description:"Você observa o local, compara pistas e entende a situação antes de decidir.",rep:"watch"},
-{id:"protect",label:"Proteger os sobreviventes",description:"Você prioriza abrigo, segurança e a retirada de quem está em risco.",rep:"survivors"},
-{id:"coordinate",label:"Coordenar os companheiros",description:"Você divide tarefas, escuta os envolvidos e procura uma solução conjunta.",rep:"free"}
+{id:"investigate",label:"Investigar e reunir provas",description:"Você observa o local, compara pistas e entende a situação antes de decidir.",rep:"watch",route:"truth"},
+{id:"protect",label:"Proteger os sobreviventes",description:"Você prioriza abrigo, segurança e a retirada de quem está em risco.",rep:"survivors",route:"family"},
+{id:"coordinate",label:"Coordenar os companheiros",description:"Você divide tarefas, escuta os envolvidos e procura uma solução conjunta.",rep:"free",route:"alliance"}
 ];
 const FOLLOWUPS=[
-{id:"witnesses",label:"Garantir a segurança das testemunhas",effect:"As pessoas recebem proteção e podem decidir o que contar.",trust:2,world:1,rep:{survivors:2}},
-{id:"records",label:"Preservar e compartilhar os registros",effect:"As provas ficam disponíveis para mais de uma comunidade.",trust:1,world:1,rep:{watch:2,free:1}},
-{id:"agreement",label:"Firmar um acordo entre os envolvidos",effect:"As partes assumem compromissos claros e dividem responsabilidades.",trust:2,world:2,rep:{caravans:1,free:1}}
+{id:"witnesses",label:"Garantir a segurança das testemunhas",effect:"As testemunhas passam a confiar no grupo e ajudam a revelar o próximo caminho.",trust:2,world:1,rep:{survivors:2},route:"family"},
+{id:"records",label:"Preservar e compartilhar os registros",effect:"Os registros acrescentam uma pista que poderá mudar as próximas descobertas.",trust:1,world:1,rep:{watch:2,free:1},route:"truth"},
+{id:"agreement",label:"Firmar um acordo entre os envolvidos",effect:"Os aliados assumem compromissos e passam a agir juntos nas próximas etapas.",trust:2,world:2,rep:{caravans:1,free:1},route:"alliance"}
 ];
-const ENDINGS={
+const CONSEQUENCES={
 investigate:{witnesses:"As provas são preservadas e as testemunhas deixam o local em segurança.",records:"Os registros são comparados e a verdade deixa de ficar escondida.",agreement:"As descobertas são apresentadas em um acordo acompanhado pelas comunidades."},
 protect:{witnesses:"Os sobreviventes recebem abrigo e tempo para se recuperar.",records:"Os documentos são retirados do perigo e entregues a representantes independentes.",agreement:"A retirada é organizada e os responsáveis assumem compromissos de proteção."},
 coordinate:{witnesses:"Os companheiros dividem tarefas e garantem que as testemunhas sejam ouvidas.",records:"Cada pessoa contribui com informações para formar um registro mais completo.",agreement:"A decisão é construída em conjunto e as responsabilidades ficam distribuídas."}
@@ -79,21 +92,23 @@ function hashSeed(seed){let h=2166136261;for(const ch of String(seed)){h^=ch.cha
 function rngFor(seed){let a=hashSeed(seed)||1;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function shuffle(items,rng){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function makeSeed(){if(typeof crypto!=="undefined"&&crypto.getRandomValues){const a=new Uint32Array(2);crypto.getRandomValues(a);return a[0].toString(36)+a[1].toString(36);}return Date.now().toString(36)+Math.random().toString(36).slice(2);}
-function makeMission(chapter,si,bi,number){
+function makeMission(chapter,si,bi,number,campaign){
  const stage=chapter.stages[si],beat=chapter.beats[bi],focus=chapter.focus[si];
  const choices=APPROACHES.map(a=>({id:a.id,label:a.label,description:a.description,followups:FOLLOWUPS.map(f=>({id:f.id,label:f.label,outcome:{
   id:chapter.id+"-"+number+"-"+a.id+"-"+f.id,
-  text:ENDINGS[a.id][f.id]+" "+f.effect,
-  ending:{id:"end-"+chapter.id+"-"+number+"-"+a.id+"-"+f.id,title:({investigate:"Desfecho da Investigação",protect:"Desfecho da Proteção",coordinate:"Desfecho da Cooperação"})[a.id]+" — "+f.label,text:ENDINGS[a.id][f.id]+" "+f.effect},
-  effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1}},flags:[chapter.id,si,bi,a.id,f.id]
+  text:CONSEQUENCES[a.id][f.id]+" "+f.effect,
+  branch:{id:a.route,label:({truth:"Investigação",family:"Laços",alliance:"Aliança"})[a.route]},nextSceneText:CONSEQUENCES[a.id][f.id]+" "+f.effect,
+  effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1},routes:{[a.route]:1,[f.route]:1}},flags:[chapter.id,si,bi,a.id,f.id]
  }}))}));
- return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+".",objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
+ return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"
+
+Consequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
 }
 export function createCampaign(seed=makeSeed()){
  const rng=rngFor(seed),missionOrder=PROLOGUE.map(x=>x.id);
  for(const c of CHAPTERS)for(let s=0;s<c.stages.length;s++)for(const b of shuffle(c.beats.map((_,i)=>i),rng))missionOrder.push(c.id+"-s"+String(s+1).padStart(2,"0")+"-b"+String(b+1).padStart(2,"0"));
  const openings=["Maya encontra você perto das ruínas da cidade natal e oferece ajuda para procurar sobreviventes.","Leon reconhece você como alguém que escapou do Reino de Ferro e decide acompanhar a busca.","Nina mostra um registro do Eclipse Vermelho e revela que está seguindo o mesmo rastro."];
- return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"A busca pela mãe e pela irmã",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
+ return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"A busca pela mãe e pela irmã",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
 }
 export function getMission(campaign,missionId=campaign.currentMission){
  if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
@@ -101,27 +116,51 @@ export function getMission(campaign,missionId=campaign.currentMission){
  const m=String(missionId).match(/^c(\d{2})-s(\d{2})-b(\d{2})$/);if(!m)return null;
  const c=CHAPTERS[Number(m[1])-1],si=Number(m[2])-1,bi=Number(m[3])-1,n=campaign.missionOrder.indexOf(missionId)+1;
  if(!c||si<0||si>=c.stages.length||bi<0||bi>=c.beats.length||n<1)return null;
- return campaign.missions[missionId]=makeMission(c,si,bi,n);
+ return campaign.missions[missionId]=makeMission(c,si,bi,n,campaign);
 }
 export function resolveChoice(campaign,missionId,approachId,followupId){
  const mission=getMission(campaign,missionId);if(!mission)throw Error("Missão não encontrada.");
  if(campaign.completed.includes(missionId))throw Error("Esta missão já foi concluída.");
  const a=mission.firstDecision.choices.find(x=>x.id===approachId),f=a?.followups.find(x=>x.id===followupId);if(!a||!f)throw Error("Escolha inválida.");
- const result=structuredClone(f.outcome);campaign.decisions[missionId]={approach:approachId,followup:followupId,outcome:result.id};campaign.completed.push(missionId);campaign.flags.push(...result.flags);
+ const result=structuredClone(f.outcome);
+ campaign.decisions[missionId]={approach:approachId,followup:followupId,outcome:result.id,branch:result.branch?.id||null};
+ campaign.pathHistory||=[];
+ campaign.pathScores||={family:0,truth:0,alliance:0,freedom:0};
+ campaign.pathHistory.push({missionId,approach:approachId,followup:followupId,branch:result.branch?.id||null});
+ campaign.completed.push(missionId);
+ campaign.flags.push(...result.flags);
  for(const [id,v] of Object.entries(result.effects.reputation))campaign.reputation[id]=(campaign.reputation[id]||0)+v;
- const c=CHAPTERS.find(x=>x.id===mission.chapter);if(c)campaign.worldState[c.core]=(campaign.worldState[c.core]||0)+result.effects.world;else campaign.worldState.prologue=(campaign.worldState.prologue||0)+1;
+ for(const [id,v] of Object.entries(result.effects.routes||{}))campaign.pathScores[id]=(campaign.pathScores[id]||0)+v;
+ const chapter=CHAPTERS.find(x=>x.id===mission.chapter);
+ if(chapter)campaign.worldState[chapter.core]=(campaign.worldState[chapter.core]||0)+result.effects.world;
+ else campaign.worldState.prologue=(campaign.worldState.prologue||0)+1;
  for(const id of mission.characters)campaign.relationships[id]=(campaign.relationships[id]||0)+result.effects.trust;
- if(mission.chapter==="c04"&&mission.stage==="O reencontro")campaign.family.sisterFound=true;
- if(mission.chapter==="c07"&&mission.stage==="O reencontro preparado")campaign.family.motherFound=true;
  campaign.family.reunited=!!(campaign.family.sisterFound&&campaign.family.motherFound);
- if(mission.id==="prologue-3"){campaign.age=16;campaign.timeSkipPending=true;result.ending={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram no cativeiro do Reino de Ferro. Durante uma revolta entre os prisioneiros, você consegue escapar. Agora, aos dezesseis anos, encontra Maya, Leon e Nina e decide voltar às ruínas para procurar pistas sobre sua mãe e sua irmã."};result.text=result.ending.text;}
- const next=campaign.missionOrder.find(id=>!campaign.completed.includes(id));campaign.currentMission=next||null;if(!next)campaign.ending=calculateEnding(campaign);
+ campaign.nextSceneContext=result.nextSceneText||result.text;
+ if(mission.id==="prologue-3"){
+  campaign.age=16;
+  campaign.timeSkipPending=true;
+  result.transition={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram no cativeiro do Reino de Ferro. Durante uma revolta entre os prisioneiros, você consegue escapar. O caminho que escolheu durante o cativeiro influencia quem ajudou na fuga e quais pistas você conseguiu guardar. Agora, aos dezesseis anos, encontra Maya, Leon e Nina e decide voltar às ruínas para procurar sua mãe e sua irmã."};
+  result.text=result.transition.text;
+  campaign.nextSceneContext="Durante o cativeiro, sua escolha foi: "+result.nextSceneText;
+ }
+ const next=campaign.missionOrder.find(id=>!campaign.completed.includes(id));
+ campaign.currentMission=next||null;
+ if(next)delete campaign.missions[next];
+ if(!next)campaign.ending=calculateEnding(campaign);
  return {outcome:result,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
 export function calculateEnding(campaign){
- const trust=Object.values(campaign.relationships||{}).reduce((a,b)=>a+b,0),free=(campaign.reputation?.free||0)+(campaign.reputation?.survivors||0);
- const options=[{id:"united",title:"Alterion Reconstruída",text:"Os dez reinos iniciam uma reconstrução conjunta. As comunidades mantêm sua autonomia e compartilham rotas, abrigo e informações."},{id:"free",title:"Os Reinos Livres",text:"Os reinos seguem caminhos próprios, mas mantêm acordos para proteger sobreviventes e impedir que o sinal volte a ser usado."},{id:"slow",title:"Um Novo Começo",text:"A reconstrução será lenta. O continente ainda carrega marcas do Eclipse, mas as comunidades começam a recuperar suas cidades."}];
- const result=free>trust/2?options[1]:trust>20?options[0]:options[2];return {...result,familyReunited:!!campaign.family?.reunited};
+ const scores=campaign.pathScores||{};
+ const options=[
+  {id:"family",score:scores.family||0,title:"O Caminho da Família",text:"As decisões que priorizaram pessoas e testemunhas abriram uma rota para descobrir o paradeiro da mãe e da irmã. A busca continua, agora com aliados dispostos a ajudar."},
+  {id:"truth",score:scores.truth||0,title:"A Verdade do Eclipse",text:"As pistas e os registros reunidos revelam uma parte decisiva da origem do Eclipse Vermelho. O conhecimento conquistado muda o futuro de Alterion."},
+  {id:"alliance",score:scores.alliance||0,title:"Os Dez Reinos Unidos",text:"Os acordos construídos ao longo da jornada aproximam comunidades e reinos. Pela primeira vez, existe uma aliança capaz de enfrentar a ameaça em conjunto."},
+  {id:"freedom",score:scores.freedom||0,title:"O Caminho dos Livres",text:"As rotas e os contatos conquistados ajudam os sobreviventes a escapar do controle das fortalezas. Povoados independentes começam a decidir o próprio futuro."}
+ ];
+ options.sort((a,b)=>b.score-a.score);
+ const selected=options[0];
+ return {...selected,familyReunited:!!campaign.family?.reunited,allScores:{...scores}};
 }
-export function getCampaignSummary(campaign){return {title:CAMPAIGN_TITLE,completed:campaign.completed.length,age:campaign.age,current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",opening:campaign.opening.text,origin:campaign.origin,strongestFaction:Object.entries(campaign.reputation).sort((a,b)=>b[1]-a[1])[0]?.[0]||null};}
+export function getCampaignSummary(campaign){return {title:CAMPAIGN_TITLE,age:campaign.age,current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",opening:campaign.opening.text,origin:campaign.origin,strongestFaction:Object.entries(campaign.reputation).sort((a,b)=>b[1]-a[1])[0]?.[0]||null};}
 export {CHAPTERS};
