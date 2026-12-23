@@ -123,7 +123,7 @@ function localStory(text,game,outcome){
   const t=String(text||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
   const p=game.player;
   if(/maya|comerci|mercador/.test(t)){
-    if(p.region==="ruins")return "Maya interrompe a contagem das moedas e observa você com atenção. “As criaturas passaram pela estrada durante o Eclipse. Precisamos descobrir para onde levaram os sobreviventes. Se pretende ajudar, comece procurando sinais na trilha. Não confio em rumores; traga algo que possa ser comprovado.”";
+    if(p.region==="ruins")return "Maya observa os rastros perto das ruínas. “As criaturas passaram pela estrada durante o Eclipse. Precisamos descobrir para onde levaram os sobreviventes. Se pretende ajudar, comece procurando sinais na trilha. Não confio em rumores; traga algo que possa ser comprovado.”";
     return "Maya está nas Ruínas da Cidade Natal. O mapa mostra como voltar até lá.";
   }
   if(/nina|batedora/.test(t))return p.region==="trail"?"Nina observa a estrada. “As marcas seguem em direção ao posto do Reino de Ferro. Alguém tentou esconder o caminho.”":"Nina está investigando os rastros na Estrada dos Sobreviventes.";
@@ -707,7 +707,7 @@ window.ALTERION_GAME_BRIDGE = {
     water:["agua","aguas","agua potavel"]
   };
   const npcAliases={
-    maya:["maya","maya","comerciante"],
+    maya:["maya","comerciante","mercadora"],
     leon:["leon","capitao","capitao leon","guarda"],
     nina:["nina","batedora"]
   };
@@ -764,11 +764,11 @@ window.ALTERION_GAME_BRIDGE = {
       return "Você entra na sede da Liga dos Mercadores. O salão está movimentado, com sobreviventes trocando suprimentos e um mural de pedidos de ajuda. Você pode dizer \"consultar contratos da guilda\" ou \"falar com o escrivão\".";
     }
     if(includesAny(t,["consultar contratos da guilda","contratos da guilda","mural da guilda"]))return "No mural da Liga há um contrato prioritário: ajudar Maya a localizar sobreviventes capturados para a Estrada dos Sobreviventes. Converse com Maya para aceitar a missão Ecos do Eclipse.";
-    if(includesAny(t,["falar com o escrivao","falar com o escrivão","escrivao da guilda","escrivão da guilda"]))return "O escrivão da Liga consulta o registro: \"Os rastros do Eclipse continuam levando aos territórios das criaturas. Maya está reunindo sobreviventes para procurar as pessoas capturadas.\" Você pode procurar Maya no Ruínas da Cidade Natal.";
+    if(includesAny(t,["falar com o escrivao","falar com o escrivão","escrivao da guilda","escrivão da guilda"]))return "O escrivão da Liga consulta o registro: \"Os rastros do Eclipse continuam levando aos territórios das criaturas. Maya está reunindo sobreviventes para procurar as pessoas capturadas.\" Você pode procurar Maya nas Ruínas da Cidade Natal.";
     if(["continuar","continue","proximo","proxima","e agora","seguir","prosseguir","avancar","avançar"].includes(t)){
       const active=Object.keys(s.quests?.active||{});
       if(active.includes("route")){
-        if(s.player.region==="trail")return "A investigação está em andamento. Examine os arredores e procure sinais dos pessoas capturadas: diga \"investigar a rota\" ou \"explorar a floresta\".";
+        if(s.player.region==="trail")return "A investigação está em andamento. Examine os arredores e procure sinais das pessoas capturadas: diga \"investigar a rota\" ou \"explorar a estrada\".";
         if(s.player.region==="ruins")return "A missão de Maya está ativa. O próximo passo é seguir para a Estrada dos Sobreviventes: diga \"viajar para a Estrada dos Sobreviventes\".";
         return "A missão Ecos do Eclipse está ativa. Consulte o mapa e siga em direção à Estrada dos Sobreviventes.";
       }
@@ -783,7 +783,7 @@ window.ALTERION_GAME_BRIDGE = {
     const helpMaya=includesAny(t,["ajudar maya","ajudar a maya","quero ajudar maya","quero ajudar a maya","auxiliar maya","ajudar maya vell","quero auxiliar maya"]);
     const helpNearbyMaya=includesAny(t,["ajudar","socorrer","auxiliar","dar uma mao","prestar ajuda"])&&s.world?.npcs?.maya?.region===s.player.region;
     if((helpMaya||helpNearbyMaya)&&!s.quests.completed.includes("route")){
-      if(s.player.region!=="ruins")return "Maya está nas Ruínas da Cidade Natal. Volte para conversar com ela e aceitar a investigação dos pessoas capturadas.";
+      if(s.player.region!=="ruins")return "Maya está nas Ruínas da Cidade Natal. Volte para conversar com ela e aceitar a investigação das pessoas capturadas.";
       if(!routeActive){M.accept(s,"route");progress(s,"route","talk");}
       return "Você decidiu ajudar Maya. Missão aceita: siga os rastros das criaturas e encontre pistas sobre os capturados. Diga ‘ir procurar’ ou ‘viajar para a Estrada dos Sobreviventes’ para começar.";
     }
@@ -2317,7 +2317,7 @@ window.ALTERION_GAME_BRIDGE = {
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "2.0.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "3.0.0", boot, getCampaign: () => campaign, refresh: render };
 })();
 </script>
 
