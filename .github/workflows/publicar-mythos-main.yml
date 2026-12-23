@@ -18,7 +18,15 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'alterion-campaign.mjs'
+      - 'alterion-exploration.mjs'
+      - 'README.md'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '_headers'
+      - 'ALTERION-CAMPANHA.md'
       - 'tests/**'
+      - 'googleb0365a140f2e38bc.html'
       - '.github/workflows/publicar-mythos-main.yml'
   workflow_dispatch:
 permissions:
