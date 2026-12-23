@@ -19,4 +19,4 @@ Cada missão oferece três abordagens:
 Cada abordagem abre três decisões finais. As escolhas registram consequências em reputação, relações e estado do mundo.
 
 ## Desenvolvimento gradual
-Os outros 9 capítulos e 950 missões não fazem parte desta versão. Serão escritos, implementados e testados em etapas futuras, somente depois que esta primeira parte estiver funcionando corretamente.
+A continuação será ampliada gradualmente depois que a abertura e o salto temporal estiverem funcionando corretamente.
