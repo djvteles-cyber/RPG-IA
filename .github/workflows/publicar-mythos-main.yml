@@ -1,12 +1,18 @@
-name: Validar e publicar MYTHOS 2D
+name: Validar e publicar ALTERION
 on:
   push:
     branches: [main, mythos-2d-final]
     paths:
       - 'index.html'
       - 'alterion-campaign.mjs'
+      - 'alterion-exploration.mjs'
+      - 'README.md'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '_headers'
       - 'ALTERION-CAMPANHA.md'
       - 'tests/**'
+      - 'googleb0365a140f2e38bc.html'
       - '.github/workflows/publicar-mythos-main.yml'
   pull_request:
     branches: [main]
@@ -38,7 +44,15 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
           cp alterion-campaign.mjs _site/alterion-campaign.mjs
+          cp alterion-exploration.mjs _site/alterion-exploration.mjs
           cp ALTERION-CAMPANHA.md _site/ALTERION-CAMPANHA.md
+          cp README.md _site/README.md
+          cp robots.txt _site/robots.txt
+          cp sitemap.xml _site/sitemap.xml
+          cp googleb0365a140f2e38bc.html _site/googleb0365a140f2e38bc.html
+          cp _headers _site/_headers
+          mkdir -p _site/tests
+          cp tests/browser-smoke.js _site/tests/browser-smoke.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
