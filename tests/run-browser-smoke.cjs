@@ -46,6 +46,11 @@ function createServer() {
 async function runViewport(browser, url, label, viewport) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
+  const confirmationDialogs = [];
+  page.on("dialog", async dialog => {
+    confirmationDialogs.push(dialog.message());
+    await dialog.accept();
+  });
   const runtimeErrors = [];
   page.on("pageerror", error => runtimeErrors.push(error.stack || error.message));
   page.on("console", message => {
@@ -64,6 +69,9 @@ async function runViewport(browser, url, label, viewport) {
     process.stdout.write("\n===== " + label + " =====\n" + report + "\n");
     if (!title.endsWith("PASSOU")) {
       throw new Error(label + " browser smoke failed.\n" + report);
+    }
+    if (!confirmationDialogs.some(message => /CONFIRMAR ESCOLHA DEFINITIVA/.test(message) && /não poderá ser desfeita/.test(message))) {
+      throw new Error(label + " did not display the permanent-choice confirmation dialog.");
     }
     if (runtimeErrors.length) {
       throw new Error(label + " browser runtime errors:\n" + runtimeErrors.join("\n"));
