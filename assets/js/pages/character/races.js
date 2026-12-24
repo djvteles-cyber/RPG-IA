@@ -422,7 +422,7 @@
     const hpBefore=s.player.hp,result=roleCombat(s,action);
     if(boost)stats[key]=before;
     if(role==="Guardião"&&s.player.hp<hpBefore)s.player.hp=Math.min(s.player.maxHp,s.player.hp+1);
-    return boost&&result.startsWith("Você causou")?result+" Passiva do arquétipo ativada.":result;
+    return boost&&result.startsWith("Você causou")?result+" O talento do seu arquétipo ajudou neste golpe.":result;
   };
   const priorClassCombat=M.combat;
   M.combat=function(s,action="attack"){
@@ -434,8 +434,8 @@
     let result;
     try{result=priorClassCombat(s,action);}
     finally{if(s.combat)s.combat.attack=originalAttack;}
-    if(discounted&&result.startsWith("Você causou"))return result+" Égide astral: custo reduzido em 3 de energia.";
-    if(action==="guard"&&result.includes("Você ergue a guarda"))return result+" Égide astral: proteção reforçada.";
+    if(discounted&&result.startsWith("Você causou"))return result+" A Égide Astral reduziu o custo da técnica em 3 de energia.";
+    if(action==="guard"&&result.includes("Você ergue a guarda"))return result+" A Égide Astral reforçou sua guarda.";
     return result;
   };
   const needCost={story:.65,normal:1,veteran:1.2,hard:1.4,nightmare:1.75};

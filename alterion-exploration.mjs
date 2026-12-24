@@ -45,9 +45,9 @@ const build = (kind,count,offset) => Array.from({length:count},(_,i)=>{
     id:"site_"+pad(id), index:i+1, kind, kindLabel:title, name,
     region:pick(regions,seed*19), danger:Math.min(10,1+(seed%10)),
     creature:{name:creature,kind:pick(["Bestial","Arcano","Elemental","Espiritual","Mecânico","Dracônico","Feérico","Abissal"],seed*23),temperament:pick(["territorial","vigilante","ilusório","errante","protetor","imprevisível"],seed*29),ability:pick(["pulso de cristal","passo entre sombras","canto desorientador","barreira rúnica","sopro de névoa","salto dimensional","aura gravitacional","eco paralisante"],seed*43),weakness:pick(["luz constante","som harmônico","símbolos antigos","correntes de água","vento puro","minerais condutores","calor moderado","silêncio absoluto"],seed*47)},
-    description:name+" é um lugar singular marcado por "+pick(["ecos de uma era esquecida","fenômenos de luz e gravidade","inscrições que mudam com a presença","uma arquitetura impossível","um antigo pacto local","fragmentos do Eclipse Vermelho"],seed*31)+". Cada visita revela sinais próprios da criatura que o protege.",
-    challenge:pick(["decifrar o mecanismo central","encontrar a passagem oculta","resolver o enigma das inscrições","superar o guardião do local","reunir três selos dispersos","restaurar o mecanismo antigo"],seed*41)+" em "+name,
-    reward:{id:"gear_"+pad(id),name:lootName,rarity:pick(rarity,tier*7+seed),slot,slotLabel:slotNames[slot],stats,value:35+tier*55,description:"Equipamento singular recuperado em "+name+"."},
+    description:name+" guarda marcas de "+pick(["ecos de uma era esquecida","fenômenos de luz e gravidade","inscrições que mudam com a presença","uma arquitetura impossível","um antigo pacto local","fragmentos do Eclipse Vermelho"],seed*31)+" e pistas sobre a criatura que protege o lugar.",
+    challenge:"Seu objetivo é "+pick(["decifrar o mecanismo central","encontrar a passagem oculta","resolver o enigma das inscrições","enfrentar o guardião do local","reunir três selos espalhados","restaurar o mecanismo antigo"],seed*41)+" em "+name+".",
+    reward:{id:"gear_"+pad(id),name:lootName,rarity:pick(rarity,tier*7+seed),slot,slotLabel:slotNames[slot],stats,value:35+tier*55,description:"Equipamento encontrado em "+name+"."},
     discovered:false
   };
 });
@@ -74,9 +74,9 @@ export function totalEquipmentStats(player){
 }
 export function equip(player,itemId){
   const item=EQUIPMENT[itemId];
-  if(!item)return {ok:false,message:"Equipamento não encontrado."};
+  if(!item)return {ok:false,message:"Não encontrei esse equipamento."};
   const owned=player.inventory.find(x=>x.item===itemId&&x.qty>0);
-  if(!owned)return {ok:false,message:"Esse equipamento não está no inventário."};
+  if(!owned)return {ok:false,message:"Esse equipamento não está na sua mochila."};
   ensureProgress(player);
   const slot=item.slot==="ring1"||item.slot==="ring2"?item.slot:item.slot;
   player.gear[slot]=itemId;
@@ -84,26 +84,26 @@ export function equip(player,itemId){
 }
 export function unequip(player,slot){
   ensureProgress(player);
-  if(!Object.hasOwn(player.gear,slot)||!player.gear[slot])return {ok:false,message:"Esse espaço já está vazio."};
+  if(!Object.hasOwn(player.gear,slot)||!player.gear[slot])return {ok:false,message:"Não há equipamento neste espaço."};
   const item=player.gear[slot]; player.gear[slot]=null;
   return {ok:true,message:(EQUIPMENT[item]?.name||"Equipamento")+" removido."};
 }
 export function explore(player,siteId){
-  const site=LOCATION_BY_ID[siteId]; if(!site)return {ok:false,message:"Local não encontrado."};
+  const site=LOCATION_BY_ID[siteId]; if(!site)return {ok:false,message:"Não encontrei esse local."};
   const progress=ensureProgress(player);
-  if(progress.completed.includes(siteId))return {ok:false,message:"Você já concluiu este local."};
+  if(progress.completed.includes(siteId))return {ok:false,message:"Você já explorou esse lugar."};
   progress.found.push(siteId); progress.completed.push(siteId); progress.claimed.push(site.reward.id);
   const existing=player.inventory.find(x=>x.item===site.reward.id);
   if(existing)existing.qty++; else player.inventory.push({item:site.reward.id,qty:1});
   player.gold=(player.gold||0)+Math.round(site.reward.value*.15);
-  return {ok:true,site,reward:site.reward,message:"Exploração concluída: "+site.name+". Recompensa: "+site.reward.name+"."};
+  return {ok:true,site,reward:site.reward,message:"Local explorado: "+site.name+". Recompensa: "+site.reward.name+"."};
 }
 
 export function startEncounter(player,siteId){
   const site=LOCATION_BY_ID[siteId]; if(!site)return {ok:false,message:"Local não encontrado."};
   const progress=ensureProgress(player);
   if(progress.completed.includes(siteId))return {ok:false,message:"Você já concluiu este local."};
-  if(progress.activeSite)return {ok:false,message:"Conclua ou abandone a exploração atual antes de entrar em outro local."};
+  if(progress.activeSite)return {ok:false,message:"Termine ou encerre a exploração atual antes de começar outra."};
   progress.activeSite=siteId;
   const hp=24+site.danger*13;
   progress.encounter={hp,maxHp:hp,attack:3+site.danger*2};
@@ -112,11 +112,11 @@ export function startEncounter(player,siteId){
 }
 export function resolveEncounter(player,action="attack"){
   const progress=ensureProgress(player),site=LOCATION_BY_ID[progress.activeSite],enemy=progress.encounter;
-  if(!site||!enemy)return {ok:false,message:"Não há criatura em confronto."};
+  if(!site||!enemy)return {ok:false,message:"Não há nenhuma criatura para enfrentar agora."};
   const bonus=totalEquipmentStats(player),strength=(player.stats?.strength||0)+(bonus.strength||0),intellect=(player.stats?.intellect||0)+(bonus.intellect||0);
   let damage=0,incoming=enemy.attack;
   if(action==="skill"){
-    if((player.energy||0)<15)return {ok:false,message:"Energia insuficiente para usar técnica."};
+    if((player.energy||0)<15)return {ok:false,message:"Você não tem energia suficiente para usar essa técnica."};
     player.energy-=15;damage=12+intellect*2+(bonus.attack||0);
   }else if(action==="guard"){
     incoming=Math.max(1,Math.ceil(incoming*.3));
@@ -131,7 +131,7 @@ export function resolveEncounter(player,action="attack"){
     player.gold=(player.gold||0)+Math.round(reward.value*.15);
     progress.completed.push(site.id);progress.claimed.push(reward.id);
     progress.activeSite=null;progress.encounter=null;
-    return {ok:true,won:true,site,reward,message:"Vitória em "+site.name+". Você conquistou "+reward.name+"."};
+    return {ok:true,won:true,site,reward,message:"Você venceu o confronto em "+site.name+". Você conquistou "+reward.name+"."};
   }
   incoming=Math.max(1,Math.ceil(incoming/(1+(bonus.defense||0)*.05)));
   player.hp=Math.max(1,(player.hp||1)-incoming);
@@ -139,9 +139,9 @@ export function resolveEncounter(player,action="attack"){
 }
 export function retreatEncounter(player){
   const progress=ensureProgress(player);
-  if(!progress.activeSite)return {ok:false,message:"Você não está explorando um local."};
+  if(!progress.activeSite)return {ok:false,message:"Você não está em uma exploração ativa."};
   progress.activeSite=null;progress.encounter=null;
-  return {ok:true,message:"Você recuou. O local continuará disponível para outra tentativa."};
+  return {ok:true,message:"Você recuou. Pode voltar a esse lugar quando estiver pronto."};
 }
 
 export function getCounts(player){
