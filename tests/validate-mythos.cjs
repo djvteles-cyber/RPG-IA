@@ -138,7 +138,7 @@ async function main() {
   assert.ok(source.includes("const expectedOriginAge=state.storyCampaign?.age===16?16:12"), "The agent inspector must accept the protagonist age after the time skip.");
   assert.ok(source.includes("window.ALTERION_SPECIALTIES?.[value]") && source.includes("Bônus iniciais:"), "The character picker must show each specialty’s real description and bonuses.");
   assert.ok(source.includes('Classe: "+p.role+" · Especialidade: "+(p.specialty||"Não definida")'), "The profile must distinguish class from specialty.");
-  assert.ok(source.includes("Não foi possível salvar. Verifique o espaço disponível no navegador.") && source.includes("return false;}catch(error)"), "Storage quota failures must be reported without crashing gameplay.");
+  assert.ok(source.includes("Não foi possível salvar. Verifique o espaço disponível no navegador.") && source.includes("catch(error){console.error") && source.includes("return false;}}"), "Storage quota failures must be reported without crashing gameplay.");
   assert.ok(source.includes('M.explore=function(s){const before=s.player.day;const r=prevExplore(s);if(s.player.day>before)consumeNeeds(s,"explore");return r;}'), "Rejected exploration attempts must not consume food or water.");
   assert.ok(source.includes('["bread","water","herb","bandage"].includes(x.item)') && source.includes('water:"Água potável"'), "Water must be visible and usable from the inventory screen.");
   assert.ok(source.includes("return false;state=M.create") && source.includes("return true;}") && source.includes('if(start()===false)return;requestCampaignBoot(true)') && source.includes('if(load()===false)return;requestCampaignBoot(false)'), "Cancelled new-game and failed-load actions must not reset the campaign.");
