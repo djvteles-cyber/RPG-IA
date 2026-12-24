@@ -379,6 +379,12 @@ async function main() {
   assert.equal(campaign.CAMPAIGN_VERSION, "3.4.0");
   assert.match(campaign.WORLD.centralConflict, /justiça|sobreviventes/i, "The campaign focus must no longer be a family reunion.");
   assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã.*morreram.*presenciou/i, "The mother and sister must be canonically deceased and witnessed by the protagonist.");
+
+  assert.equal(campaign.CHAPTERS.length, 1);
+  assert.equal(campaign.CHAPTERS[0].stages.length, 5);
+  assert.equal(campaign.CHAPTERS[0].beats.length, 10);
+
+  const save = campaign.createCampaign("validation-seed");
   const firstPrologueScene = campaign.getMission(save, "prologue-1");
   const secondPrologueScene = campaign.getMission(save, "prologue-2");
   const thirdPrologueScene = campaign.getMission(save, "prologue-3");
@@ -395,11 +401,6 @@ async function main() {
   const sceneTwo = campaign.getMission(save, "c01-s01-b02");
   assert.notDeepEqual(sceneOne.firstDecision.choices.map(choice => choice.label), sceneTwo.firstDecision.choices.map(choice => choice.label), "Main campaign choices must be contextual to the scene.");
 
-  assert.equal(campaign.CHAPTERS.length, 1);
-  assert.equal(campaign.CHAPTERS[0].stages.length, 5);
-  assert.equal(campaign.CHAPTERS[0].beats.length, 10);
-
-  const save = campaign.createCampaign("validation-seed");
   const otherSave = campaign.createCampaign("other-seed");
   assert.equal(save.missionOrder.length, 53);
   assert.deepEqual(save.missionOrder.slice(0, 3), ["prologue-1", "prologue-2", "prologue-3"]);
