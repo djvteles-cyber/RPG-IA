@@ -177,6 +177,9 @@ async function main() {
 
 
 
+  const campaignUiSource = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
+  assert.match(campaignUiSource, /base\.origin\s*\|\|=\s*\{\};\s*base\.origin\.age\s*=\s*campaign\.age;/, "The saved character age must stay synchronized with the campaign time skip.");
+
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
   assert.equal(campaign.CHAPTERS.length, 1);

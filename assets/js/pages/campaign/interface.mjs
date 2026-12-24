@@ -43,6 +43,8 @@ window.ALTERION_CAMPAIGN = campaignApi;
     // O conteúdo da campanha é reconstruído pela semente; só o progresso ocupa o localStorage.
     const { missions, ...savedProgress } = campaign;
     base.storyCampaign = savedProgress;
+    base.origin ||= {};
+    base.origin.age = campaign.age;
     b.persist();
   }
   function currentMission() {
