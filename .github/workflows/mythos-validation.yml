@@ -40,6 +40,6 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/alterion-browser-test"
           npm install --prefix "$RUNNER_TEMP/alterion-browser-test" --no-save --no-package-lock playwright
-          "$RUNNER_TEMP/alterion-browser-test/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/alterion-browser-test/node_modules/.bin/playwright" install chromium
       - name: Run desktop and mobile browser tests
         run: NODE_PATH="$RUNNER_TEMP/alterion-browser-test/node_modules" node tests/run-browser-smoke.cjs
