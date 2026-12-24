@@ -47,6 +47,7 @@ async function main() {
   assert.ok(html.includes('class="skip-link" href="#mainContent"') && html.includes('id="mainContent" tabindex="-1"'), "Keyboard users need a skip link to the main content.");
   assert.ok(mobileMenuSource.includes('setAttribute("role", "tablist")') && mobileMenuSource.includes('setAttribute("aria-selected"') && mobileMenuSource.includes('setAttribute("role", "tabpanel")'), "Game navigation must expose accessible tab semantics.");
   assert.ok(mobileMenuSource.includes('event.key === "ArrowDown"') && mobileMenuSource.includes('event.key === "Home"') && mobileMenuSource.includes('event.key === "End"'), "Game tabs must support keyboard arrow, Home and End navigation.");
+  assert.ok(mobileMenuSource.includes("event.detail > 0"), "Keyboard tab activation must not close the mobile drawer.");
   assert.ok((mobileMenuSource.includes('event.key === "Tab"') || mobileMenuSource.includes('event.key !== "Tab"')) && mobileMenuSource.includes('last.focus()') && mobileMenuSource.includes('first.focus()'), "The mobile drawer must keep keyboard focus inside while open.");
   assert.ok(!mobileControlsSource.includes("requestFullscreen") && !mobileControlsSource.includes('orientation.lock'), "Mobile gameplay must not force fullscreen or lock screen orientation.");
 

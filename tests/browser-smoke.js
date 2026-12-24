@@ -85,6 +85,10 @@
       if (window.matchMedia("(max-width: 800px)").matches) {
         menuToggle?.click();
         const firstDrawerFocus = document.activeElement;
+        const drawerTab = menuPanel?.querySelector('.nav [data-tab]');
+        drawerTab?.focus();
+        drawerTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        add("Navegação por teclado mantém o menu móvel aberto", document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement?.getAttribute("role") === "tab");
         const lastDrawerControl = menuPanel?.querySelector("#reset");
         lastDrawerControl?.focus();
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));

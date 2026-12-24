@@ -59,7 +59,8 @@
     const button = event.target.closest("[data-tab]");
     if (!button) return;
     requestAnimationFrame(syncTabs);
-    if (game.classList.contains("alterion-menu-open")) hide(true);
+    // Só fecha automaticamente após toque/clique; teclado mantém o menu aberto.
+    if (event.detail > 0 && game.classList.contains("alterion-menu-open")) hide(true);
   });
 
   nav.addEventListener("keydown", event => {
