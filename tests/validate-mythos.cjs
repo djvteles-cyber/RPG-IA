@@ -81,6 +81,7 @@ async function main() {
   assert.match(responsiveCss, /min-height:\s*44px/, "Touch navigation controls must meet a practical minimum target size.");
   assert.match(responsiveCss, /env\(safe-area-inset-top\)/, "The mobile menu must respect device safe areas.");
   assert.match(responsiveCss, /prefers-reduced-motion/, "The HUD must respect reduced-motion preferences.");
+  assert.match(responsiveCss, /@media\s*\(pointer:\s*coarse\)/, "Touch devices need larger interactive targets even above the mobile breakpoint.");
   assert.ok(!/position:\s*fixed;[^}]*bottom:\s*0/.test(responsiveCss), "The mobile HUD must not reserve a permanent bottom navigation bar.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/core.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign core must import the root campaign module.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign UI must import the root campaign module.");

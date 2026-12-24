@@ -107,6 +107,12 @@
   #game *, #creation *, #mythosIntro * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+/* Alvos ampliados em tablets e dispositivos com toque. */
+@media (pointer: coarse) {
+  #game button, #creation button, #mythosIntro button { min-height: 48px; }
+  #game input, #game select, #creation input, #creation select { min-height: 48px; }
+}
+
 /* Acessibilidade: navegação por teclado, foco e leitura assistiva */
 .skip-link {
   position: fixed; z-index: 20000; top: 8px; left: 8px;

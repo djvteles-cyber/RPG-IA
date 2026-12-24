@@ -82,6 +82,11 @@
       const menuPanel = document.getElementById("alterionMenuPanel");
       add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");
       add("Estado de salvamento é anunciado por leitor de tela", document.getElementById("saveState")?.getAttribute("role") === "status" && document.getElementById("saveState")?.getAttribute("aria-live") === "polite");
+      if (window.matchMedia("(pointer: coarse)").matches) {
+        const undersizedButtons = [...document.querySelectorAll("#game button, #creation button, #mythosIntro button")]
+          .filter(button => button.getClientRects().length && button.getBoundingClientRect().height < 48);
+        add("Botões em dispositivos de toque têm pelo menos 48 px", undersizedButtons.length === 0, undersizedButtons.map(button => button.id || button.textContent.trim()).join(", "));
+      }
       add("Atalho para pular ao conteúdo principal existe", !!document.querySelector('.skip-link[href="#mainContent"]') && !!document.getElementById("mainContent"));
       add("Navegação usa semântica de abas acessíveis", document.querySelector(".nav")?.getAttribute("role") === "tablist" && !!document.querySelector('.nav [role="tab"][aria-selected="true"]'));
       add("Painel ativo está ligado à aba por ARIA", !!document.querySelector('.nav [aria-selected="true"][aria-controls]') && !!document.querySelector('[role="tabpanel"][aria-labelledby]'));
