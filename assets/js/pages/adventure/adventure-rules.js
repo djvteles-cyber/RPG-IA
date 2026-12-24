@@ -38,7 +38,7 @@
   M.load=function(raw){return initSystems(oldLoad(raw));};
   function award(s,c){
     s.player.xp+=c.xp;s.player.gold+=c.gold;
-    while(s.player.xp>=s.player.next){s.player.xp-=s.player.next;s.player.level++;s.player.next=Math.floor(s.player.next*1.35);s.player.maxHp+=8;s.player.hp=s.player.maxHp;s.player.skillPoints=(s.player.skillPoints||0)+1;}
+    while(s.player.xp>=s.player.next){s.player.xp-=s.player.next;s.player.level++;s.player.next=Math.floor(s.player.next*1.28);s.player.maxHp+=8;s.player.hp=s.player.maxHp;s.player.maxEnergy+=4;s.player.energy=s.player.maxEnergy;s.player.skillPoints=(s.player.skillPoints||0)+2;}
     s.contracts.completed.unshift({title:c.title,day:s.player.day});s.contracts.completed=s.contracts.completed.slice(0,20);
     s.contracts.active=null;
     s.journal.unshift({day:s.player.day,text:"Contrato concluído: "+c.title+". Recompensa: "+c.xp+" XP e "+c.gold+" ouro."});

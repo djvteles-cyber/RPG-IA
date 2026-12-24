@@ -183,10 +183,24 @@ async function main() {
   assert.match(campaignUiSource, /base\.origin\s*\|\|=\s*\{\};\s*base\.origin\.age\s*=\s*campaign\.age;/, "The saved character age must stay synchronized with the campaign time skip.");
 
   vm.runInContext("var start = function() {}; var render = function() {}; var state = null;", coreContext);
+  vm.runInContext(scriptSources.get("./assets/js/pages/adventure/adventure-rules.js"), coreContext, { filename: "ALTERION contract runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
   coreElements.get("specialty").value = "Arqueiro";
   vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
   const extendedCore = vm.runInContext("M", coreContext);
+  const contractState = extendedCore.create({ name: "Contrato", race: "Humano", role: "Guardião", difficulty: "normal" });
+  contractState.player.xp = contractState.player.next - 1;
+  const contractMaxHp = contractState.player.maxHp;
+  const contractMaxEnergy = contractState.player.maxEnergy;
+  contractState.contracts.active = { kind: "explore", title: "Contrato de teste", desc: "Teste de progressão", target: 1, current: 0, xp: 100, gold: 0 };
+  extendedCore.explore(contractState);
+  assert.equal(contractState.player.level, 2, "Completing a contract must award the expected level.");
+  assert.equal(contractState.player.next, 128, "Contract XP must use the same progression curve as normal gameplay.");
+  assert.equal(contractState.player.maxHp, contractMaxHp + 8);
+  assert.equal(contractState.player.maxEnergy, contractMaxEnergy + 4, "Contract level-ups must also increase maximum energy.");
+  assert.equal(contractState.player.energy, contractState.player.maxEnergy, "Level-ups must restore energy consistently.");
+  assert.equal(contractState.player.skillPoints, 2, "Contract level-ups must grant the same two skill points as normal gameplay.");
+
   const hunter = extendedCore.create({ name: "Teste", race: "Humano", role: "Caçador", difficulty: "normal" });
   hunter.player.region = "trail";
   assert.equal(hunter.player.specialty, "Arqueiro");
