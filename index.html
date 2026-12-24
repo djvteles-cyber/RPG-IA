@@ -26,8 +26,47 @@
   </div>
 </section>
 <section id="game" class="hidden">
-<div class="hero panel"><div class="eyebrow">Suas escolhas deixam marcas em Alterion.</div><div class="row"><div><h1 id="heroName">Aventureiro</h1><p id="heroMeta"></p><div id="heroEmblems" class="hero-emblems"></div></div><div class="hero-summary"><div class="goldtext" id="level">Nível 1</div><div class="tiny muted" id="xp">0 / 100 XP</div><div class="tiny muted" id="day">Dia 1</div></div></div>
-<div class="stats"><div class="stat"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 de 100"><i id="hpBar" aria-hidden="true"></i></div></div><div class="stat"><span class="tiny muted">ENERGIA</span><b id="energy">100/100</b><div class="bar" role="progressbar" aria-label="Energia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 de 100"><i id="energyBar" aria-hidden="true"></i></div></div><div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div><div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Alterion</b><span class="tiny muted" id="weather">Tempo claro</span></div></div></div>
+
+<div class="hero panel">
+ <div class="eyebrow">Suas escolhas deixam marcas em Alterion.</div>
+ <div class="row hero-main-row">
+  <div><h1 id="heroName">Aventureiro</h1><p id="heroMeta"></p><div id="heroEmblems" class="hero-emblems"></div></div>
+  <div class="hero-summary"><div class="goldtext" id="level">Nível 1</div><div class="tiny muted" id="xp">0 / 100 XP</div><div class="tiny muted" id="day">Dia 1</div></div>
+  <button id="openBattle" class="battle-launcher" type="button" aria-haspopup="dialog" aria-controls="battleOverlay" aria-label="Abrir arena de combate"><span class="battle-launcher-mark" aria-hidden="true">⚔</span><span><b>COMBATE</b><small id="battleShortcutStatus">Arena disponível</small></span></button>
+ </div>
+ <div class="stats">
+  <div class="stat stat-vitality"><span class="tiny muted">VIDA</span><b id="hp">100/100</b><div class="bar" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 de 100"><i id="hpBar" aria-hidden="true"></i></div></div>
+  <div class="stat stat-mana"><span class="tiny muted">MANA</span><b id="energy">100/100</b><div class="bar" role="progressbar" aria-label="Mana" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 de 100"><i id="energyBar" aria-hidden="true"></i></div></div>
+  <div class="stat"><span class="tiny muted">OURO</span><b id="gold">45</b><span class="tiny muted">moedas</span></div>
+  <div class="stat"><span class="tiny muted">REGIÃO</span><b id="region">Alterion</b><span class="tiny muted" id="weather">Tempo claro</span></div>
+ </div>
+</div>
+<section id="battleOverlay" class="battle-overlay hidden" role="dialog" aria-modal="false" aria-labelledby="battleTitle" aria-hidden="true">
+ <div class="battle-window panel">
+  <header class="battle-header"><div><div class="eyebrow">ALTERION · ARENA TÁTICA</div><h2 id="battleTitle">Confronto</h2><p id="battleSubhead" class="tiny muted">Leia o adversário. Escolha seu ritmo.</p></div><button id="battleClose" type="button" aria-label="Fechar arena">Fechar ×</button></header>
+  <div id="battleIntro" class="battle-intro"><div class="battle-intro-sigil" aria-hidden="true"></div><h3>Prepare-se para o confronto.</h3><p>As intenções do adversário ficam visíveis antes da ação. Defender no momento certo pode abrir espaço para uma Ruptura.</p><div id="battleLastResult" class="battle-result hidden" role="status"></div><button id="battleFindEnemy" class="primary battle-find" type="button">Encontrar adversário</button></div>
+  <div id="battleActive" class="battle-active hidden">
+   <div class="battle-roundline"><span id="battleRound">RODADA 1</span><span id="battleMomentum" class="battle-momentum">RITMO · 0/3</span></div>
+   <div class="battle-arena">
+    <article class="battle-unit battle-enemy"><div class="battle-unit-copy"><span class="eyebrow">ADVERSÁRIO</span><h3 id="battleEnemyName">Adversário</h3><p id="battleEnemyDescription" class="tiny muted"></p><b id="battleEnemyHp">100/100</b><div class="bar battle-enemy-bar" role="progressbar" aria-label="Vida do adversário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="battleEnemyBar" aria-hidden="true"></i></div></div><div id="battleEnemySigil" class="battle-sigil enemy-sigil" aria-hidden="true">?</div></article>
+    <article class="battle-unit battle-player"><div id="battlePlayerSigil" class="battle-sigil player-sigil" aria-hidden="true">A</div><div class="battle-unit-copy"><span class="eyebrow">SEU PERSONAGEM</span><h3 id="battlePlayerName">Aventureiro</h3><b id="battlePlayerHp">100/100 VIDA</b><div class="bar battle-player-hp" role="progressbar" aria-label="Sua vida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="battlePlayerHpBar" aria-hidden="true"></i></div><b id="battlePlayerMana">100/100 MANA</b><div class="bar battle-player-mana" role="progressbar" aria-label="Sua mana" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="battlePlayerManaBar" aria-hidden="true"></i></div></div></article>
+   </div>
+   <div class="battle-intent" id="battleIntent" role="status"><b>Intenção do adversário</b><span>Preparando movimento...</span></div>
+   <div class="battle-command-area"><div class="battle-command-head"><div><span class="eyebrow">SUA VEZ</span><h3>Escolha uma ação</h3></div><span id="battleNotice" class="tiny muted" role="status">Aguarde sua rodada.</span></div>
+    <div class="battle-actions">
+     <button type="button" data-battle-action="attack"><b>Golpe básico</b><small>Sem custo de mana</small></button>
+     <button type="button" data-battle-action="technique"><b>Técnica especial</b><small>20 de mana · pode interromper investidas</small></button>
+     <button type="button" data-battle-action="guard"><b>Defender</b><small>Reduz o próximo golpe e recupera mana</small></button>
+     <button type="button" data-battle-action="focus"><b>Concentrar</b><small>Recupera mana, mas cede a vez</small></button>
+     <button type="button" data-battle-action="burst" class="battle-burst"><b>Ruptura</b><small>25 de mana · exige 2 pontos de Ritmo</small></button>
+    </div>
+    <div class="battle-item-row"><label for="battleItem">Item de combate</label><select id="battleItem"><option value="herb">Ervas medicinais</option><option value="bandage">Atadura</option><option value="bread">Pão de viagem</option></select><button id="battleUseItem" type="button">Usar item</button><button id="battleRetreat" class="battle-retreat" type="button">Recuar</button></div>
+   </div>
+   <div id="battleFeed" class="battle-feed" role="log" aria-live="polite" aria-label="Registro do confronto"></div>
+  </div>
+ </div>
+</section>
+
 <div class="layout"><aside class="side"><section class="panel"><div class="eyebrow">Menu do aventureiro</div><div class="nav"><button class="active" data-tab="adventure">✦ Aventura</button><button data-tab="world">⌖ Mundo</button><button data-tab="quests">♜ Missões</button><button data-tab="people">♧ Personagens</button><button data-tab="market">◇ Mercado</button><button data-tab="character">⚔ Status</button><button data-tab="inventory">▣ Inventário</button><button data-tab="exploration">✧ Exploração</button><button data-tab="journal">▤ Diário</button></div></section><section class="panel"><div class="eyebrow">Reputação</div><div id="reputation"></div></section><button id="saveNow">Salvar agora</button><button id="reset" class="danger">Apagar progresso</button></aside>
 <div class="main" id="gameMain" tabindex="-1">
 <div id="page-adventure" data-page-mount="adventure"></div>

@@ -15,7 +15,7 @@ async function main() {
   new vm.Script(loader, { filename: "assets/js/ui/page-loader.js" });
   const scriptPaths = [...loader.matchAll(/src: ["']([^"']+\.m?js)["']/g)].map(match => match[1]);
   const pagePaths = [...loader.matchAll(/file: ["']([^"']+\.html)["']/g)].map(match => match[1]);
-  assert.equal(scriptPaths.length, 18, "The loader must start all game scripts in the original order.");
+  assert.equal(scriptPaths.length, 19, "The loader must start all game scripts in the original order.");
   assert.equal(pagePaths.length, 8, "Each static game page must have its own HTML file.");
   const scriptSources = new Map();
   for (const src of scriptPaths) {
@@ -100,6 +100,13 @@ async function main() {
   assert.ok(!source.includes(".campaign-embedded{display:block"), "Inactive campaign tab must obey the shared tab visibility rules.");
   assert.ok(source.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
   assert.ok(source.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
+  const battleSource=scriptSources.get("./assets/js/pages/adventure/battle-ui.js");
+  assert.ok(html.includes('id="openBattle"') && html.includes('id="battleOverlay"'), "The battle arena must be reachable from the global HUD.");
+  assert.ok(battleSource && battleSource.includes('setAttribute("aria-modal",String(active))') && battleSource.includes("el.inert=active"), "The battle arena must manage modal accessibility.");
+  assert.ok(source.includes('intent==="charge"') && source.includes("momentum"), "Combat must expose enemy intent and a counterplay resource.");
+  assert.ok(source.includes("function retreatCombat(s)") && source.includes("M.retreatCombat(state)"), "Players must be able to retreat without losing their save.");
+  assert.ok(source.includes('aria-label="Mana"') && source.includes("MANA"), "The HUD and battle arena must identify the energy resource as mana.");
+
   assert.ok(source.includes("fillRaces();") && source.includes("roleSelect.innerHTML=Object.keys(archetypes)"), "The race and specialty catalogs must populate dynamically.");
   const racialStart = raceScript.indexOf("  const raceNames = [");
   const racialEndMarker = "  window.MYTHOS_RACES=races;";

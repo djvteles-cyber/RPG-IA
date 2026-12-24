@@ -1,0 +1,97 @@
+/* ALTERION: arena tática por turnos, acessível de qualquer aba. */
+(() => {
+  "use strict";
+  const overlay=document.getElementById("battleOverlay"),openButton=document.getElementById("openBattle"),closeButton=document.getElementById("battleClose");
+  if(!overlay||!openButton||window.ALTERION_BATTLE_UI)return;
+  const $b=id=>document.getElementById(id);
+  const backgrounds=[document.querySelector(".top"),document.querySelector("#game .hero"),document.querySelector("#game .layout"),document.querySelector(".footer")].filter(Boolean);
+  const intentLabels={strike:"Golpe direto: prepare-se para defender.",charge:"Investida pesada: defenda ou interrompa com uma técnica.",brace:"Postura defensiva: o próximo ataque causará menos dano.",recover:"Recuperação: o adversário tentará recuperar vida."};
+  const count=item=>state?.player?.inventory?.find(x=>x.item===item)?.qty||0;
+  function modal(active){
+    overlay.classList.toggle("hidden",!active);
+    overlay.setAttribute("aria-hidden",String(!active));
+    overlay.setAttribute("aria-modal",String(active));
+    backgrounds.forEach(el=>{el.inert=active;active?el.setAttribute("aria-hidden","true"):el.removeAttribute("aria-hidden");});
+    document.body.classList.toggle("battle-visible",active);
+    if(active)closeButton.focus();else openButton.focus();
+  }
+  function open(){if(!state)return;render();modal(true);}
+  function close(){modal(false);}
+  function start(){
+    if(!state)return;
+    const message=M.beginCombat(state);
+    if(!state.combat){$b("battleNotice").textContent=message;open();return;}
+    say("Combate",message);persist();open();
+  }
+  function progress(fillId,value,max){
+    const fill=$b(fillId),bar=fill?.parentElement;
+    if(!fill||!bar)return;
+    const limit=Math.max(1,Number(max)||1),current=Math.max(0,Math.min(Number(value)||0,limit));
+    fill.style.width=(current/limit*100)+"%";
+    bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(limit));
+    bar.setAttribute("aria-valuenow",String(current));bar.setAttribute("aria-valuetext",current+" de "+limit);
+  }
+  function render(){
+    if(!state)return;
+    const c=state.combat,p=state.player;
+    $b("battleIntro").classList.toggle("hidden",!!c);
+    $b("battleActive").classList.toggle("hidden",!c);
+    $b("battleTitle").textContent=c?"Confronto · "+c.enemy:"Arena de combate";
+    $b("battleSubhead").textContent=c?"Leia a intenção. Controle sua mana. Encontre a abertura.":"Entre na arena quando estiver preparado.";
+    $b("battleShortcutStatus").textContent=c?"Em combate":"Arena disponível";
+    const result=state.lastBattle;
+    $b("battleLastResult").classList.toggle("hidden",!!c||!result);
+    $b("battleLastResult").textContent=result?result.message:"";
+    if(!c)return;
+    $b("battleRound").textContent="RODADA "+c.round;
+    $b("battleMomentum").textContent="RITMO · "+c.momentum+"/3";
+    $b("battleEnemyName").textContent=c.enemy;
+    $b("battleEnemyDescription").textContent=c.description||"Observe os movimentos do adversário.";
+    $b("battleEnemyHp").textContent=c.hp+"/"+c.maxHp+" VIDA";
+    progress("battleEnemyBar",c.hp,c.maxHp);
+    $b("battleEnemySigil").textContent=(c.enemy||"?").trim().slice(0,1).toUpperCase();
+    $b("battlePlayerName").textContent=p.name;
+    $b("battlePlayerHp").textContent=p.hp+"/"+p.maxHp+" VIDA";
+    $b("battlePlayerMana").textContent=p.energy+"/"+p.maxEnergy+" MANA";
+    progress("battlePlayerHpBar",p.hp,p.maxHp);
+    progress("battlePlayerManaBar",p.energy,p.maxEnergy);
+    $b("battlePlayerSigil").textContent=(p.name||"A").trim().slice(0,1).toUpperCase();
+    $b("battleIntent").querySelector("span").textContent=intentLabels[c.intent]||"Observe o adversário.";
+    $b("battleFeed").innerHTML=(c.log||[]).slice(-6).map(line=>"<p>"+esc(line)+"</p>").join("");
+    $b("battleNotice").textContent="Sua vez · escolha uma ação.";
+    document.querySelectorAll("[data-battle-action]").forEach(button=>{
+      const action=button.dataset.battleAction;
+      button.disabled=(action==="technique"&&p.energy<20)||(action==="burst"&&(p.energy<25||c.momentum<2));
+    });
+    const item=$b("battleItem");
+    [...item.options].forEach(option=>{
+      const qty=count(option.value);option.disabled=qty<1;
+      option.textContent=({herb:"Ervas medicinais",bandage:"Atadura",bread:"Pão de viagem"}[option.value]||option.value)+" · "+qty;
+    });
+    $b("battleUseItem").disabled=item.selectedOptions[0]?.disabled??true;
+  }
+  function act(action){
+    if(!state?.combat)return;
+    const message=M.combat(state,action);
+    $b("battleNotice").textContent=message;
+    say("Combate",message);render();persist();
+  }
+  openButton.addEventListener("click",open);
+  $b("openBattleFromAdventure")?.addEventListener("click",open);
+  $b("battleFindEnemy").addEventListener("click",start);
+  closeButton.addEventListener("click",close);
+  overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
+  document.querySelectorAll("[data-battle-action]").forEach(button=>button.addEventListener("click",()=>act(button.dataset.battleAction)));
+  $b("battleUseItem").addEventListener("click",()=>act("item:"+$b("battleItem").value));
+  $b("battleRetreat").addEventListener("click",()=>{const message=M.retreatCombat(state);say("Combate",message);render();persist();});
+  document.addEventListener("keydown",event=>{
+    if(overlay.classList.contains("hidden"))return;
+    if(event.key==="Escape"){event.preventDefault();close();return;}
+    if(event.key!=="Tab")return;
+    const controls=[...overlay.querySelectorAll('button:not([disabled]),select:not([disabled])')].filter(el=>el.getClientRects().length);
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+  window.ALTERION_BATTLE_UI={open,close,start,render};
+})();

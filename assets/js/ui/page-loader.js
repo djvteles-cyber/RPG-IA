@@ -19,6 +19,7 @@
     { src: "./assets/js/core/character-progression.js" },
     { src: "./assets/js/pages/adventure/adventure-rules.js" },
     { src: "./assets/js/pages/world/world-rules.js" },
+    { src: "./assets/js/pages/adventure/battle-ui.js", id: "alterion-battle-ui" },
     { src: "./assets/js/pages/adventure/chat.js" },
     { src: "./assets/js/pages/market/market.js" },
     { src: "./assets/js/core/intent-engine.js" },

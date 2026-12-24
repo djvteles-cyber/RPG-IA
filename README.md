@@ -14,6 +14,7 @@ A campanha ainda está em desenvolvimento. A abertura e o salto temporal são a 
 
 - Criação de personagem com 251 raças e linhagens, classes, especialidades e níveis de desafio.
 - Aventura com exploração, conversas, missões, personagens, facções e acontecimentos.
+- Combate tático por turnos com intenção visível do inimigo, mana, defesa, Ritmo e golpes de Ruptura.
 - Mercado, inventário, fabricação, atributos e equipamentos.
 - Diário e registro de descobertas.
 - Exploração opcional com 650 locais e equipamentos próprios.
