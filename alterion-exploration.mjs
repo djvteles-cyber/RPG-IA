@@ -1,6 +1,6 @@
 /**
  * ALTERION — Exploração opcional e equipamento
- * 650 locais catalogados: 50 misteriosos, 100 cavernas, 200 dungeons e 300 ruínas.
+ * 650 locais catalogados: 50 misteriosos, 100 cavernas, 200 masmorras e 300 ruínas.
  * Cada local tem criatura, recompensa e equipamento próprios, com geração determinística.
  */
 export const EXPLORATION_VERSION = "1.0.0";
@@ -28,7 +28,7 @@ const pad = x => String(x).padStart(3,"0");
 const pick = (arr,seed) => arr[((seed % arr.length)+arr.length)%arr.length];
 const build = (kind,count,offset) => Array.from({length:count},(_,i)=>{
   const id = offset+i+1, seed=id*37+offset*11;
-  const title = kind==="mysterious" ? "Local Misterioso" : kind==="caves" ? "Caverna" : kind==="dungeons" ? "Dungeon" : "Ruína";
+  const title = kind==="mysterious" ? "Local Misterioso" : kind==="caves" ? "Caverna" : kind==="dungeons" ? "Masmorra" : "Ruína";
   const name = title+" "+pick(a,seed)+" "+pick(n,seed*3)+" "+pad(i+1);
   const creature = pick(creatureA,seed*5)+" "+pick(creatureN,seed*7)+" "+pad(id);
   const slot = SLOTS[seed%SLOTS.length][0];

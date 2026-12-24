@@ -217,7 +217,7 @@ window.ALTERION_GAME_BRIDGE = {
     s.world.events.unshift({day:s.player.day,text:"Acontecimento: "+event});s.world.events=s.world.events.slice(0,10);
     s.journal.unshift({day:s.player.day,text:"Mundo: "+event});s.journal=s.journal.slice(0,100);
   }
-  M.talk=function(s,npc,text){const result=originalTalk(s,npc,text);if(result==="Essa pessoa não está aqui.")return result;const n=s.world.npcs[npc];if(n){const relation=s.social[npc]||(s.social[npc]={trust:0,affinity:0,firstImpression:0,history:[]});const charm=s.player.stats.charisma||5;const score=Math.max(1,Math.round(charm/3)+(relation.trust>0?1:0));relation.trust+=score;relation.affinity=Math.min(100,relation.affinity+Math.max(1,Math.round(score/2)));relation.firstImpression=relation.firstImpression||score;relation.history.push({day:s.player.day,text:String(text||"conversa").slice(0,100)});relation.history=relation.history.slice(-12);pulse(s,"conversa");return result+" Sua presença e seu Charme influenciam a confiança: +"+score+" de confiança.";}return result;};
+  M.talk=function(s,npc,text){const result=originalTalk(s,npc,text);if(result==="Essa pessoa não está aqui.")return result;const n=s.world.npcs[npc];if(n){const relation=s.social[npc]||(s.social[npc]={trust:0,affinity:0,firstImpression:0,history:[]});const charm=s.player.stats.charisma||5;const score=Math.max(1,Math.round(charm/3)+(relation.trust>0?1:0));relation.trust+=score;relation.affinity=Math.min(100,relation.affinity+Math.max(1,Math.round(score/2)));relation.firstImpression=relation.firstImpression||score;relation.history.push({day:s.player.day,text:String(text||"conversa").slice(0,100)});relation.history=relation.history.slice(-12);pulse(s,"conversa");return result+" Sua presença e seu Carisma influenciam a confiança: +"+score+" de confiança.";}return result;};
   M.explore=function(s){const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;};
   M.travel=function(s,to){const before=s.player.region,r=originalTravel(s,to);if(s.player.region!==before)pulse(s,"viagem");return r;};
   M.rest=function(s){const r=originalRest(s);pulse(s,"descanso");return r;};
@@ -233,14 +233,14 @@ window.ALTERION_GAME_BRIDGE = {
   journalSection.parentNode.insertBefore(agentSection,journalSection.nextSibling);
   navButton.addEventListener("click",()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));agentSection.classList.add("active");navButton.classList.add("active");renderAgentDetails();});
   const oldRender=render;
-  render=function(){oldRender();const attr=document.getElementById("attributes");if(attr)attr.innerHTML=attr.innerHTML.replace(">charisma<",">Charme<").replace(">luck<",">Sorte<");renderAgentDetails();};
+  render=function(){oldRender();const attr=document.getElementById("attributes");if(attr)attr.innerHTML=attr.innerHTML.replace(">charisma<",">Carisma<").replace(">luck<",">Sorte<");renderAgentDetails();};
   function renderAgentDetails(){
     if(!state)return;
     const o=state.origin;
     const origin=document.getElementById("originDetails");
     if(origin)origin.innerHTML=o?'<div class="origin-card"><b>Origem gerada</b><br>Idade: '+o.age+'<br>Família: '+esc(o.family)+'<br>Posição: '+esc(o.sibling)+'<br>Origem: '+esc(o.realmType)+'<br>Passado: '+esc(o.background)+'<br>Arquétipo: '+esc(state.player.role)+'</div>':'<p class="muted">Origem ainda não gerada.</p>';
     const social=document.getElementById("socialDetails");
-    if(social){const entries=Object.entries(state.social||{});social.innerHTML='<h3>Relações</h3>'+(entries.length?entries.map(([id,r])=>'<div class="entry"><b>'+esc(state.world.npcs[id]?.name||id)+'</b><p>Confiança: '+r.trust+' · Afinidade: '+r.affinity+' · Primeira impressão: '+r.firstImpression+'</p><div class="meter"><i style="width:'+Math.min(100,r.affinity)+'%"></i></div></div>').join(""):'<p class="muted">Converse com personagens para desenvolver relações. Charme influencia a primeira impressão e a confiança.</p>');}
+    if(social){const entries=Object.entries(state.social||{});social.innerHTML='<h3>Relações</h3>'+(entries.length?entries.map(([id,r])=>'<div class="entry"><b>'+esc(state.world.npcs[id]?.name||id)+'</b><p>Confiança: '+r.trust+' · Afinidade: '+r.affinity+' · Primeira impressão: '+r.firstImpression+'</p><div class="meter"><i style="width:'+Math.min(100,r.affinity)+'%"></i></div></div>').join(""):'<p class="muted">Converse com personagens para desenvolver relações. Carisma influencia a primeira impressão e a confiança.</p>');}
   }
   function runAgents(){
     if(!state)return;
@@ -248,7 +248,7 @@ window.ALTERION_GAME_BRIDGE = {
     const specs=[
       {id:"explorador",label:"Explorador",goal:"Exploração e descoberta",steps:["explore","travel","explore","rest","explore","travel","explore","explore"]},
       {id:"aventureiro",label:"Aventureiro",goal:"Combate e sobrevivência",steps:["combat","combat","rest","explore","combat","rest","combat","explore"]},
-      {id:"social",label:"Social",goal:"Diálogo, Charme e confiança",steps:["talk","talk","travel","talk","rest","talk","talk","explore"]},
+      {id:"social",label:"Social",goal:"Diálogo, Carisma e confiança",steps:["talk","talk","travel","talk","rest","talk","talk","explore"]},
       {id:"mercador",label:"Comerciante",goal:"Economia e inventário",steps:["trade","explore","trade","travel","trade","rest","trade","explore"]},
       {id:"sobrevivente",label:"Sobrevivente",goal:"Fome, sede, energia e recursos",steps:["explore","eat","drink","rest","explore","drink","rest","explore"]}
     ];
@@ -280,7 +280,7 @@ window.ALTERION_GAME_BRIDGE = {
     check("Inventário",Array.isArray(state.player.inventory)&&state.player.inventory.every(x=>x.qty>0),"Itens com quantidade positiva");
     check("Mapa",!!M.DATA.regions[state.player.region],"Região atual válida");
     check("Origem",!!state.origin&&state.origin.age===12&&!!state.origin.background,"O protagonista começa aos 12 anos, conforme o prólogo.");
-    check("Charme",Number.isFinite(state.player.stats.charisma),"Atributo Charme numérico");
+    check("Carisma",Number.isFinite(state.player.stats.charisma),"Atributo Carisma numérico");
     check("Emblemas de identidade",document.querySelectorAll("#heroEmblems .identity-emblem").length===2,"Emblemas da raça e da classe visíveis no perfil");
     check("Arquétipo e passiva",!!window.MYTHOS_ARCHETYPES?.[state.player.role]&&!!state.player.archetypePassive,"Classe registrada e passiva carregada no personagem");
     check("Relações",!!state.social&&typeof state.social==="object","Registro social disponível");
@@ -805,7 +805,7 @@ window.ALTERION_GAME_BRIDGE = {
       }
       if(s.player.region==="trail"){
         const result=M.explore(s);
-        return result+" Você investigou a estrada e registrou o que encontrou. Volte ao Ruínas da Cidade Natal e converse com Maya para relatar.";
+        return result+" Você investigou a estrada e registrou o que encontrou. Volte às Ruínas da Cidade Natal e converse com Maya para relatar.";
       }
       return "A investigação aponta para a Estrada dos Sobreviventes. Consulte o mapa e escolha a rota até lá.";
     }
@@ -815,7 +815,7 @@ window.ALTERION_GAME_BRIDGE = {
     }
     if(includesAny(t,["status","como estou","minha situacao","meu personagem"])){
       const p=s.player,n=s.needs||{hunger:100,thirst:100};
-      return "Nível "+p.level+" · Vida "+p.hp+"/"+p.maxHp+" · Energia "+p.energy+"/"+p.maxEnergy+" · Ouro "+p.gold+" · Charme "+(p.stats.charisma||5)+" · Fome "+n.hunger+" · Sede "+n.thirst+" · Região "+M.DATA.regions[p.region].name+".";
+      return "Nível "+p.level+" · Vida "+p.hp+"/"+p.maxHp+" · Energia "+p.energy+"/"+p.maxEnergy+" · Ouro "+p.gold+" · Carisma "+(p.stats.charisma||5)+" · Fome "+n.hunger+" · Sede "+n.thirst+" · Região "+M.DATA.regions[p.region].name+".";
     }
     if(includesAny(t,["inventario","o que carrego","meus itens","itens que tenho"])){
       return s.player.inventory.length?"No inventário: "+s.player.inventory.map(x=>(M.DATA.items[x.item]?.name||x.item)+" × "+x.qty).join(", ")+".":"Seu inventário está vazio.";
@@ -869,7 +869,7 @@ window.ALTERION_GAME_BRIDGE = {
     }
     if(includesAny(t,["treinar","aumentar atributo","melhorar atributo"])){
       const stat=includesAny(t,["charme","carisma","persuasao"])?"charisma":includesAny(t,["sorte"])?"luck":includesAny(t,["forca","força"])?"strength":includesAny(t,["agilidade","rapidez"])?"agility":includesAny(t,["inteligencia","intelecto","magia"])?"intellect":includesAny(t,["vitalidade","vida"])?"vitality":includesAny(t,["percepcao","percepção"])?"perception":null;
-      return stat?M.train(s,stat):"Qual atributo deseja treinar? Força, Agilidade, Intelecto, Vitalidade, Percepção ou Charme.";
+      return stat?M.train(s,stat):"Qual atributo deseja treinar? Força, Agilidade, Intelecto, Vitalidade, Percepção ou Carisma.";
     }
     if(includesAny(t,["atacar","lutar","combater","iniciar combate","procurar inimigo"])){
       if(!s.combat)M.beginCombat(s);
@@ -1086,19 +1086,19 @@ window.ALTERION_GAME_BRIDGE = {
   ];
   if(raceNames.length!==251) throw new Error("Catálogo racial precisa conter exatamente 201 raças.");
   const racialStats=["strength","agility","intellect","vitality","charisma","perception","luck"];
-  const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Charme",perception:"Percepção",luck:"Sorte"};
+  const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Carisma",perception:"Percepção",luck:"Sorte"};
   const archetypes={
     "Guardião":{stats:{vitality:2,strength:1},hp:16,energy:0,passive:"Postura firme: recebe menos dano em combate.",desc:"Resistente e protetor. +2 Vitalidade, +1 Força e +16 Vida máxima."},
     "Espadachim":{stats:{strength:2,agility:1},hp:0,energy:0,passive:"Lâmina precisa: ataques básicos causam dano adicional.",desc:"Especialista em combate direto. +2 Força e +1 Agilidade."},
     "Arcanista":{stats:{intellect:2,perception:1},hp:0,energy:18,passive:"Foco arcano: técnicas custam menos energia.",desc:"Domina conhecimento e energia. +2 Intelecto, +1 Percepção e +18 Energia."},
     "Batedor":{stats:{agility:2,perception:1},hp:0,energy:8,passive:"Olho atento: encontra mais recursos ao explorar.",desc:"Rápido e observador. +2 Agilidade, +1 Percepção e +8 Energia."},
     "Curandeiro":{stats:{vitality:2,intellect:1},hp:12,energy:8,passive:"Repouso restaurador: descansar recupera mais vida.",desc:"Mantém o grupo de pé. +2 Vitalidade, +1 Intelecto, +12 Vida e +8 Energia."},
-    "Invocador":{stats:{intellect:2,charisma:1},hp:0,energy:12,passive:"Vínculo espiritual: técnicas causam dano adicional.",desc:"Canaliza forças aliadas. +2 Intelecto, +1 Charme e +12 Energia."},
+    "Invocador":{stats:{intellect:2,charisma:1},hp:0,energy:12,passive:"Vínculo espiritual: técnicas causam dano adicional.",desc:"Canaliza forças aliadas. +2 Intelecto, +1 Carisma e +12 Energia."},
     "Artífice":{stats:{perception:2,intellect:1},hp:0,energy:0,passive:"Negociante técnico: compra materiais por menos.",desc:"Cria e avalia recursos. +2 Percepção e +1 Intelecto."},
     "Druida":{stats:{vitality:1,intellect:1,perception:1},hp:8,energy:8,passive:"Sintonia natural: explorações recuperam um pouco de energia.",desc:"Equilibra natureza e conhecimento. +1 Vitalidade, +1 Intelecto, +1 Percepção, +8 Vida e +8 Energia."},
-    "Diplomata":{stats:{charisma:2,intellect:1},hp:0,energy:0,passive:"Boa conversa: aumenta confiança de NPCs e melhora vendas.",desc:"Constrói alianças. +2 Charme e +1 Intelecto."},
+    "Diplomata":{stats:{charisma:2,intellect:1},hp:0,energy:0,passive:"Boa conversa: aumenta confiança de NPCs e melhora vendas.",desc:"Constrói alianças. +2 Carisma e +1 Intelecto."},
     "Caçador":{stats:{agility:1,strength:1,perception:1},hp:0,energy:8,passive:"Instinto predador: causa mais dano contra ameaças perigosas.",desc:"Rastreia e enfrenta ameaças. +1 Agilidade, +1 Força, +1 Percepção e +8 Energia."},
-    "Cavaleiro":{stats:{strength:2,vitality:2,charisma:1},hp:20,energy:0,passive:"Juramento de aço: maior resistência e presença em combate.",desc:"Guerreiro montado ou a pé, treinado em armas e proteção. +2 Força, +2 Vitalidade, +1 Charme e +20 Vida."},
+    "Cavaleiro":{stats:{strength:2,vitality:2,charisma:1},hp:20,energy:0,passive:"Juramento de aço: maior resistência e presença em combate.",desc:"Guerreiro montado ou a pé, treinado em armas e proteção. +2 Força, +2 Vitalidade, +1 Carisma e +20 Vida."},
     "Paladino":{stats:{vitality:2,charisma:2,intellect:1},hp:12,energy:10,passive:"Voto sagrado: combina defesa, cura e energia luminosa.",desc:"Defensor consagrado que protege aliados e enfrenta corrupção."},
     "Assassino":{stats:{agility:3,perception:2},hp:0,energy:4,passive:"Golpe calculado: vantagem narrativa ao agir com furtividade.",desc:"Especialista em infiltração, precisão e mobilidade."},
     "Ladino":{stats:{agility:2,charisma:1,perception:2},hp:0,energy:6,passive:"Mãos ligeiras: melhor desempenho em exploração e negociação.",desc:"Versátil, furtivo e habilidoso com fechaduras e armadilhas."},
@@ -1193,7 +1193,7 @@ window.ALTERION_GAME_BRIDGE = {
     return {name,code,heritage:{name:"Herança "+name,desc:bonuses.join(", ")+".",stats,hp,energy},lore:name+" possui tradições, capacidades e uma história própria entre os povos de Alterion. Sua herança racial altera atributos desde o início da jornada."};
   });
   const demonHeir=races.find(r=>r.name==="Descendente do Rei Demônio");
-  demonHeir.heritage={name:"Sangue do Rei Demônio",desc:"+2 Força, +10 Beleza (representada por Charme) e +1 em cinco atributos aleatórios.",stats:{strength:2,charisma:10},hp:0,energy:0};
+  demonHeir.heritage={name:"Sangue do Rei Demônio",desc:"+2 Força, +10 Beleza (representada por Carisma) e +1 em cinco atributos aleatórios.",stats:{strength:2,charisma:10},hp:0,energy:0};
   demonHeir.lore="Herdeiro de uma linhagem infernal majestosa. Sua presença é extraordinária e seu potencial desperta atributos imprevisíveis.";
   window.MYTHOS_RACES=races;
   const raceSelect=document.getElementById("race");
@@ -2021,7 +2021,7 @@ window.ALTERION_GAME_BRIDGE = {
   if(selector){
     selector.innerHTML=names.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
     const preview=document.getElementById("specialtyInfo");
-    const labels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Charme",perception:"Percepção",luck:"Sorte"};
+    const labels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Carisma",perception:"Percepção",luck:"Sorte"};
     const update=()=>{const item=specialties[selector.value]||specialties.Arqueiro;preview.innerHTML='<b>'+selector.value+'</b><br>'+item.passive+'<br><span class="muted">Bônus: '+Object.entries(item.stats).map(([k,v])=>'+'+v+' '+labels[k]).join(", ")+(item.hp?', +'+item.hp+' Vida máxima':'')+(item.energy?', +'+item.energy+' Energia':'')+'</span>';};
     selector.addEventListener("change",update);update();
   }
@@ -2360,7 +2360,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   <div class="eyebrow">Além da campanha principal</div><h2>Exploração de Alterion</h2>
   <p class="muted">650 lugares opcionais, cada um com uma criatura singular e uma recompensa própria.</p>
   <div class="stats" id="exploreCounts"></div>
-  <div class="formgrid"><div><label for="exploreType">Tipo de local</label><select id="exploreType"><option value="all">Todos os locais</option><option value="mysterious">Locais misteriosos · 50</option><option value="caves">Cavernas · 100</option><option value="dungeons">Dungeons · 200</option><option value="ruins">Ruínas antigas · 300</option></select></div><div><label for="exploreSearch">Buscar local, criatura ou reino</label><input id="exploreSearch" placeholder="Digite para pesquisar..."></div></div>
+  <div class="formgrid"><div><label for="exploreType">Tipo de local</label><select id="exploreType"><option value="all">Todos os locais</option><option value="mysterious">Locais misteriosos · 50</option><option value="caves">Cavernas · 100</option><option value="dungeons">Masmorras · 200</option><option value="ruins">Ruínas antigas · 300</option></select></div><div><label for="exploreSearch">Buscar local, criatura ou reino</label><input id="exploreSearch" placeholder="Digite para pesquisar..."></div></div>
   <div id="activeEncounterPanel"></div><div id="exploreList"></div><div class="row"><span id="explorePageInfo" class="tiny muted"></span><button id="exploreMore">Mostrar mais locais</button></div>
  </div>`;
  document.querySelector(".main").append(section);
@@ -2411,7 +2411,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
    const activeId=progress.activeSite;
    const encounter=progress.encounter;
    const activeSite=activeId?LOCATIONS.find(x=>x.id===activeId):null;
-   $("activeEncounterPanel").innerHTML=activeSite&&encounter?'<div class="entry"><div class="eyebrow">Exploração em andamento</div><h3>'+esc(activeSite.name)+' · '+esc(activeSite.creature.name)+'</h3><p>Energia da criatura: '+encounter.hp+'/'+encounter.maxHp+' · Sua vida: '+p.hp+'/'+p.maxHp+'</p><div class="row"><button data-encounter-action="attack">Atacar</button><button data-encounter-action="skill">Técnica · 15 energia</button><button data-encounter-action="guard">Defender</button><button data-encounter-retreat="1">Recuar</button></div></div>':'';
+   $("activeEncounterPanel").innerHTML=activeSite&&encounter?'<div class="entry"><div class="eyebrow">Exploração em andamento</div><h3>'+esc(activeSite.name)+' · '+esc(activeSite.creature.name)+'</h3><p>Energia da criatura: '+encounter.hp+'/'+encounter.maxHp+' · Sua vida: '+p.hp+'/'+p.maxHp+'</p><div class="row"><button data-encounter-action="attack">Atacar</button><button data-encounter-action="skill">Técnica · 15 de energia</button><button data-encounter-action="guard">Defender</button><button data-encounter-retreat="1">Recuar</button></div></div>':'';
    $("exploreList").innerHTML=visible.map(x=>{
      const complete=done.has(x.id),isActive=activeId===x.id,blocked=!!activeId&&!isActive;
      return '<article class="entry"><div class="row"><b>'+esc(x.name)+'</b><span class="tag">'+esc(x.kindLabel)+' · Perigo '+x.danger+'/10</span></div><p>'+esc(x.region)+' · Criatura: <b>'+esc(x.creature.name)+'</b> ('+esc(x.creature.kind)+')</p><p>'+esc(x.description)+' Desafio: '+esc(x.challenge)+'.</p><p>Habilidade: '+esc(x.creature.ability)+' · Ponto fraco: '+esc(x.creature.weakness)+' · Comportamento: '+esc(x.creature.temperament)+'.</p><p>Recompensa: <b>'+esc(x.reward.name)+'</b> · '+esc(x.reward.rarity)+' · '+esc(x.reward.slotLabel)+'</p><button data-explore-site="'+x.id+'" '+(complete||blocked||isActive?'disabled':'')+'>'+(complete?'Local concluído':isActive?'Encontro em andamento':blocked?'Conclua a exploração atual':'Entrar e enfrentar a criatura')+'</button></article>';
@@ -2419,7 +2419,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
    $("explorePageInfo").textContent="Exibindo "+visible.length+" de "+filtered.length+" locais";
    $("exploreMore").classList.toggle("hidden",visible.length>=filtered.length);
    const c=getCounts(p);
-   $("exploreCounts").innerHTML=[["Locais misteriosos",c.mysterious],["Cavernas",c.caves],["Dungeons",c.dungeons],["Ruínas antigas",c.ruins],["Concluídos",c.completed]].map(([k,v])=>'<div class="stat"><span class="tiny muted">'+k+'</span><b>'+v+'</b></div>').join("");
+   $("exploreCounts").innerHTML=[["Locais misteriosos",c.mysterious],["Cavernas",c.caves],["Masmorras",c.dungeons],["Ruínas antigas",c.ruins],["Concluídos",c.completed]].map(([k,v])=>'<div class="stat"><span class="tiny muted">'+k+'</span><b>'+v+'</b></div>').join("");
  }
  function refresh(){
    const s=window.ALTERION_GAME_BRIDGE?.getState?.();if(!s?.player)return;
