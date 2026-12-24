@@ -82,11 +82,11 @@ window.ALTERION_CAMPAIGN = campaignApi;
       else {
         html += '<div class="entry"><b>Caminho escolhido: ' + escapeHTML(choice.label) + '</b><p>' + escapeHTML(choice.description) + '</p></div><h3>Qual será sua decisão final?</h3>';
         html += choice.followups.map((follow, index) => '<button class="entry" style="display:block;width:100%;text-align:left;margin:9px 0" data-campaign-followup="' + escapeHTML(follow.id) + '"><b>' + (index + 1) + '. ' + escapeHTML(follow.label) + '</b><p>' + escapeHTML(follow.outcome.text) + '</p></button>').join("");
-        html += '<button id="campaignBack">Voltar às três escolhas</button>';
+        html += '<button id="campaignBack">Rever opções antes de decidir</button>';
       }
     }
     panel.innerHTML = html;
-    document.getElementById("campaignConsequences").textContent = "Cada escolha abre uma possibilidade e influencia as próximas cenas e o final da campanha.";
+    document.getElementById("campaignConsequences").textContent = "As decisões confirmadas são permanentes. Antes de confirmar, você verá um aviso; depois, não será possível voltar ou editar a escolha.";
   }
   function boot(isNew) {
     const b = bridge();
@@ -140,8 +140,13 @@ window.ALTERION_CAMPAIGN = campaignApi;
     if (followButton && campaign && api) {
       const mission = currentMission();
       const choice = selectedApproach;
+      const selectedFollowup = followButton.dataset.campaignFollowup;
+      const followup = mission.firstDecision.choices.find(item => item.id === choice)?.followups.find(item => item.id === selectedFollowup);
+      if (!followup) return;
+      const confirmed = window.confirm("CONFIRMAR ESCOLHA DEFINITIVA?\\n\\n" + followup.outcome.text + "\\n\\nDepois de confirmar, esta decisão será salva e não poderá ser desfeita nem editada. Deseja continuar?");
+      if (!confirmed) return;
       try {
-        const result = api.resolveChoice(campaign, mission.id, choice, followButton.dataset.campaignFollowup);
+        const result = api.resolveChoice(campaign, mission.id, choice, selectedFollowup);
         campaign.lastOutcome = result.outcome;
         campaign.lastOutcomeMission = mission.id;
         selectedApproach = null;

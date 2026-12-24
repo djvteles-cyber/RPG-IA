@@ -3,21 +3,21 @@
  * Campanha recriada: O Eclipse Vermelho.
  * 1 capítulo inicial × 5 etapas × 10 missões = 50 missões (5% da campanha planejada).
  */
-export const CAMPAIGN_VERSION="3.3.0";
+export const CAMPAIGN_VERSION="3.4.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino de Ferro"],
  premise:"O Eclipse Vermelho atingiu os dez reinos. Criaturas atravessaram o continente, atacaram cidades e levaram moradores. Quem conseguiu escapar agora tenta encontrar abrigo e entender o que aconteceu.",
  protagonist:"Sem nome definido. Tinha doze anos durante o ataque à sua cidade e agora tem dezesseis.",
- centralConflict:"Encontrar a mãe e a irmã capturadas pelas criaturas, descobrir a origem do Eclipse e impedir que alguém volte a controlar seu poder.",
- canon:["Os pais do protagonista morreram diante dele durante o ataque à cidade natal.","Sua mãe e sua irmã foram capturadas pelas criaturas.","O protagonista foi levado ao Reino de Ferro e permaneceu quatro anos em cativeiro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
+ centralConflict:"Lidar com as consequências do cativeiro, buscar justiça pelas perdas da família, proteger sobreviventes e descobrir a origem do Eclipse.",
+ canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã foram capturadas, torturadas e abusadas durante o cativeiro, e morreram; o protagonista presenciou o que aconteceu, sem descrições gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino de Ferro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
  maya:{name:"Maya",role:"comerciante aventureira",voice:"prática, perspicaz e independente",desire:"manter rotas seguras entre os sobreviventes",secret:"conhece caminhos escondidos por territórios tomados pelas criaturas"},
  leon:{name:"Leon",role:"ex-soldado",voice:"reservado, disciplinado e desconfiado",desire:"impedir novos cativeiros",secret:"conhece as fortalezas e os registros militares do Reino de Ferro"},
  nina:{name:"Nina",role:"exploradora",voice:"observadora e cautelosa",desire:"descobrir a origem do Eclipse",secret:"encontrou sinais de que algumas criaturas seguem um chamado"},
- sister:{name:"Irmã do protagonista",role:"sobrevivente capturada",voice:"corajosa e determinada"},
- mother:{name:"Mãe do protagonista",role:"sobrevivente capturada",voice:"protetora e firme"}
+ sister:{name:"Irmã do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como corajosa e determinada"},
+ mother:{name:"Mãe do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como protetora e firme"}
 };
 export const FACTIONS={
  survivors:{name:"Aliança dos Sobreviventes",belief:"Comunidades isoladas precisam cooperar.",conflict:"A falta de recursos dificulta os acordos."},
@@ -27,11 +27,11 @@ export const FACTIONS={
  free:{name:"Povoados Livres",belief:"Nenhum reino deve decidir sozinho o futuro dos sobreviventes.",conflict:"Comunidades independentes nem sempre agem em conjunto."}
 };
 const CHAPTERS=[
-{id:"c01",title:"O Eclipse Vermelho",region:"Ruínas da Cidade Natal",core:"survival",synopsis:"Quatro anos depois do ataque, aos dezesseis anos, você consegue escapar do Reino de Ferro durante uma revolta entre prisioneiros. Ao lado de Maya, Leon e Nina, volta às ruínas da cidade onde tudo começou. Você procura qualquer pista que possa levar à sua mãe e à sua irmã, levadas pelas criaturas durante o Eclipse Vermelho.",stages:["O retorno às ruínas","A rua da infância","Os últimos abrigos","A marca vermelha","A primeira pista"],beats:["Cinzas na estrada","A porta caída","Vozes no abrigo","O sinal na parede","O caderno molhado","Pegadas recentes","O símbolo desconhecido","A testemunha escondida","O caminho bloqueado","A lista encontrada"],focus:["reconstruir o caminho do ataque","ouvir os sobreviventes","comparar as marcas das criaturas","proteger os abrigos","identificar o destino dos capturados"],cast:["maya","leon","nina"],reveal:"Um registro confirma que parte das pessoas capturadas foi levada para outros territórios."}
+{id:"c01",title:"O Eclipse Vermelho",region:"Ruínas da Cidade Natal",core:"survival",synopsis:"Quatro anos depois do ataque, aos dezesseis anos, você escapa do Reino de Ferro durante uma revolta entre prisioneiros. Ao lado de Maya, Leon e Nina, retorna às ruínas da cidade natal. As lembranças do cativeiro e da morte da mãe e da irmã ainda o acompanham; agora, ele tenta entender o Eclipse Vermelho e impedir que outros sofram o mesmo.",stages:["O retorno às ruínas","A rua da infância","Os últimos abrigos","A marca vermelha","A primeira pista"],beats:["Cinzas na estrada","A porta caída","Vozes no abrigo","O sinal na parede","O caderno molhado","Pegadas recentes","O símbolo desconhecido","A testemunha escondida","O caminho bloqueado","A lista encontrada"],focus:["reconstruir o caminho do ataque","ouvir os sobreviventes","comparar as marcas das criaturas","proteger os abrigos","identificar o destino dos capturados"],cast:["maya","leon","nina"],reveal:"Um registro confirma que parte das pessoas capturadas foi levada para outros territórios."}
 ];
 const PROLOGUE=[
  {id:"prologue-1",title:"O céu ficou vermelho",region:"Cidade Natal",premise:"Você tem doze anos. O céu escurece e um clarão vermelho toma as nuvens. Gritos ecoam pelas ruas enquanto criaturas avançam pela cidade. Seus pais pedem que você fique perto deles e tentam encontrar um lugar seguro para a família.",objective:"Atravessar a cidade e encontrar um lugar seguro com sua família."},
- {id:"prologue-2",title:"A última tentativa",region:"Praça da Cidade Natal",premise:"A confusão toma a praça e a cidade começa a cair. Seus pais morrem diante de você enquanto tentam proteger a família. Antes que consiga chegar até elas, criaturas capturam sua mãe e sua irmã e as levam para longe. Você tenta alcançá-las, mas o caminho está bloqueado. Tudo o que consegue guardar é a direção em que desapareceram. O que aconteceu com elas durante o cativeiro só será descoberto mais tarde.",objective:"Encontrar sua família e sair da praça antes que a cidade seja tomada."},
+ {id:"prologue-2",title:"A última tentativa",region:"Praça da Cidade Natal",premise:"A confusão toma a praça e a cidade começa a cair. Seus pais morrem diante de você enquanto tentam proteger a família. Antes que consiga chegar até elas, criaturas capturam sua mãe e sua irmã e as levam para longe. Você tenta alcançá-las, mas o caminho está bloqueado. Tudo o que consegue guardar é a direção em que desapareceram. O que aconteceu com elas durante o cativeiro só será descoberto mais tarde.",objective:"Sobreviver à queda da cidade e guardar as lembranças do que aconteceu."},
  {id:"prologue-3",title:"O Reino de Ferro",region:"Estrada para o Reino de Ferro",premise:"Depois do ataque, você tenta sobreviver entre as ruínas. Uma patrulha do Reino de Ferro encontra você e o leva para trabalhar sob vigilância. Os dias viram meses, e os meses viram anos. Quatro anos se passam até surgir uma chance de escapar.",objective:"Sobreviver ao cativeiro e esperar por uma oportunidade de fuga."}
 ];
 const PROLOGUE_APPROACHES=[
@@ -100,13 +100,13 @@ function makeMission(chapter,si,bi,number,campaign){
   branch:{id:a.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[a.route]},nextSceneText:CONSEQUENCES[a.id][f.id]+" "+f.effect,
   effects:{world:f.world,trust:f.trust,reputation:{...f.rep,[a.rep]:1},routes:{[a.route]:1,[f.route]:f.id==="agreement"?2:1}},flags:[chapter.id,si,bi,a.id,f.id]
  }}))}));
- return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", avançar na busca pela família e registrar a descoberta.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
+ return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", proteger o grupo e registrar o que foi descoberto.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
 }
 export function createCampaign(seed=makeSeed()){
  const rng=rngFor(seed),missionOrder=PROLOGUE.map(x=>x.id);
  for(const c of CHAPTERS)for(let s=0;s<c.stages.length;s++)for(const b of shuffle(c.beats.map((_,i)=>i),rng))missionOrder.push(c.id+"-s"+String(s+1).padStart(2,"0")+"-b"+String(b+1).padStart(2,"0"));
  const openings=["A rotina da cidade é interrompida quando o céu começa a ficar vermelho. Você ainda está com sua família e tenta entender o que está acontecendo.","Os primeiros sinais do Eclipse Vermelho surgem sobre a cidade natal. Seus pais procuram um lugar seguro para todos.","Antes que alguém consiga explicar o fenômeno, criaturas começam a aparecer nas ruas. Você precisa permanecer perto da sua família."];
- return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"A busca pela mãe e pela irmã",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
+ return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"As lembranças da família e a busca por justiça",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
 }
 export function getMission(campaign,missionId=campaign.currentMission){
  if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
@@ -133,12 +133,12 @@ export function resolveChoice(campaign,missionId,approachId,followupId){
  if(chapter)campaign.worldState[chapter.core]=(campaign.worldState[chapter.core]||0)+result.effects.world;
  else campaign.worldState.prologue=(campaign.worldState.prologue||0)+1;
  for(const id of mission.characters)campaign.relationships[id]=(campaign.relationships[id]||0)+result.effects.trust;
- campaign.family.reunited=!!(campaign.family.sisterFound&&campaign.family.motherFound);
+ campaign.family.reunited=false;
  campaign.nextSceneContext=result.nextSceneText||result.text;
  if(mission.id==="prologue-3"){
   campaign.age=16;
   campaign.timeSkipPending=true;
-  result.transition={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram no cativeiro do Reino de Ferro. Durante uma revolta entre os prisioneiros, você consegue escapar. O caminho que escolheu durante o cativeiro influencia quem ajudou na fuga e quais pistas você conseguiu guardar. Agora, aos dezesseis anos, encontra Maya, Leon e Nina e decide voltar às ruínas para procurar sua mãe e sua irmã."};
+  result.transition={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram no cativeiro do Reino de Ferro. Durante uma revolta entre os prisioneiros, você consegue escapar. O caminho que escolheu durante o cativeiro influencia quem ajudou na fuga e quais pistas você conseguiu guardar. Agora, aos dezesseis anos, encontra Maya, Leon e Nina. As lembranças da morte da mãe e da irmã ainda o acompanham; ele decide voltar às ruínas para entender o que aconteceu e impedir que outros passem pelo mesmo."};
   result.text=result.transition.text;
   campaign.nextSceneContext="Durante o cativeiro, sua escolha foi: "+result.nextSceneText;
  }
@@ -152,13 +152,13 @@ export function calculateEnding(campaign){
  const scores=campaign.pathScores||{};
  const options=[
   {id:"freedom",score:scores.freedom||0,title:"O Caminho dos Livres",text:"As rotas e os contatos conquistados ajudam os sobreviventes a escapar do controle das fortalezas. Povoados independentes começam a decidir o próprio futuro."},
-  {id:"family",score:scores.family||0,title:"O Caminho da Família",text:"As decisões que priorizaram pessoas e testemunhas abriram uma rota para descobrir o paradeiro da mãe e da irmã. A busca continua, agora com aliados dispostos a ajudar."},
+  {id:"family",score:scores.family||0,title:"O Legado da Família",text:"As decisões que priorizaram pessoas e testemunhas ajudam a proteger os sobreviventes. O protagonista transforma as lembranças da mãe e da irmã em compromisso para que outras famílias não sofram o mesmo destino."},
   {id:"truth",score:scores.truth||0,title:"A Verdade do Eclipse",text:"As pistas e os registros reunidos revelam uma parte decisiva da origem do Eclipse Vermelho. O conhecimento conquistado muda o futuro de Alterion."},
   {id:"alliance",score:scores.alliance||0,title:"Os Dez Reinos Unidos",text:"Os acordos construídos ao longo da jornada aproximam comunidades e reinos. Pela primeira vez, existe uma aliança capaz de enfrentar a ameaça em conjunto."}
  ];
  options.sort((a,b)=>b.score-a.score);
  const selected=options[0];
- return {...selected,familyReunited:!!campaign.family?.reunited,allScores:{...scores}};
+ return {...selected,familyReunited:false,allScores:{...scores}};
 }
 export function getCampaignSummary(campaign){return {title:CAMPAIGN_TITLE,age:campaign.age,current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",opening:campaign.opening.text,origin:campaign.origin,strongestFaction:Object.entries(campaign.reputation).sort((a,b)=>b[1]-a[1])[0]?.[0]||null};}
 export {CHAPTERS};

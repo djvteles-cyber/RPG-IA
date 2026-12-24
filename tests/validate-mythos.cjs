@@ -376,7 +376,7 @@ async function main() {
   assert.equal(restoredHunter.player.specialty, beforeReload.specialty);
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
-  assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
+  assert.equal(campaign.CAMPAIGN_VERSION, "3.4.0");
   assert.equal(campaign.CHAPTERS.length, 1);
   assert.equal(campaign.CHAPTERS[0].stages.length, 5);
   assert.equal(campaign.CHAPTERS[0].beats.length, 10);
