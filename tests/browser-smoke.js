@@ -77,6 +77,7 @@
       const menuToggle = document.getElementById("alterionMenuToggle");
       const menuPanel = document.getElementById("alterionMenuPanel");
       add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");
+      add("Estado de salvamento é anunciado por leitor de tela", document.getElementById("saveState")?.getAttribute("role") === "status" && document.getElementById("saveState")?.getAttribute("aria-live") === "polite");
       add("Atalho para pular ao conteúdo principal existe", !!document.querySelector('.skip-link[href="#mainContent"]') && !!document.getElementById("mainContent"));
       add("Navegação usa semântica de abas acessíveis", document.querySelector(".nav")?.getAttribute("role") === "tablist" && !!document.querySelector('.nav [role="tab"][aria-selected="true"]'));
       add("Painel ativo está ligado à aba por ARIA", !!document.querySelector('.nav [aria-selected="true"][aria-controls]') && !!document.querySelector('[role="tabpanel"][aria-labelledby]'));
@@ -91,6 +92,7 @@
       }
       if (mobileViewport) {
         menuToggle?.click();
+        add("Menu móvel abre como diálogo modal", menuPanel?.getAttribute("role") === "dialog" && menuPanel?.getAttribute("aria-modal") === "true" && document.querySelector("#game .hero")?.inert === true && document.querySelector("#game .main")?.inert === true);
         const firstDrawerFocus = document.activeElement;
         const drawerTab = menuPanel?.querySelector('.nav [data-tab]');
         drawerTab?.focus();
@@ -102,6 +104,7 @@
         add("Menu móvel prende o foco durante a navegação", !!firstDrawerFocus && menuPanel?.contains(firstDrawerFocus) && document.activeElement === menuPanel?.querySelector(".alterion-menu-close"));
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
         add("Tecla Escape fecha o menu e devolve o foco", !document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement === menuToggle);
+        add("Fechar menu restaura a navegação do restante da tela", !menuPanel?.hasAttribute("aria-modal") && document.querySelector("#game .hero")?.inert === false && document.querySelector("#game .main")?.inert === false);
       }
       add("Celular não é forçado para tela cheia ou paisagem", !document.fullscreenElement && (window.innerWidth > 600 || window.innerHeight >= window.innerWidth));
 

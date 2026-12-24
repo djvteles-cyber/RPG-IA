@@ -48,6 +48,9 @@ async function main() {
   assert.ok(mobileMenuSource.includes('setAttribute("role", "tablist")') && mobileMenuSource.includes('setAttribute("aria-selected"') && mobileMenuSource.includes('setAttribute("role", "tabpanel")'), "Game navigation must expose accessible tab semantics.");
   assert.ok(mobileMenuSource.includes('event.key === "ArrowDown"') && mobileMenuSource.includes('event.key === "Home"') && mobileMenuSource.includes('event.key === "End"'), "Game tabs must support keyboard arrow, Home and End navigation.");
   assert.ok(mobileMenuSource.includes("event.detail > 0"), "Keyboard tab activation must not close the mobile drawer.");
+  assert.ok(mobileMenuSource.includes('setAttribute("role", "dialog")') && mobileMenuSource.includes('setAttribute("aria-modal", "true")') && mobileMenuSource.includes("element.inert = true"), "The mobile drawer must behave as a modal dialog and make background content inert.");
+  assert.ok(mobileMenuSource.includes('classList.add("alterion-menu-visible")') && mobileMenuSource.includes('classList.remove("alterion-menu-visible")'), "Opening the mobile drawer must prevent background page scrolling.");
+
   assert.ok((mobileMenuSource.includes('event.key === "Tab"') || mobileMenuSource.includes('event.key !== "Tab"')) && mobileMenuSource.includes('last.focus()') && mobileMenuSource.includes('first.focus()'), "The mobile drawer must keep keyboard focus inside while open.");
   assert.ok(!mobileControlsSource.includes("requestFullscreen") && !mobileControlsSource.includes('orientation.lock'), "Mobile gameplay must not force fullscreen or lock screen orientation.");
 

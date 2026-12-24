@@ -80,14 +80,43 @@
 
   const focusable = () => [...side.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
     .filter(element => element.getClientRects().length > 0);
+  const modalBackground = [
+    document.querySelector(".top"),
+    hero,
+    game.querySelector(".main"),
+    document.querySelector(".footer")
+  ].filter(Boolean);
+
+  function setModalContext(active) {
+    if (active) {
+      side.setAttribute("role", "dialog");
+      side.setAttribute("aria-modal", "true");
+      modalBackground.forEach(element => {
+        element.inert = true;
+        element.setAttribute("aria-hidden", "true");
+      });
+      document.body.classList.add("alterion-menu-visible");
+    } else {
+      side.removeAttribute("role");
+      side.removeAttribute("aria-modal");
+      modalBackground.forEach(element => {
+        element.inert = false;
+        element.removeAttribute("aria-hidden");
+      });
+      document.body.classList.remove("alterion-menu-visible");
+    }
+  }
+
   const hide = (restoreFocus = false) => {
     game.classList.remove("alterion-menu-open");
+    setModalContext(false);
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menu principal");
     if (restoreFocus) toggle.focus();
   };
   const show = () => {
     game.classList.add("alterion-menu-open");
+    setModalContext(true);
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fechar menu principal");
     close.focus();

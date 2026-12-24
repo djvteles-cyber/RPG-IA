@@ -22,6 +22,7 @@
 }
 
 @media (max-width: 800px) {
+  body.alterion-menu-visible { overflow: hidden; }
   html, body { min-height: 100%; overscroll-behavior-y: contain; }
   body { font-size: 14px; padding-bottom: env(safe-area-inset-bottom); }
   .top { min-height: 54px; padding: 8px 12px; gap: 8px; }
