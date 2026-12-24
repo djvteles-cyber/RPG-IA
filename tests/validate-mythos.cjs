@@ -263,7 +263,7 @@ async function main() {
   assert.equal(routeEnergyState.player.day, failedExploreDay);
   assert.equal(routeEnergyState.quests.active.route.progress.find(item => item.id === "clue").current, 0);
 
-  const originalRandom = vm.runInContext("Math.random", coreContext);
+  coreContext.__originalRandom = vm.runInContext("Math.random", coreContext);
   vm.runInContext("Math.random = () => 0.5", coreContext);
   const routeQuestState = extendedCore.create({ name: "Missão de rota", race: "Humano", role: "Guardião", difficulty: "normal" });
   extendedCore.accept(routeQuestState, "route");
@@ -282,7 +282,7 @@ async function main() {
   extendedCore.travel(watchQuestState, "trail");
   extendedCore.talk(watchQuestState, "nina", "Encontrei os rastros.");
   assert.ok(watchQuestState.quests.completed.includes("watch"), "The watch quest must complete after scouting and reporting.");
-  vm.runInContext("Math.random = originalRandom", coreContext);
+  vm.runInContext("Math.random = __originalRandom; delete __originalRandom", coreContext);
 
   const survivalState = extendedCore.create({ name: "Sobrevivência", race: "Humano", role: "Guardião", difficulty: "normal" });
   assert.ok(survivalState.player.inventory.some(item => item.item === "water" && item.qty > 0), "New characters must receive potable water.");
