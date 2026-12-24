@@ -184,6 +184,13 @@ async function main() {
 
   const exploration = await import(pathToFileURL(path.join(root, "alterion-exploration.mjs")));
   assert.equal(exploration.LOCATIONS.length, 650);
+  assert.ok(html.includes("Masmorras · 200") && html.includes('["Masmorras",c.dungeons]'), "The exploration UI must use the Portuguese label for dungeons.");
+  assert.ok(!html.includes("Dungeons") && !html.includes("Dungeon"), "Player-facing exploration labels must not leave the English dungeon wording.");
+  assert.ok(html.includes("Técnica · 15 de energia"), "The skill energy cost must use correct Portuguese grammar.");
+  assert.ok(html.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
+  assert.ok(!html.includes("Charme") && html.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
+  assert.ok(exploration.LOCATIONS.filter(site => site.kind === "dungeons").every(site => site.kindLabel.startsWith("Masmorra")), "Generated dungeon locations must have a Portuguese display label.");
+
   assert.deepEqual(exploration.COUNTS, { mysterious: 50, caves: 100, dungeons: 200, ruins: 300, total: 650 });
   assert.equal(new Set(exploration.LOCATIONS.map(x => x.name)).size, 650);
   assert.equal(new Set(exploration.LOCATIONS.map(x => x.creature.name)).size, 650);
