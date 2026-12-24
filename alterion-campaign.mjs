@@ -61,16 +61,23 @@ const PROLOGUE_BRANCH_TEXT=[
   ["Você memoriza uma rota de serviço que pode ser usada na fuga.","Você encontra um mapa incompleto do Reino de Ferro.","Você espera a revolta começar para escapar junto dos outros."]
  ]
 ];
+const PROLOGUE_SCENE_CHOICES=[
+ {approaches:[["Acompanhar a movimentação das criaturas","Observar os pontos onde a rua ainda está livre"],["Manter-se perto dos pais e da irmã","Ajudar a família a atravessar a multidão"],["Procurar uma rota de saída pelo bairro","Verificar quais ruas ainda não foram bloqueadas"]],followups:[["Memorizar o caminho até o abrigo","Avisar os vizinhos sobre a passagem","Ajudar a fechar a entrada do abrigo"],["Ajudar a irmã a atravessar","Pedir aos pais que sigam pela rua lateral","Reunir a família antes de avançar"],["Testar a passagem antes de seguir","Conduzir um pequeno grupo até a saída","Guardar a direção para não se perder"]]},
+ {approaches:[["Reconhecer a rota das criaturas","Procurar marcas deixadas no local"],["Tentar alcançar a mãe e a irmã","Ajudar os pais a proteger quem está por perto"],["Procurar uma saída da praça","Encontrar um caminho que evite a multidão"]],followups:[["Memorizar a direção em que foram levadas","Guardar o símbolo visto na praça","Recuar sem perder a referência do caminho"],["Chamar por elas antes de recuar","Ajudar um sobrevivente próximo","Guardar um objeto que represente a família"],["Atravessar a passagem lateral","Acompanhar quem precisa de ajuda","Marcar mentalmente a rota de fuga"]]},
+ {approaches:[["Estudar a rotina da patrulha","Observar a movimentação no posto"],["Apoiar outros prisioneiros","Proteger quem está em situação mais vulnerável"],["Memorizar os acessos do posto","Procurar uma rota que possa servir na fuga"]],followups:[["Registrar uma falha na vigilância","Guardar informações sobre os turnos","Identificar quem conhece os túneis"],["Criar confiança com outros cativos","Organizar ajuda mútua entre prisioneiros","Manter o grupo unido durante o cativeiro"],["Memorizar a rota de serviço","Guardar um mapa incompleto","Esperar uma oportunidade durante a revolta"]]}
+];
 function makePrologueMission(index,campaign){
  const p=PROLOGUE[index];
- const choices=PROLOGUE_APPROACHES.map((approach,ai)=>({
-  id:approach.id,label:approach.label,description:approach.description,
-  followups:PROLOGUE_FOLLOWUPS.map((follow,fi)=>{
+ const scene=PROLOGUE_SCENE_CHOICES[index];
+ const choices=PROLOGUE_APPROACHES.map((base,ai)=>{
+  const approach={...base,label:scene.approaches[ai][0],description:scene.approaches[ai][1]};
+  return {id:approach.id,label:approach.label,description:approach.description,followups:PROLOGUE_FOLLOWUPS.map((follow,fi)=>{
+   const label=scene.followups[ai][fi];
    const text=PROLOGUE_BRANCH_TEXT[index][ai][fi];
-   const route=[PROLOGUE_APPROACHES[ai].route,PROLOGUE_FOLLOWUPS[fi].route];
-   return {id:follow.id,label:follow.label,outcome:{id:p.id+"-"+approach.id+"-"+follow.id,text,branch:{id:approach.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[approach.route]},nextSceneText:text,effects:{world:1,trust:1,reputation:{},routes:route},flags:[p.id,approach.id,follow.id]}};
-  })
- }));
+   const route=[approach.route,follow.route];
+   return {id:follow.id,label,outcome:{id:p.id+"-"+approach.id+"-"+follow.id,text,branch:{id:approach.route,label:({truth:"Investigação",family:"Laços",freedom:"Liberdade"})[approach.route]},nextSceneText:text,effects:{world:1,trust:1,reputation:{},routes:route},flags:[p.id,approach.id,follow.id]}};
+  })};
+ });
  return {id:p.id,number:index+1,chapter:"prologue",chapterTitle:"O Eclipse Vermelho",stage:p.title,region:p.region,title:p.title,premise:p.premise+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:p.objective,characters:[],firstDecision:{prompt:"O que você faz?",choices}};
 }
 const APPROACHES=[
