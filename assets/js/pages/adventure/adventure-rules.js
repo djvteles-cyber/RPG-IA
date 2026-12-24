@@ -5,17 +5,17 @@
   const pickX=a=>a[Math.floor(Math.random()*a.length)];
   const contractPool=[
     {kind:"explore",title:"Mapear trilhas esquecidas",desc:"Explore o mundo e registre caminhos seguros.",target:3,xp:45,gold:18},
-    {kind:"travel",title:"Mensageiro das estradas",desc:"Viaje entre regiões para levar notícias.",target:2,xp:55,gold:22},
+    {kind:"travel",title:"Mensageiro das estradas",desc:"Viaje entre regiões e compartilhe o que descobriu.",target:2,xp:55,gold:22},
     {kind:"talk",title:"Ouvir os habitantes",desc:"Converse com moradores e descubra suas necessidades.",target:3,xp:40,gold:20},
-    {kind:"rest",title:"Preparar a próxima jornada",desc:"Descanse e recupere suas forças em momentos oportunos.",target:2,xp:35,gold:15},
+    {kind:"rest",title:"Prepare-se para a próxima viagem",desc:"Descanse quando precisar recuperar as forças.",target:2,xp:35,gold:15},
     {kind:"combat",title:"Ameaças nas rotas",desc:"Enfrente perigos e proteja os viajantes.",target:2,xp:65,gold:28}
   ];
   const bestiary=[
-    {id:"lobo-cinzento",name:"Lobo-cinzento",region:"ruins",hint:"Rastreia viajantes isolados e evita grupos grandes.",weakness:"Mantém distância quando encontra resistência organizada."},
-    {id:"aranha-musgo",name:"Aranha-do-musgo",region:"trail",hint:"Faz teias em passagens úmidas e escuras.",weakness:"Abandona áreas expostas ao vento."},
-    {id:"saqueador",name:"Saqueador da fronteira",region:"ironpost",hint:"Procura viajantes desprevenidos e cargas sem escolta.",weakness:"Pode recuar quando perde a vantagem numérica."},
-    {id:"corvo-prateado",name:"Corvo-prateado",region:"trail",hint:"Ave rara que costuma aparecer perto de ruínas.",weakness:"É arisco; observar de longe é mais eficaz."},
-    {id:"guardiao-ruinas",name:"Guardião das ruínas",region:"ironpost",hint:"Protege estruturas antigas e reage a perturbações.",weakness:"Seus movimentos seguem padrões repetitivos."}
+    {id:"lobo-cinzento",name:"Lobo-cinzento",region:"ruins",hint:"Rastreia viajantes isolados e evita grupos grandes.",weakness:"Evita se aproximar quando percebe que o grupo está preparado."},
+    {id:"aranha-musgo",name:"Aranha-do-musgo",region:"trail",hint:"Costuma deixar teias em passagens úmidas e escuras.",weakness:"Prefere ficar longe de áreas muito abertas e ventosas."},
+    {id:"saqueador",name:"Saqueador da fronteira",region:"ironpost",hint:"Procura viajantes desprevenidos e cargas sem escolta.",weakness:"Costuma recuar quando está em desvantagem."},
+    {id:"corvo-prateado",name:"Corvo-prateado",region:"trail",hint:"Ave rara que costuma aparecer perto de ruínas.",weakness:"É arisco e costuma fugir quando alguém se aproxima."},
+    {id:"guardiao-ruinas",name:"Guardião das ruínas",region:"ironpost",hint:"Fica perto de estruturas antigas e reage quando algo muda ao redor.",weakness:"Repete os mesmos movimentos com frequência."}
   ];
   const achievements=[
     {id:"first_steps",name:"Primeiros passos",desc:"Realize sua primeira exploração.",test:s=>s.progress.explore>=1},
@@ -74,14 +74,14 @@
   const nav=document.querySelector(".nav");
   const button=document.createElement("button");button.dataset.tab="systems";button.textContent="✧ Sistemas";nav.appendChild(button);
   const section=document.createElement("section");section.className="tabs";section.id="tab-systems";
-  section.innerHTML='<div class="panel"><div class="eyebrow">Conteúdo vivo</div><h2>Contratos dinâmicos</h2><div id="contractBoard"></div></div><div class="panel"><div class="eyebrow">Conhecimento do mundo</div><h2>Bestiário</h2><div id="bestiaryBoard"></div></div><div class="panel"><div class="eyebrow">Marcos da jornada</div><h2>Conquistas</h2><div id="achievementBoard"></div></div>';
+  section.innerHTML='<div class="panel"><div class="eyebrow">Conteúdo vivo</div><h2>Contratos dinâmicos</h2><div id="contractBoard"></div></div><div class="panel"><div class="eyebrow">Criaturas conhecidas</div><h2>Bestiário</h2><div id="bestiaryBoard"></div></div><div class="panel"><div class="eyebrow">Marcos da jornada</div><h2>Conquistas</h2><div id="achievementBoard"></div></div>';
   const journal=document.getElementById("tab-journal");journal.parentNode.insertBefore(section,journal.nextSibling);
   button.addEventListener("click",()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));section.classList.add("active");button.classList.add("active");renderSystems();});
   function renderSystems(){
     if(!state)return;initSystems(state);
     const active=state.contracts.active;
     $x("contractBoard").innerHTML=(active?'<div class="entry"><b>'+esc(active.title)+'</b><p>'+esc(active.desc)+'</p><p>Progresso: '+active.current+'/'+active.target+'</p><div class="meter"><i style="width:'+Math.min(100,active.current/active.target*100)+'%"></i></div></div>':'<p class="muted">Nenhum contrato ativo.</p>')+
-      (active?'':'<button id="newContract" class="primary">Gerar contrato</button>')+
+      (active?'':'<button id="newContract" class="primary">Buscar contrato</button>')+
       '<h3>Contratos concluídos</h3>'+(state.contracts.completed.length?state.contracts.completed.map(c=>'<div class="log">'+esc(c.title)+' · Dia '+c.day+'</div>').join(""):'<p class="muted">Ainda não há contratos concluídos.</p>');
     const found=bestiary.filter(b=>state.codex.discovered.includes(b.id));
     $x("bestiaryBoard").innerHTML=found.length?found.map(b=>'<div class="entry"><b>'+esc(b.name)+'</b><p>'+esc(b.hint)+'</p><p><b>Observação:</b> '+esc(b.weakness)+'</p><span class="tag">'+esc(M.DATA.regions[b.region].name)+'</span></div>').join(""):'<p class="muted">Explore diferentes regiões para registrar criaturas, animais e ameaças.</p>';

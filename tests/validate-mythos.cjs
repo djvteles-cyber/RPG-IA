@@ -10,35 +10,63 @@ const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const browserSmoke = fs.readFileSync(path.join(__dirname, "browser-smoke.js"), "utf8");
 
 async function main() {
-  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  assert.ok(scripts.length >= 18, "The page should retain all game and extension scripts.");
-  for (const [index, match] of scripts.entries()) {
-    let source = match[2];
-    if (/\btype=["']module["']/.test(match[1])) {
-      source = source.replace(/^\s*import\s+[^;]+;\s*/gm, "");
-    }
-    new vm.Script(source, { filename: "index.html script " + (index + 1) });
+  const loaderPath = path.join(root, "assets/js/ui/page-loader.js");
+  const loader = fs.readFileSync(loaderPath, "utf8");
+  new vm.Script(loader, { filename: "assets/js/ui/page-loader.js" });
+  const scriptPaths = [...loader.matchAll(/src: ["']([^"']+\.m?js)["']/g)].map(match => match[1]);
+  const pagePaths = [...loader.matchAll(/file: ["']([^"']+\.html)["']/g)].map(match => match[1]);
+  assert.equal(scriptPaths.length, 19, "The loader must start all game scripts in the original order.");
+  assert.equal(pagePaths.length, 8, "Each static game page must have its own HTML file.");
+  const scriptSources = new Map();
+  for (const src of scriptPaths) {
+    const file = path.join(root, src.replace(/^\.\//, ""));
+    assert.ok(fs.existsSync(file), "Missing external script: " + src);
+    let scriptSource = fs.readFileSync(file, "utf8");
+    scriptSource = scriptSource.replace(/^\s*import\s+[^;]+;\s*/gm, "");
+    new vm.Script(scriptSource, { filename: src });
+    scriptSources.set(src, scriptSource);
   }
+  const pageMarkup = [];
+  for (const pagePath of pagePaths) {
+    const file = path.join(root, pagePath.replace(/^\.\//, ""));
+    assert.ok(fs.existsSync(file), "Missing page HTML: " + pagePath);
+    const markup = fs.readFileSync(file, "utf8");
+    const key = path.basename(pagePath, ".html");
+    assert.ok(markup.includes('id="tab-' + key + '"'), "Page markup must keep its tab ID: " + pagePath);
+    assert.ok(html.includes('id="page-' + key + '"'), "The index must provide a mount for " + pagePath);
+    pageMarkup.push(markup);
+  }
+  assert.equal([...html.matchAll(/<script\b/gi)].length, 1, "index.html should start only the page loader.");
+  assert.ok(html.includes('src="./assets/js/ui/page-loader.js"'), "The page loader must be the entry point for game systems.");
+  const source = html + "\n" + pageMarkup.join("\n") + "\n" + [...scriptSources.values()].join("\n");
+  const raceScript = fs.readFileSync(path.join(root, "assets/js/pages/character/races.js"), "utf8");
+  const styles = [...html.matchAll(/<link\b([^>]*)>/gi)].filter(match => /rel=["']stylesheet["']/.test(match[1]));
+  assert.equal(styles.length, 5, "Page styles should be loaded from separate CSS files.");
+  for (const match of styles) {
+    const href = (match[1].match(/\bhref=["']([^"']+)["']/) || [])[1];
+    assert.ok(href && fs.existsSync(path.join(root, href.replace(/^\.\//, ""))), "Missing stylesheet: " + href);
+  }
+  assert.ok(!/<style\b/i.test(html), "index.html must not contain embedded style blocks.");
 
   const staticTabs = ["adventure", "world", "quests", "people", "market", "character", "inventory", "exploration", "journal"];
   for (const tab of staticTabs) {
-    assert.ok(html.includes('data-tab="' + tab + '"'), "Missing navigation button: " + tab);
+    assert.ok(source.includes('data-tab="' + tab + '"'), "Missing navigation button: " + tab);
     if (tab !== "exploration") {
-      assert.ok(html.includes('id="tab-' + tab + '"'), "Missing tab panel: " + tab);
+      assert.ok(source.includes('id="tab-' + tab + '"'), "Missing tab panel: " + tab);
     }
   }
-  assert.ok(html.includes('campaignButton.dataset.tab = "campaign"'), "The campaign navigation tab must be created.");
-  assert.ok(html.includes('section.className = "tabs campaign-embedded"'), "The campaign must be a real navigable tab.");
-  assert.ok(!html.includes(".campaign-embedded{display:block"), "Inactive campaign tab must obey the shared tab visibility rules.");
-  assert.ok(html.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
-  assert.ok(html.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
-  assert.ok(html.includes("fillRaces();") && html.includes("roleSelect.innerHTML=Object.keys(archetypes)"), "The race and specialty catalogs must populate dynamically.");
-  const racialStart = html.indexOf("  const raceNames = [");
+  assert.ok(source.includes('campaignButton.dataset.tab = "campaign"'), "The campaign navigation tab must be created.");
+  assert.ok(source.includes('section.className = "tabs campaign-embedded"'), "The campaign must be a real navigable tab.");
+  assert.ok(!source.includes(".campaign-embedded{display:block"), "Inactive campaign tab must obey the shared tab visibility rules.");
+  assert.ok(source.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
+  assert.ok(source.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
+  assert.ok(source.includes("fillRaces();") && source.includes("roleSelect.innerHTML=Object.keys(archetypes)"), "The race and specialty catalogs must populate dynamically.");
+  const racialStart = raceScript.indexOf("  const raceNames = [");
   const racialEndMarker = "  window.MYTHOS_RACES=races;";
-  const racialEnd = html.indexOf(racialEndMarker, racialStart) + racialEndMarker.length;
+  const racialEnd = raceScript.indexOf(racialEndMarker, racialStart) + racialEndMarker.length;
   assert.ok(racialStart >= 0 && racialEnd > racialStart, "The racial catalog and heritage rules must be present.");
   const racialContext = vm.createContext({ window: {} });
-  vm.runInContext(html.slice(racialStart, racialEnd), racialContext, { filename: "ALTERION racial heritage catalog" });
+  vm.runInContext(raceScript.slice(racialStart, racialEnd), racialContext, { filename: "ALTERION racial heritage catalog" });
   const racialCatalog = racialContext.window.MYTHOS_RACES;
   assert.equal(racialCatalog.length, 251, "Every listed race must receive a heritage profile.");
   assert.equal(new Set(racialCatalog.map(race => race.name)).size, 251, "Race names must remain unique.");
@@ -55,28 +83,28 @@ async function main() {
   assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Humano").stats)), { charisma: 1, luck: 1 });
   assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Descendente do Rei Demônio").stats)), { strength: 2, intellect: 1, charisma: 1 });
   assert.ok(heritageOf("Elemental de Rubi").energy > 0, "Elemental variants must receive an elemental heritage instead of a generic fallback.");
-  assert.ok(!html.includes("racialRandomStats"), "Racial attributes must not be assigned through random rolls.");
+  assert.ok(!source.includes("racialRandomStats"), "Racial attributes must not be assigned through random rolls.");
 
-  assert.ok(html.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
-  assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
-  assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP(p.race,\"race\")"), "The main renderer must call the exported emblem helper.");
-  assert.ok(!html.includes("50 missões") && !html.includes("/50") && !html.includes("missões concluídas"), "The player-facing UI must not reveal the total mission count.");
-  assert.ok(!html.includes("storyEngineSlot"), "The campaign must not remain buried in the adventure panel.");
+  assert.ok(source.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
+  assert.ok(source.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
+  assert.ok(source.includes("window.ALTERION_EMBLEM_MARKUP(p.race,\"race\")"), "The main renderer must call the exported emblem helper.");
+  assert.ok(!source.includes("50 missões") && !source.includes("/50") && !source.includes("missões concluídas"), "The player-facing UI must not reveal the total mission count.");
+  assert.ok(!source.includes("storyEngineSlot"), "The campaign must not remain buried in the adventure panel.");
   assert.ok(browserSmoke.includes("ALTERION BROWSER TEST"), "Browser smoke test report is missing.");
   assert.ok(readme.includes("ALTERION") && !readme.includes("50 missões"), "README must not expose the mission total.");
 
-  assert.ok(html.includes("age:12"), "New characters must begin at the canonical age of 12.");
-  assert.ok(!html.includes("age:18+Math.floor(Math.random()*18)"), "Character origin must not override the campaign age.");
-  assert.ok((html.match(/s\.origin\.age=s\.storyCampaign\?\.age===16\?16:12/g)||[]).length===2, "Existing saves must migrate to the canonical campaign age without losing the age-16 time skip.");
-  assert.ok(html.includes("s.player.energy=clamp(s.player.energy+2,0,s.player.maxEnergy)"), "A world tick must not refund more energy than exploration and travel consume.");
-  assert.ok(html.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
-  assert.ok(html.includes('id="campaignVersion">Campanha 3.3'), "The campaign UI version must match the current campaign module.");
-  assert.ok(html.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
-  assert.ok(html.includes('const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;'), "A refused exploration must not trigger narrative events.");
-  assert.ok(html.includes('const before=s.player.day;const r=oldExplore(s);if(s.player.day>before){track(s,"explore");discover(s);}return r;'), "A refused exploration must not advance contracts or the bestiary.");
-  assert.ok(html.includes('const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;'), "A failed skill attempt must not trigger combat world events.");
-  assert.ok(html.includes('const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;'), "An unavailable combat skill must not consume survival needs.");
-  assert.ok(html.includes('if((side!=="buy"&&side!=="sell")||!Number.isInteger(qty)||qty<1||qty>30)return "Operação ou quantidade inválida."'), "Economy actions must reject invalid sides and quantities before changing player data.");
+  assert.ok(source.includes("age:12"), "New characters must begin at the canonical age of 12.");
+  assert.ok(!source.includes("age:18+Math.floor(Math.random()*18)"), "Character origin must not override the campaign age.");
+  assert.ok((source.match(/s\.origin\.age=s\.storyCampaign\?\.age===16\?16:12/g)||[]).length===2, "Existing saves must migrate to the canonical campaign age without losing the age-16 time skip.");
+  assert.ok(source.includes("s.player.energy=clamp(s.player.energy+2,0,s.player.maxEnergy)"), "A world tick must not refund more energy than exploration and travel consume.");
+  assert.ok(source.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
+  assert.ok(source.includes('id="campaignVersion">Campanha 3.3'), "The campaign UI version must match the current campaign module.");
+  assert.ok(source.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
+  assert.ok(source.includes('const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;'), "A refused exploration must not trigger narrative events.");
+  assert.ok(source.includes('const before=s.player.day;const r=oldExplore(s);if(s.player.day>before){track(s,"explore");discover(s);}return r;'), "A refused exploration must not advance contracts or the bestiary.");
+  assert.ok(source.includes('const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;'), "A failed skill attempt must not trigger combat world events.");
+  assert.ok(source.includes('const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;'), "An unavailable combat skill must not consume survival needs.");
+  assert.ok(source.includes('if((side!=="buy"&&side!=="sell")||!Number.isInteger(qty)||qty<1||qty>30)return "Operação ou quantidade inválida."'), "Economy actions must reject invalid sides and quantities before changing player data.");
 
   const coreElements = new Map();
   const makeNode = () => ({
@@ -96,7 +124,7 @@ async function main() {
     structuredClone: value => structuredClone(value), console, confirm: () => true, alert() {},
     setTimeout() { return 0; }, clearTimeout() {}, requestAnimationFrame() {}
   });
-  vm.runInContext(scripts[0][2], coreContext, { filename: "ALTERION core runtime" });
+  vm.runInContext(scriptSources.get("./assets/js/core/engine.js"), coreContext, { filename: "ALTERION core runtime" });
   const core = vm.runInContext("M", coreContext);
   const economyState = core.create();
   const initialGold = economyState.player.gold;
@@ -111,7 +139,7 @@ async function main() {
   assert.equal(economyState.player.gold, initialGold - 5);
   assert.equal(economyState.world.markets.ruins.bread, initialStock - 1);
   assert.equal(economyState.player.inventory.find(item => item.item === "bread").qty, initialBread + 1);
-  assert.ok(html.includes('if(stock+qty>30)return "Estoque do mercado cheio para essa quantidade."'), "Selling must not push a market above its 30-item capacity.");
+  assert.ok(source.includes('if(stock+qty>30)return "Estoque do mercado cheio para essa quantidade."'), "Selling must not push a market above its 30-item capacity.");
   const cappedMarketState = core.create();
   const cappedBread = cappedMarketState.player.inventory.find(item => item.item === "bread");
   cappedMarketState.world.markets.ruins.bread = 29;
@@ -208,16 +236,16 @@ async function main() {
 
   const exploration = await import(pathToFileURL(path.join(root, "alterion-exploration.mjs")));
   assert.equal(exploration.LOCATIONS.length, 650);
-  assert.ok(html.includes("Masmorras · 200") && html.includes('["Masmorras",c.dungeons]'), "The exploration UI must use the Portuguese label for dungeons.");
-  assert.ok(!html.includes("Dungeons") && !html.includes("Dungeon"), "Player-facing exploration labels must not leave the English dungeon wording.");
-  assert.ok(html.includes("Técnica · 15 de energia"), "The skill energy cost must use correct Portuguese grammar.");
-  assert.ok(html.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
-  assert.ok(!html.includes("Charme") && html.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
+  assert.ok(source.includes("Masmorras · 200") && source.includes('["Masmorras",c.dungeons]'), "The exploration UI must use the Portuguese label for dungeons.");
+  assert.ok(!source.includes("Dungeons") && !source.includes("Dungeon"), "Player-facing exploration labels must not leave the English dungeon wording.");
+  assert.ok(source.includes("Técnica · 15 de energia"), "The skill energy cost must use correct Portuguese grammar.");
+  assert.ok(source.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
+  assert.ok(!source.includes("Charme") && source.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
   const staticIds = [...html.matchAll(/[ \t\r\n]id=["']([^"']+)["']/g)].map(match => match[1]);
   assert.equal(new Set(staticIds).size, staticIds.length, "Static HTML element IDs must be unique.");
-  assert.ok(html.includes('id="command" aria-label="Descreva sua ação no jogo"'), "The action input must have an accessible name.");
-  assert.ok(html.includes('id="lexiconQuery" aria-label="Pesquisar palavra no vocabulário"'), "The lexicon search must have an accessible name.");
-  assert.ok(html.includes('id="alterionPickerSearch" aria-label="Pesquisar opções de personagem"'), "The character picker search must have an accessible name.");
+  assert.ok(source.includes('id="command" aria-label="Descreva sua ação no jogo"'), "The action input must have an accessible name.");
+  assert.ok(source.includes('id="lexiconQuery" aria-label="Pesquisar palavra no vocabulário"'), "The lexicon search must have an accessible name.");
+  assert.ok(source.includes('id="alterionPickerSearch" aria-label="Pesquisar opções de personagem"'), "The character picker search must have an accessible name.");
 
   assert.ok(exploration.LOCATIONS.filter(site => site.kind === "dungeons").every(site => site.kindLabel.startsWith("Masmorra")), "Generated dungeon locations must have a Portuguese display label.");
 

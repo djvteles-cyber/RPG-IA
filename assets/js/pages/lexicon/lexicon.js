@@ -298,7 +298,7 @@
         '</span></div><p>' + esc(entry.definition || "Aguardando consulta...") + '</p>' +
         (entry.example ? '<p><i>Exemplo: ' + esc(entry.example) + '</i></p>' : '') +
         '<span class="tiny muted">' + esc(entry.grammar ? entry.grammar + " · " : "") + esc(entry.source || "") + ' · Visto ' + Number(entry.seenCount || 1) + ' vez(es)</span></article>'
-      ).join("") : '<p class="muted">As palavras novas aparecerão aqui automaticamente quando você escrever comandos.</p>';
+      ).join("") : '<p class="muted">As palavras que você usar nos comandos vão aparecer aqui depois do registro.</p>';
       updateStatus("Volume " + currentVolume + " aberto. Meta de 500.000 verbetes com definições originais; capacidade total de 2.000.000. Salvamento local neste navegador.");
     } catch (error) {
       updateStatus("Erro ao abrir o Vocabulário: " + String(error.message || error));
@@ -323,10 +323,10 @@
   section.className = "tabs";
   section.id = "tab-lexicon";
   section.innerHTML =
-    '<div class="panel"><div class="eyebrow">Memória de palavras · PT-BR</div><h2>Biblioteca de conhecimento · 2 milhões de verbetes</h2>' +
-    '<p class="muted">Cada palavra nova dos seus comandos é registrada automaticamente. O Lexicógrafo ALTERION escreve a definição e um exemplo; a biblioteca comporta até 2 milhões de verbetes em dois volumes.</p>' +
-    '<div id="lexiconStats"></div><div class="row" style="gap:8px;margin:10px 0"><button id="lexiconVolume1" class="primary">Volume I · 1 milhão</button><button id="lexiconVolume2">Volume II · 1 milhão</button></div><div class="lexicon-search"><input id="lexiconQuery" aria-label="Pesquisar palavra no vocabulário" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
-    '<div id="lexiconStatus" class="lexicon-status">Novos verbetes serão escritos automaticamente quando você enviar comandos ou consultar palavras.</div></div>' +
+    '<div class="panel"><div class="eyebrow">Vocabulário do jogo · Português (Brasil)</div><h2>Vocabulário de Alterion · até 2 milhões de palavras</h2>' +
+    '<p class="muted">Cada palavra nova usada nos seus comandos é registrada aqui com uma definição e um exemplo. O vocabulário pode guardar até 2 milhões de verbetes, divididos em dois volumes.</p>' +
+    '<div id="lexiconStats"></div><div class="row" style="gap:8px;margin:10px 0"><button id="lexiconVolume1" class="primary">Volume I · 1 milhão</button><button id="lexiconVolume2">Volume II · 1 milhão</button></div><div class="lexicon-search"><input id="lexiconQuery" aria-label="Pesquisar uma palavra" maxlength="60" placeholder="Consultar uma palavra..."><button id="lexiconSearch" class="primary">Descobrir significado</button></div>' +
+    '<div id="lexiconStatus" class="lexicon-status">O vocabulário é atualizado quando você envia comandos ou pesquisa palavras.</div></div>' +
     '<div class="panel"><div class="row"><h3>Palavras registradas</h3><span class="tiny muted">Mais recentes primeiro</span></div><div class="tiny muted" id="lexiconVolumeLabel">Volume I · posições 1 a 1.000.000</div><div class="row" style="gap:8px;margin:8px 0"><button id="lexiconPrev" disabled>Anterior</button><span id="lexiconPageLabel" class="tiny muted">Página 1</span><button id="lexiconNext" disabled>Próxima</button></div><div id="lexiconList" class="lexicon-list"></div></div>' +
     '<div class="panel"><p class="tiny muted">Objetivo editorial: construir 500.000 verbetes originais, com significado, classe gramatical e exemplo. A capacidade máxima é de 2.000.000 de registros, divididos em dois volumes de 1.000.000. Os dados ficam salvos no IndexedDB deste navegador.</p></div>';
   journal.parentNode.insertBefore(section, journal.nextSibling);

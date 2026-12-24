@@ -1,27 +1,55 @@
 # ALTERION — O MUNDO DESTRUÍDO
 
-**Versão do jogo: 1.5.0 · Campanha: 3.3.0**
+**Jogo 1.5.0 · Campanha 3.3.0**
 
-RPG de fantasia medieval para navegador.
+ALTERION é um RPG de fantasia medieval para navegador. Você cria um personagem, escolhe sua origem e explora um mundo que mudou depois do Eclipse Vermelho.
 
-- **Campanha principal: O Eclipse Vermelho** (`ALTERION-CAMPANHA.md`).
-- A campanha começa com um prólogo jogável aos 12 anos e salta quatro anos após as primeiras cenas.
-- Cada escolha cria uma consequência persistente, influencia as cenas seguintes e contribui para um final alternativo.
-- Cada salvamento recebe uma semente própria para variar a ordem das investigações.
-- História canônica: o jogador controla o protagonista aos 12 anos durante o Eclipse Vermelho; depois de algumas cenas, ocorre um salto de quatro anos, e a jornada continua aos 16, após a fuga do Reino de Ferro.
-- O protagonista permanece sem nome até o jogador escolher.
-- A campanha é local e não exige serviço de IA ou API paga.
+## A jornada
 
-## Exploração e equipamentos
+A história começa quando o protagonista tem doze anos, durante o ataque à sua cidade. Depois da abertura, a narrativa avança quatro anos. Aos dezesseis, ele escapa do Reino de Ferro e segue com Maya, Leon e Nina.
 
-- Aba **Exploração** independente da campanha principal.
-- Catálogo com **650 locais**: 50 locais misteriosos, 100 cavernas, 200 dungeons e 300 ruínas.
-- Cada local possui região, desafio, criatura e recompensa próprios.
-- Equipamentos têm raridade, espaço de uso e bônus de atributos.
-- O progresso de exploração e os equipamentos são gravados junto ao salvamento local.
-- Implementação: `alterion-exploration.mjs`.
+A campanha ainda está em desenvolvimento. A abertura e o salto temporal são a base atual; novas partes serão acrescentadas quando os sistemas existentes estiverem consistentes.
+
+## Sistemas do jogo
+
+- Criação de personagem com 251 raças e linhagens, classes, especialidades e níveis de desafio.
+- Aventura com exploração, conversas, missões, personagens, facções e acontecimentos.
+- Mercado, inventário, fabricação, atributos e equipamentos.
+- Diário e registro de descobertas.
+- Exploração opcional com 650 locais e equipamentos próprios.
+- Salvamento local no navegador.
+
+## Organização do projeto
+
+- `index.html`: estrutura geral, abertura e área principal do jogo.
+- `pages/`: marcação HTML de cada tela.
+- `assets/css/`: estilos gerais, componentes, layout e telas específicas.
+- `assets/js/core/`: motor do jogo e sistemas compartilhados.
+- `assets/js/pages/`: lógica separada por tela.
+- `assets/js/ui/`: carregamento das telas, navegação e recursos móveis.
+- `alterion-campaign.mjs` e `alterion-exploration.mjs`: dados e regras da campanha e da exploração.
+- `tests/`: testes de estrutura, regras e navegação.
+
+O arquivo `assets/js/ui/page-loader.js` carrega as telas HTML antes de iniciar os sistemas, mantendo a ordem necessária entre os scripts.
+
+## Executar localmente
+
+Como o jogo usa módulos JavaScript e carrega telas por arquivos HTML, abra-o por um servidor local, não clicando duas vezes no `index.html`.
+
+Na pasta do projeto, execute:
+
+```bash
+python -m http.server 8000
+```
+
+Depois, abra `http://localhost:8000` no navegador.
 
 ## Testes
 
-- `node tests/validate-mythos.cjs` verifica a campanha, exploração, sintaxe e integração das abas.
-- Abra o site com `?alterion-test=1` para executar o teste de navegação no navegador.
+Execute:
+
+```bash
+node tests/validate-mythos.cjs
+```
+
+Para o teste de navegação no navegador, abra o jogo com `?alterion-test=1`.

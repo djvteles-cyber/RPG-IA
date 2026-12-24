@@ -6,7 +6,7 @@
   backdrop.className="alterion-picker-backdrop";
   backdrop.id="alterionPicker";
   backdrop.hidden=true;
-  backdrop.innerHTML='<section class="alterion-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="alterionPickerTitle"><header class="alterion-picker-head"><div class="alterion-picker-headline"><div><div class="alterion-picker-kicker">ALTERION · Forje sua identidade</div><h2 id="alterionPickerTitle">Escolha seu caminho</h2><p id="alterionPickerDescription">Cada escolha muda sua jornada.</p></div><button type="button" class="alterion-picker-close" aria-label="Fechar seleção">×</button></div></header><div class="alterion-picker-tools"><input class="alterion-picker-search" id="alterionPickerSearch" aria-label="Pesquisar opções de personagem" type="search" autocomplete="off" placeholder="Pesquisar..."><div class="alterion-picker-count"><span id="alterionPickerCount">0 opções</span><span>Toque em uma opção para selecionar</span></div></div><div class="alterion-picker-options" id="alterionPickerOptions"></div></section>';
+  backdrop.innerHTML='<section class="alterion-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="alterionPickerTitle"><header class="alterion-picker-head"><div class="alterion-picker-headline"><div><div class="alterion-picker-kicker">ALTERION · Forje sua identidade</div><h2 id="alterionPickerTitle">Escolha seu caminho</h2><p id="alterionPickerDescription">Cada escolha muda sua jornada.</p></div><button type="button" class="alterion-picker-close" aria-label="Fechar seleção">×</button></div></header><div class="alterion-picker-tools"><input class="alterion-picker-search" id="alterionPickerSearch" aria-label="Pesquisar personagem" type="search" autocomplete="off" placeholder="Pesquisar..."><div class="alterion-picker-count"><span id="alterionPickerCount">0 opções</span><span>Toque em uma opção para selecionar</span></div></div><div class="alterion-picker-options" id="alterionPickerOptions"></div></section>';
   document.body.appendChild(backdrop);
   const search=backdrop.querySelector("#alterionPickerSearch");
   const list=backdrop.querySelector("#alterionPickerOptions");
@@ -49,7 +49,7 @@
     const q=normalize(search.value);
     const filtered=items.filter(x=>normalize(x.label+" "+x.desc).includes(q));
     count.textContent=filtered.length+" de "+items.length+" opções";
-    list.innerHTML=filtered.length?filtered.map((item,i)=>'<button type="button" class="alterion-picker-option" data-picker-value="'+escapeHTML(item.value)+'" aria-pressed="'+(active.value===item.value)+'"><span class="alterion-picker-sigil">'+glyphs[active.id]+'</span><span class="alterion-picker-option-copy"><strong>'+escapeHTML(item.label)+'</strong><span>'+escapeHTML(item.desc)+'</span></span></button>').join(""):'<div class="alterion-picker-empty">Nenhuma opção encontrada. Tente outra pesquisa.</div>';
+    list.innerHTML=filtered.length?filtered.map((item,i)=>'<button type="button" class="alterion-picker-option" data-picker-value="'+escapeHTML(item.value)+'" aria-pressed="'+(active.value===item.value)+'"><span class="alterion-picker-sigil">'+glyphs[active.id]+'</span><span class="alterion-picker-option-copy"><strong>'+escapeHTML(item.label)+'</strong><span>'+escapeHTML(item.desc)+'</span></span></button>').join(""):'<div class="alterion-picker-empty">Não encontrei essa opção. Tente outro termo.</div>';
   }
   function open(select){
     active=select;
@@ -59,7 +59,7 @@
     }
     items=readItems();
     title.textContent=select.id==="race"?"Escolha sua raça":select.id==="role"?"Escolha sua classe":select.id==="specialty"?"Escolha sua especialidade":"Escolha a dificuldade";
-    description.textContent=select.id==="race"?"Descubra as linhagens, heranças e povos de Alterion.":select.id==="role"?"Defina seu estilo principal de combate e aventura.":select.id==="specialty"?"Refine suas habilidades e sua maneira de jogar.":"Escolha o desafio que combina com sua jornada.";
+    description.textContent=select.id==="race"?"Conheça os povos e as linhagens de Alterion.":select.id==="role"?"Escolha como quer encarar os desafios da jornada.":select.id==="specialty"?"Escolha uma especialidade para complementar sua classe.":"Ajuste o nível de desafio da sua jornada.";
     search.value="";
     search.placeholder="Pesquisar "+labels[select.id].toLowerCase()+"...";
     backdrop.hidden=false;

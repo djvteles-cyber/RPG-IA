@@ -3,10 +3,10 @@
   const $f=id=>document.getElementById(id);
   const ranks=[
     {min:0,name:"Desconhecido",perk:"Sem benefício especial."},
-    {min:10,name:"Conhecido",perk:"Acesso aos primeiros privilégios."},
-    {min:25,name:"Aliado",perk:"Benefícios intermediários."},
+    {min:10,name:"Conhecido",perk:"Acesso aos primeiros benefícios."},
+    {min:25,name:"Aliado",perk:"Benefícios melhores."},
     {min:50,name:"Confiável",perk:"Benefícios avançados."},
-    {min:80,name:"Figura influente",perk:"Benefício máximo da facção."}
+    {min:80,name:"Figura influente",perk:"Acesso a todos os benefícios da facção."}
   ];
   const rankFor=value=>ranks.filter(r=>value>=r.min).at(-1);
   const guildDiscount=value=>value>=80?.15:value>=50?.10:value>=25?.06:value>=10?.03:0;
@@ -55,7 +55,7 @@
   nav.appendChild(btn);
   const panel=document.createElement("section");
   panel.className="tabs";panel.id="tab-faction-ranks";
-  panel.innerHTML='<div class="panel"><div class="eyebrow">Prestígio e influência</div><h2>Patentes das facções</h2><p class="muted">Suas escolhas e serviços aumentam a reputação. Cada patente libera vantagens permanentes.</p><div id="factionRankBoard"></div></div>';
+  panel.innerHTML='<div class="panel"><div class="eyebrow">Reputação e influência</div><h2>Reputação nas facções</h2><p class="muted">Suas atitudes e seus serviços melhoram sua reputação. Quanto maior sua posição, mais benefícios você desbloqueia.</p><div id="factionRankBoard"></div></div>';
   const journal=$f("tab-journal");journal.parentNode.insertBefore(panel,journal.nextSibling);
   function renderRanks(){
     if(!state)return;

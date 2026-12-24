@@ -60,9 +60,9 @@
     const opening=rel.trust>=8?"Você já conquistou a confiança":rel.trust>=3?"A conversa parece mais natural":"Ainda existe certa cautela";
     let answer="";
     if(includesAny(t,["missao","trabalho","ajuda","servico","precisa de","precisam de"])){
-      answer=npc.name+": "+npc.goal+". "+(id==="maya"?"O rastro das criaturas continua sendo o principal mistério.":"Posso compartilhar o que sei se você investigar a região.");
+      answer=npc.name+": "+npc.goal+". "+(id==="maya"?"Ainda não sabemos para onde as criaturas foram. Encontrar seus rastros pode ajudar.":"Tenho algumas informações. Comece investigando a região e depois conversamos.");
     }else if(includesAny(t,["rumor","noticia","aconteceu","perigo","problema","boato"])){
-      answer=npc.name+": "+(id==="maya"?"As criaturas foram vistas seguindo um sinal vermelho perto das ruínas.":id==="nina"?"Há rastros recentes perto das ruínas. Não parecem antigos.":"Leon ouviu relatos conflitantes sobre as transferências no Reino de Ferro.");
+      answer=npc.name+": "+(id==="maya"?"Viram criaturas seguindo um brilho vermelho perto das ruínas.":id==="nina"?"Há marcas recentes perto das ruínas. Alguém passou por aqui há pouco.":"Leon ouviu versões diferentes sobre as transferências feitas pelo Reino de Ferro.");
     }else if(includesAny(t,["quem e voce","seu nome","sobre voce","quem voce e"])){
       answer=npc.name+": Sou "+npc.role.toLowerCase()+". "+npc.goal+".";
     }else if(includesAny(t,["obrigado","obrigada","valeu","agradeco"])){
@@ -74,7 +74,7 @@
     }else if(includesAny(t,["nao","recuso","discordo"])){
       answer=npc.name+": Entendo. A decisão é sua, mas a situação não vai desaparecer.";
     }else{
-      answer=npc.name+": "+(id==="maya"?"Se encontrar pistas sobre as pessoas capturadas, volte para conversar comigo.":id==="nina"?"Observe o terreno antes de avançar. Pequenos sinais costumam revelar muito.":"Disciplina mantém as pessoas vivas, mas também precisamos ouvir os moradores.");
+      answer=npc.name+": "+(id==="maya"?"Se encontrar pistas sobre as pessoas capturadas, volte para conversar comigo.":id==="nina"?"Preste atenção ao caminho. Às vezes, um detalhe ajuda a entender o que aconteceu.":"A disciplina ajuda a manter a ordem, mas ouvir os moradores também faz diferença.");
     }
     const talkResult=M.talk(s,id,input);
     if(talkResult==="Essa pessoa não está aqui.")return talkResult;
@@ -95,19 +95,19 @@
     t=expandNaturalIntent(t,s);
     if(!t)return "Escreva uma ação para continuar.";
     if(includesAny(t,["guilda","liga dos mercadores","sede da liga","sede dos mercadores"])&&!includesAny(t,["consultar contratos","contratos da guilda","mural da guilda","escrivao da guilda","escrivão da guilda"])){
-      if(s.player.region!=="ruins")return "A sede das Caravanas Livres fica nas Ruínas da Cidade Natal. Consulte o mapa e volte para Alterion para visitá-la.";
-      return "Você entra na sede da Liga dos Mercadores. O salão está movimentado, com sobreviventes trocando suprimentos e um mural de pedidos de ajuda. Você pode dizer \"consultar contratos da guilda\" ou \"falar com o escrivão\".";
+      if(s.player.region!=="ruins")return "A sede das Caravanas Livres fica nas Ruínas da Cidade Natal. Veja o mapa para encontrar o local.";
+      return "Você entra na sede da Liga dos Mercadores. O salão está cheio de sobreviventes trocando suprimentos. Um mural reúne pedidos de ajuda. Você pode dizer \"consultar contratos da guilda\" ou \"falar com o escrivão\".";
     }
-    if(includesAny(t,["consultar contratos da guilda","contratos da guilda","mural da guilda"]))return "No mural da Liga há um contrato prioritário: ajudar Maya a localizar sobreviventes capturados para a Estrada dos Sobreviventes. Converse com Maya para aceitar a missão Ecos do Eclipse.";
+    if(includesAny(t,["consultar contratos da guilda","contratos da guilda","mural da guilda"]))return "Há um pedido urgente no mural: Maya precisa de ajuda para localizar sobreviventes levados durante o Eclipse. Converse com ela para saber mais sobre a missão Ecos do Eclipse.";
     if(includesAny(t,["falar com o escrivao","falar com o escrivão","escrivao da guilda","escrivão da guilda"]))return "O escrivão da Liga consulta o registro: \"Os rastros do Eclipse continuam levando aos territórios das criaturas. Maya está reunindo sobreviventes para procurar as pessoas capturadas.\" Você pode procurar Maya nas Ruínas da Cidade Natal.";
     if(["continuar","continue","proximo","proxima","e agora","seguir","prosseguir","avancar","avançar"].includes(t)){
       const active=Object.keys(s.quests?.active||{});
       if(active.includes("route")){
-        if(s.player.region==="trail")return "A investigação está em andamento. Examine os arredores e procure sinais das pessoas capturadas: diga \"investigar a rota\" ou \"explorar a estrada\".";
-        if(s.player.region==="ruins")return "A missão de Maya está ativa. O próximo passo é seguir para a Estrada dos Sobreviventes: diga \"viajar para a Estrada dos Sobreviventes\".";
+        if(s.player.region==="trail")return "A investigação já começou. Procure sinais das pessoas capturadas nos arredores. Você pode dizer \"investigar a rota\" ou \"explorar a estrada\".";
+        if(s.player.region==="ruins")return "A missão de Maya está em andamento. Siga para a Estrada dos Sobreviventes. Você pode dizer \"viajar para a Estrada dos Sobreviventes\".";
         return "A missão Ecos do Eclipse está ativa. Consulte o mapa e siga em direção à Estrada dos Sobreviventes.";
       }
-      if(active.includes("watch"))return "Sua missão está em andamento. Consulte \"missões\" para ver o próximo objetivo.";
+      if(active.includes("watch"))return "Sua missão continua. Consulte \"missões\" para ver o próximo objetivo.";
       if(s.player.region==="ruins"&&s.world?.npcs?.maya?.region==="ruins")return "Maya pode ajudar a encontrar os sobreviventes desaparecidos. Diga \"falar com Maya\" ou \"perguntar a Maya sobre a rota\".";
       return "Sua jornada continua. Você pode explorar a região, consultar o mapa ou conversar com alguém por perto. Diga \"ajuda\" para ver os comandos.";
     }
@@ -147,7 +147,7 @@
       return "Nível "+p.level+" · Vida "+p.hp+"/"+p.maxHp+" · Energia "+p.energy+"/"+p.maxEnergy+" · Ouro "+p.gold+" · Carisma "+(p.stats.charisma||5)+" · Fome "+n.hunger+" · Sede "+n.thirst+" · Região "+M.DATA.regions[p.region].name+".";
     }
     if(includesAny(t,["inventario","o que carrego","meus itens","itens que tenho"])){
-      return s.player.inventory.length?"No inventário: "+s.player.inventory.map(x=>(M.DATA.items[x.item]?.name||x.item)+" × "+x.qty).join(", ")+".":"Seu inventário está vazio.";
+      return s.player.inventory.length?"No inventário: "+s.player.inventory.map(x=>(M.DATA.items[x.item]?.name||x.item)+" × "+x.qty).join(", ")+".":"Sua mochila está vazia.";
     }
     if(includesAny(t,["explorar","investigar","procurar recursos","vasculhar"])){
       return M.explore(s);
@@ -173,8 +173,8 @@
     if(includesAny(t,["usar","comer","beber","consumir","tomar"])){
       const item=getItem(t);
       if(item)return M.useItem(s,item);
-      if(includesAny(t,["pocao","cura"]))return "Não há poções disponíveis no inventário. Você pode usar ervas ou ataduras.";
-      return "Diga qual item deseja usar: pão, água, ervas ou atadura.";
+      if(includesAny(t,["pocao","cura"]))return "Você não tem poções na mochila. Pode usar ervas ou ataduras.";
+      return "Qual item você quer usar: pão, água, ervas ou atadura?";
     }
     if(includesAny(t,["equipar","empunhar","usar como arma"])){
       const item=getItem(t);
@@ -188,13 +188,13 @@
       return "Receitas disponíveis: atadura (2 ervas), kit de viagem (2 pães + 1 madeira) e lâmina reforçada (4 ferros + 2 madeiras).";
     }
     if(includesAny(t,["aceitar missao","pegar missao","iniciar missao","quero a missao"])){
-      if(includesAny(t,["rota","maya","comercio"]))return M.accept(s,"route"),"Missão Ecos do Eclipse aceita.";
-      if(includesAny(t,["vigia","fronteira","nina"]))return M.accept(s,"watch"),"Missão Rastros do Reino de Ferro aceita.";
-      return "Qual missão? Ecos do Eclipse (Maya) ou Rastros do Eclipse (Nina).";
+      if(includesAny(t,["rota","maya","comercio"]))return M.accept(s,"route"),"Você aceitou a missão Ecos do Eclipse.";
+      if(includesAny(t,["vigia","fronteira","nina"]))return M.accept(s,"watch"),"Você aceitou a missão Rastros do Reino de Ferro.";
+      return "Qual delas você quer aceitar: Ecos do Eclipse, com Maya, ou Rastros do Reino de Ferro, com Nina?";
     }
     if(includesAny(t,["missao","missoes","tarefas","objetivos"])){
       const active=Object.entries(s.quests.active).map(([id,q])=>M.DATA.quests[id].title+": "+q.progress.map(x=>x.current+"/"+x.target+" "+x.text).join("; "));
-      return active.length?"Missões ativas: "+active.join(" | "):"Você não tem missões ativas. Converse com Maya ou Nina e peça uma missão.";
+      return active.length?"Missões ativas: "+active.join(" | "):"Você ainda não tem missões ativas. Converse com Maya ou Nina para saber o que precisa ser feito.";
     }
     if(includesAny(t,["treinar","aumentar atributo","melhorar atributo"])){
       const stat=includesAny(t,["charme","carisma","persuasao"])?"charisma":includesAny(t,["sorte"])?"luck":includesAny(t,["forca","força"])?"strength":includesAny(t,["agilidade","rapidez"])?"agility":includesAny(t,["inteligencia","intelecto","magia"])?"intellect":includesAny(t,["vitalidade","vida"])?"vitality":includesAny(t,["percepcao","percepção"])?"perception":null;
@@ -212,7 +212,7 @@
       return npcReply(s,npc,input);
     }
     if(includesAny(t,["falar com","conversar com","perguntar a","perguntar para"])){
-      return "Com quem deseja conversar? Personagens conhecidos: Maya, Leon e Nina. Nem todos estão na mesma região.";
+      return "Com quem você quer conversar? Você conhece Maya, Leon e Nina, mas eles nem sempre estão na mesma região.";
     }
     if(includesAny(t,["oi","ola","bom dia","boa tarde","boa noite","olá"])){
       const here=Object.entries(s.world.npcs).find(([,n])=>n.region===s.player.region);

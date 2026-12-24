@@ -1,5 +1,5 @@
 /* Original script id: alterion-campaign-ui */
-import * as campaignApi from "./alterion-campaign.mjs";
+import * as campaignApi from "../../../alterion-campaign.mjs";
 window.ALTERION_CAMPAIGN = campaignApi;
 (() => {
   const game = document.getElementById("game");
@@ -19,7 +19,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   }
   section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Uma história moldada por suas decisões</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 3.3</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos 12 anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A história será iniciada junto com seu personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">As decisões serão registradas aqui.</div></div>';
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 3.3</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
   main.appendChild(section);
   function activateCampaignTab() {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
@@ -53,7 +53,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     const summary = api.getCampaignSummary(campaign);
     document.getElementById("campaignOpening").innerHTML = campaign.age===12
       ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O dia começa como qualquer outro, até o céu ficar vermelho e criaturas invadirem sua cidade. Seus pais tentam manter a família unida. Suas decisões começam aqui.</p>'
-      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem 16 anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. Agora, a busca pela mãe e pela irmã começa nas ruínas da cidade natal.</p>';
+      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. Agora, a busca pela mãe e pela irmã começa nas ruínas da cidade natal.</p>';
     document.getElementById("campaignProgress").textContent = campaign.age===12 ? "Prólogo · aos 12 anos" : "Depois da fuga · aos 16 anos";
     const panel = document.getElementById("campaignMission");
     const mission = currentMission();
@@ -62,7 +62,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       const timeSkip = !!campaign.timeSkipPending;
       const transition = timeSkip ? out.transition : null;
       const branchTitle = out.branch?.label ? "Caminho " + out.branch.label : "Consequência da decisão";
-      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'Salto temporal' : 'A história mudou') + '</div><h2>' + escapeHTML(transition?.title || branchTitle) + '</h2><p>' + escapeHTML(transition?.text || out.text) + '</p><p class="muted tiny">' + (timeSkip ? 'Sua jornada continua aos dezesseis anos.' : 'Essa escolha altera pistas, relações e os finais que poderão ser alcançados.') + '</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar história') + '</button>';
+      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'Salto temporal' : 'A história mudou') + '</div><h2>' + escapeHTML(transition?.title || branchTitle) + '</h2><p>' + escapeHTML(transition?.text || out.text) + '</p><p class="muted tiny">' + (timeSkip ? 'Sua jornada continua aos dezesseis anos.' : 'Essa escolha pode mudar pistas, relações e os caminhos disponíveis mais adiante.') + '</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar a história') + '</button>';
       return;
     }
     if (!mission) {
@@ -90,7 +90,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     const b = bridge();
     if (!b || !b.getState()) {
       const panel = document.getElementById("campaignMission");
-      if (panel) panel.innerHTML = '<p class="muted">Crie um personagem ou carregue seu salvamento para iniciar O Eclipse Vermelho.</p>';
+      if (panel) panel.innerHTML = '<p class="muted">Crie um personagem ou carregue um salvamento para começar O Eclipse Vermelho.</p>';
       return;
     }
     try {

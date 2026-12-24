@@ -80,12 +80,12 @@
     s.player.hp=clampS(s.player.hp+8,0,s.player.maxHp);
     s.camp.lastDay=s.player.day;s.camp.camps++;
     s.journal.unshift({day:s.player.day,text:"Você montou um acampamento, preparou suprimentos e recuperou parte das forças."});
-    return "Acampamento montado. Você recuperou energia, vida e parte das necessidades.";
+    return "Acampamento pronto. Você recuperou um pouco de vida, energia e disposição.";
   }
   const nav=document.querySelector(".nav");
   const btn=document.createElement("button");btn.dataset.tab="survival";btn.textContent="♨ Sobrevivência";nav.appendChild(btn);
   const panel=document.createElement("section");panel.className="tabs";panel.id="tab-survival";
-  panel.innerHTML='<div class="panel"><div class="eyebrow">Necessidades do aventureiro</div><h2>Fome e sede</h2><p class="muted">Explorar, viajar e lutar consome suprimentos. Comida e água ajudam a manter sua energia.</p><div id="needsBoard"></div></div><div class="panel"><div class="eyebrow">Preparação</div><h2>Acampamento</h2><p class="muted">Consome 1 madeira, 1 pão e 1 água. Recupera parte da vida, energia, fome e sede. Só pode ser montado uma vez por dia.</p><button id="campNow" class="primary">Montar acampamento</button><div id="campStatus" class="tiny muted" style="margin-top:10px"></div></div><div class="panel"><h3>Condições do ambiente</h3><div id="environmentBoard"></div></div>';
+  panel.innerHTML='<div class="panel"><div class="eyebrow">Necessidades do aventureiro</div><h2>Fome e sede</h2><p class="muted">Explorar, viajar e lutar consomem suprimentos. Comida e água ajudam a manter sua energia.</p><div id="needsBoard"></div></div><div class="panel"><div class="eyebrow">Preparação</div><h2>Montar acampamento</h2><p class="muted">Consome 1 madeira, 1 pão e 1 água. Recupera parte da vida, energia, fome e sede. Só pode ser montado uma vez por dia.</p><button id="campNow" class="primary">Montar acampamento</button><div id="campStatus" class="tiny muted" style="margin-top:10px"></div></div><div class="panel"><h3>Condições do ambiente</h3><div id="environmentBoard"></div></div>';
   const journal=document.getElementById("tab-journal");journal.parentNode.insertBefore(panel,journal.nextSibling);
   btn.addEventListener("click",()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));panel.classList.add("active");btn.classList.add("active");renderSurvival();});
   function meter(label,value){
@@ -95,8 +95,8 @@
   function renderSurvival(){
     if(!state)return;safeDefaults(state);
     $s("needsBoard").innerHTML=meter("Fome",state.needs.hunger)+meter("Sede",state.needs.thirst)+
-      '<div class="row"><span class="tiny muted">Suprimentos no inventário</span><span class="tag">Pães: '+(state.player.inventory.find(x=>x.item==="bread")?.qty||0)+' · Águas: '+(state.player.inventory.find(x=>x.item==="water")?.qty||0)+'</span></div>'+
-      '<p class="tiny muted">Use pão e água no Inventário para recuperar as necessidades.</p>';
+      '<div class="row"><span class="tiny muted">Suprimentos na mochila</span><span class="tag">Pães: '+(state.player.inventory.find(x=>x.item==="bread")?.qty||0)+' · Águas: '+(state.player.inventory.find(x=>x.item==="water")?.qty||0)+'</span></div>'+
+      '<p class="tiny muted">Use pão e água na mochila para aliviar a fome e a sede.</p>';
     const phase=["Madrugada","Manhã","Tarde","Noite"][state.world.tick%4];
     state.world.timeOfDay=phase;
     $s("environmentBoard").innerHTML='<div class="entry"><b>Período:</b> '+phase+'</div><div class="entry"><b>Clima:</b> '+esc(state.world.weather)+'</div><div class="entry"><b>Região:</b> '+esc(M.DATA.regions[state.player.region].name)+'</div><div class="entry"><b>Risco local:</b> '+M.DATA.regions[state.player.region].danger+'/5</div>';
