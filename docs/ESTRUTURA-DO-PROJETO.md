@@ -52,3 +52,18 @@ A aba de exploração e a campanha são criadas pelos seus próprios módulos.
 4. Para mudar algo usado por várias telas, procure primeiro em `assets/js/core/` ou `assets/css/base.css`.
 5. Preserve os IDs dos elementos HTML, pois os módulos usam esses IDs para localizar botões, campos e áreas de conteúdo.
 6. Depois de qualquer mudança, execute `node tests/validate-mythos.cjs`.
+
+## Padrão de escrita do jogo
+
+Os textos devem falar diretamente com o jogador e explicar o que acontece sem linguagem burocrática.
+
+- Prefira frases curtas, verbos comuns e instruções claras.
+- Use “você” para ações do jogador. Evite alternar entre “você”, “o jogador” e “o personagem” na mesma tela.
+- Use “mochila” nas mensagens de itens e “inventário” quando o assunto for o sistema ou a tela.
+- Separe “classe” de “especialidade”: a classe define o estilo geral; a especialidade complementa essa escolha.
+- Use “Estilo” para descrições de perfil. Só chame algo de “passiva” quando houver um efeito implementado no sistema.
+- Não prometa bônus, efeitos ou consequências que o código não aplica.
+- Evite frases genéricas repetidas entre classes, raças, criaturas e locais. Cada descrição deve dizer algo específico.
+- Mantenha os nomes próprios e os fatos da campanha iguais em todas as telas. A história principal continua incompleta de propósito.
+
+Antes de encerrar uma revisão de texto, confira também mensagens exibidas depois de ações, erros, vitórias, derrotas, buscas e salvamentos. Esses textos fazem parte da interface tanto quanto os títulos e botões.

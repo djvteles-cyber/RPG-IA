@@ -40,6 +40,15 @@ async function main() {
   assert.ok(html.includes('src="./assets/js/ui/page-loader.js"'), "The page loader must be the entry point for game systems.");
 
   const raceScript = fs.readFileSync(path.join(root, "assets/js/pages/character/races.js"), "utf8");
+  const archetypes = [...raceScript.matchAll(/"([^"]+)":\{stats:[\s\S]{0,500}?passive:"([^"]+)",desc:"([^"]+)"\}/g)];
+  assert.equal(archetypes.length, 80, "The character catalog should keep all 80 classes.");
+  assert.equal(new Set(archetypes.map(item => item[1])).size, 80, "Class names must remain unique.");
+  assert.equal(new Set(archetypes.map(item => item[3])).size, 80, "Each class needs its own description.");
+  assert.ok(archetypes.every(item => !item[2].startsWith("Técnica ") && !item[3].includes("especialização em combate, exploração e decisões narrativas")), "Class text must not use generic placeholder descriptions.");
+  const specialtyScript = fs.readFileSync(path.join(root, "assets/js/pages/character/specialties.js"), "utf8");
+  const specialties = [...specialtyScript.matchAll(/"([^"]+)":\s*\{stats:\{[^}]+\},hp:\d+,energy:\d+,passive:"([^"]+)"/g)];
+  assert.equal(specialties.length, 12, "The character catalog should keep all 12 specialties.");
+  assert.equal(new Set(specialties.map(item => item[2])).size, 12, "Each specialty needs its own description.");
   const styles = [...html.matchAll(/<link[^>]*>/gi)].filter(match => match[0].includes('rel="stylesheet"'));
   assert.equal(styles.length, 5, "Page styles should be loaded from separate CSS files.");
   const styleSources = [];
