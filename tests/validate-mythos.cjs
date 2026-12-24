@@ -48,6 +48,46 @@ async function main() {
   assert.ok(html.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
   assert.ok(html.includes('id="campaignVersion">Campanha 3.3'), "The campaign UI version must match the current campaign module.");
   assert.ok(html.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
+  assert.ok(html.includes('const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;'), "A refused exploration must not trigger narrative events.");
+  assert.ok(html.includes('const before=s.player.day;const r=oldExplore(s);if(s.player.day>before){track(s,"explore");discover(s);}return r;'), "A refused exploration must not advance contracts or the bestiary.");
+  assert.ok(html.includes('const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;'), "A failed skill attempt must not trigger combat world events.");
+  assert.ok(html.includes('const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;'), "An unavailable combat skill must not consume survival needs.");
+  assert.ok(html.includes('if((side!=="buy"&&side!=="sell")||!Number.isInteger(qty)||qty<1||qty>30)return "Operação ou quantidade inválida."'), "Economy actions must reject invalid sides and quantities before changing player data.");
+
+  const coreElements = new Map();
+  const makeNode = () => ({
+    addEventListener() {}, appendChild() {}, insertBefore() {}, querySelector() { return makeNode(); },
+    querySelectorAll() { return []; }, classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    style: {}, dataset: {}, options: [], selectedOptions: [], value: "", textContent: "", innerHTML: ""
+  });
+  const coreDocument = {
+    getElementById(id) { if (!coreElements.has(id)) coreElements.set(id, makeNode()); return coreElements.get(id); },
+    querySelector() { return makeNode(); }, querySelectorAll() { return []; },
+    createElement() { return makeNode(); }, addEventListener() {}
+  };
+  const storage = new Map();
+  const coreContext = vm.createContext({
+    window: { confirm: () => true }, document: coreDocument,
+    localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) },
+    structuredClone: value => structuredClone(value), console, confirm: () => true, alert() {},
+    setTimeout() { return 0; }, clearTimeout() {}, requestAnimationFrame() {}
+  });
+  vm.runInContext(scripts[0][2], coreContext, { filename: "ALTERION core runtime" });
+  const core = vm.runInContext("M", coreContext);
+  const economyState = core.create();
+  const initialGold = economyState.player.gold;
+  const initialStock = economyState.world.markets.ruins.bread;
+  const initialBread = economyState.player.inventory.find(item => item.item === "bread").qty;
+  assert.equal(core.trade(economyState, "buy", "bread", Number.NaN), "Operação ou quantidade inválida.");
+  assert.equal(core.trade(economyState, "delete", "bread", 1), "Operação ou quantidade inválida.");
+  assert.equal(economyState.player.gold, initialGold, "Invalid trades must not change gold.");
+  assert.equal(economyState.world.markets.ruins.bread, initialStock, "Invalid trades must not change market stock.");
+  assert.equal(economyState.player.inventory.find(item => item.item === "bread").qty, initialBread, "Invalid trades must not corrupt inventory quantities.");
+  assert.match(core.trade(economyState, "buy", "bread", 1), /^Compra realizada:/);
+  assert.equal(economyState.player.gold, initialGold - 5);
+  assert.equal(economyState.world.markets.ruins.bread, initialStock - 1);
+  assert.equal(economyState.player.inventory.find(item => item.item === "bread").qty, initialBread + 1);
+
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
