@@ -244,6 +244,25 @@ async function main() {
   assert.match(extendedCore.act(commandDrinkState, "beber água"), /Água potável/);
   assert.equal(commandDrinkState.needs.thirst, 85, "The natural-language drink command must restore thirst.");
 
+  const watchCommandState = extendedCore.create({ name: "Comando de vigia", race: "Humano", role: "Guardião", difficulty: "normal" });
+  assert.match(extendedCore.act(watchCommandState, "aceitar missão Rastros do Reino de Ferro"), /Você aceitou/);
+  assert.ok(watchCommandState.quests.active.watch, "The full watch quest title must be recognized by the command parser.");
+  assert.match(extendedCore.act(watchCommandState, "aceitar missão Rastros do Reino de Ferro"), /já está ativa/);
+
+  const routeEnergyState = extendedCore.create({ name: "Energia de rota", race: "Humano", role: "Guardião", difficulty: "normal" });
+  extendedCore.accept(routeEnergyState, "route");
+  routeEnergyState.player.energy = 0;
+  const failedTravelText = extendedCore.act(routeEnergyState, "investigar a rota");
+  assert.match(failedTravelText, /Energia insuficiente/);
+  assert.doesNotMatch(failedTravelText, /A estrada mostra sinais/, "A route command must not claim arrival when travel fails.");
+  routeEnergyState.player.region = "trail";
+  const failedExploreDay = routeEnergyState.player.day;
+  const failedExploreText = extendedCore.act(routeEnergyState, "investigar a rota");
+  assert.match(failedExploreText, /sem energia/i);
+  assert.doesNotMatch(failedExploreText, /Você investigou a estrada/, "A route command must not claim investigation when exploration fails.");
+  assert.equal(routeEnergyState.player.day, failedExploreDay);
+  assert.equal(routeEnergyState.quests.active.route.progress.find(item => item.id === "clue").current, 0);
+
   const originalRandom = coreContext.Math.random;
   coreContext.Math.random = () => 0.5;
   const routeQuestState = extendedCore.create({ name: "Missão de rota", race: "Humano", role: "Guardião", difficulty: "normal" });

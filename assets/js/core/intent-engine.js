@@ -129,11 +129,15 @@
     if(routeSearch&&(routeActive||mayaTrust>0||recentMayaHook)&&!s.quests.completed.includes("route")){
       if(!routeActive){M.accept(s,"route");if(mayaTrust>0)progress(s,"route","talk");}
       if(s.player.region==="ruins"){
+        const before=s.player.region;
         const trip=M.travel(s,"trail");
+        if(s.player.region===before)return trip;
         return trip+" A estrada mostra sinais de passagem recente. Agora procure pistas: diga \"procurar rastro\" ou \"investigar a rota\".";
       }
       if(s.player.region==="trail"){
+        const before=s.player.day;
         const result=M.explore(s);
+        if(s.player.day===before)return result;
         return result+" Você investigou a estrada e registrou o que encontrou. Volte às Ruínas da Cidade Natal e converse com Maya para relatar.";
       }
       return "A investigação aponta para a Estrada dos Sobreviventes. Consulte o mapa e escolha a rota até lá.";
@@ -188,8 +192,8 @@
       return "Receitas disponíveis: atadura (2 ervas), kit de viagem (2 pães + 1 madeira) e lâmina reforçada (4 ferros + 2 madeiras).";
     }
     if(includesAny(t,["aceitar missao","pegar missao","iniciar missao","quero a missao"])){
-      if(includesAny(t,["rota","maya","comercio"])){if(s.quests.active.route||s.quests.completed.includes("route"))return "A missão Ecos do Eclipse já está ativa ou foi concluída.";M.accept(s,"route");return "Você aceitou a missão Ecos do Eclipse.";}
-      if(includesAny(t,["vigia","fronteira","nina"])){if(s.quests.active.watch||s.quests.completed.includes("watch"))return "A missão Rastros do Reino de Ferro já está ativa ou foi concluída.";M.accept(s,"watch");return "Você aceitou a missão Rastros do Reino de Ferro.";}
+      if(includesAny(t,["rota","maya","comercio","ecos do eclipse"])){if(s.quests.active.route||s.quests.completed.includes("route"))return "A missão Ecos do Eclipse já está ativa ou foi concluída.";M.accept(s,"route");return "Você aceitou a missão Ecos do Eclipse.";}
+      if(includesAny(t,["vigia","fronteira","nina","rastros do reino de ferro"])){if(s.quests.active.watch||s.quests.completed.includes("watch"))return "A missão Rastros do Reino de Ferro já está ativa ou foi concluída.";M.accept(s,"watch");return "Você aceitou a missão Rastros do Reino de Ferro.";}
       return "Qual delas você quer aceitar: Ecos do Eclipse, com Maya, ou Rastros do Reino de Ferro, com Nina?";
     }
     if(includesAny(t,["missao","missoes","tarefas","objetivos"])){
