@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - "index.html"
+      - "assets/**"
+      - "pages/**"
+      - "docs/**"
+      - "README.md"
       - "alterion-campaign.mjs"
       - "alterion-exploration.mjs"
       - "ALTERION-CAMPANHA.md"
@@ -11,6 +15,10 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "assets/**"
+      - "pages/**"
+      - "docs/**"
+      - "README.md"
       - "tests/**"
       - ".github/workflows/mythos-validation.yml"
   workflow_dispatch:

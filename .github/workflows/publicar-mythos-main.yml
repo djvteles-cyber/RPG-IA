@@ -4,6 +4,9 @@ on:
     branches: [main, mythos-2d-final]
     paths:
       - 'index.html'
+      - 'assets/**'
+      - 'pages/**'
+      - 'docs/**'
       - 'alterion-campaign.mjs'
       - 'alterion-exploration.mjs'
       - 'README.md'
@@ -18,6 +21,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/**'
+      - 'pages/**'
+      - 'docs/**'
       - 'alterion-campaign.mjs'
       - 'alterion-exploration.mjs'
       - 'README.md'
@@ -59,6 +65,8 @@ jobs:
           cp sitemap.xml _site/sitemap.xml
           cp googleb0365a140f2e38bc.html _site/googleb0365a140f2e38bc.html
           cp _headers _site/_headers
+          cp -R assets _site/assets
+          cp -R pages _site/pages
           mkdir -p _site/tests
           cp tests/browser-smoke.js _site/tests/browser-smoke.js
       - uses: actions/upload-pages-artifact@v3
