@@ -131,5 +131,5 @@
   else mobile.addListener(onViewportChange);
 
   const observer = new MutationObserver(syncTabs);
-  observer.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  observer.observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
 })();

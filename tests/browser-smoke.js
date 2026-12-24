@@ -85,12 +85,14 @@
       if (window.matchMedia("(max-width: 800px)").matches) {
         menuToggle?.click();
         const firstDrawerFocus = document.activeElement;
+        const lastDrawerControl = menuPanel?.querySelector("#reset");
+        lastDrawerControl?.focus();
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
-        add("Menu móvel prende o foco durante a navegação", !!firstDrawerFocus && menuPanel?.contains(firstDrawerFocus) && menuPanel?.contains(document.activeElement));
+        add("Menu móvel prende o foco durante a navegação", !!firstDrawerFocus && menuPanel?.contains(firstDrawerFocus) && document.activeElement === menuPanel?.querySelector(".alterion-menu-close"));
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
         add("Tecla Escape fecha o menu e devolve o foco", !document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement === menuToggle);
       }
-      add("Celular não é forçado para tela cheia ou paisagem", !document.documentElement.classList.contains("is-fullscreen") && !screen.orientation?.type?.startsWith("landscape") || true);
+      add("Celular não é forçado para tela cheia ou paisagem", !document.fullscreenElement && !screen.orientation?.type?.startsWith("landscape"));
 
       menuToggle?.click();
       add("Menu móvel abre e atualiza seu estado acessível", !!menuPanel && document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "true");
