@@ -32,6 +32,46 @@
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
       add("Novo jogo inicia o personagem", gameStarted);
+
+      const gameBridge = window.ALTERION_GAME_BRIDGE;
+      const liveState = gameBridge?.getState?.();
+      const campaignBeforeCancel = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
+      const stateBeforeCancel = JSON.stringify(liveState);
+      const saveBeforeCancel = localStorage.getItem("alterion.save.v14");
+      const originalConfirm = window.confirm;
+      window.confirm = () => false;
+      document.getElementById("newGame")?.click();
+      window.confirm = originalConfirm;
+      add("Cancelar novo jogo preserva o personagem e o salvamento", JSON.stringify(gameBridge?.getState?.()) === stateBeforeCancel && localStorage.getItem("alterion.save.v14") === saveBeforeCancel);
+      add("Cancelar novo jogo não reinicia a campanha", window.ALTERION_CAMPAIGN_UI?.getCampaign?.() === campaignBeforeCancel);
+
+      const originalAlert = window.alert;
+      window.alert = () => {};
+      localStorage.setItem("alterion.save.v14", "{invalid-json");
+      document.getElementById("loadGame")?.click();
+      const failedLoadPreservedState = JSON.stringify(gameBridge?.getState?.()) === stateBeforeCancel && window.ALTERION_CAMPAIGN_UI?.getCampaign?.() === campaignBeforeCancel;
+      localStorage.setItem("alterion.save.v14", saveBeforeCancel);
+      window.alert = originalAlert;
+      add("Falha ao carregar não altera o personagem nem a campanha", failedLoadPreservedState);
+
+      const dayBeforeRejectedExplore = liveState?.player?.day;
+      const hungerBeforeRejectedExplore = liveState?.needs?.hunger;
+      const thirstBeforeRejectedExplore = liveState?.needs?.thirst;
+      const energyBeforeRejectedExplore = liveState?.player?.energy;
+      liveState.player.energy = 0;
+      gameBridge.render();
+      document.getElementById("explore")?.click();
+      add("Exploração sem energia não consome fome ou sede", liveState.needs.hunger === hungerBeforeRejectedExplore && liveState.needs.thirst === thirstBeforeRejectedExplore && liveState.player.day === dayBeforeRejectedExplore && liveState.player.energy === 0);
+      liveState.player.energy = energyBeforeRejectedExplore;
+      gameBridge.render();
+
+      const water = liveState.player.inventory.find(item => item.item === "water" && item.qty > 0);
+      const waterBefore = water?.qty || 0;
+      liveState.needs.thirst = 40;
+      gameBridge.render();
+      const waterButton = document.querySelector('#tab-inventory [data-use="water"]');
+      waterButton?.click();
+      add("Água potável pode ser usada diretamente na mochila", !!waterButton && liveState.needs.thirst === 85 && (liveState.player.inventory.find(item => item.item === "water")?.qty || 0) === waterBefore - 1);
       const menuToggle = document.getElementById("alterionMenuToggle");
       const menuPanel = document.getElementById("alterionMenuPanel");
       add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");

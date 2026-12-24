@@ -21,6 +21,9 @@ on:
       - "README.md"
       - "tests/**"
       - ".github/workflows/mythos-validation.yml"
+      - "alterion-campaign.mjs"
+      - "alterion-exploration.mjs"
+      - "ALTERION-CAMPANHA.md"
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +36,10 @@ jobs:
         with:
           node-version: 24
       - run: node tests/validate-mythos.cjs
+      - name: Install browser test runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/alterion-browser-test"
+          npm install --prefix "$RUNNER_TEMP/alterion-browser-test" --no-save --no-package-lock playwright
+          "$RUNNER_TEMP/alterion-browser-test/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: NODE_PATH="$RUNNER_TEMP/alterion-browser-test/node_modules" node tests/run-browser-smoke.cjs
