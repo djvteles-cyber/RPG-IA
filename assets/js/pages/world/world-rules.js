@@ -90,7 +90,8 @@
   btn.addEventListener("click",()=>{document.querySelectorAll(".tabs").forEach(x=>x.classList.remove("active"));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));panel.classList.add("active");btn.classList.add("active");renderSurvival();});
   function meter(label,value){
     const color=value<25?"#e47c83":value<50?"#d9b66b":"#63cda0";
-    return '<div class="entry"><div class="row"><b>'+label+'</b><strong>'+value+'/100</strong></div><div class="meter"><i style="width:'+value+'%;background:'+color+'"></i></div></div>';
+    const amount=Math.max(0,Math.min(100,Number(value)||0));
+    return '<div class="entry"><div class="row"><b>'+label+'</b><strong>'+amount+'/100</strong></div><div class="meter" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+amount+'" aria-valuetext="'+amount+' de 100"><i aria-hidden="true" style="width:'+amount+'%;background:'+color+'"></i></div></div>';
   }
   function renderSurvival(){
     if(!state)return;safeDefaults(state);

@@ -37,6 +37,10 @@
 
       const gameBridge = window.ALTERION_GAME_BRIDGE;
       const liveState = gameBridge?.getState?.();
+      const hpProgress = document.getElementById("hpBar")?.parentElement;
+      const energyProgress = document.getElementById("energyBar")?.parentElement;
+      add("Vida e energia têm barras anunciadas com valores atuais", hpProgress?.getAttribute("role") === "progressbar" && energyProgress?.getAttribute("role") === "progressbar" && Number(hpProgress?.getAttribute("aria-valuenow")) === liveState?.player?.hp && Number(energyProgress?.getAttribute("aria-valuenow")) === liveState?.player?.energy);
+      add("Barras de vida e energia informam seus limites", hpProgress?.getAttribute("aria-valuemax") === String(liveState?.player?.maxHp) && energyProgress?.getAttribute("aria-valuemax") === String(liveState?.player?.maxEnergy));
       const campaignBeforeCancel = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
       const stateBeforeCancel = JSON.stringify(liveState);
       const saveBeforeCancel = localStorage.getItem("alterion.save.v14");
@@ -148,6 +152,10 @@
         const visiblePanels = [...document.querySelectorAll("#game .main > .tabs")].filter(item => getComputedStyle(item).display !== "none");
         add("Aba " + id + " abre e contém conteúdo", !!panel && panel.classList.contains("active") && panel.textContent.trim().length > 20, panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
         add("Aba " + id + " fica visível sem sobrepor outras abas", !!panel && visiblePanels.length === 1 && visiblePanels[0] === panel, visiblePanels.map(item => item.id).join(", "));
+        if (id === "survival") {
+          const needBars = [...document.querySelectorAll("#needsBoard [role=progressbar]")];
+          add("Fome e sede têm barras acessíveis", needBars.length === 2 && needBars.every(bar => bar.getAttribute("aria-valuemin") === "0" && bar.getAttribute("aria-valuemax") === "100" && !!bar.getAttribute("aria-label")));
+        }
       }
       add("Exploração mantém 650 locais", window.ALTERION_EXPLORATION?.counts?.total === 650);
       add("Aba Campanha continua acessível", !!document.querySelector('.nav [data-tab="campaign"]') && !!document.getElementById("tab-campaign"));
