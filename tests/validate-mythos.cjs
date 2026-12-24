@@ -185,7 +185,7 @@ async function main() {
   coreDocument.getElementById("tab-journal").parentNode = { insertBefore() {} };
   vm.runInContext(scriptSources.get("./assets/js/pages/adventure/adventure-rules.js"), coreContext, { filename: "ALTERION contract runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
-  coreElements.get("specialty").value = "Arqueiro";
+  coreDocument.getElementById("specialty").value = "Arqueiro";
   vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
   const extendedCore = vm.runInContext("M", coreContext);
   const contractState = extendedCore.create({ name: "Contrato", race: "Humano", role: "Guardião", difficulty: "normal" });
