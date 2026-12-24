@@ -188,6 +188,11 @@ async function main() {
   assert.equal(save.missionOrder.length, 53);
   assert.deepEqual(save.missionOrder.slice(0, 3), ["prologue-1", "prologue-2", "prologue-3"]);
   assert.equal(save.age, 12);
+  for (const seed of ["validation-seed", "other-seed", "opening-lore-check"]) {
+    const openingSave = campaign.createCampaign(seed);
+    assert.equal(openingSave.age, 12, "The campaign opening must begin when the protagonist is twelve.");
+    assert.doesNotMatch(openingSave.opening.text, /\b(Maya|Leon|Nina)\b/, "The companions must not appear before the four-year time skip.");
+  }
   assert.equal(new Set(save.missionOrder).size, 53);
   assert.notDeepEqual(save.missionOrder, otherSave.missionOrder);
   assert.equal(Object.keys(save.missions).length, 0, "Mission content should be generated on demand.");
