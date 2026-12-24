@@ -210,6 +210,7 @@ async function main() {
   vm.runInContext(scriptSources.get("./assets/js/pages/adventure/adventure-rules.js"), coreContext, { filename: "ALTERION contract runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/world/world-rules.js"), coreContext, { filename: "ALTERION survival runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/market/market.js"), coreContext, { filename: "ALTERION faction runtime" });
+  vm.runInContext(scriptSources.get("./assets/js/core/intent-engine.js"), coreContext, { filename: "ALTERION intent runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
   coreDocument.getElementById("specialty").value = "Arqueiro";
   vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
@@ -231,6 +232,39 @@ async function main() {
     assert.ok(candidate.player.specialtyBonusesApplied, "Specialty bonuses must apply at runtime: " + specialty);
     assert.equal(candidate.player.specialty, specialty);
   }
+  const commandState = extendedCore.create({ name: "Comandos", race: "Humano", role: "Guardião", difficulty: "normal" });
+  const commandSnapshot = JSON.stringify(commandState);
+  assert.match(extendedCore.act(commandState, "status"), /Nível/);
+  assert.equal(JSON.stringify(commandState), commandSnapshot, "Status queries must not mutate game state.");
+  assert.match(extendedCore.act(commandState, "aceitar missão Ecos do Eclipse"), /Você aceitou/);
+  assert.ok(commandState.quests.active.route, "The natural-language mission command must activate its matching quest.");
+  assert.match(extendedCore.act(commandState, "aceitar missão Ecos do Eclipse"), /já está ativa/, "Repeating a mission command must not falsely report a new acceptance.");
+  const commandDrinkState = extendedCore.create({ name: "Comandos de água", race: "Humano", role: "Guardião", difficulty: "normal" });
+  commandDrinkState.needs.thirst = 40;
+  assert.match(extendedCore.act(commandDrinkState, "beber água"), /Água potável/);
+  assert.equal(commandDrinkState.needs.thirst, 85, "The natural-language drink command must restore thirst.");
+
+  const originalRandom = coreContext.Math.random;
+  coreContext.Math.random = () => 0.5;
+  const routeQuestState = extendedCore.create({ name: "Missão de rota", race: "Humano", role: "Guardião", difficulty: "normal" });
+  extendedCore.accept(routeQuestState, "route");
+  extendedCore.talk(routeQuestState, "maya", "Quero ajudar com as pistas.");
+  extendedCore.travel(routeQuestState, "trail");
+  extendedCore.explore(routeQuestState);
+  extendedCore.travel(routeQuestState, "ruins");
+  extendedCore.talk(routeQuestState, "maya", "Encontrei as pistas.");
+  assert.ok(routeQuestState.quests.completed.includes("route"), "The route quest must complete after its talk, clue and report objectives.");
+
+  const watchQuestState = extendedCore.create({ name: "Missão de vigia", race: "Humano", role: "Guardião", difficulty: "normal" });
+  extendedCore.accept(watchQuestState, "watch");
+  extendedCore.travel(watchQuestState, "trail");
+  extendedCore.travel(watchQuestState, "ironpost");
+  extendedCore.explore(watchQuestState);
+  extendedCore.travel(watchQuestState, "trail");
+  extendedCore.talk(watchQuestState, "nina", "Encontrei os rastros.");
+  assert.ok(watchQuestState.quests.completed.includes("watch"), "The watch quest must complete after scouting and reporting.");
+  coreContext.Math.random = originalRandom;
+
   const survivalState = extendedCore.create({ name: "Sobrevivência", race: "Humano", role: "Guardião", difficulty: "normal" });
   assert.ok(survivalState.player.inventory.some(item => item.item === "water" && item.qty > 0), "New characters must receive potable water.");
   survivalState.player.energy = 0;

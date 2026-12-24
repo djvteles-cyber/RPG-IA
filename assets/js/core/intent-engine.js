@@ -188,8 +188,8 @@
       return "Receitas disponíveis: atadura (2 ervas), kit de viagem (2 pães + 1 madeira) e lâmina reforçada (4 ferros + 2 madeiras).";
     }
     if(includesAny(t,["aceitar missao","pegar missao","iniciar missao","quero a missao"])){
-      if(includesAny(t,["rota","maya","comercio"]))return M.accept(s,"route"),"Você aceitou a missão Ecos do Eclipse.";
-      if(includesAny(t,["vigia","fronteira","nina"]))return M.accept(s,"watch"),"Você aceitou a missão Rastros do Reino de Ferro.";
+      if(includesAny(t,["rota","maya","comercio"])){if(s.quests.active.route||s.quests.completed.includes("route"))return "A missão Ecos do Eclipse já está ativa ou foi concluída.";M.accept(s,"route");return "Você aceitou a missão Ecos do Eclipse.";}
+      if(includesAny(t,["vigia","fronteira","nina"])){if(s.quests.active.watch||s.quests.completed.includes("watch"))return "A missão Rastros do Reino de Ferro já está ativa ou foi concluída.";M.accept(s,"watch");return "Você aceitou a missão Rastros do Reino de Ferro.";}
       return "Qual delas você quer aceitar: Ecos do Eclipse, com Maya, ou Rastros do Reino de Ferro, com Nina?";
     }
     if(includesAny(t,["missao","missoes","tarefas","objetivos"])){
