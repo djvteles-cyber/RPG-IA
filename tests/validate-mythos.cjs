@@ -38,15 +38,22 @@ async function main() {
   }
   assert.equal([...html.matchAll(/<script\b/gi)].length, 1, "index.html should start only the page loader.");
   assert.ok(html.includes('src="./assets/js/ui/page-loader.js"'), "The page loader must be the entry point for game systems.");
-  const source = html + "\n" + pageMarkup.join("\n") + "\n" + [...scriptSources.values()].join("\n");
+
   const raceScript = fs.readFileSync(path.join(root, "assets/js/pages/character/races.js"), "utf8");
-  const styles = [...html.matchAll(/<link\b([^>]*)>/gi)].filter(match => /rel=["']stylesheet["']/.test(match[1]));
+  const styles = [...html.matchAll(/<link[^>]*>/gi)].filter(match => match[0].includes('rel="stylesheet"'));
   assert.equal(styles.length, 5, "Page styles should be loaded from separate CSS files.");
+  const styleSources = [];
   for (const match of styles) {
-    const href = (match[1].match(/\bhref=["']([^"']+)["']/) || [])[1];
-    assert.ok(href && fs.existsSync(path.join(root, href.replace(/^\.\//, ""))), "Missing stylesheet: " + href);
+    const href = (match[0].split('href="')[1] || "").split('"')[0];
+    const file = path.join(root, href.startsWith("./") ? href.slice(2) : href);
+    assert.ok(href && fs.existsSync(file), "Missing stylesheet: " + href);
+    styleSources.push(fs.readFileSync(file, "utf8"));
   }
   assert.ok(!/<style\b/i.test(html), "index.html must not contain embedded style blocks.");
+  assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/core.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign core must import the root campaign module.");
+  assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign UI must import the root campaign module.");
+  assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/exploration/interface.js"), "utf8").includes('import("../../../../alterion-exploration.mjs")'), "Exploration must import the root exploration module.");
+  const source = html + "\n" + pageMarkup.join("\n") + "\n" + [...scriptSources.values()].join("\n") + "\n" + styleSources.join("\n");
 
   const staticTabs = ["adventure", "world", "quests", "people", "market", "character", "inventory", "exploration", "journal"];
   for (const tab of staticTabs) {
@@ -241,7 +248,8 @@ async function main() {
   assert.ok(source.includes("Técnica (15 de energia)"), "The skill energy cost must use correct Portuguese grammar.");
   assert.ok(source.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
   assert.ok(!source.includes("Charme") && source.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
-  const staticIds = [...html.matchAll(/[ \t\r\n]id=["']([^"']+)["']/g)].map(match => match[1]);
+  const staticMarkup = html + "\n" + pageMarkup.join("\n");
+  const staticIds = [...staticMarkup.matchAll(/[ \t\r\n]id=["']([^"']+)["']/g)].map(match => match[1]);
   assert.equal(new Set(staticIds).size, staticIds.length, "Static HTML element IDs must be unique.");
   assert.ok(source.includes('id="command" aria-label="Conte o que você quer fazer"'), "The action input must have an accessible name.");
   assert.ok(source.includes('id="lexiconQuery" aria-label="Pesquisar uma palavra"'), "The lexicon search must have an accessible name.");
