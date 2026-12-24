@@ -41,6 +41,14 @@ async function main() {
   assert.ok(browserSmoke.includes("ALTERION BROWSER TEST"), "Browser smoke test report is missing.");
   assert.ok(readme.includes("ALTERION") && !readme.includes("50 missões"), "README must not expose the mission total.");
 
+  assert.ok(html.includes("age:12"), "New characters must begin at the canonical age of 12.");
+  assert.ok(!html.includes("age:18+Math.floor(Math.random()*18)"), "Character origin must not override the campaign age.");
+  assert.ok((html.match(/s\.origin\.age=s\.storyCampaign\?\.age===16\?16:12/g)||[]).length===2, "Existing saves must migrate to the canonical campaign age without losing the age-16 time skip.");
+  assert.ok(html.includes("s.player.energy=clamp(s.player.energy+2,0,s.player.maxEnergy)"), "A world tick must not refund more energy than exploration and travel consume.");
+  assert.ok(html.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
+  assert.ok(html.includes('id="campaignVersion">Campanha 3.3'), "The campaign UI version must match the current campaign module.");
+  assert.ok(html.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
+
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
   assert.equal(campaign.CHAPTERS.length, 1);
