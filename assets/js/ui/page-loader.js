@@ -27,7 +27,6 @@
     { src: "./assets/js/pages/character/specialties.js", id: "mythos-specialty-expansion" },
     { src: "./assets/js/ui/intro.js" },
     { src: "./assets/js/ui/mobile-controls.js", id: "alterion-mobile-controls" },
-    { src: "./assets/js/ui/mobile-immersive.js", id: "alterion-mobile-immersive" },
     { src: "./assets/js/ui/mobile-menu.js", id: "alterion-mobile-menu-drawer" },
     { src: "./assets/js/pages/campaign/core.mjs", id: "alterion-campaign-core", type: "module" },
     { src: "./assets/js/pages/campaign/interface.mjs", id: "alterion-campaign-ui", type: "module" },

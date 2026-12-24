@@ -31,14 +31,16 @@ A aba de exploração e a campanha são criadas pelos seus próprios módulos.
 - `assets/js/pages/campaign/`: abertura e interface da campanha.
 - `assets/js/pages/exploration/`: locais, encontros e equipamentos.
 - `assets/js/pages/lexicon/`: vocabulário e consulta de palavras.
-- `assets/js/ui/`: carregamento das telas, introdução e controles móveis.
+- `assets/js/ui/`: carregamento das telas, introdução, menu acessível e controles móveis.
 
 ## CSS
 
 - `assets/css/base.css`: tema e regras visuais compartilhadas.
 - `assets/css/components/`: componentes reutilizáveis.
-- `assets/css/layout/`: estrutura geral das telas.
-- `assets/css/pages/`: estilos específicos de telas como vocabulário e seleção de personagem.
+- `assets/css/layout/`: estrutura geral das telas e regras responsivas.
+- `assets/css/layout/responsive.css`: ajustes compartilhados para celulares e telas menores.
+- `assets/css/pages/`: estilos específicos de cada tela, como aventura, vocabulário e seleção de personagem.
+- `assets/css/pages/adventure.css`: aparência exclusiva da tela de aventura.
 
 ## Como uma tela é carregada
 

@@ -32,6 +32,13 @@
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
       add("Novo jogo inicia o personagem", gameStarted);
+      const menuToggle = document.getElementById("alterionMenuToggle");
+      const menuPanel = document.getElementById("alterionMenuPanel");
+      add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");
+      menuToggle?.click();
+      add("Menu móvel abre e atualiza seu estado acessível", !!menuPanel && document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "true");
+      menuToggle?.click();
+      add("Menu móvel fecha e atualiza seu estado acessível", !document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "false");
       const ui = window.ALTERION_CAMPAIGN_UI;
       const campaign = ui?.getCampaign?.();
       add("Campanha inicial criada automaticamente", !!campaign);

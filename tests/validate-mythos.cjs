@@ -15,7 +15,7 @@ async function main() {
   new vm.Script(loader, { filename: "assets/js/ui/page-loader.js" });
   const scriptPaths = [...loader.matchAll(/src: ["']([^"']+\.m?js)["']/g)].map(match => match[1]);
   const pagePaths = [...loader.matchAll(/file: ["']([^"']+\.html)["']/g)].map(match => match[1]);
-  assert.equal(scriptPaths.length, 19, "The loader must start all game scripts in the original order.");
+  assert.equal(scriptPaths.length, 18, "The loader must start all game scripts in the original order.");
   assert.equal(pagePaths.length, 8, "Each static game page must have its own HTML file.");
   const scriptSources = new Map();
   for (const src of scriptPaths) {
@@ -31,6 +31,7 @@ async function main() {
     const file = path.join(root, pagePath.replace(/^\.\//, ""));
     assert.ok(fs.existsSync(file), "Missing page HTML: " + pagePath);
     const markup = fs.readFileSync(file, "utf8");
+    assert.ok(!/\\sstyle=/i.test(markup), "Page styles must live in CSS files: " + pagePath);
     const key = path.basename(pagePath, ".html");
     assert.ok(markup.includes('id="tab-' + key + '"'), "Page markup must keep its tab ID: " + pagePath);
     assert.ok(html.includes('id="page-' + key + '"'), "The index must provide a mount for " + pagePath);
@@ -38,6 +39,9 @@ async function main() {
   }
   assert.equal([...html.matchAll(/<script\b/gi)].length, 1, "index.html should start only the page loader.");
   assert.ok(html.includes('src="./assets/js/ui/page-loader.js"'), "The page loader must be the entry point for game systems.");
+  assert.ok(scriptPaths.filter(src => src.endsWith("/mobile-controls.js")).length === 1, "Mobile fullscreen behavior must be registered only once.");
+  assert.ok(!scriptPaths.some(src => src.endsWith("/mobile-immersive.js")), "The duplicate mobile fullscreen module must not load.");
+  assert.ok(!/\\sstyle=/i.test(html), "index.html must not contain inline style attributes.");
 
   const raceScript = fs.readFileSync(path.join(root, "assets/js/pages/character/races.js"), "utf8");
   const archetypes = [...raceScript.matchAll(/"([^"]+)":\{stats:[\s\S]{0,500}?passive:"([^"]+)",desc:"([^"]+)"\}/g)];
@@ -50,7 +54,7 @@ async function main() {
   assert.equal(specialties.length, 12, "The character catalog should keep all 12 specialties.");
   assert.equal(new Set(specialties.map(item => item[2])).size, 12, "Each specialty needs its own description.");
   const styles = [...html.matchAll(/<link[^>]*>/gi)].filter(match => match[0].includes('rel="stylesheet"'));
-  assert.equal(styles.length, 5, "Page styles should be loaded from separate CSS files.");
+  assert.equal(styles.length, 7, "Page styles should be loaded from separate CSS files.");
   const styleSources = [];
   for (const match of styles) {
     const href = (match[0].split('href="')[1] || "").split('"')[0];
