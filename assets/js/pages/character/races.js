@@ -298,10 +298,19 @@
     const variant=name.match(/ de (Rubi|Safira|Esmeralda|Obsidiana|Ouro|Dourado|Crepúsculo|Boreal|Deserto|Marinho|Cinza|Cinzento)$/i);
     if(variant){
       const tone=variant[1].toLowerCase();
-      if(["rubi","dourado","ouro"].includes(tone)){stats.strength=(stats.strength||0)+1;}
-      else if(["safira","boreal","marinho"].includes(tone)){stats.perception=(stats.perception||0)+1;}
-      else if(["esmeralda","deserto"].includes(tone)){stats.vitality=(stats.vitality||0)+1;}
-      else if(["obsidiana","crepúsculo","cinza","cinzento"].includes(tone)){stats.intellect=(stats.intellect||0)+1;}
+      const variantStat=["rubi","dourado","ouro"].includes(tone)?"strength":
+        ["safira","boreal","marinho"].includes(tone)?"perception":
+        ["esmeralda","deserto"].includes(tone)?"vitality":
+        ["obsidiana","crepúsculo","cinza","cinzento"].includes(tone)?"intellect":null;
+      if(variantStat&&(stats[variantStat]||0)<3){
+        const total=Object.values(stats).reduce((sum,value)=>sum+value,0);
+        if(total<4){
+          stats[variantStat]=(stats[variantStat]||0)+1;
+        }else{
+          const donor=Object.keys(stats).filter(key=>key!==variantStat&&stats[key]>1).sort((a,b)=>stats[b]-stats[a])[0];
+          if(donor){stats[donor]--;stats[variantStat]=(stats[variantStat]||0)+1;}
+        }
+      }
     }
     const bonusText=Object.entries(stats).map(([key,value])=>"+"+value+" "+statLabels[key]);
     if(profile.hp)bonusText.push("+"+profile.hp+" Vida máxima");
