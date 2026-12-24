@@ -33,6 +33,30 @@ async function main() {
   assert.ok(html.includes("activateCampaignTab();"), "Starting or loading a save must open the campaign tab.");
   assert.ok(html.includes("ALTERION_PENDING_CAMPAIGN_BOOT"), "Campaign startup must survive a slow module download.");
   assert.ok(html.includes("fillRaces();") && html.includes("roleSelect.innerHTML=Object.keys(archetypes)"), "The race and specialty catalogs must populate dynamically.");
+  const racialStart = html.indexOf("  const raceNames = [");
+  const racialEndMarker = "  window.MYTHOS_RACES=races;";
+  const racialEnd = html.indexOf(racialEndMarker, racialStart) + racialEndMarker.length;
+  assert.ok(racialStart >= 0 && racialEnd > racialStart, "The racial catalog and heritage rules must be present.");
+  const racialContext = vm.createContext({ window: {} });
+  vm.runInContext(html.slice(racialStart, racialEnd), racialContext, { filename: "ALTERION racial heritage catalog" });
+  const racialCatalog = racialContext.window.MYTHOS_RACES;
+  assert.equal(racialCatalog.length, 251, "Every listed race must receive a heritage profile.");
+  assert.equal(new Set(racialCatalog.map(race => race.name)).size, 251, "Race names must remain unique.");
+  for (const race of racialCatalog) {
+    assert.ok(race.heritage.name && race.heritage.desc && race.lore.length > 40, "Every race needs a readable heritage and lore: " + race.name);
+    assert.ok(Object.values(race.heritage.stats).every(value => Number.isInteger(value) && value >= 1 && value <= 3), "Racial attribute bonuses must stay small and intentional: " + race.name);
+    assert.ok(Object.values(race.heritage.stats).reduce((sum, value) => sum + value, 0) <= 4, "No race should dominate several attributes at once: " + race.name);
+    assert.ok(race.heritage.hp <= 16 && race.heritage.energy <= 16, "Racial resource bonuses must remain within the balance budget: " + race.name);
+  }
+  const heritageOf = name => racialCatalog.find(race => race.name === name).heritage;
+  assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Anão da Montanha").stats)), { vitality: 2, strength: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Orc").stats)), { strength: 2, vitality: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Alto Elfo").stats)), { agility: 2, perception: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Humano").stats)), { charisma: 1, luck: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Descendente do Rei Demônio").stats)), { strength: 2, intellect: 1, charisma: 1 });
+  assert.ok(heritageOf("Elemental de Rubi").energy > 0, "Elemental variants must receive an elemental heritage instead of a generic fallback.");
+  assert.ok(!html.includes("racialRandomStats"), "Racial attributes must not be assigned through random rolls.");
+
   assert.ok(html.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
   assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
   assert.ok(html.includes("window.ALTERION_EMBLEM_MARKUP(p.race,\"race\")"), "The main renderer must call the exported emblem helper.");
