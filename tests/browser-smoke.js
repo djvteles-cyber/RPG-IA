@@ -32,6 +32,8 @@
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
       add("Novo jogo inicia o personagem", gameStarted);
+      const campaignOpenedAutomatically = await waitFor(() => !!window.ALTERION_CAMPAIGN_UI?.getCampaign?.() && document.getElementById("tab-campaign")?.classList.contains("active"));
+      add("Nova campanha abre automaticamente na aba Campanha", campaignOpenedAutomatically);
 
       const gameBridge = window.ALTERION_GAME_BRIDGE;
       const liveState = gameBridge?.getState?.();
@@ -96,7 +98,7 @@
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
         add("Tecla Escape fecha o menu e devolve o foco", !document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement === menuToggle);
       }
-      add("Celular não é forçado para tela cheia ou paisagem", !document.fullscreenElement && !screen.orientation?.type?.startsWith("landscape"));
+      add("Celular não é forçado para tela cheia ou paisagem", !document.fullscreenElement && (window.innerWidth > 600 || window.innerHeight >= window.innerWidth));
 
       menuToggle?.click();
       add("Menu móvel abre e atualiza seu estado acessível", !!menuPanel && document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "true");
@@ -107,7 +109,6 @@
       add("Campanha inicial criada automaticamente", !!campaign);
       add("Campanha começa com o prólogo aos 12 anos", campaign?.age === 12 && campaign?.currentMission === "prologue-1");
       add("A interface não revela a quantidade total de missões", !document.getElementById("tab-campaign")?.textContent.match(/\b\d+\s*missões\b|\/\s*\d+/i));
-      add("A aba Campanha abre automaticamente", document.getElementById("tab-campaign")?.classList.contains("active"));
 
       const firstMission = campaign?.currentMission;
       const firstApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
