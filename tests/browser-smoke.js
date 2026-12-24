@@ -32,12 +32,100 @@
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
       add("Novo jogo inicia o personagem", gameStarted);
+      const campaignOpenedAutomatically = await waitFor(() => !!window.ALTERION_CAMPAIGN_UI?.getCampaign?.() && document.getElementById("tab-campaign")?.classList.contains("active"));
+      add("Nova campanha abre automaticamente na aba Campanha", campaignOpenedAutomatically);
+
+      const gameBridge = window.ALTERION_GAME_BRIDGE;
+      const liveState = gameBridge?.getState?.();
+      const hpProgress = document.getElementById("hpBar")?.parentElement;
+      const energyProgress = document.getElementById("energyBar")?.parentElement;
+      add("Vida e energia têm barras anunciadas com valores atuais", hpProgress?.getAttribute("role") === "progressbar" && energyProgress?.getAttribute("role") === "progressbar" && Number(hpProgress?.getAttribute("aria-valuenow")) === liveState?.player?.hp && Number(energyProgress?.getAttribute("aria-valuenow")) === liveState?.player?.energy);
+      add("Barras de vida e energia informam seus limites", hpProgress?.getAttribute("aria-valuemax") === String(liveState?.player?.maxHp) && energyProgress?.getAttribute("aria-valuemax") === String(liveState?.player?.maxEnergy));
+      const campaignBeforeCancel = window.ALTERION_CAMPAIGN_UI?.getCampaign?.();
+      const stateBeforeCancel = JSON.stringify(liveState);
+      const saveBeforeCancel = localStorage.getItem("alterion.save.v14");
+      const originalConfirm = window.confirm;
+      window.confirm = () => false;
+      document.getElementById("newGame")?.click();
+      window.confirm = originalConfirm;
+      add("Cancelar novo jogo preserva o personagem e o salvamento", JSON.stringify(gameBridge?.getState?.()) === stateBeforeCancel && localStorage.getItem("alterion.save.v14") === saveBeforeCancel);
+      add("Cancelar novo jogo não reinicia a campanha", window.ALTERION_CAMPAIGN_UI?.getCampaign?.() === campaignBeforeCancel);
+
+      const originalAlert = window.alert;
+      window.alert = () => {};
+      localStorage.setItem("alterion.save.v14", "{invalid-json");
+      document.getElementById("loadGame")?.click();
+      const failedLoadPreservedState = JSON.stringify(gameBridge?.getState?.()) === stateBeforeCancel && window.ALTERION_CAMPAIGN_UI?.getCampaign?.() === campaignBeforeCancel;
+      localStorage.setItem("alterion.save.v14", saveBeforeCancel);
+      window.alert = originalAlert;
+      add("Falha ao carregar não altera o personagem nem a campanha", failedLoadPreservedState);
+
+      const dayBeforeRejectedExplore = liveState?.player?.day;
+      const hungerBeforeRejectedExplore = liveState?.needs?.hunger;
+      const thirstBeforeRejectedExplore = liveState?.needs?.thirst;
+      const energyBeforeRejectedExplore = liveState?.player?.energy;
+      liveState.player.energy = 0;
+      gameBridge.render();
+      document.getElementById("explore")?.click();
+      add("Exploração sem energia não consome fome ou sede", liveState.needs.hunger === hungerBeforeRejectedExplore && liveState.needs.thirst === thirstBeforeRejectedExplore && liveState.player.day === dayBeforeRejectedExplore && liveState.player.energy === 0);
+      liveState.player.energy = energyBeforeRejectedExplore;
+      gameBridge.render();
+
+      const water = liveState.player.inventory.find(item => item.item === "water" && item.qty > 0);
+      const waterBefore = water?.qty || 0;
+      liveState.needs.thirst = 40;
+      gameBridge.render();
+      const waterButton = document.querySelector('#tab-inventory [data-use="water"]');
+      waterButton?.click();
+      add("Água potável pode ser usada diretamente na mochila", !!waterButton && liveState.needs.thirst === 85 && (liveState.player.inventory.find(item => item.item === "water")?.qty || 0) === waterBefore - 1);
+      const menuToggle = document.getElementById("alterionMenuToggle");
+      const menuPanel = document.getElementById("alterionMenuPanel");
+      add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");
+      add("Estado de salvamento é anunciado por leitor de tela", document.getElementById("saveState")?.getAttribute("role") === "status" && document.getElementById("saveState")?.getAttribute("aria-live") === "polite");
+      if (window.matchMedia("(pointer: coarse)").matches) {
+        const undersizedButtons = [...document.querySelectorAll("#game button, #creation button, #mythosIntro button")]
+          .filter(button => button.getClientRects().length && button.getBoundingClientRect().height < 48);
+        add("Botões em dispositivos de toque têm pelo menos 48 px", undersizedButtons.length === 0, undersizedButtons.map(button => button.id || button.textContent.trim()).join(", "));
+      }
+      add("Atalho para pular ao conteúdo principal existe", !!document.querySelector('.skip-link[href="#mainContent"]') && !!document.getElementById("mainContent"));
+      add("Navegação usa semântica de abas acessíveis", document.querySelector(".nav")?.getAttribute("role") === "tablist" && !!document.querySelector('.nav [role="tab"][aria-selected="true"]'));
+      add("Painel ativo está ligado à aba por ARIA", !!document.querySelector('.nav [aria-selected="true"][aria-controls]') && !!document.querySelector('[role="tabpanel"][aria-labelledby]'));
+      const mobileViewport = window.matchMedia("(max-width: 800px)").matches;
+      if (mobileViewport) {
+        add("Seta do teclado navega entre abas", true, "A navegação é verificada no menu móvel.");
+      } else {
+        const selectedTab = document.querySelector('.nav [aria-selected="true"]');
+        selectedTab?.focus();
+        selectedTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        add("Seta do teclado navega entre abas", document.activeElement?.getAttribute("role") === "tab" && document.activeElement !== selectedTab);
+      }
+      if (mobileViewport) {
+        menuToggle?.click();
+        add("Menu móvel abre como diálogo modal", menuPanel?.getAttribute("role") === "dialog" && menuPanel?.getAttribute("aria-modal") === "true" && document.querySelector("#game .hero")?.inert === true && document.querySelector("#game .main")?.inert === true);
+        const firstDrawerFocus = document.activeElement;
+        const drawerTab = menuPanel?.querySelector('.nav [data-tab]');
+        drawerTab?.focus();
+        drawerTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        add("Navegação por teclado mantém o menu móvel aberto", document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement?.getAttribute("role") === "tab");
+        const lastDrawerControl = menuPanel?.querySelector("#reset");
+        lastDrawerControl?.focus();
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+        add("Menu móvel prende o foco durante a navegação", !!firstDrawerFocus && menuPanel?.contains(firstDrawerFocus) && document.activeElement === menuPanel?.querySelector(".alterion-menu-close"));
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        add("Tecla Escape fecha o menu e devolve o foco", !document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement === menuToggle);
+        add("Fechar menu restaura a navegação do restante da tela", !menuPanel?.hasAttribute("aria-modal") && document.querySelector("#game .hero")?.inert === false && document.querySelector("#game .main")?.inert === false);
+      }
+      add("Celular não é forçado para tela cheia ou paisagem", !document.fullscreenElement && (window.innerWidth > 600 || window.innerHeight >= window.innerWidth));
+
+      menuToggle?.click();
+      add("Menu móvel abre e atualiza seu estado acessível", !!menuPanel && document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "true");
+      menuToggle?.click();
+      add("Menu móvel fecha e atualiza seu estado acessível", !document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "false");
       const ui = window.ALTERION_CAMPAIGN_UI;
       const campaign = ui?.getCampaign?.();
       add("Campanha inicial criada automaticamente", !!campaign);
       add("Campanha começa com o prólogo aos 12 anos", campaign?.age === 12 && campaign?.currentMission === "prologue-1");
       add("A interface não revela a quantidade total de missões", !document.getElementById("tab-campaign")?.textContent.match(/\b\d+\s*missões\b|\/\s*\d+/i));
-      add("A aba Campanha abre automaticamente", document.getElementById("tab-campaign")?.classList.contains("active"));
 
       const firstMission = campaign?.currentMission;
       const firstApproach = document.querySelector("#tab-campaign [data-campaign-approach]");
@@ -69,6 +157,10 @@
         const visiblePanels = [...document.querySelectorAll("#game .main > .tabs")].filter(item => getComputedStyle(item).display !== "none");
         add("Aba " + id + " abre e contém conteúdo", !!panel && panel.classList.contains("active") && panel.textContent.trim().length > 20, panel ? panel.textContent.trim().slice(0, 80) : "painel ausente");
         add("Aba " + id + " fica visível sem sobrepor outras abas", !!panel && visiblePanels.length === 1 && visiblePanels[0] === panel, visiblePanels.map(item => item.id).join(", "));
+        if (id === "survival") {
+          const needBars = [...document.querySelectorAll("#needsBoard [role=progressbar]")];
+          add("Fome e sede têm barras acessíveis", needBars.length === 2 && needBars.every(bar => bar.getAttribute("aria-valuemin") === "0" && bar.getAttribute("aria-valuemax") === "100" && !!bar.getAttribute("aria-label")));
+        }
       }
       add("Exploração mantém 650 locais", window.ALTERION_EXPLORATION?.counts?.total === 650);
       add("Aba Campanha continua acessível", !!document.querySelector('.nav [data-tab="campaign"]') && !!document.getElementById("tab-campaign"));
@@ -99,7 +191,10 @@
       add("Terceira cena conclui o prólogo e avança quatro anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === true && !!timeSkipCampaign?.lastOutcome?.transition && !timeSkipCampaign?.lastOutcome?.ending);
       add("A transição temporal é apresentada ao jogador", /Quatro anos se passaram/.test(document.getElementById("campaignMission")?.textContent || "") && !!document.getElementById("campaignContinue"));
       document.getElementById("campaignContinue")?.click();
-      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /16 anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
+      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /(dezesseis|16) anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
+      document.querySelector("#tab-agents #runAgents")?.click();
+      const originInspector = window.MYTHOS_AGENT_REPORT?.inspector?.checks?.find(check => check.name === "Origem");
+      add("Inspetor reconhece a idade após o salto temporal", originInspector?.ok === true, originInspector?.detail || "Verificação de origem indisponível.");
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }

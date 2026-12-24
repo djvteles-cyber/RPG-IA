@@ -1,0 +1,138 @@
+/* ALTERION — HUD responsivo para celular, tablet e computador */
+:root { color-scheme: dark; }
+#game, #game * { min-width: 0; }
+#game img, #game canvas, #game video { max-width: 100%; }
+#game button, #game input, #game select { max-width: 100%; }
+#game button:focus-visible, #game a:focus-visible, #game input:focus-visible, #game select:focus-visible { outline: 2px solid var(--gold, #d9b66b); outline-offset: 2px; }
+#game .main { min-width: 0; }
+#game .panel { overflow-wrap: anywhere; }
+#game .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  #game .layout { grid-template-columns: 190px minmax(0, 1fr); gap: 10px; }
+  #game .side { min-width: 0; }
+  #game .side .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  #game .side .nav button { min-width: 0; width: 100%; padding: 9px 7px; font-size: 11px; text-align: left; }
+  #game .side > section { padding: 11px; }
+  #game .hero { padding: 16px; }
+  #game .hero h1 { font-size: clamp(22px, 3vw, 30px); }
+  #game .stat { padding: 9px; }
+  #game .stat b { font-size: clamp(14px, 1.7vw, 19px); }
+}
+
+@media (max-width: 800px) {
+  body.alterion-menu-visible { overflow: hidden; }
+  html, body { min-height: 100%; overscroll-behavior-y: contain; }
+  body { font-size: 14px; padding-bottom: env(safe-area-inset-bottom); }
+  .top { min-height: 54px; padding: 8px 12px; gap: 8px; }
+  .brand { font-size: 17px; letter-spacing: .1em; }
+  .sub { font-size: 8px; line-height: 1.4; letter-spacing: .08em; }
+  #saveState { font-size: 10px; white-space: nowrap; }
+  .wrap { width: 100%; max-width: 100%; padding: 9px 9px 20px; }
+  #game .layout { display: block; }
+  #game .main { width: 100%; }
+  #game .hero { margin-bottom: 9px; padding: 13px 12px; border-radius: 13px; }
+  #game .hero .row { align-items: flex-start; gap: 8px; }
+  #game .hero h1 { font-size: clamp(20px, 5vw, 26px); line-height: 1.15; }
+  #game .hero p { font-size: 12px; margin-bottom: 6px; }
+  #game .hero-summary { flex: 0 0 auto; text-align: right; }
+  #game .hero .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  #game .stat { min-width: 0; padding: 9px; border-radius: 10px; }
+  #game .stat b { font-size: 16px; overflow-wrap: anywhere; }
+  #game .panel { margin-bottom: 9px; padding: 12px; border-radius: 12px; }
+  #game .columns { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #game .columns .panel { margin-bottom: 0; }
+  #game .row { flex-wrap: wrap; gap: 7px; }
+  #game .row > button { flex: 1 1 120px; }
+  #game button { min-height: 44px; touch-action: manipulation; }
+  #game input, #game select { min-height: 44px; font-size: 16px; }
+  #game .composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  #game .composer input { min-width: 0; margin: 0; }
+  #game .composer button { width: auto; padding: 10px 12px; white-space: nowrap; }
+  #game .chat { height: clamp(200px, 38svh, 340px); min-height: 180px; padding: 9px; }
+  #game .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #game .region, #game .entry { min-width: 0; padding: 10px; }
+  #game .region { min-height: 100px; }
+  #game .footer { padding: 12px 6px; }
+  #game .side { display: none; position: fixed; z-index: 12001; inset: max(10px, env(safe-area-inset-top)) 10px auto; width: auto; max-height: calc(100dvh - 20px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid #786344; border-radius: 16px; background: linear-gradient(160deg, #111d2d, #080e18); box-shadow: 0 18px 70px #000d; }
+  #game.alterion-menu-open .side { display: block; }
+  #game .side > section:first-child { padding: 10px; background: transparent; }
+  #game .side > section:first-child > .eyebrow { display: block; margin: 0 0 10px; }
+  #game .side .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0; }
+  #game .side .nav button { width: 100%; min-width: 0; min-height: 44px; padding: 10px 8px; border: 1px solid #34445c; border-radius: 10px; font-size: 12px; text-align: left; white-space: normal; }
+  #game .side > section:nth-child(2) { display: block; }
+  #game #saveNow, #game #reset { width: calc(50% - 5px); min-height: 44px; margin: 7px 3px 0 0; font-size: 11px; }
+  #game .alterion-menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 12px; margin: 0 0 9px; border: 1px solid #8e774d; border-radius: 10px; background: linear-gradient(135deg, #302a20, #182235); color: #f2dba8; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  #game .alterion-menu-backdrop { display: none; position: fixed; inset: 0; z-index: 12000; background: #02050bd9; backdrop-filter: blur(4px); }
+  #game.alterion-menu-open .alterion-menu-backdrop { display: block; }
+  #game .side .alterion-menu-close { display: block; width: 100%; min-height: 42px; margin: 0 0 8px; padding: 8px; background: #263247; border: 1px solid #48566d; border-radius: 9px; color: #e6d7b7; font-size: 11px; }
+  #creation .creation-banner { padding: 20px 15px; }
+  #creation .creation-banner h1 { font-size: 28px; }
+  #creation .creation-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 10px; }
+  #creation .creation-lore { padding: 5px; }
+  #creation .creation-form { min-width: 0; }
+  #creation .formgrid, #creation .creation-actions { grid-template-columns: minmax(0, 1fr); }
+  #creation .creation-actions { display: grid; gap: 8px; }
+  #creation .creation-actions button { width: 100%; min-height: 48px; }
+  #mythosIntro .intro-wrap { padding: 22px 12px; }
+  #mythosIntro .intro-mark { width: 62px; height: 62px; margin-bottom: 18px; }
+  #mythosIntro .intro-mark span { font-size: 30px; }
+  #mythosIntro .intro-kicker { font-size: 9px; letter-spacing: .2em; }
+  #mythosIntro h1 { font-size: clamp(38px, 12vw, 68px); letter-spacing: .08em; }
+  #mythosIntro .intro-sub { font-size: 11px; letter-spacing: .15em; }
+  #mythosIntro .intro-copy { font-size: 13px; margin-bottom: 24px; }
+  #mythosIntro .intro-start { min-height: 50px; width: min(280px, 90%); font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .wrap { padding-left: 7px; padding-right: 7px; }
+  #game .hero { padding: 11px 10px; }
+  #game .hero h1 { font-size: 20px; }
+  #game .hero-summary { font-size: 11px; }
+  #game .map { grid-template-columns: minmax(0, 1fr); }
+  #game .side .nav { gap: 5px; }
+  #game .side .nav button { font-size: 11px; padding: 9px 7px; }
+  #game .composer { grid-template-columns: minmax(0, 1fr); }
+  #game .composer button { width: 100%; }
+}
+@media (max-width: 800px) and (orientation: landscape) {
+  #game .hero .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #game .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #game .chat { height: 32svh; min-height: 150px; }
+}
+@media (min-width: 801px) {
+  #game .alterion-menu-toggle, #game .alterion-menu-backdrop, #game .alterion-menu-close { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game *, #creation *, #mythosIntro * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Alvos ampliados em tablets e dispositivos com toque. */
+@media (pointer: coarse) {
+  #game button, #creation button, #mythosIntro button { min-height: 48px; }
+  #game input, #game select, #creation input, #creation select { min-height: 48px; }
+}
+
+/* Acessibilidade: navegação por teclado, foco e leitura assistiva */
+.skip-link {
+  position: fixed; z-index: 20000; top: 8px; left: 8px;
+  transform: translateY(-160%); padding: 12px 16px;
+  border: 2px solid var(--gold, #d9b66b); border-radius: 9px;
+  background: #080e18; color: #fff; font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #f2d28b !important; outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px #090d16 !important;
+}
+#game .nav button[aria-selected="true"] { border-color: var(--gold, #d9b66b); }
+#game [role="tabpanel"]:focus { outline-offset: 5px; }
+@media (max-width: 800px) {
+  .skip-link { font-size: 14px; }
+  #game .side .nav button { min-height: 48px; }
+  #game .alterion-menu-toggle, #game .side .alterion-menu-close { min-height: 48px; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: #8190a5; --muted: #c2ccda; }
+  #game .panel, #game .entry, #game button { border-width: 2px; }
+}

@@ -1,0 +1,1 @@
+(()=>{const intro=document.getElementById("mythosIntro"),start=document.getElementById("introStart");if(!intro||!start)return;start.addEventListener("click",()=>{intro.classList.add("leaving");window.setTimeout(()=>intro.remove(),700);});})();
