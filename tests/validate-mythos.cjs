@@ -206,6 +206,23 @@ async function main() {
   coreDocument.getElementById("specialty").value = "Arqueiro";
   vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
   const extendedCore = vm.runInContext("M", coreContext);
+
+  for (const race of coreContext.window.MYTHOS_RACES) {
+    const candidate = extendedCore.create({ name: "Teste de linhagem", race: race.name, role: "Guardião", specialty: "Arqueiro", difficulty: "normal" });
+    assert.ok(candidate.player.raceBonusesApplied, "Racial bonuses must apply at runtime: " + race.name);
+    assert.ok(Object.values(candidate.player.stats).every(Number.isFinite), "Race stats must remain numeric: " + race.name);
+  }
+  for (const role of Object.keys(coreContext.window.MYTHOS_ARCHETYPES)) {
+    const candidate = extendedCore.create({ name: "Teste de classe", race: "Humano", role, specialty: "Arqueiro", difficulty: "normal" });
+    assert.ok(candidate.player.archetypeBonusesApplied && candidate.player.archetypePassive, "Class profile must apply at runtime: " + role);
+    extendedCore.beginCombat(candidate, "Alvo de validação");
+    assert.doesNotThrow(() => extendedCore.combat(candidate, "attack"), "Class combat must not throw: " + role);
+  }
+  for (const specialty of Object.keys(coreContext.window.ALTERION_SPECIALTIES)) {
+    const candidate = extendedCore.create({ name: "Teste de especialidade", race: "Humano", role: "Guardião", specialty, difficulty: "normal" });
+    assert.ok(candidate.player.specialtyBonusesApplied, "Specialty bonuses must apply at runtime: " + specialty);
+    assert.equal(candidate.player.specialty, specialty);
+  }
   const survivalState = extendedCore.create({ name: "Sobrevivência", race: "Humano", role: "Guardião", difficulty: "normal" });
   assert.ok(survivalState.player.inventory.some(item => item.item === "water" && item.qty > 0), "New characters must receive potable water.");
   survivalState.player.energy = 0;
@@ -402,6 +419,43 @@ async function main() {
   const counts = exploration.getCounts(player);
   assert.equal(counts.completed, 1);
   assert.equal(counts.remaining, 649);
+
+  const guardedPlayer = {
+    stats: { strength: 5, agility: 5, intellect: 5, vitality: 5, charisma: 5, perception: 5 },
+    inventory: [], gold: 0, hp: 100, energy: 0
+  };
+  assert.equal(exploration.startEncounter(guardedPlayer, exploration.LOCATIONS[1].id).ok, true);
+  const untouchedEnemyHp = guardedPlayer.exploration.encounter.hp;
+  assert.equal(exploration.resolveEncounter(guardedPlayer, "skill").ok, false, "A skill must be rejected when energy is insufficient.");
+  assert.equal(guardedPlayer.exploration.encounter.hp, untouchedEnemyHp, "A rejected skill must not damage the enemy.");
+  assert.equal(guardedPlayer.energy, 0, "A rejected skill must not make energy negative.");
+  assert.equal(exploration.retreatEncounter(guardedPlayer).ok, true);
+  assert.equal(guardedPlayer.exploration.activeSite, null, "Retreat must clear the active encounter.");
+  assert.equal(exploration.startEncounter(guardedPlayer, exploration.LOCATIONS[1].id).ok, true);
+  const guardedEnemyHp = guardedPlayer.exploration.encounter.hp;
+  assert.equal(exploration.resolveEncounter(guardedPlayer, "guard").won, false);
+  assert.equal(guardedPlayer.exploration.encounter.hp, guardedEnemyHp, "Guarding must not damage the enemy.");
+  assert.ok(guardedPlayer.hp < 100, "Guarding must still resolve the enemy's reduced attack.");
+  assert.equal(exploration.retreatEncounter(guardedPlayer).ok, true);
+
+  const exhaustivePlayer = {
+    stats: { strength: 1000, agility: 1000, intellect: 1000, vitality: 1000, charisma: 5, perception: 5 },
+    inventory: [], gold: 0, hp: 100, energy: 100
+  };
+  for (const location of exploration.LOCATIONS) {
+    const encounterStart = exploration.startEncounter(exhaustivePlayer, location.id);
+    assert.equal(encounterStart.ok, true, "Every exploration location must start: " + location.id);
+    const encounterResult = exploration.resolveEncounter(exhaustivePlayer, "attack");
+    assert.equal(encounterResult.won, true, "Every exploration location must be completable: " + location.id);
+  }
+  const exhaustiveCounts = exploration.getCounts(exhaustivePlayer);
+  assert.equal(exhaustiveCounts.completed, 650, "All 650 exploration locations must be completable.");
+  assert.equal(exhaustiveCounts.remaining, 0);
+  assert.equal(exhaustivePlayer.exploration.claimed.length, 650, "Every exploration location must award its unique reward.");
+  const firstEquipment = exploration.LOCATIONS[0].reward.id;
+  assert.equal(exploration.equip(exhaustivePlayer, firstEquipment).ok, true, "Earned equipment must be equippable.");
+  assert.ok(Object.values(exploration.totalEquipmentStats(exhaustivePlayer)).some(value => value > 0), "Equipped items must contribute real stats.");
+  assert.equal(exploration.unequip(exhaustivePlayer, exploration.EQUIPMENT[firstEquipment].slot).ok, true, "Equipped items must be removable.");
 
   console.log("PASS: 19 external game scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
