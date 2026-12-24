@@ -33,7 +33,14 @@
       return level?.desc||"Define o nível de desafio da sua jornada.";
     }
     if(select.id==="specialty"){
-      if(value!==select.value)return "Define habilidades complementares e reforça seu estilo de jogo.";
+      const specialty=window.ALTERION_SPECIALTIES?.[value];
+      if(specialty){
+        const statNames={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Carisma",perception:"Percepção",luck:"Sorte"};
+        const bonuses=Object.entries(specialty.stats||{}).map(([key,amount])=>"+"+amount+" "+(statNames[key]||key));
+        if(specialty.hp)bonuses.push("+"+specialty.hp+" Vida");
+        if(specialty.energy)bonuses.push("+"+specialty.energy+" Energia");
+        return [specialty.passive,bonuses.length?"Bônus iniciais: "+bonuses.join(", "):""].filter(Boolean).join(" ");
+      }
       const text=document.getElementById("specialtyInfo")?.innerText||"";
       return text.replace(/\s+/g," ").slice(0,190)||"Uma especialização para definir seu estilo de jogo.";
     }

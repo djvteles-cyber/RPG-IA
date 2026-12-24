@@ -57,7 +57,7 @@
   }
   const originalRender=window.render;
   if(typeof originalRender==="function"){
-    window.render=function(){originalRender();if(typeof state==="undefined"||!state)return;const p=state.player;const meta=document.getElementById("heroMeta");if(meta)meta.textContent=p.race+" · Especialidade: "+p.role+" · "+p.level+"º nível";const attrs=document.getElementById("attributes");if(attrs){let card=document.getElementById("characterSpecialty");if(!card){card=document.createElement("div");card.id="characterSpecialty";card.className="origin-card";attrs.prepend(card);}card.innerHTML="<b>Especialidade · "+p.specialty+"</b><br>Estilo: "+(p.specialtyPassive||specialties[p.specialty]?.passive||"Sem descrição.");}};
+    window.render=function(){originalRender();if(typeof state==="undefined"||!state)return;const p=state.player;const meta=document.getElementById("heroMeta");if(meta)meta.textContent=p.race+" · Classe: "+p.role+" · Especialidade: "+(p.specialty||"Não definida")+" · "+p.level+"º nível";const attrs=document.getElementById("attributes");if(attrs){let card=document.getElementById("characterSpecialty");if(!card){card=document.createElement("div");card.id="characterSpecialty";card.className="origin-card";attrs.prepend(card);}card.innerHTML="<b>Especialidade · "+p.specialty+"</b><br>Estilo: "+(p.specialtyPassive||specialties[p.specialty]?.passive||"Sem descrição.");}};
   }
   const ALTERION_SPECIALTIES=specialties;
   window.ALTERION_SPECIALTIES=ALTERION_SPECIALTIES;

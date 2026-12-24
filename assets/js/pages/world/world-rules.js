@@ -47,7 +47,7 @@
     s.needs.thirst=clampS(s.needs.thirst-water,0,100);
     if(s.needs.hunger===0||s.needs.thirst===0){
       s.player.hp=clampS(s.player.hp-2,1,s.player.maxHp);
-      if(!s._silentAgents)s.journal.unshift({day:s.player.day,text:"Sobrevivência: a falta de "+(s.needs.hunger===0&&s.needs.thirst===0?"comida e água":s.needs.hunger===0?"comida":"água")+" está enfraquecendo você."});
+      if(!s._silentAgents){s.journal.unshift({day:s.player.day,text:"Sobrevivência: a falta de "+(s.needs.hunger===0&&s.needs.thirst===0?"comida e água":s.needs.hunger===0?"comida":"água")+" está enfraquecendo você."});s.journal=s.journal.slice(0,80);}
     }
     if(s.needs.hunger<25||s.needs.thirst<25)s.player.energy=clampS(s.player.energy-2,0,s.player.maxEnergy);
   }

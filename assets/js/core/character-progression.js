@@ -21,7 +21,7 @@
     "Um grupo de moradores organiza ajuda comunitária. Participar pode fortalecer vínculos.",
     "Uma notícia contraditória circula pela região. Verificar os fatos pode evitar uma decisão ruim."
   ];
-  M.create=function(opts){const s=originalCreate(opts);const realmType=pick(["um reino costeiro","um reino montanhoso","um reino de planícies","um reino de fronteira","um reino de florestas"]);s.origin={age:12,family:"uma família de habitantes de "+realmType,sibling:"filho",background:"Antes do Eclipse Vermelho, sua vida seguia a rotina do reino e os dias ao lado da família. Tudo mudou quando a tragédia começou.",realmType};s.social={};s.narrative={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma=5+Math.floor(Math.random()*3);return s;};
+  M.create=function(opts){const s=originalCreate(opts);const realmType=pick(["um reino costeiro","um reino montanhoso","um reino de planícies","um reino de fronteira","um reino de florestas"]);const template=pick(originTemplates);s.origin={age:12,family:template.status+" de "+realmType,sibling:template.child,background:template.past,realmType};s.social={};s.narrative={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma=5+Math.floor(Math.random()*3);return s;};
   M.migrate=function(s){s=cleanLegacyNarrator(originalMigrate(s));s.origin||={age:12,family:"uma família de habitantes de um reino distante",sibling:"filho",background:"Antes do Eclipse Vermelho, você vivia com sua família e seguia a rotina do seu reino. A tragédia mudou tudo.",realmType:"um reino distante"};s.origin.age=s.storyCampaign?.age===16?16:12;s.social||={};s.narrative||={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma??=5;return s;};
   M.load=function(raw){const s=cleanLegacyNarrator(originalLoad(raw));s.origin||={age:12,family:"uma família de habitantes de um reino distante",sibling:"filho",background:"Antes do Eclipse Vermelho, você vivia com sua família. Sua infância foi interrompida pela tragédia que dá início à campanha.",realmType:"um reino distante"};s.origin.age=s.storyCampaign?.age===16?16:12;s.social||={};s.narrative||={actionCount:0,lastEventDay:0,events:[]};s.player.stats.charisma??=5;return s;};
   function pulse(s,reason){
@@ -97,7 +97,8 @@
     check("Estado do personagem",Number.isFinite(state.player.hp)&&state.player.hp<=state.player.maxHp,"Vida e limites numéricos");
     check("Inventário",Array.isArray(state.player.inventory)&&state.player.inventory.every(x=>x.qty>0),"Itens com quantidade positiva");
     check("Mapa",!!M.DATA.regions[state.player.region],"Região atual válida");
-    check("Origem",!!state.origin&&state.origin.age===12&&!!state.origin.background,"O protagonista começa aos 12 anos, conforme o prólogo.");
+    const expectedOriginAge=state.storyCampaign?.age===16?16:12;
+    check("Origem",!!state.origin&&state.origin.age===expectedOriginAge&&!!state.origin.background,"A idade acompanha o prólogo e o salto temporal da campanha.");
     check("Carisma",Number.isFinite(state.player.stats.charisma),"Atributo Carisma numérico");
     check("Emblemas de identidade",document.querySelectorAll("#heroEmblems .identity-emblem").length===2,"Emblemas da raça e da classe visíveis no perfil");
     check("Arquétipo e passiva",!!window.MYTHOS_ARCHETYPES?.[state.player.role]&&!!state.player.archetypePassive,"Classe registrada e passiva carregada no personagem");

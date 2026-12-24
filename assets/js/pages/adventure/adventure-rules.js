@@ -41,7 +41,7 @@
     while(s.player.xp>=s.player.next){s.player.xp-=s.player.next;s.player.level++;s.player.next=Math.floor(s.player.next*1.28);s.player.maxHp+=8;s.player.hp=s.player.maxHp;s.player.maxEnergy+=4;s.player.energy=s.player.maxEnergy;s.player.skillPoints=(s.player.skillPoints||0)+2;}
     s.contracts.completed.unshift({title:c.title,day:s.player.day});s.contracts.completed=s.contracts.completed.slice(0,20);
     s.contracts.active=null;
-    s.journal.unshift({day:s.player.day,text:"Contrato concluído: "+c.title+". Recompensa: "+c.xp+" XP e "+c.gold+" ouro."});
+    s.journal.unshift({day:s.player.day,text:"Contrato concluído: "+c.title+". Recompensa: "+c.xp+" XP e "+c.gold+" ouro."});s.journal=s.journal.slice(0,80);
   }
   function track(s,kind){
     if(!s||s._silentAgents)return;
@@ -56,13 +56,13 @@
     const candidates=bestiary.filter(b=>b.region===s.player.region&&!s.codex.discovered.includes(b.id));
     if(candidates.length&&Math.random()<.65){
       const b=pickX(candidates);s.codex.discovered.push(b.id);s.codex.entries.unshift(b.id);
-      s.world.events.unshift({day:s.player.day,text:"Descoberta no bestiário: "+b.name+"."});
-      s.journal.unshift({day:s.player.day,text:"Bestiário: você registrou "+b.name+". "+b.hint});
+      s.world.events.unshift({day:s.player.day,text:"Descoberta no bestiário: "+b.name+"."});s.world.events=s.world.events.slice(0,8);
+      s.journal.unshift({day:s.player.day,text:"Bestiário: você registrou "+b.name+". "+b.hint});s.journal=s.journal.slice(0,80);
     }
   }
   function checkAchievements(s){
     for(const a of achievements)if(!s.achievements.unlocked.includes(a.id)&&a.test(s)){
-      s.achievements.unlocked.push(a.id);s.journal.unshift({day:s.player.day,text:"Conquista desbloqueada: "+a.name+" — "+a.desc});
+      s.achievements.unlocked.push(a.id);s.journal.unshift({day:s.player.day,text:"Conquista desbloqueada: "+a.name+" — "+a.desc});s.journal=s.journal.slice(0,80);
       s.player.gold+=10;
     }
   }

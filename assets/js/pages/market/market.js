@@ -35,7 +35,7 @@
     if(s.player.region!==before){
       const bonus=watchBonus(rep(s,"watch"));
       s.player.energy=Math.min(s.player.maxEnergy,s.player.energy+bonus);
-      if(bonus)s.journal.unshift({day:s.player.day,text:"Privilégio dos Vigias: +"+bonus+" energia na viagem."});
+      if(bonus){s.journal.unshift({day:s.player.day,text:"Privilégio dos Vigias: +"+bonus+" energia na viagem."});s.journal=s.journal.slice(0,80);}
     }
     return result;
   };
@@ -45,7 +45,7 @@
     if(!s.combat&&s.player.gold>goldBefore){
       const bonus=Math.floor((s.player.gold-goldBefore)*crownBonus(rep(s,"crown")));
       s.player.gold+=bonus;
-      if(bonus)s.journal.unshift({day:s.player.day,text:"Recompensa da Aliança: +"+bonus+" moedas pela vitória."});
+      if(bonus){s.journal.unshift({day:s.player.day,text:"Recompensa da Aliança: +"+bonus+" moedas pela vitória."});s.journal=s.journal.slice(0,80);}
     }
     return result;
   };
