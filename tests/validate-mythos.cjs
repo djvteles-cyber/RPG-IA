@@ -64,12 +64,12 @@ async function main() {
   }
   assert.ok(!/<style\b/i.test(html), "index.html must not contain embedded style blocks.");
   const responsiveCss = fs.readFileSync(path.join(root, "assets/css/layout/responsive.css"), "utf8");
-  assert.match(responsiveCss, /min-width:\\s*801px\\) and \\(max-width:\\s*1100px\\)/, "Tablet and compact laptop layouts need a dedicated breakpoint.");
-  assert.match(responsiveCss, /max-width:\\s*800px/, "Touch layouts need a mobile breakpoint.");
-  assert.match(responsiveCss, /min-height:\\s*44px/, "Touch navigation controls must meet a practical minimum target size.");
-  assert.match(responsiveCss, /env\\(safe-area-inset-top\\)/, "The mobile menu must respect device safe areas.");
+  assert.match(responsiveCss, /min-width:\s*801px\) and \(max-width:\s*1100px\)/, "Tablet and compact laptop layouts need a dedicated breakpoint.");
+  assert.match(responsiveCss, /max-width:\s*800px/, "Touch layouts need a mobile breakpoint.");
+  assert.match(responsiveCss, /min-height:\s*44px/, "Touch navigation controls must meet a practical minimum target size.");
+  assert.match(responsiveCss, /env\(safe-area-inset-top\)/, "The mobile menu must respect device safe areas.");
   assert.match(responsiveCss, /prefers-reduced-motion/, "The HUD must respect reduced-motion preferences.");
-  assert.ok(!/position:\\s*fixed;[^}]*bottom:\\s*0/.test(responsiveCss), "The mobile HUD must not reserve a permanent bottom navigation bar.");
+  assert.ok(!/position:\s*fixed;[^}]*bottom:\s*0/.test(responsiveCss), "The mobile HUD must not reserve a permanent bottom navigation bar.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/core.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign core must import the root campaign module.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign UI must import the root campaign module.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/exploration/interface.js"), "utf8").includes('import("../../../../alterion-exploration.mjs")'), "Exploration must import the root exploration module.");
@@ -134,6 +134,11 @@ async function main() {
   assert.ok(source.includes('const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;'), "A failed skill attempt must not trigger combat world events.");
   assert.ok(source.includes('const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;'), "An unavailable combat skill must not consume survival needs.");
   assert.ok(source.includes('if((side!=="buy"&&side!=="sell")||!Number.isInteger(qty)||qty<1||qty>30)return "Operação ou quantidade inválida."'), "Economy actions must reject invalid sides and quantities before changing player data.");
+  assert.ok(source.includes("state.memory.entries.length>500") && source.includes("n.memory=n.memory.slice(-500)"), "Conversation memory must stay bounded to protect local saves.");
+  assert.ok(source.includes("const expectedOriginAge=state.storyCampaign?.age===16?16:12"), "The agent inspector must accept the protagonist age after the time skip.");
+  assert.ok(source.includes("window.ALTERION_SPECIALTIES?.[value]") && source.includes("Bônus iniciais:"), "The character picker must show each specialty’s real description and bonuses.");
+  assert.ok(source.includes('Classe: "+p.role+" · Especialidade: "+(p.specialty||"Não definida")'), "The profile must distinguish class from specialty.");
+  assert.ok(source.includes("Não foi possível salvar. Verifique o espaço disponível no navegador.") && source.includes("return false;}catch(error)"), "Storage quota failures must be reported without crashing gameplay.");
   assert.ok(source.includes('M.explore=function(s){const before=s.player.day;const r=prevExplore(s);if(s.player.day>before)consumeNeeds(s,"explore");return r;}'), "Rejected exploration attempts must not consume food or water.");
   assert.ok(source.includes('["bread","water","herb","bandage"].includes(x.item)') && source.includes('water:"Água potável"'), "Water must be visible and usable from the inventory screen.");
   assert.ok(source.includes("return false;state=M.create") && source.includes("return true;}") && source.includes('if(start()===false)return;requestCampaignBoot(true)') && source.includes('if(load()===false)return;requestCampaignBoot(false)'), "Cancelled new-game and failed-load actions must not reset the campaign.");
@@ -228,6 +233,22 @@ async function main() {
   coreElements.get("loadGame").onclick();
   assert.equal(campaignBootCount, 0, "A failed load must not boot a fresh campaign over the current state.");
   assert.equal(vm.runInContext("JSON.stringify(state)", coreContext), existingState, "A failed load must leave the current character unchanged.");
+
+  const memoryState = extendedCore.create({ name: "Memória", race: "Humano", role: "Guardião", difficulty: "normal" });
+  memoryState._silentAgents = true;
+  for (let i = 0; i < 510; i++) extendedCore.talk(memoryState, "maya", "x".repeat(600));
+  assert.equal(memoryState.world.npcs.maya.memory.length, 500, "NPC conversation history must stay bounded.");
+  assert.equal(memoryState.world.npcs.maya.memory.at(-1).text.length, 300, "NPC memories must not retain unbounded user input.");
+  vm.runInContext("state = M.create({ name: \"Memória global\" }); for (let i = 0; i < 510; i++) say(\"Teste\", \"Registro \" + i);", coreContext);
+  assert.equal(vm.runInContext("state.memory.entries.length", coreContext), 500, "Global conversation memory must stay bounded.");
+  const originalSetItem = coreContext.localStorage.setItem;
+  const originalConsoleError = coreContext.console.error;
+  coreContext.localStorage.setItem = () => { throw new Error("QuotaExceededError"); };
+  coreContext.console.error = () => {};
+  assert.equal(vm.runInContext("persist()", coreContext), false, "A failed browser save must be reported as a failure.");
+  assert.match(coreDocument.getElementById("saveState").textContent, /Não foi possível salvar/);
+  coreContext.localStorage.setItem = originalSetItem;
+  coreContext.console.error = originalConsoleError;
 
   const contractState = extendedCore.create({ name: "Contrato", race: "Humano", role: "Guardião", difficulty: "normal" });
   contractState.player.xp = contractState.player.next - 1;

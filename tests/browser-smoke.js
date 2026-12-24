@@ -146,7 +146,10 @@
       add("Terceira cena conclui o prólogo e avança quatro anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === true && !!timeSkipCampaign?.lastOutcome?.transition && !timeSkipCampaign?.lastOutcome?.ending);
       add("A transição temporal é apresentada ao jogador", /Quatro anos se passaram/.test(document.getElementById("campaignMission")?.textContent || "") && !!document.getElementById("campaignContinue"));
       document.getElementById("campaignContinue")?.click();
-      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /16 anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
+      add("A campanha continua aos 16 anos", timeSkipCampaign?.age === 16 && timeSkipCampaign?.timeSkipPending === false && /(dezesseis|16) anos/i.test(document.getElementById("campaignOpening")?.textContent || ""));
+      document.querySelector("#tab-agents #runAgents")?.click();
+      const originInspector = window.MYTHOS_AGENT_REPORT?.inspector?.checks?.find(check => check.name === "Origem");
+      add("Inspetor reconhece a idade após o salto temporal", originInspector?.ok === true, originInspector?.detail || "Verificação de origem indisponível.");
     } catch (error) {
       add("Execução do teste sem exceção", false, String(error.stack || error));
     }
