@@ -238,14 +238,14 @@ async function main() {
   assert.equal(exploration.LOCATIONS.length, 650);
   assert.ok(source.includes("Masmorras · 200") && source.includes('["Masmorras",c.dungeons]'), "The exploration UI must use the Portuguese label for dungeons.");
   assert.ok(!source.includes("Dungeons") && !source.includes("Dungeon"), "Player-facing exploration labels must not leave the English dungeon wording.");
-  assert.ok(source.includes("Técnica · 15 de energia"), "The skill energy cost must use correct Portuguese grammar.");
+  assert.ok(source.includes("Técnica (15 de energia)"), "The skill energy cost must use correct Portuguese grammar.");
   assert.ok(source.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
   assert.ok(!source.includes("Charme") && source.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
   const staticIds = [...html.matchAll(/[ \t\r\n]id=["']([^"']+)["']/g)].map(match => match[1]);
   assert.equal(new Set(staticIds).size, staticIds.length, "Static HTML element IDs must be unique.");
-  assert.ok(source.includes('id="command" aria-label="Descreva sua ação no jogo"'), "The action input must have an accessible name.");
-  assert.ok(source.includes('id="lexiconQuery" aria-label="Pesquisar palavra no vocabulário"'), "The lexicon search must have an accessible name.");
-  assert.ok(source.includes('id="alterionPickerSearch" aria-label="Pesquisar opções de personagem"'), "The character picker search must have an accessible name.");
+  assert.ok(source.includes('id="command" aria-label="Conte o que você quer fazer"'), "The action input must have an accessible name.");
+  assert.ok(source.includes('id="lexiconQuery" aria-label="Pesquisar uma palavra"'), "The lexicon search must have an accessible name.");
+  assert.ok(source.includes('id="alterionPickerSearch" aria-label="Pesquisar personagem"'), "The character picker search must have an accessible name.");
 
   assert.ok(exploration.LOCATIONS.filter(site => site.kind === "dungeons").every(site => site.kindLabel.startsWith("Masmorra")), "Generated dungeon locations must have a Portuguese display label.");
 
@@ -269,7 +269,7 @@ async function main() {
   assert.equal(counts.completed, 1);
   assert.equal(counts.remaining, 649);
 
-  console.log("PASS: 18 inline scripts parse.");
+  console.log("PASS: 19 external game scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
   console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");

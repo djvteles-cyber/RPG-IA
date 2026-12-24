@@ -1,5 +1,5 @@
 /* Original script id: alterion-campaign-ui */
-import * as campaignApi from "../../../alterion-campaign.mjs";
+import * as campaignApi from "../../../../alterion-campaign.mjs";
 window.ALTERION_CAMPAIGN = campaignApi;
 (() => {
   const game = document.getElementById("game");

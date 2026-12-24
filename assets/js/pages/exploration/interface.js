@@ -1,5 +1,5 @@
 /* Original script id: alterion-exploration-system */
-(()=>{ import("../../../alterion-exploration.mjs").then(({LOCATIONS,EQUIPMENT,SLOTS,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,startEncounter,resolveEncounter,retreatEncounter,getCounts})=>{
+(()=>{ import("../../../../alterion-exploration.mjs").then(({LOCATIONS,EQUIPMENT,SLOTS,COUNTS,ensureProgress,totalEquipmentStats,equip,unequip,explore,startEncounter,resolveEncounter,retreatEncounter,getCounts})=>{
  const $=id=>document.getElementById(id);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const nav=document.querySelector(".nav");
