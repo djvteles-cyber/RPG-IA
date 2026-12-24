@@ -53,7 +53,7 @@
   M.load=function(raw){return applySpecialty(priorLoad(raw));};
   const originalStart=window.start;
   if(typeof originalStart==="function"){
-    window.start=function(){const select=document.getElementById("specialty");if(select)document.getElementById("creation").dataset.specialty=select.value;originalStart();};
+    window.start=function(){const select=document.getElementById("specialty");if(select)document.getElementById("creation").dataset.specialty=select.value;return originalStart();};
   }
   const originalRender=window.render;
   if(typeof originalRender==="function"){

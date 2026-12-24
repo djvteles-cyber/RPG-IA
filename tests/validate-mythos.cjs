@@ -127,6 +127,9 @@ async function main() {
   assert.ok(source.includes('const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;'), "A failed skill attempt must not trigger combat world events.");
   assert.ok(source.includes('const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;'), "An unavailable combat skill must not consume survival needs.");
   assert.ok(source.includes('if((side!=="buy"&&side!=="sell")||!Number.isInteger(qty)||qty<1||qty>30)return "Operação ou quantidade inválida."'), "Economy actions must reject invalid sides and quantities before changing player data.");
+  assert.ok(source.includes('M.explore=function(s){const before=s.player.day;const r=prevExplore(s);if(s.player.day>before)consumeNeeds(s,"explore");return r;}'), "Rejected exploration attempts must not consume food or water.");
+  assert.ok(source.includes('["bread","water","herb","bandage"].includes(x.item)') && source.includes('water:"Água potável"'), "Water must be visible and usable from the inventory screen.");
+  assert.ok(source.includes("return false;state=M.create") && source.includes("return true;}") && source.includes('if(start()===false)return;requestCampaignBoot(true)') && source.includes('if(load()===false)return;requestCampaignBoot(false)'), "Cancelled new-game and failed-load actions must not reset the campaign.");
 
   const coreElements = new Map();
   const makeNode = () => ({
@@ -183,11 +186,42 @@ async function main() {
   assert.match(campaignUiSource, /base\.origin\s*\|\|=\s*\{\};\s*base\.origin\.age\s*=\s*campaign\.age;/, "The saved character age must stay synchronized with the campaign time skip.");
 
   coreDocument.getElementById("tab-journal").parentNode = { insertBefore() {} };
+  vm.runInContext(scriptSources.get("./assets/js/core/character-progression.js"), coreContext, { filename: "ALTERION character progression runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/adventure/adventure-rules.js"), coreContext, { filename: "ALTERION contract runtime" });
+  vm.runInContext(scriptSources.get("./assets/js/pages/world/world-rules.js"), coreContext, { filename: "ALTERION survival runtime" });
+  vm.runInContext(scriptSources.get("./assets/js/pages/market/market.js"), coreContext, { filename: "ALTERION faction runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
   coreDocument.getElementById("specialty").value = "Arqueiro";
   vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
   const extendedCore = vm.runInContext("M", coreContext);
+  const survivalState = extendedCore.create({ name: "Sobrevivência", race: "Humano", role: "Guardião", difficulty: "normal" });
+  assert.ok(survivalState.player.inventory.some(item => item.item === "water" && item.qty > 0), "New characters must receive potable water.");
+  survivalState.player.energy = 0;
+  const needsBeforeRejectedExplore = { ...survivalState.needs };
+  const dayBeforeRejectedExplore = survivalState.player.day;
+  assert.match(extendedCore.explore(survivalState), /sem energia/i);
+  assert.deepEqual(JSON.parse(JSON.stringify(survivalState.needs)), needsBeforeRejectedExplore, "A refused exploration must not consume hunger or thirst.");
+  assert.equal(survivalState.player.day, dayBeforeRejectedExplore, "A refused exploration must not advance the world day.");
+  survivalState.player.energy = survivalState.player.maxEnergy;
+  extendedCore.explore(survivalState);
+  assert.equal(survivalState.needs.hunger, 92, "A successful exploration must consume the configured food amount.");
+  assert.equal(survivalState.needs.thirst, 90, "A successful exploration must consume the configured water amount.");
+
+  let campaignBootCount = 0;
+  coreContext.window.ALTERION_CAMPAIGN_UI = { boot() { campaignBootCount++; } };
+  vm.runInContext("state = M.create({ name: \"Salvamento existente\" });", coreContext);
+  const existingState = vm.runInContext("JSON.stringify(state)", coreContext);
+  storage.set("alterion.save.v14", existingState);
+  coreContext.window.confirm = () => false;
+  coreElements.get("newGame").onclick();
+  assert.equal(campaignBootCount, 0, "Cancelling a new game must not boot or replace campaign progress.");
+  assert.equal(vm.runInContext("JSON.stringify(state)", coreContext), existingState, "Cancelling a new game must leave the loaded character unchanged.");
+  assert.equal(storage.get("alterion.save.v14"), existingState, "Cancelling a new game must not rewrite the existing save.");
+  storage.set("alterion.save.v14", "{invalid-json");
+  coreElements.get("loadGame").onclick();
+  assert.equal(campaignBootCount, 0, "A failed load must not boot a fresh campaign over the current state.");
+  assert.equal(vm.runInContext("JSON.stringify(state)", coreContext), existingState, "A failed load must leave the current character unchanged.");
+
   const contractState = extendedCore.create({ name: "Contrato", race: "Humano", role: "Guardião", difficulty: "normal" });
   contractState.player.xp = contractState.player.next - 1;
   const contractMaxHp = contractState.player.maxHp;

@@ -51,8 +51,8 @@
        return '<div class="entry"><div class="row"><b>'+esc(def.name)+'</b><span class="tag">'+esc(def.rarity)+'</span></div><p>'+esc(def.slotLabel)+' · '+Object.entries(def.stats).map(([k,v])=>k+' +'+v).join(' · ')+'</p><button data-equip-gear="'+x.item+'" '+(equipped?'disabled':'')+'>'+(equipped?'Equipado':'Equipar')+'</button></div>';
      }
      const defBase=window.ALTERION_GAME_BRIDGE?.getState?.()&&window.MYTHOS_GAME_DATA?.items?.[x.item];
-     const name=defBase?.name||({bread:"Pão de viagem",herb:"Ervas medicinais",bandage:"Atadura",iron:"Minério de ferro",wood:"Madeira tratada",leather:"Couro curtido",sword:"Espada de guarda"}[x.item]||x.item);
-     return '<div class="entry row"><div><b>'+esc(name)+'</b><p>Quantidade: '+x.qty+'</p></div>'+(["bread","herb","bandage"].includes(x.item)?'<button data-use="'+x.item+'">Usar</button>':x.item==="sword"?'<button data-equip="'+x.item+'">Equipar</button>':'')+'</div>';
+     const name=defBase?.name||({bread:"Pão de viagem",water:"Água potável",herb:"Ervas medicinais",bandage:"Atadura",iron:"Minério de ferro",wood:"Madeira tratada",leather:"Couro curtido",sword:"Espada de guarda"}[x.item]||x.item);
+     return '<div class="entry row"><div><b>'+esc(name)+'</b><p>Quantidade: '+x.qty+'</p></div>'+(["bread","water","herb","bandage"].includes(x.item)?'<button data-use="'+x.item+'">Usar</button>':x.item==="sword"?'<button data-equip="'+x.item+'">Equipar</button>':'')+'</div>';
    }).join("")||'<p class="muted">Sua mochila está vazia.</p>';
  }
  function renderLocations(){
@@ -114,8 +114,8 @@
  const originalRender=window.render;
  if(typeof originalRender==="function")window.render=function(){originalRender();refresh();};
  const originalStart=window.start,originalLoad=window.load;
- if(typeof originalStart==="function")window.start=function(){originalStart();refresh();};
- if(typeof originalLoad==="function")window.load=function(){originalLoad();refresh();};
+ if(typeof originalStart==="function")window.start=function(){const result=originalStart();if(result!==false)refresh();return result;};
+ if(typeof originalLoad==="function")window.load=function(){const result=originalLoad();if(result!==false)refresh();return result;};
  const originalCombat=window.MYTHOS_COMBAT_BRIDGE;
  
  window.ALTERION_EXPLORATION={version:"1.0.0",counts:COUNTS,locations:LOCATIONS,equipment:EQUIPMENT,refresh};

@@ -42,7 +42,7 @@
   M.combat=function(s,kind){const active=!!s.combat;const r=originalCombat(s,kind);if(active&&!/Energia insuficiente/i.test(r))pulse(s,"combate");return r;};
   M.act=function(s,command){const r=originalAct(s,command);pulse(s,"ação livre");return r;};
   const oldStart=start;
-  start=function(){oldStart();if(state){const o=state.origin;const intro="Você tem "+o.age+" anos e nasceu em "+o.realmType+", em "+o.family+". Na família, ocupa a posição de "+o.sibling+". "+o.background+" Seu caminho escolhido é "+state.player.role+". A partir daqui, suas decisões definirão o que esse passado significará.";state.journal.unshift({day:state.player.day,text:"Origem: "+intro});state.journal=state.journal.slice(0,100);render();persist();}};
+  start=function(){const result=oldStart();if(result===false)return false;if(state){const o=state.origin;const intro="Você tem "+o.age+" anos e nasceu em "+o.realmType+", em "+o.family+". Na família, ocupa a posição de "+o.sibling+". "+o.background+" Seu caminho escolhido é "+state.player.role+". A partir daqui, suas decisões definirão o que esse passado significará.";state.journal.unshift({day:state.player.day,text:"Origem: "+intro});state.journal=state.journal.slice(0,100);render();persist();}return result;} ;
   const nav=document.querySelector(".nav");
   const navButton=document.createElement("button");navButton.dataset.tab="agents";navButton.textContent="♧ Agentes";nav.appendChild(navButton);
   const journalSection=document.getElementById("tab-journal");

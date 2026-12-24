@@ -52,7 +52,7 @@
     if(s.needs.hunger<25||s.needs.thirst<25)s.player.energy=clampS(s.player.energy-2,0,s.player.maxEnergy);
   }
   M.talk=function(s,...args){const r=prevTalk(s,...args);if(!/Essa pessoa não está aqui/.test(r))consumeNeeds(s,"talk");return r;};
-  M.explore=function(s){const r=prevExplore(s);if(!/precisa descansar|energia insuficiente/i.test(r))consumeNeeds(s,"explore");return r;};
+  M.explore=function(s){const before=s.player.day;const r=prevExplore(s);if(s.player.day>before)consumeNeeds(s,"explore");return r;};
   M.travel=function(s,to){const before=s.player.region,r=prevTravel(s,to);if(s.player.region!==before){consumeNeeds(s,"travel");if(["Chuva","Ventos fortes"].includes(s.world.weather))s.player.energy=clampS(s.player.energy-3,0,s.player.maxEnergy);}return r;};
   M.rest=function(s){const r=prevRest(s);consumeNeeds(s,"rest");return r;};
   M.combat=function(s,...args){const active=!!s.combat;const r=prevCombat(s,...args);if(active&&!/Energia insuficiente/i.test(r))consumeNeeds(s,"combat");return r;};
