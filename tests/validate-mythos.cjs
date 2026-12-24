@@ -87,6 +87,22 @@ async function main() {
   assert.equal(economyState.player.gold, initialGold - 5);
   assert.equal(economyState.world.markets.ruins.bread, initialStock - 1);
   assert.equal(economyState.player.inventory.find(item => item.item === "bread").qty, initialBread + 1);
+  assert.ok(html.includes('if(stock+qty>30)return "Estoque do mercado cheio para essa quantidade."'), "Selling must not push a market above its 30-item capacity.");
+  const cappedMarketState = core.create();
+  const cappedBread = cappedMarketState.player.inventory.find(item => item.item === "bread");
+  cappedMarketState.world.markets.ruins.bread = 29;
+  const cappedGold = cappedMarketState.player.gold;
+  assert.equal(core.trade(cappedMarketState, "sell", "bread", 2), "Estoque do mercado cheio para essa quantidade.");
+  assert.equal(cappedMarketState.world.markets.ruins.bread, 29, "An oversized sale must not increase market stock.");
+  assert.equal(cappedBread.qty, 3, "An oversized sale must not remove player inventory.");
+  assert.equal(cappedMarketState.player.gold, cappedGold, "An oversized sale must not award gold.");
+  assert.match(core.trade(cappedMarketState, "sell", "bread", 1), /^Venda realizada:/);
+  assert.equal(cappedMarketState.world.markets.ruins.bread, 30, "A valid sale may fill the market to capacity.");
+  assert.equal(cappedBread.qty, 2);
+  const cappedGoldAfterSale = cappedMarketState.player.gold;
+  assert.equal(core.trade(cappedMarketState, "sell", "bread", 1), "Estoque do mercado cheio para essa quantidade.");
+  assert.equal(cappedMarketState.player.gold, cappedGoldAfterSale, "A full market must not pay for rejected sales.");
+
 
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
