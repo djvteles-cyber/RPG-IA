@@ -64,7 +64,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       const timeSkip = !!campaign.timeSkipPending;
       const transition = timeSkip ? out.transition : null;
       const branchTitle = out.branch?.label ? "Caminho " + out.branch.label : "Consequência da decisão";
-      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'Salto temporal' : 'A história mudou') + '</div><h2>' + escapeHTML(transition?.title || branchTitle) + '</h2><p>' + escapeHTML(transition?.text || out.text) + '</p><p class="muted tiny">' + (timeSkip ? 'Sua jornada continua aos dezesseis anos.' : 'Essa escolha pode mudar pistas, relações e os caminhos disponíveis mais adiante.') + '</p><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar a história') + '</button>';
+      panel.innerHTML = '<div class="eyebrow">' + (timeSkip ? 'Salto temporal' : 'A história mudou') + '</div><h2>' + escapeHTML(transition?.title || branchTitle) + '</h2><p>' + escapeHTML(transition?.text || out.text) + '</p><p class="muted tiny">' + (timeSkip ? 'Sua jornada continua aos dezesseis anos.' : 'Essa escolha pode mudar pistas, relações e os caminhos disponíveis mais adiante.') + '</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="primary" id="campaignContinue">' + (timeSkip ? 'Continuar aos 16 anos' : 'Continuar a história') + '</button>' + (campaign.undoSnapshot ? '<button id="campaignUndo">Voltar e mudar escolha</button>' : '') + '</div>';
       return;
     }
     if (!mission) {
@@ -141,11 +141,22 @@ window.ALTERION_CAMPAIGN = campaignApi;
       const mission = currentMission();
       const choice = selectedApproach;
       try {
+        const b = bridge();
+        const playerBefore = b?.getState()?.player;
+        const undoSnapshot = structuredClone(campaign);
+        delete undoSnapshot.undoSnapshot;
+        campaign.undoSnapshot = {
+          campaign: undoSnapshot,
+          player: playerBefore ? {
+            xp: playerBefore.xp || 0,
+            gold: playerBefore.gold || 0,
+            rep: structuredClone(playerBefore.rep || {})
+          } : null
+        };
         const result = api.resolveChoice(campaign, mission.id, choice, followButton.dataset.campaignFollowup);
         campaign.lastOutcome = result.outcome;
         campaign.lastOutcomeMission = mission.id;
         selectedApproach = null;
-        const b = bridge();
         const player = b?.getState()?.player;
         if (player) {
           player.xp = (player.xp || 0) + 10;
@@ -170,9 +181,27 @@ window.ALTERION_CAMPAIGN = campaignApi;
       render();
       return;
     }
+    if (event.target.closest("#campaignUndo") && campaign?.undoSnapshot) {
+      const snapshot = campaign.undoSnapshot;
+      const b = bridge();
+      const state = b?.getState();
+      campaign = structuredClone(snapshot.campaign);
+      if (state?.player && snapshot.player) {
+        state.player.xp = snapshot.player.xp;
+        state.player.gold = snapshot.player.gold;
+        state.player.rep = structuredClone(snapshot.player.rep);
+      }
+      selectedApproach = null;
+      persistCampaign();
+      b?.render?.();
+      b?.persist?.();
+      render();
+      return;
+    }
     if (event.target.closest("#campaignContinue")) {
       delete campaign.lastOutcome;
       delete campaign.lastOutcomeMission;
+      delete campaign.undoSnapshot;
       campaign.timeSkipPending = false;
       persistCampaign();
       render();
