@@ -377,6 +377,24 @@ async function main() {
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.4.0");
+  assert.match(campaign.WORLD.centralConflict, /justiça|sobreviventes/i, "The campaign focus must no longer be a family reunion.");
+  assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã.*morreram.*presenciou/i, "The mother and sister must be canonically deceased and witnessed by the protagonist.");
+  const firstPrologueScene = campaign.getMission(save, "prologue-1");
+  const secondPrologueScene = campaign.getMission(save, "prologue-2");
+  const thirdPrologueScene = campaign.getMission(save, "prologue-3");
+  assert.notDeepEqual(firstPrologueScene.firstDecision.choices.map(choice => choice.label), secondPrologueScene.firstDecision.choices.map(choice => choice.label), "Prologue choices must be specific to each scene.");
+  assert.notDeepEqual(secondPrologueScene.firstDecision.choices.map(choice => choice.label), thirdPrologueScene.firstDecision.choices.map(choice => choice.label), "The captivity choices must differ from the city attack choices.");
+  assert.match(thirdPrologueScene.premise, /mãe e sua irmã sendo torturadas e abusadas.*morrem/i, "The four-year captivity must establish the witnessed deaths without graphic detail.");
+  const permanentSave = campaign.createCampaign("permanent-choice-test");
+  const permanentMission = campaign.getMission(permanentSave);
+  const permanentChoice = permanentMission.firstDecision.choices[0];
+  const permanentFollowup = permanentChoice.followups[0];
+  campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, permanentFollowup.id);
+  assert.throws(() => campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, permanentFollowup.id), /concluída/i, "A confirmed decision must never be reversible.");
+  const sceneOne = campaign.getMission(save, "c01-s01-b01");
+  const sceneTwo = campaign.getMission(save, "c01-s01-b02");
+  assert.notDeepEqual(sceneOne.firstDecision.choices.map(choice => choice.label), sceneTwo.firstDecision.choices.map(choice => choice.label), "Main campaign choices must be contextual to the scene.");
+
   assert.equal(campaign.CHAPTERS.length, 1);
   assert.equal(campaign.CHAPTERS[0].stages.length, 5);
   assert.equal(campaign.CHAPTERS[0].beats.length, 10);
