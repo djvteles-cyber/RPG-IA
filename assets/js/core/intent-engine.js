@@ -126,7 +126,7 @@
       M.accept(s,"route");progress(s,"route","talk");
       return "Você aceitou ajudar Maya. Missão atualizada: investigue os sinais das criaturas na Estrada dos Sobreviventes. Diga \"ir procurar\" ou \"viajar para a Estrada dos Sobreviventes\".";
     }
-    if(routeSearch&&(routeActive||mayaTrust>0||recentMayaHook)&&!s.quests.completed.includes("route")){
+    if(routeSearch&&!includesAny(t,["aceitar missao","pegar missao","iniciar missao","quero a missao"])&&(routeActive||mayaTrust>0||recentMayaHook)&&!s.quests.completed.includes("route")){
       if(!routeActive){M.accept(s,"route");if(mayaTrust>0)progress(s,"route","talk");}
       if(s.player.region==="ruins"){
         const before=s.player.region;
