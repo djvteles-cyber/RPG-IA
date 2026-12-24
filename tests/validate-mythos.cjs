@@ -182,6 +182,7 @@ async function main() {
   const campaignUiSource = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
   assert.match(campaignUiSource, /base\.origin\s*\|\|=\s*\{\};\s*base\.origin\.age\s*=\s*campaign\.age;/, "The saved character age must stay synchronized with the campaign time skip.");
 
+  coreElements.get("tab-journal").parentNode = { insertBefore() {} };
   vm.runInContext(scriptSources.get("./assets/js/pages/adventure/adventure-rules.js"), coreContext, { filename: "ALTERION contract runtime" });
   vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
   coreElements.get("specialty").value = "Arqueiro";
