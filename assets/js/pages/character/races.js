@@ -416,7 +416,7 @@
   const roleCombat=M.combat;
   M.combat=function(s,action="attack"){
     const role=s.player.role,stats=s.player.stats;
-    const boost=role==="Espadachim"&&action==="attack"?Math.ceil(3/1.4):role==="Arcanista"&&action==="skill"?2:role==="Invocador"&&action==="skill"?3:role==="Caçador"&&DATA.regions[s.player.region].danger>=3?Math.ceil(3/1.4):0;
+    const boost=role==="Espadachim"&&action==="attack"?Math.ceil(3/1.4):role==="Arcanista"&&action==="skill"?2:role==="Invocador"&&action==="skill"?3:role==="Caçador"&&M.DATA.regions[s.player.region].danger>=3?Math.ceil(3/1.4):0;
     const key=action==="skill"?"intellect":"strength",before=stats[key];
     if(boost)stats[key]+=boost;
     const hpBefore=s.player.hp,result=roleCombat(s,action);

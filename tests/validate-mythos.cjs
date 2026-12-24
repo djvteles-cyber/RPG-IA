@@ -104,6 +104,8 @@ async function main() {
   assert.deepEqual(JSON.parse(JSON.stringify(heritageOf("Descendente do Rei Demônio").stats)), { strength: 2, intellect: 1, charisma: 1 });
   assert.ok(heritageOf("Elemental de Rubi").energy > 0, "Elemental variants must receive an elemental heritage instead of a generic fallback.");
   assert.ok(!source.includes("racialRandomStats"), "Racial attributes must not be assigned through random rolls.");
+  assert.ok(raceScript.includes("M.DATA.regions[s.player.region].danger>=3"), "The Hunter combat perk must read region data through the public game API.");
+  assert.ok(!raceScript.includes("role===\"Caçador\"&&DATA.regions["), "The Hunter perk must not reference the engine private DATA binding.");
 
   assert.ok(source.includes("Salvamento carregado na versão 1.5.0."), "The save confirmation must show the current game version.");
   assert.ok(source.includes("window.ALTERION_EMBLEM_MARKUP = emblemMarkup"), "The character emblem helper must be available to the main renderer.");
