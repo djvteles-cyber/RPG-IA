@@ -1084,7 +1084,7 @@ window.ALTERION_GAME_BRIDGE = {
     "Demônio Carmesim",
     "Anjo do Abismo"
   ];
-  if(raceNames.length!==251) throw new Error("Catálogo racial precisa conter exatamente 201 raças.");
+  if(raceNames.length!==251) throw new Error("Catálogo racial precisa conter exatamente 251 raças.");
   const racialStats=["strength","agility","intellect","vitality","charisma","perception","luck"];
   const statLabels={strength:"Força",agility:"Agilidade",intellect:"Intelecto",vitality:"Vitalidade",charisma:"Carisma",perception:"Percepção",luck:"Sorte"};
   const archetypes={
@@ -1210,6 +1210,8 @@ window.ALTERION_GAME_BRIDGE = {
     {test:n=>/^(Cristalino|Elemental de Cristal|Rúnico|Anão Rúnico|Anão das Runas)/.test(n),name:"Herança rúnica",stats:{intellect:1,perception:2},hp:4,energy:8,lore:"Linhagens cristalinas e rúnicas são associadas à precisão, à memória e ao estudo de padrões e símbolos."},
     {test:n=>/^(Insetoide|Aracnídeo|Mantis|Formicário)/.test(n),name:"Instinto coletivo",stats:{agility:1,vitality:1,perception:1},hp:4,energy:4,lore:"Povos inspirados em insetos são associados à adaptação, à resistência e à percepção de sinais sutis."},
     {test:n=>/^(Fúngico|Micélio)/.test(n),name:"Rede micelial",stats:{vitality:1,intellect:1,perception:1},hp:8,energy:4,lore:"Linhagens fúngicas representam conexão, persistência e adaptação a ambientes pouco acolhedores."},
+    {test:n=>n==="Descendente do Rei Demônio",name:"Sangue do Rei Demônio",stats:{strength:2,intellect:1,charisma:1},hp:8,energy:8,lore:"Uma linhagem rara, marcada por grande força e uma presença difícil de ignorar. Seu poder exige disciplina para não se tornar um peso."},
+    {test:n=>/^Elemental/.test(n),name:"Essência elemental",stats:{intellect:1,vitality:1,perception:1},hp:4,energy:12,lore:"Elementais ligados a minerais e forças primordiais manifestam uma natureza estável, com afinidade por energia e percepção do ambiente."},
     {test:n=>/^(Vampírico|Vampiro Ancestral)/.test(n),name:"Sangue ancestral",stats:{agility:1,intellect:1,perception:1},hp:4,energy:8,lore:"Linhagens vampíricas são retratadas com sentidos aguçados, movimentos precisos e conhecimento acumulado ao longo de gerações."},
     {test:n=>/^(Fênix|Linhagem Fênix)/.test(n),name:"Renascimento ígneo",stats:{vitality:1,intellect:1,charisma:1},hp:8,energy:8,lore:"A fênix simboliza renovação e persistência. Sua linhagem favorece equilíbrio, energia e capacidade de se reerguer."}
   ];
@@ -1297,13 +1299,6 @@ window.ALTERION_GAME_BRIDGE = {
     s.player.stats.luck??=5;
     if(!s.player.raceBonusesApplied){
       for(const [key,value] of Object.entries(race.heritage.stats))s.player.stats[key]=(s.player.stats[key]||5)+value;
-      if(race.name==="Descendente do Rei Demônio"){
-        const pool=racialStats.filter(key=>key!=="strength");
-        const chosen=[];
-        while(chosen.length<5){const key=pool.splice(Math.floor(Math.random()*pool.length),1)[0];chosen.push(key);}
-        s.player.racialRandomStats=chosen;
-        for(const key of chosen)s.player.stats[key]=(s.player.stats[key]||5)+1;
-      }
       s.player.maxHp=(s.player.maxHp||100)+race.heritage.hp;
       s.player.hp=Math.min(s.player.maxHp,(s.player.hp||100)+race.heritage.hp);
       s.player.maxEnergy=(s.player.maxEnergy||100)+race.heritage.energy;
