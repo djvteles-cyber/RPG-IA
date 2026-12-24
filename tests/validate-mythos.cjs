@@ -189,6 +189,12 @@ async function main() {
   assert.ok(html.includes("Técnica · 15 de energia"), "The skill energy cost must use correct Portuguese grammar.");
   assert.ok(html.includes("Volte às Ruínas da Cidade Natal"), "The origin investigation text must use correct Portuguese agreement.");
   assert.ok(!html.includes("Charme") && html.includes("Carisma"), "The charisma attribute label must be consistent across the interface.");
+  const staticIds = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  assert.equal(new Set(staticIds).size, staticIds.length, "Static HTML element IDs must be unique.");
+  assert.ok(html.includes('id="command" aria-label="Descreva sua ação no jogo"'), "The action input must have an accessible name.");
+  assert.ok(html.includes('id="lexiconQuery" aria-label="Pesquisar palavra no vocabulário"'), "The lexicon search must have an accessible name.");
+  assert.ok(html.includes('id="alterionPickerSearch" aria-label="Pesquisar opções de personagem"'), "The character picker search must have an accessible name.");
+
   assert.ok(exploration.LOCATIONS.filter(site => site.kind === "dungeons").every(site => site.kindLabel.startsWith("Masmorra")), "Generated dungeon locations must have a Portuguese display label.");
 
   assert.deepEqual(exploration.COUNTS, { mysterious: 50, caves: 100, dungeons: 200, ruins: 300, total: 650 });
