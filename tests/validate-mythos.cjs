@@ -182,6 +182,33 @@ async function main() {
   const campaignUiSource = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
   assert.match(campaignUiSource, /base\.origin\s*\|\|=\s*\{\};\s*base\.origin\.age\s*=\s*campaign\.age;/, "The saved character age must stay synchronized with the campaign time skip.");
 
+  vm.runInContext("var start = function() {}; var render = function() {}; var state = null;", coreContext);
+  vm.runInContext(scriptSources.get("./assets/js/pages/character/races.js"), coreContext, { filename: "ALTERION race runtime" });
+  coreElements.get("specialty").value = "Arqueiro";
+  vm.runInContext(scriptSources.get("./assets/js/pages/character/specialties.js"), coreContext, { filename: "ALTERION specialty runtime" });
+  const extendedCore = vm.runInContext("M", coreContext);
+  const hunter = extendedCore.create({ name: "Teste", race: "Humano", role: "Caçador", difficulty: "normal" });
+  hunter.player.region = "trail";
+  assert.equal(hunter.player.specialty, "Arqueiro");
+  assert.ok(hunter.player.raceBonusesApplied && hunter.player.archetypeBonusesApplied && hunter.player.specialtyBonusesApplied);
+  extendedCore.beginCombat(hunter, "Alvo de teste");
+  assert.doesNotThrow(() => extendedCore.combat(hunter, "attack"), "The Hunter combat perk must resolve region danger without a runtime error.");
+  const beforeReload = {
+    stats: { ...hunter.player.stats },
+    maxHp: hunter.player.maxHp,
+    maxEnergy: hunter.player.maxEnergy,
+    race: hunter.player.race,
+    role: hunter.player.role,
+    specialty: hunter.player.specialty
+  };
+  const restoredHunter = extendedCore.load(JSON.stringify(hunter));
+  assert.deepEqual(JSON.parse(JSON.stringify(restoredHunter.player.stats)), beforeReload.stats, "Race, class and specialty bonuses must not stack after loading a save.");
+  assert.equal(restoredHunter.player.maxHp, beforeReload.maxHp);
+  assert.equal(restoredHunter.player.maxEnergy, beforeReload.maxEnergy);
+  assert.equal(restoredHunter.player.race, beforeReload.race);
+  assert.equal(restoredHunter.player.role, beforeReload.role);
+  assert.equal(restoredHunter.player.specialty, beforeReload.specialty);
+
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.3.0");
   assert.equal(campaign.CHAPTERS.length, 1);
