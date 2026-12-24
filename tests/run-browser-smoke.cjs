@@ -23,7 +23,7 @@ function createServer() {
       response.writeHead(400).end("Bad request");
       return;
     }
-    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\\/+/, "");
+    const relative = pathname === "/" ? "index.html" : pathname.slice(1);
     const file = path.resolve(root, relative);
     if (file !== root && !file.startsWith(root + path.sep)) {
       response.writeHead(403).end("Forbidden");
@@ -61,12 +61,12 @@ async function runViewport(browser, url, label, viewport) {
     );
     const title = await page.title();
     const report = await page.locator("#alterion-browser-test").innerText();
-    process.stdout.write("\\n===== " + label + " =====\\n" + report + "\\n");
+    process.stdout.write("\n===== " + label + " =====\n" + report + "\n");
     if (!title.endsWith("PASSOU")) {
-      throw new Error(label + " browser smoke failed.\\n" + report);
+      throw new Error(label + " browser smoke failed.\n" + report);
     }
     if (runtimeErrors.length) {
-      throw new Error(label + " browser runtime errors:\\n" + runtimeErrors.join("\\n"));
+      throw new Error(label + " browser runtime errors:\n" + runtimeErrors.join("\n"));
     }
   } finally {
     await context.close();
