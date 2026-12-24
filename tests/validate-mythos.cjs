@@ -63,6 +63,13 @@ async function main() {
     styleSources.push(fs.readFileSync(file, "utf8"));
   }
   assert.ok(!/<style\b/i.test(html), "index.html must not contain embedded style blocks.");
+  const responsiveCss = fs.readFileSync(path.join(root, "assets/css/layout/responsive.css"), "utf8");
+  assert.match(responsiveCss, /min-width:\\s*801px\\) and \\(max-width:\\s*1100px\\)/, "Tablet and compact laptop layouts need a dedicated breakpoint.");
+  assert.match(responsiveCss, /max-width:\\s*800px/, "Touch layouts need a mobile breakpoint.");
+  assert.match(responsiveCss, /min-height:\\s*44px/, "Touch navigation controls must meet a practical minimum target size.");
+  assert.match(responsiveCss, /env\\(safe-area-inset-top\\)/, "The mobile menu must respect device safe areas.");
+  assert.match(responsiveCss, /prefers-reduced-motion/, "The HUD must respect reduced-motion preferences.");
+  assert.ok(!/position:\\s*fixed;[^}]*bottom:\\s*0/.test(responsiveCss), "The mobile HUD must not reserve a permanent bottom navigation bar.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/core.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign core must import the root campaign module.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8").includes('from "../../../../alterion-campaign.mjs"'), "Campaign UI must import the root campaign module.");
   assert.ok(fs.readFileSync(path.join(root, "assets/js/pages/exploration/interface.js"), "utf8").includes('import("../../../../alterion-exploration.mjs")'), "Exploration must import the root exploration module.");
