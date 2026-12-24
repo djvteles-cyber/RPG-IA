@@ -86,6 +86,7 @@ async function runViewport(browser, url, label, viewport) {
     browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
     await runViewport(browser, url, "Desktop 1440×900", { width: 1440, height: 900 });
     await runViewport(browser, url, "Mobile 390×844", { width: 390, height: 844 });
+    await runViewport(browser, url, "Tablet 820×1180", { width: 820, height: 1180 });
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

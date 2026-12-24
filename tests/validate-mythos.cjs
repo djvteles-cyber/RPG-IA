@@ -42,6 +42,14 @@ async function main() {
   assert.ok(scriptPaths.filter(src => src.endsWith("/mobile-controls.js")).length === 1, "Mobile fullscreen behavior must be registered only once.");
   assert.ok(!scriptPaths.some(src => src.endsWith("/mobile-immersive.js")), "The duplicate mobile fullscreen module must not load.");
   assert.ok(!/\\sstyle=/i.test(html), "index.html must not contain inline style attributes.");
+  const mobileMenuSource = fs.readFileSync(path.join(root, "assets/js/ui/mobile-menu.js"), "utf8");
+  const mobileControlsSource = fs.readFileSync(path.join(root, "assets/js/ui/mobile-controls.js"), "utf8");
+  assert.ok(html.includes('class="skip-link" href="#mainContent"') && html.includes('id="mainContent" tabindex="-1"'), "Keyboard users need a skip link to the main content.");
+  assert.ok(mobileMenuSource.includes('setAttribute("role", "tablist")') && mobileMenuSource.includes('setAttribute("aria-selected"') && mobileMenuSource.includes('setAttribute("role", "tabpanel")'), "Game navigation must expose accessible tab semantics.");
+  assert.ok(mobileMenuSource.includes('event.key === "ArrowDown"') && mobileMenuSource.includes('event.key === "Home"') && mobileMenuSource.includes('event.key === "End"'), "Game tabs must support keyboard arrow, Home and End navigation.");
+  assert.ok(mobileMenuSource.includes('event.key === "Tab"') && mobileMenuSource.includes('last.focus()'), "The mobile drawer must keep keyboard focus inside while open.");
+  assert.ok(!mobileControlsSource.includes("requestFullscreen") && !mobileControlsSource.includes('orientation.lock'), "Mobile gameplay must not force fullscreen or lock screen orientation.");
+
 
   const raceScript = fs.readFileSync(path.join(root, "assets/js/pages/character/races.js"), "utf8");
   const archetypes = [...raceScript.matchAll(/"([^"]+)":\{stats:[\s\S]{0,500}?passive:"([^"]+)",desc:"([^"]+)"\}/g)];

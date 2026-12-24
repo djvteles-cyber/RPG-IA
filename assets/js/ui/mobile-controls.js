@@ -1,33 +1,10 @@
-/* Original script id: alterion-mobile-controls */
-(()=> {
-  const isMobile=()=>window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
-  let requested=false;
-  function enterImmersive(){
-    if(!isMobile()||requested)return;
-    requested=true;
-    const root=document.documentElement;
-    const request=root.requestFullscreen||root.webkitRequestFullscreen;
-    if(request){
-      try{
-        const result=request.call(root);
-        if(result&&typeof result.catch==="function")result.catch(()=>{requested=false;});
-      }catch(_){requested=false;}
-    }
-    try{
-      if(screen.orientation&&screen.orientation.lock){
-        const lock=screen.orientation.lock("landscape");
-        if(lock&&typeof lock.catch==="function")lock.catch(()=>{});
-      }
-    }catch(_){}
-  }
-  document.addEventListener("click",event=>{
-    const target=event.target&&event.target.closest?event.target.closest("#newGame,#loadGame"):null;
-    if(target&&!target.disabled)enterImmersive();
-  },true);
-  document.addEventListener("fullscreenchange",()=>{
-    if(!document.fullscreenElement)requested=false;
-  });
-  document.addEventListener("webkitfullscreenchange",()=>{
-    if(!document.webkitFullscreenElement)requested=false;
-  });
+/* ALTERION: não força tela cheia nem bloqueia a orientação do aparelho.
+   O jogador mantém o controle do modo retrato/paisagem e dos recursos do navegador. */
+(() => {
+  "use strict";
+  const media = window.matchMedia("(pointer: coarse)");
+  const update = event => document.documentElement.classList.toggle("has-touch-input", event.matches);
+  update(media);
+  if (media.addEventListener) media.addEventListener("change", update);
+  else media.addListener(update);
 })();

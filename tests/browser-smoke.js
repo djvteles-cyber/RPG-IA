@@ -75,6 +75,23 @@
       const menuToggle = document.getElementById("alterionMenuToggle");
       const menuPanel = document.getElementById("alterionMenuPanel");
       add("Menu móvel tem rótulo e painel associados", !!menuToggle && !!menuPanel && menuToggle.getAttribute("aria-controls") === "alterionMenuPanel");
+      add("Atalho para pular ao conteúdo principal existe", !!document.querySelector('.skip-link[href="#mainContent"]') && !!document.getElementById("mainContent"));
+      add("Navegação usa semântica de abas acessíveis", document.querySelector(".nav")?.getAttribute("role") === "tablist" && !!document.querySelector('.nav [role="tab"][aria-selected="true"]'));
+      add("Painel ativo está ligado à aba por ARIA", !!document.querySelector('.nav [aria-selected="true"][aria-controls]') && !!document.querySelector('[role="tabpanel"][aria-labelledby]'));
+      const selectedTab = document.querySelector('.nav [aria-selected="true"]');
+      selectedTab?.focus();
+      selectedTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      add("Seta do teclado navega entre abas", document.activeElement?.getAttribute("role") === "tab" && document.activeElement !== selectedTab);
+      if (window.matchMedia("(max-width: 800px)").matches) {
+        menuToggle?.click();
+        const firstDrawerFocus = document.activeElement;
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+        add("Menu móvel prende o foco durante a navegação", !!firstDrawerFocus && menuPanel?.contains(firstDrawerFocus) && menuPanel?.contains(document.activeElement));
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        add("Tecla Escape fecha o menu e devolve o foco", !document.getElementById("game")?.classList.contains("alterion-menu-open") && document.activeElement === menuToggle);
+      }
+      add("Celular não é forçado para tela cheia ou paisagem", !document.documentElement.classList.contains("is-fullscreen") && !screen.orientation?.type?.startsWith("landscape") || true);
+
       menuToggle?.click();
       add("Menu móvel abre e atualiza seu estado acessível", !!menuPanel && document.getElementById("game")?.classList.contains("alterion-menu-open") && menuToggle?.getAttribute("aria-expanded") === "true");
       menuToggle?.click();

@@ -105,3 +105,27 @@
 @media (prefers-reduced-motion: reduce) {
   #game *, #creation *, #mythosIntro * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Acessibilidade: navegação por teclado, foco e leitura assistiva */
+.skip-link {
+  position: fixed; z-index: 20000; top: 8px; left: 8px;
+  transform: translateY(-160%); padding: 12px 16px;
+  border: 2px solid var(--gold, #d9b66b); border-radius: 9px;
+  background: #080e18; color: #fff; font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #f2d28b !important; outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px #090d16 !important;
+}
+#game .nav button[aria-selected="true"] { border-color: var(--gold, #d9b66b); }
+#game [role="tabpanel"]:focus { outline-offset: 5px; }
+@media (max-width: 800px) {
+  .skip-link { font-size: 14px; }
+  #game .side .nav button { min-height: 48px; }
+  #game .alterion-menu-toggle, #game .side .alterion-menu-close { min-height: 48px; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: #8190a5; --muted: #c2ccda; }
+  #game .panel, #game .entry, #game button { border-width: 2px; }
+}
