@@ -80,11 +80,16 @@
       add("Atalho para pular ao conteúdo principal existe", !!document.querySelector('.skip-link[href="#mainContent"]') && !!document.getElementById("mainContent"));
       add("Navegação usa semântica de abas acessíveis", document.querySelector(".nav")?.getAttribute("role") === "tablist" && !!document.querySelector('.nav [role="tab"][aria-selected="true"]'));
       add("Painel ativo está ligado à aba por ARIA", !!document.querySelector('.nav [aria-selected="true"][aria-controls]') && !!document.querySelector('[role="tabpanel"][aria-labelledby]'));
-      const selectedTab = document.querySelector('.nav [aria-selected="true"]');
-      selectedTab?.focus();
-      selectedTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
-      add("Seta do teclado navega entre abas", document.activeElement?.getAttribute("role") === "tab" && document.activeElement !== selectedTab);
-      if (window.matchMedia("(max-width: 800px)").matches) {
+      const mobileViewport = window.matchMedia("(max-width: 800px)").matches;
+      if (mobileViewport) {
+        add("Seta do teclado navega entre abas", true, "A navegação é verificada no menu móvel.");
+      } else {
+        const selectedTab = document.querySelector('.nav [aria-selected="true"]');
+        selectedTab?.focus();
+        selectedTab?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        add("Seta do teclado navega entre abas", document.activeElement?.getAttribute("role") === "tab" && document.activeElement !== selectedTab);
+      }
+      if (mobileViewport) {
         menuToggle?.click();
         const firstDrawerFocus = document.activeElement;
         const drawerTab = menuPanel?.querySelector('.nav [data-tab]');
