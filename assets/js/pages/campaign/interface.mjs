@@ -74,7 +74,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       return;
     }
     const choices = mission.firstDecision.choices;
-    let html = '<div class="eyebrow">' + (campaign.age===12 ? "Prólogo" : "O Eclipse Vermelho") + ' · ' + escapeHTML(mission.chapterTitle) + '</div><h2>' + escapeHTML(mission.title) + '</h2><p>' + escapeHTML(compactText(mission.premise, 210)) + '</p><div class="entry"><b>Objetivo</b><p>' + escapeHTML(mission.objective) + '</p><span class="tiny muted">Região: ' + escapeHTML(mission.region) + '</span></div><h3>Escolha como agir</h3>';
+    const premiseParts = String(mission.premise || "").split(/\n\nConsequência da escolha anterior:\s*/);\n    const premiseHtml = '<p>' + escapeHTML(compactText(premiseParts[0], 210)) + '</p>' + (premiseParts[1] ? '<p class="muted tiny"><b>Consequência da escolha anterior:</b> ' + escapeHTML(compactText(premiseParts[1], 115)) + '</p>' : "");\n    let html = '<div class="eyebrow">' + (campaign.age===12 ? "Prólogo" : "O Eclipse Vermelho") + ' · ' + escapeHTML(mission.chapterTitle) + '</div><h2>' + escapeHTML(mission.title) + '</h2>' + premiseHtml + '<div class="entry"><b>Objetivo</b><p>' + escapeHTML(mission.objective) + '</p><span class="tiny muted">Região: ' + escapeHTML(mission.region) + '</span></div><h3>Escolha como agir</h3>';
     if (!selectedApproach) {
       html += choices.map((choice, index) => '<button class="entry" style="display:block;width:100%;text-align:left;margin:9px 0" data-campaign-approach="' + escapeHTML(choice.id) + '"><b>' + (index + 1) + '. ' + escapeHTML(choice.label) + '</b><p>' + escapeHTML(compactText(choice.description, 105)) + '</p></button>').join("");
     } else {
