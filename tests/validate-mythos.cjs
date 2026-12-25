@@ -147,7 +147,7 @@ async function main() {
   assert.ok((source.match(/s\.origin\.age=s\.storyCampaign\?\.age===16\?16:12/g)||[]).length===2, "Existing saves must migrate to the canonical campaign age without losing the age-16 time skip.");
   assert.ok(source.includes("s.player.energy=clamp(s.player.energy+2,0,s.player.maxEnergy)"), "A world tick must not refund more energy than exploration and travel consume.");
   assert.ok(source.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
-  assert.ok(source.includes('id="campaignVersion">Campanha 3.3'), "The campaign UI version must match the current campaign module.");
+  assert.ok(source.includes('id="campaignVersion">Campanha 3.4'), "The campaign UI version must match the current campaign module.");
   assert.ok(source.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
   assert.ok(source.includes('const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;'), "A refused exploration must not trigger narrative events.");
   assert.ok(source.includes('const before=s.player.day;const r=oldExplore(s);if(s.player.day>before){track(s,"explore");discover(s);}return r;'), "A refused exploration must not advance contracts or the bestiary.");
@@ -551,6 +551,11 @@ async function main() {
   assert.equal(exploration.unequip(exhaustivePlayer, exploration.EQUIPMENT[firstEquipment].slot).ok, true, "Equipped items must be removable.");
 
   console.log("PASS: 19 external game scripts parse.");
+  const campaignUi = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
+  assert.ok(campaignUi.includes("const compactText =") && campaignUi.includes("compactText(premiseParts[0], 210)") && campaignUi.includes("compactText(premiseParts[1], 115)"), "Campaign scene text and inherited choice context must be shortened in the player interface.");
+  assert.ok(campaignUi.includes("compactText(choice.description, 105)") && campaignUi.includes("compactText(follow.description || follow.outcome.text, 115)"), "Every campaign option must display its own short explanatory text.");
+  assert.ok(campaignUi.includes("Após quatro anos no Reino de Ferro") && !campaignUi.includes("a busca pela mãe e pela irmã começa"), "The age-16 opening must respect the established family canon.");
+  assert.ok(campaignUi.includes('version: "3.4.0"'), "Campaign interface version must match the campaign data.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
   console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");

@@ -1,0 +1,62 @@
+name: Preview jogável do ALTERION
+on:
+  push:
+    branches: [improve/short-campaign-choices]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'pages/**'
+      - 'alterion-campaign.mjs'
+      - 'alterion-exploration.mjs'
+      - 'README.md'
+      - 'tests/**'
+      - '.github/workflows/preview-alterion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: alterion-pages-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validar o jogo
+        run: node tests/validate-mythos.cjs
+      - name: Preparar versão de teste
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp alterion-campaign.mjs _site/alterion-campaign.mjs
+          cp alterion-exploration.mjs _site/alterion-exploration.mjs
+          cp ALTERION-CAMPANHA.md _site/ALTERION-CAMPANHA.md
+          cp README.md _site/README.md
+          cp robots.txt _site/robots.txt
+          cp sitemap.xml _site/sitemap.xml
+          cp googleb0365a140f2e38bc.html _site/googleb0365a140f2e38bc.html
+          cp _headers _site/_headers
+          cp -R assets _site/assets
+          cp -R pages _site/pages
+          mkdir -p _site/tests
+          cp tests/browser-smoke.js _site/tests/browser-smoke.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/improve/short-campaign-choices'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar somente a versão de teste
+        id: deployment
+        uses: actions/deploy-pages@v4
