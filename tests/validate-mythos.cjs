@@ -551,6 +551,11 @@ async function main() {
   assert.equal(exploration.unequip(exhaustivePlayer, exploration.EQUIPMENT[firstEquipment].slot).ok, true, "Equipped items must be removable.");
 
   console.log("PASS: 19 external game scripts parse.");
+  const campaignUi = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
+  assert.ok(campaignUi.includes("const compactText =") && campaignUi.includes("compactText(mission.premise, 210)"), "Campaign scene text must be shortened in the player interface.");
+  assert.ok(campaignUi.includes("compactText(choice.description, 105)") && campaignUi.includes("compactText(follow.description || follow.outcome.text, 115)"), "Every campaign option must display its own short explanatory text.");
+  assert.ok(campaignUi.includes("Após quatro anos no Reino de Ferro") && !campaignUi.includes("a busca pela mãe e pela irmã começa"), "The age-16 opening must respect the established family canon.");
+  assert.ok(campaignUi.includes('version: "3.4.0"'), "Campaign interface version must match the campaign data.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
   console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");
