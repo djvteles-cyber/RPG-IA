@@ -1,0 +1,537 @@
+ALTERION — O MUNDO DESTRUÍDO
+HISTÓRIA PRINCIPAL — PRIMEIRO ARCO
+Documento de desenvolvimento | Versão 1
+
+============================================================
+REGRAS GERAIS PARA O GPT
+============================================================
+
+1. Gabriel é um nome variável. Substitua-o pelo nome escolhido por cada jogador.
+   Exemplo: se o jogador escolher Kyan, o protagonista será chamado de Kyan.
+2. Instruções dirigidas ao GPT são regras de funcionamento e não aparecem como
+   narração ou diálogo dentro do jogo.
+3. A), B) e C) são escolhas do jogador.
+4. Cada escolha abre consequências próprias. Não misturar acontecimentos de
+   caminhos diferentes.
+5. O jogador percorre somente o caminho correspondente à escolha realizada.
+6. Respeitar as probabilidades indicadas, sem favorecer o protagonista.
+7. A campanha possui risco de morte permanente e perda do personagem.
+8. Não revelar ao jogador a quantidade total de missões ou o percentual de
+   história concluída.
+9. Manter português brasileiro, diálogos naturais e fantasia sombria.
+10. Tratar violência e abuso sem descrições gráficas ou sexualizadas.
+11. Não inventar dinheiro, armas, equipamentos ou aliados que o protagonista
+    ainda não conquistou.
+
+============================================================
+PARTE 1 — O ECLIPSE VERMELHO
+============================================================
+
+Uma Lua vermelha começa a encobrir o Sol.
+
+Gabriel está em seu quarto quando percebe que a luz do dia começa a mudar.
+Intrigado, levanta-se e caminha até a janela.
+
+O céu parece coberto por uma sombra avermelhada. Por alguns segundos, tudo
+fica silencioso. Não há pássaros, vozes ou movimento na rua.
+
+Então, perto de sua casa, o ar começa a se distorcer.
+
+Um portal se abre.
+
+Criaturas desconhecidas atravessam a abertura e avançam pelas construções.
+Gritos começam a ecoar pela vizinhança. Gabriel sai do quarto e encontra seu
+pai tentando entender o que está acontecendo.
+
+Antes que consigam fugir, uma criatura alcança seu pai e o mata diante dele.
+
+Gabriel corre para encontrar sua mãe e sua irmã. Os três deixam a casa e tentam
+escapar pelas ruas, mas a região já está tomada pelo caos.
+
+Eles correm até não conseguirem mais continuar. Quando param, percebem que
+foram cercados.
+
+As criaturas se aproximam e capturam sua mãe e sua irmã.
+
+Pouco depois, a Cavalaria do Reino ForKen chega à região e consegue retirar
+Gabriel do local. Ele tenta voltar para ajudar sua família, mas os soldados
+o seguram.
+
+GABRIEL:
+— Me solta! Minha mãe e minha irmã estão lá!
+
+SOLDADO:
+— Se voltar, vai morrer também!
+
+Gabriel continua tentando se libertar, mas é levado pelos cavaleiros. Ele vê
+sua mãe e sua irmã sendo submetidas à violência das criaturas. Não consegue
+alcançá-las.
+
+Há uma chance de 5% de Gabriel receber o traço especial:
+EXTERMINADOR DE MONSTROS.
+
+============================================================
+PARTE 2 — QUATRO ANOS NO REINO FORKEN
+============================================================
+
+Gabriel acredita que será levado para um lugar seguro. Porém, ao chegar ao
+Reino ForKen, descobre que os sobreviventes resgatados não recebem o tratamento
+que esperavam.
+
+O reino considera pessoas como ele recursos descartáveis.
+
+Gabriel é mantido em cativeiro. Passa fome, sofre agressões e é obrigado a
+trabalhar exaustivamente. Os dias se tornam difíceis de distinguir. Os guardas
+não demonstram interesse em ouvir sua história.
+
+Um prisioneiro mais velho, chamado Daren, percebe que Gabriel ainda espera
+que alguém venha ajudá-lo.
+
+DAREN:
+— Para de olhar para o portão.
+
+GABRIEL:
+— Alguém vai perceber que estamos aqui.
+
+DAREN:
+— Já perceberam. É por isso que continuam nos deixando aqui.
+
+GABRIEL:
+— Então não existe saída?
+
+DAREN:
+— Existe. Só não aparece para quem fica esperando.
+
+Quatro anos se passam.
+
+Durante esse período, Gabriel aprende a observar os guardas, reconhecer os
+horários de trabalho e perceber quando os prisioneiros começam a perder a
+esperança.
+
+============================================================
+PARTE 3 — A REBELIÃO E A FUGA
+============================================================
+
+Uma rebelião começa entre os prisioneiros.
+
+O cativeiro entra em confusão. Os guardas tentam recuperar o controle enquanto
+os prisioneiros procuram uma saída.
+
+Gabriel percebe uma oportunidade e foge.
+
+Ele atravessa uma passagem aberta durante a revolta e alcança a floresta.
+Não consegue levar armas ou suprimentos.
+
+Quando finalmente para, está sozinho.
+
+Agora, aos 16 anos, Gabriel está livre, mas não tem dinheiro, comida, armas
+ou qualquer pessoa em quem confiar.
+
+É nesse momento que começa a parte principal e jogável da campanha.
+
+PRIMEIRA ESCOLHA:
+
+A) Ir até uma guilda.
+B) Montar uma armadilha para caçar algum animal.
+C) Tentar roubar comida.
+
+============================================================
+CAMINHO A — IR ATÉ UMA GUILDA
+============================================================
+
+Gabriel decide procurar uma cidade do interior onde possa encontrar uma guilda.
+
+Depois de duas horas caminhando, encontra uma pequena vila na região Norte:
+ESTUTER.
+
+A vila parece tranquila. Há comerciantes fechando suas barracas, moradores
+conversando perto da praça e viajantes passando pela rua principal.
+
+Gabriel está cansado e continua sem dinheiro.
+
+SEGUNDA ESCOLHA DO CAMINHO A:
+
+A) Continuar procurando a guilda.
+B) Tentar conseguir um lugar para dormir na hospedaria.
+C) Pedir informações aos moradores.
+
+------------------------------
+A1 — CONTINUAR PROCURANDO A GUILDA
+------------------------------
+
+Gabriel segue pelas ruas de Estuter até encontrar um prédio de pedra com o
+símbolo de uma espada e um escudo sobre a entrada.
+
+Ao entrar, vê aventureiros conversando e contratos presos em um quadro.
+
+Ele se aproxima do balcão.
+
+GABRIEL:
+— Quero me registrar como aventureiro.
+
+ATENDENTE:
+— Tem dinheiro para pagar a taxa?
+
+GABRIEL:
+— Não. Mas posso trabalhar.
+
+ATENDENTE:
+— O registro custa 20 moedas de prata. Sem isso, você não pode aceitar
+contratos oficiais.
+
+GABRIEL:
+— Então não existe outra maneira?
+
+ATENDENTE:
+— Existem serviços simples no quadro. Não exigem registro. Se completar
+algum, recebe o pagamento indicado.
+
+O atendente aponta para um quadro menor, reservado a trabalhos básicos.
+
+ATENDENTE:
+— Só escolha algo que consiga fazer. A guilda não se responsabiliza por
+quem aceita um serviço sem ter preparo.
+
+RESULTADO:
+- Gabriel descobre a localização da guilda.
+- A taxa de registro custa 20 moedas de prata.
+- Ele ainda não está registrado.
+- Pode procurar serviços simples para juntar dinheiro.
+- Os serviços e seus pagamentos serão desenvolvidos depois.
+
+------------------------------
+A2 — TENTAR DORMIR NA HOSPEDARIA
+------------------------------
+
+Gabriel encontra uma hospedaria perto da praça. O cheiro de comida que vem
+do salão faz seu estômago doer de fome.
+
+Ele entra e conversa com o responsável.
+
+GABRIEL:
+— Preciso de um lugar para passar a noite. Estou sem dinheiro. Posso ajudar
+com algum trabalho em troca de um quarto?
+
+RESPONSÁVEL:
+— Você sabe quantas pessoas aparecem aqui dizendo a mesma coisa?
+
+GABRIEL:
+— Só preciso de uma noite.
+
+RESPONSÁVEL:
+— Não posso sair oferecendo quartos de graça.
+
+A chance de conseguir hospedagem gratuita é de 10%.
+
+SE CONSEGUIR — 10%:
+O responsável observa Gabriel por alguns instantes e decide oferecer uma
+oportunidade.
+
+RESPONSÁVEL:
+— Uma noite. Amanhã você vai ajudar na limpeza e carregar algumas caixas.
+Se não aparecer para trabalhar, não espere outra chance.
+
+GABRIEL:
+— Obrigado. Não vou esquecer.
+
+RESULTADO:
+- Gabriel consegue dormir em um quarto simples.
+- Não paga pela hospedagem.
+- Fica obrigado a trabalhar na manhã seguinte.
+- O trabalho será desenvolvido na continuação dessa rota.
+
+SE FOR RECUSADO — 90%:
+O responsável balança a cabeça.
+
+RESPONSÁVEL:
+— Não. Sem pagamento, não tem quarto.
+
+Gabriel tenta insistir, mas percebe que não vai conseguir convencê-lo.
+
+RESULTADO:
+- Gabriel continua sem abrigo.
+- Não recebe comida nem dinheiro.
+- Precisa procurar outra solução antes de anoitecer.
+
+------------------------------
+A3 — PEDIR INFORMAÇÕES AOS MORADORES
+------------------------------
+
+Gabriel vai até a praça e procura alguém que pareça disposto a conversar.
+Encontra uma mulher organizando mercadorias em uma pequena banca.
+
+GABRIEL:
+— Senhora, sabe onde fica a guilda?
+
+MORADORA:
+— Fica perto da rua dos ferreiros. Por que está procurando?
+
+GABRIEL:
+— Preciso encontrar trabalho.
+
+A mulher observa as roupas rasgadas de Gabriel.
+
+MORADORA:
+— Você veio sozinho?
+
+GABRIEL:
+— Vim.
+
+MORADORA:
+— Então tome cuidado. Estuter parece tranquila, mas nem todo mundo aqui
+é confiável. Alguns viajantes desaparecem nas estradas.
+
+GABRIEL:
+— Desaparecem como?
+
+MORADORA:
+— Ninguém sabe ao certo. E quem diz saber costuma falar baixo.
+
+A chance de conseguir ajuda ou informações úteis é de 50%.
+
+SE CONSEGUIR AJUDA — 50%:
+A moradora decide ajudar e aponta a direção da guilda. Também explica que
+alguns comerciantes contratam pessoas para tarefas simples.
+
+MORADORA:
+— Tente o mercado. Os comerciantes precisam de ajuda para descarregar
+mercadorias. Talvez alguém aceite pagar pelo serviço.
+
+RESULTADO:
+- Gabriel descobre onde fica a guilda.
+- Descobre que comerciantes podem oferecer trabalhos simples.
+- Recebe uma direção útil para procurar dinheiro.
+
+SE NÃO CONSEGUIR AJUDA — 50%:
+A mulher volta a organizar suas mercadorias.
+
+MORADORA:
+— Não posso ajudar. Tenho minhas próprias preocupações.
+
+Gabriel tenta perguntar a outras pessoas, mas ninguém demonstra interesse.
+
+RESULTADO:
+- Gabriel não consegue informações úteis.
+- Continua sem dinheiro e sem abrigo.
+- Precisa encontrar outra alternativa na vila.
+
+============================================================
+CAMINHO B — MONTAR UMA ARMADILHA
+============================================================
+
+Gabriel decide permanecer na floresta e tentar conseguir comida.
+
+Depois de caminhar por algum tempo, encontra um riacho. Perto da margem,
+percebe pequenas pegadas na terra úmida e marcas de animais entre os arbustos.
+
+Sem ferramentas adequadas, reúne galhos, cipós e pedras. Usa o que encontra
+para improvisar uma armadilha simples.
+
+O trabalho leva algum tempo. Quando termina, Gabriel se afasta e procura
+um lugar onde possa observar sem chamar atenção.
+
+O sol começa a desaparecer.
+
+Um ruído vem dos arbustos.
+
+Gabriel se levanta lentamente. Não consegue identificar o que está se movendo.
+
+SEGUNDA ESCOLHA DO CAMINHO B:
+
+A) Aproximar-se silenciosamente dos arbustos para verificar o barulho.
+B) Permanecer escondido e esperar que algum animal caia na armadilha.
+C) Abandonar a armadilha e procurar outro lugar para conseguir comida.
+
+------------------------------
+B1 — INVESTIGAR O BARULHO
+------------------------------
+
+Gabriel se aproxima dos arbustos com cuidado. O ruído para assim que ele
+dá o primeiro passo.
+
+Ele espera.
+
+Um pequeno animal aparece entre as folhas, mas foge antes que Gabriel
+consiga chegar perto.
+
+Quando se aproxima do local, percebe outra coisa: há pegadas maiores
+atravessando a terra, diferentes das marcas que tinha encontrado perto do riacho.
+
+Gabriel olha para a floresta.
+
+GABRIEL:
+— Que merda deixou isso aqui?
+
+Um galho estala atrás dele.
+
+RESULTADO:
+- Gabriel não consegue comida.
+- Descobre que algo maior passou pela região.
+- A origem do barulho ainda não foi identificada.
+- A próxima decisão deverá considerar que ele pode não estar sozinho.
+
+------------------------------
+B2 — ESPERAR PELA ARMADILHA
+------------------------------
+
+Gabriel volta ao esconderijo e espera.
+
+O tempo passa devagar. O vento muda de direção e a floresta fica mais escura.
+
+Depois de algum tempo, a armadilha se movimenta.
+
+Gabriel prende a respiração e observa de longe. Um pequeno animal ficou preso.
+
+Ele espera alguns instantes para ter certeza de que não há outro movimento
+perto dali e então se aproxima.
+
+RESULTADO:
+- Gabriel consegue uma pequena quantidade de alimento.
+- A armadilha improvisada fica danificada.
+- Ele precisa decidir como vai preparar e conservar o alimento.
+- O barulho da armadilha pode ter chamado atenção de algo na floresta.
+
+------------------------------
+B3 — ABANDONAR A ARMADILHA
+------------------------------
+
+Gabriel percebe que a noite está chegando e decide não continuar esperando.
+
+Ele abandona a armadilha e segue o curso do riacho, procurando sinais de
+algum lugar onde possa encontrar comida ou abrigo.
+
+Depois de algum tempo, encontra uma árvore caída sobre a margem. Há marcas
+recentes na lama e alguns restos de frutas espalhados pelo chão.
+
+Ele não sabe se outro animal está usando aquele lugar.
+
+RESULTADO:
+- Gabriel não consegue comida imediatamente.
+- Encontra sinais de atividade animal perto do riacho.
+- Pode investigar o local ou continuar procurando outro caminho.
+- A armadilha fica para trás.
+
+============================================================
+CAMINHO C — TENTAR ROUBAR COMIDA
+============================================================
+
+Gabriel segue pela floresta até encontrar uma estrada de terra.
+
+Ao longe, vê uma carroça parada perto de uma construção abandonada. Dois
+homens descarregam caixas. Uma delas está aberta e parece conter alimentos.
+
+Gabriel observa de longe.
+
+Não sabe quem são aqueles homens, se estão armados ou se aceitarão ajudá-lo.
+Sua fome aumenta, mas ele entende que ser descoberto pode trazer problemas.
+
+SEGUNDA ESCOLHA DO CAMINHO C:
+
+A) Esperar os homens saírem e tentar pegar alguns alimentos.
+B) Aproximar-se e pedir comida, explicando sua situação.
+C) Procurar outra oportunidade nas proximidades da estrada.
+
+------------------------------
+C1 — ESPERAR OS HOMENS SAÍREM
+------------------------------
+
+Gabriel decide não se aproximar enquanto os homens estão junto à carroça.
+Ele permanece escondido e observa a movimentação.
+
+Um dos homens fecha uma caixa.
+
+HOMEM 1:
+— Termina logo. Não quero ficar nesta estrada depois que escurecer.
+
+HOMEM 2:
+— Você ouviu o que aconteceu com a carroça da semana passada?
+
+HOMEM 1:
+— Não começa com essas histórias.
+
+HOMEM 2:
+— Não é história. Encontraram os cavalos, mas ninguém encontrou o condutor.
+
+Os dois terminam o trabalho e começam a preparar a carroça para partir.
+
+RESULTADO:
+- Gabriel descobre que os viajantes têm medo de permanecer na estrada à noite.
+- A oportunidade de pegar comida ainda não foi resolvida.
+- O jogador deverá decidir o próximo passo sem presumir que os homens
+  deixaram os alimentos para trás.
+
+------------------------------
+C2 — PEDIR COMIDA
+------------------------------
+
+Gabriel sai de onde está escondido e se aproxima devagar, mantendo as mãos
+visíveis.
+
+GABRIEL:
+— Com licença. Estou sem comida. Poderiam me dar alguma coisa?
+
+Os dois homens param o que estão fazendo.
+
+HOMEM 1:
+— De onde você saiu?
+
+GABRIEL:
+— Da floresta. Estou tentando chegar a algum lugar seguro.
+
+HOMEM 2:
+— E por que deveríamos acreditar em você?
+
+GABRIEL:
+— Não precisam acreditar. Só preciso de um pouco de comida.
+
+Os homens trocam olhares. Um deles parece desconfiado; o outro observa
+o estado de Gabriel.
+
+RESULTADO:
+- Gabriel se expõe aos dois desconhecidos.
+- A reação deles ainda precisa ser definida pela resolução da escolha.
+- Não presumir que ele recebeu comida ou foi atacado.
+
+------------------------------
+C3 — PROCURAR OUTRA OPORTUNIDADE
+------------------------------
+
+Gabriel decide não arriscar uma aproximação. Afasta-se da carroça e segue
+pela estrada, procurando outro lugar.
+
+Depois de alguns minutos, encontra uma construção pequena, parcialmente
+abandonada. Uma porta está entreaberta. Perto da entrada há marcas de rodas
+e algumas pegadas recentes.
+
+Gabriel escuta um som vindo de dentro.
+
+Ele para antes de entrar.
+
+RESULTADO:
+- Gabriel encontra uma construção que pode oferecer abrigo ou esconder algo.
+- Ainda não conseguiu comida.
+- Não sabe se há alguém dentro.
+- A próxima decisão deverá definir se investiga o local ou continua pela estrada.
+
+============================================================
+ESTADO DO DESENVOLVIMENTO
+============================================================
+
+Este documento reúne a abertura da história, os quatro anos de cativeiro,
+a fuga e o primeiro conjunto de caminhos e escolhas.
+
+Os caminhos A, B e C são independentes. As cenas de cada rota só devem ser
+usadas quando o jogador tiver escolhido aquele caminho.
+
+PONTOS A DESENVOLVER:
+- Criar os serviços simples da guilda e definir seus pagamentos.
+- Desenvolver o trabalho na hospedaria caso Gabriel consiga abrigo.
+- Desenvolver as consequências posteriores de conseguir ou não informações.
+- Definir como Gabriel prepara e conserva o alimento conseguido na armadilha.
+- Desenvolver a origem das pegadas maiores encontradas na floresta.
+- Resolver a reação dos homens da carroça na rota C2.
+- Desenvolver o interior da construção encontrada na rota C3.
+- Criar os próximos conjuntos de escolhas para cada subrota.
+- Definir sistemas de recursos, condições físicas, inventário e morte permanente.
+
+FIM DO DOCUMENTO — VERSÃO 1
