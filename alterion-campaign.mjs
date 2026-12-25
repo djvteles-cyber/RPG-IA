@@ -1,7 +1,7 @@
 /**
  * ALTERION — O MUNDO DESTRUÍDO
  * Campanha recriada: O Eclipse Vermelho.
- * 1 capítulo inicial × 5 etapas × 10 missões = 50 missões (5% da campanha planejada).
+ * 3 missões de prólogo + 1 capítulo inicial × 5 etapas × 10 missões = 53 missões.
  */
 export const CAMPAIGN_VERSION="3.4.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
