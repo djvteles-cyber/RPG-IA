@@ -553,8 +553,8 @@ async function main() {
     assert.equal(currentCode(localSave), "17-B4");
     choose(localSave, choice);
     assert.equal(currentCode(localSave), "18-B");
-    continueScene(localSave);
-    assert.equal(currentCode(localSave), expected);
+    choose(localSave, choice);
+    assert.equal(currentCode(localSave), expected, "The selected Namar follow-up must open its matching scene.");
     assert.ok(localSave.flags.includes("namar_next_step_" + ["a","b","c"][choice]));
     choose(localSave, 0);
     assert.equal(localSave.ending.id, "namar-parte-18");
