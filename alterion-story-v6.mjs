@@ -80,8 +80,7 @@ export const STORY_NEXT = Object.fromEntries(nodes.map((node,index)=>{
   const same=nodes.slice(index+1).find(n=>n.code===node.code);
   const alias={"A1-A":"A1-1","A1-B":"A1-2","A1-C":"A1-3","A2-A":"A2-S1","A2-B":"A2-S2","A2-C":"A2-S3","A2-D":"A2-F1","A2-E":"A2-F2","A2-F":"A2-F3","A3-A":"A3-S1","A3-B":"A3-S2","A3-C":"A3-S3","A3-D":"A3-F1","A3-E":"A3-F2","A3-F":"A3-F3"};
   const aliasNode=alias[node.code]?nodes.slice(index+1).find(n=>n.code===alias[node.code]):null;
-  const part=Number((node.code.match(/^PARTE (\d+)$/)||[])[1]);
-  const nextPart=part?nodes.slice(index+1).find(n=>n.code==="PARTE "+(part+1)):null;
+  const nextPart=nodes.slice(index+1).find(n=>n.kind==="part");
   return [node.id,same?.id||aliasNode?.id||nextPart?.id||null];
 }));
 export const STORY_RAW=RAW;
