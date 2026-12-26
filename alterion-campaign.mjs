@@ -1,7 +1,7 @@
 /**
  * ALTERION — O MUNDO DESTRUÍDO
  * Campanha recriada: O Eclipse Vermelho.
- * 3 missões de prólogo + 1 capítulo inicial × 5 etapas × 10 missões = 53 missões.
+ * Campanha baseada nas rotas narrativas da V6, com escolhas permanentes.
  */
 import { STORY_NODES, STORY_NEXT, STORY_START, STORY_VERSION } from "./alterion-story-v6.mjs";
 export const CAMPAIGN_VERSION="6.0.0";
@@ -29,6 +29,58 @@ export const FACTIONS={
 };
 const CHAPTERS=[];
 function makeSeed(){if(typeof crypto!=="undefined"&&crypto.getRandomValues){const a=new Uint32Array(2);crypto.getRandomValues(a);return a[0].toString(36)+a[1].toString(36);}return Date.now().toString(36)+Math.random().toString(36).slice(2);}
+function hashSeed(seed){let hash=2166136261;for(const char of String(seed)){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}return hash>>>0;}
+const findNode=(predicate)=>STORY_NODES.find(predicate)?.id||null;
+const partDecision=(part,decision=1)=>findNode(node=>node.code==="PARTE "+part&&(node.id.endsWith("-decisao-"+decision)||(decision===1&&!node.id.includes("-decisao-"))));
+function nextTargetFor(campaign,node){
+ if(node.code==="A2"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=10?findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("RECUSADO"));
+ if(node.code==="A3"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=50?findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("NÃO CONSEGUIU"));
+ if(node.sourceLine<1366&&/^(B1|C1|C2|C3)-[ABC]$/.test(node.code))return findNode(n=>n.code===node.code&&n.sourceLine>1366);
+ const aliases={"A1-A":"A1-1","A1-B":"A1-2","A1-C":"A1-3","A2-A":"A2-S1","A2-B":"A2-S2","A2-C":"A2-S3","A2-D":"A2-F1","A2-E":"A2-F2","A2-F":"A2-F3","A3-A":"A3-S1","A3-B":"A3-S2","A3-C":"A3-S3","A3-D":"A3-F1","A3-E":"A3-F2","A3-F":"A3-F3"};
+ if(aliases[node.code])return findNode(n=>n.code===aliases[node.code]&&n.sourceLine>node.sourceLine);
+ if(/^(A1-[123]|A2-[SF][123]|A3-[SF][123])$/.test(node.code))return findNode(n=>n.code==="CAMINHO A"&&n.sourceLine>1800&&n.choices.length>0);
+ const bTargets={"B1-A":"B4-A","B1-B":"B4-B","B1-C":"B4-C","B3-A":"B4-B","B3-C":"B4-D"};
+ if(bTargets[node.code])return findNode(n=>n.code===bTargets[node.code]&&n.sourceLine>node.sourceLine);
+ const cTargets={"C1-A":"C4-A","C1-B":"C4-B","C1-C":"C4-C","C2-A":"C4-C","C2-B":"C4-B","C2-C":"C4-C","C3-A":"C4-A","C3-B":"C4-A","C3-C":"C4-C"};
+ if(cTargets[node.code])return findNode(n=>n.code===cTargets[node.code]&&n.sourceLine>node.sourceLine);
+ if(node.code==="A4-C")return findNode(n=>n.code==="A4-D");
+ if(node.code==="A4-D")return findNode(n=>n.code==="A4-E");
+ if(node.code==="A4-F"||node.code==="C4-A3"||node.code==="C4-B1"||node.code==="C4-B3"||node.code==="C4-C1"||node.code==="C4-C2")return findNode(n=>n.code==="PARTE 7");
+ if(node.code.startsWith("VÁRZEA-"))return findNode(n=>n.code==="PARTE 8");
+ if(node.code.startsWith("INCIDENTE-"))return findNode(n=>n.code==="PARTE 9");
+ if(node.code.startsWith("PONTO-"))return partDecision(10,node.code==="PONTO-A"?1:node.code==="PONTO-B"?2:3);
+ if(node.code==="PARTE 10")return partDecision(11,Number((node.id.match(/decisao-(\d+)/)||[])[1]||1));
+ if(node.code==="PARTE 11"){
+  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
+  if(decision===3)return partDecision(13,4);
+  return partDecision(12,1);
+ }
+ if(node.code==="PARTE 12")return campaign.postRoute==="b"?partDecision(13,3):campaign.postRoute==="c"?partDecision(13,4):partDecision(13,1);
+ if(node.code==="PARTE 13"){
+  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
+  if(decision===2||decision===3||decision===4)return findNode(n=>n.code==="PARTE 14");
+ }
+ if(node.code==="PARTE 7")return findNode(n=>n.code==="PARTE 8");
+ if(node.code==="PARTE 14")return findNode(n=>n.code==="PARTE 15");
+ return STORY_NEXT[node.id]||null;
+}
+function targetForChoice(campaign,node,index){
+ if(node.code==="PARTE 10")return partDecision(11,Number((node.id.match(/decisao-(\d+)/)||[])[1]||1));
+ if(node.code==="PARTE 11"){
+  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
+  if(decision===1&&index===2)return partDecision(11,4);
+  if(decision===3)return partDecision(13,4);
+  return partDecision(12,1);
+ }
+ if(node.code==="PARTE 12")return campaign.postRoute==="b"?partDecision(13,3):campaign.postRoute==="c"?partDecision(13,4):partDecision(13,1);
+ if(node.code==="PARTE 13"){
+  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
+  if(decision===1&&index===0)return partDecision(13,2);
+  return findNode(n=>n.code==="PARTE 14");
+ }
+ return node.targets[index]||null;
+}
+
 const OPENING_SCENES = [
  {id:"prologue-1",title:"O Eclipse Vermelho",region:"Cidade natal",text:"Você tem doze anos. Uma sombra avermelhada cobre o céu. O silêncio dura pouco: um portal se abre perto das casas e criaturas desconhecidas invadem a cidade. Seu pai pede que você fique perto da família enquanto todos tentam encontrar abrigo.",choices:[
   ["stay","Ficar perto da família","Você permanece ao lado dos seus pais enquanto a rua começa a se esvaziar."],
@@ -75,18 +127,15 @@ function storyMission(campaign,node) {
  const text=replaceName(node.text,name).replace(/^[=\\-]{5,}$/gm,"").trim();
  const rawChoices=node.choices.length?node.choices:[{key:"CONTINUAR",label:"Continuar a história."}];
  const choices=rawChoices.map((choice,index)=>{
-  const sequential=STORY_BY_ID.get(STORY_NEXT[node.id]);
-  let target=node.id.includes("-decisao-")&&sequential&&sequential.code===node.code?sequential.id:(node.targets[index]||STORY_NEXT[node.id]||null);
-  if(node.id==="a2@203") target=rollForNode(campaign,node.id)<=10?"a2@649":"a2@730";
-  if(node.id==="a3@257") target=rollForNode(campaign,node.id)<=50?"a3@795":"a3@869";
+  const target=node.choices.length?targetForChoice(campaign,node,index):nextTargetFor(campaign,node);
   const description=node.choices.length?"Sua decisão será registrada e terá consequência no caminho seguinte.":"A cena termina e a jornada segue para a próxima etapa disponível.";
   const key=node.choices.length?choice.key.toLowerCase():"continue";
   return {id:key,label:choice.label,description,followups:[{id:"confirm",label:"Confirmar escolha",outcome:{id:node.id+"-"+key,text:node.choices.length?"Você escolheu: "+choice.label:description,branch:{id:key,label:node.choices.length?"Opção "+choice.key:"Continuação"},nextSceneText:node.choices.length?"Escolha registrada: "+choice.label:description,target,effects:{world:1,trust:0,reputation:{},routes:{[key]:1}},flags:[node.id,key]}}]};
  });
- return {id:node.id,number:campaign.completed.length+1,chapter:node.kind==="part"?"story":"route",chapterTitle:node.title,title:node.title,stage:node.title,region:regionFor(node),premise:text+(campaign.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:node.choices.length?"Escolher como seguir, considerando o que você já descobriu.":"Acompanhar a cena e continuar quando estiver pronto.",characters:[],firstDecision:{prompt:node.choices.length?"Qual será sua decisão?":"Continue quando terminar de ler.",choices}};
+ return {id:node.id,sourceCode:node.code,sourceLine:node.sourceLine,number:campaign.completed.length+1,chapter:node.kind==="part"?"story":"route",chapterTitle:node.title,title:node.title,stage:node.title,region:regionFor(node),premise:text+(campaign.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:node.choices.length?"Escolher como seguir, considerando o que você já descobriu.":"Acompanhar a cena e continuar quando estiver pronto.",characters:[],firstDecision:{prompt:node.choices.length?"Qual será sua decisão?":"Continue quando terminar de ler.",choices}};
 }
 export function createCampaign(seed=makeSeed()) {
- return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
+ return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],initialRoute:null,postRoute:null,routeScores:{},pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
 }
 export function getMission(campaign,missionId=campaign.currentMission) {
  if(!missionId)return null;
@@ -132,7 +181,7 @@ export function calculateEnding(campaign) {
  return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
 }
 export function getCampaignSummary(campaign) {
- const current=campaign.currentMission?getMission(campaign)?.title:"Primeiro arco concluído";
+ const current=campaign.currentMission?getMission(campaign)?.title:(campaign.ending?.id==="marco-de-sal"?"Primeiro arco concluído":"A jornada segue em aberto");
  return {title:CAMPAIGN_TITLE,age:campaign.age,current,opening:campaign.opening.text,origin:campaign.origin,playerName:campaign.playerName||null};
 }
 export {CHAPTERS, STORY_NODES, STORY_NEXT, STORY_START};
