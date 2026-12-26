@@ -84,6 +84,7 @@ function nextTargetFor(campaign,node){
 function targetForChoice(campaign,node,index){
  if(node.code==="11-A3")return findNode(n=>n.code==="PARTE 12");
  if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
+ if(node.code==="18-B")return findNode(n=>n.code==="18-B"+String(index+1));
  if(node.code==="18-C4")return findNode(n=>n.code==="18-C4"+String.fromCharCode(65+index));
  return node.targets[index]||null;
 }
