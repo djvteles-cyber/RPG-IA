@@ -119,7 +119,8 @@ window.ALTERION_CAMPAIGN = campaignApi;
           Object.assign(campaign, saved);
         }
       }
-      campaign.playerName = base.player?.name || base.player?.username || base.character?.name || "";\n      base.storyCampaign = campaign;
+      campaign.playerName = base.player?.name || base.player?.username || base.character?.name || "";
+      base.storyCampaign = campaign;
       selectedApproach = null;
       persistCampaign();
       render();
