@@ -3904,4 +3904,317 @@ desaparecimentos não foi resolvida. A próxima continuação deve desenvolver
 as consequências das escolhas em Namar e a possibilidade de seguir
 para Marco de Sal, sem obrigar o jogador a aceitar a viagem.
 
-FIM DO DOCUMENTO — VERSÃO 6
+============================================================
+PARTE 16 — A MANHÃ EM NAMAR
+============================================================
+
+OBJETIVO NARRATIVO:
+Desenvolver as consequências da noite em Namar e abrir três caminhos
+independentes: acompanhar o mensageiro até Marco de Sal, permanecer
+na comunidade ou partir sozinho. Nenhuma opção é obrigatória.
+
+CONDIÇÕES DE ENTRADA:
+- Esta parte só aparece depois da Parte 15.
+- Respeitar a escolha feita na conversa noturna.
+- Se Gabriel não conheceu o mensageiro antes, ele precisa se apresentar.
+- Se Gabriel não conseguiu abrigo, a manhã começa considerando o local
+  onde ele realmente passou a noite.
+- Não conceder comida, dinheiro, equipamento ou descanso adicional
+  sem uma ação e um acordo que justifiquem isso.
+
+A manhã chega com neblina baixa sobre os campos. Namar desperta aos poucos.
+Uma porta se abre perto do poço. Alguém começa a separar ferramentas.
+Do outro lado da rua, uma carroça é preparada para uma viagem curta.
+
+Gabriel reconhece o mensageiro, caso tenha conversado com ele na noite
+anterior. O homem confere uma lista antes de guardar os papéis.
+
+MENSAGEIRO:
+— Ainda está por aqui?
+
+GABRIEL:
+— Estou decidindo para onde ir.
+
+MENSAGEIRO:
+— Então decida antes de eu sair. Não vou atrasar a entrega.
+
+Se Gabriel perguntou pelo destino na noite anterior, o mensageiro
+confirma que vai para Marco de Sal. Se perguntou sobre a ponte ou
+encerrou a conversa, ele explica o destino agora, sem presumir que
+Gabriel já conheça o lugar.
+
+ESCOLHA:
+A) Negociar para acompanhar a viagem até Marco de Sal.
+B) Permanecer em Namar e procurar uma oportunidade local.
+C) Deixar Namar e seguir sozinho pela estrada.
+
+------------------------------
+16-A — NEGOCIAR A VIAGEM
+------------------------------
+
+Gabriel pergunta se pode acompanhar o mensageiro.
+
+MENSAGEIRO:
+— Talvez. Mas preciso saber se você espera carona, pagamento ou trabalho.
+  Não vou colocar mais uma pessoa na carroça sem combinar isso.
+
+ESCOLHA:
+A) Oferecer ajuda durante o trajeto.
+B) Perguntar se existe um valor para acompanhar a viagem.
+C) Recusar as condições e seguir outro caminho.
+
+16-A1 — OFERECER AJUDA
+
+Gabriel pergunta que tipo de ajuda seria necessária.
+
+MENSAGEIRO:
+— Você pode ajudar a conferir as entregas e avisar quando chegarmos
+  aos pontos marcados. Não precisa mexer nos pacotes.
+
+O mensageiro explica as condições antes de aceitar:
+Gabriel viajará como acompanhante, deverá seguir as orientações da rota
+e não poderá abrir ou transportar mensagens fechadas sem autorização.
+O acordo não inclui pagamento em dinheiro.
+
+Se Gabriel aceitar, o mensageiro aponta o lugar onde poderá caminhar
+ao lado da carroça. A partida só acontece depois de os dois confirmarem
+o acordo.
+
+RESULTADO:
+- Gabriel pode acompanhar o mensageiro até Marco de Sal.
+- O acordo é de ajuda durante a viagem, sem pagamento em moedas.
+- O mensageiro não se torna amigo ou aliado automaticamente.
+- A confiança dependerá de Gabriel cumprir o combinado.
+- O conteúdo das entregas permanece privado.
+
+16-A2 — PERGUNTAR SOBRE UM VALOR
+
+O mensageiro informa que não costuma pagar acompanhantes. A entrega
+já foi contratada e o custo da viagem foi calculado.
+
+MENSAGEIRO:
+— Não tenho pagamento separado para isso. Se precisa de dinheiro,
+  procure um serviço em Namar. Não vou prometer o que não posso pagar.
+
+Gabriel pode aceitar acompanhar sem remuneração, caso queira, ou
+encerrar a conversa. Nenhum valor é inventado ou negociado sem
+a confirmação do mensageiro.
+
+RESULTADO:
+- Gabriel descobre que não há pagamento disponível para acompanhante.
+- Se aceitar viajar sem remuneração, segue as condições de 16-A1.
+- Se recusar, permanece livre para escolher outra rota.
+- Não recebe moedas por ter perguntado.
+
+16-A3 — RECUSAR AS CONDIÇÕES
+
+Gabriel decide que não quer acompanhar a entrega.
+
+MENSAGEIRO:
+— Certo. Melhor resolver isso agora do que discutir no caminho.
+
+O mensageiro termina os preparativos. Não demonstra hostilidade,
+mas também não reserva lugar para Gabriel.
+
+RESULTADO:
+- A viagem com o mensageiro é encerrada.
+- Gabriel não perde relações anteriores por uma recusa respeitosa.
+- Marco de Sal continua sendo um destino conhecido, mas não visitado.
+- O jogador pode escolher a rota independente de 16-C.
+
+------------------------------
+16-B — PERMANECER EM NAMAR
+------------------------------
+
+Gabriel decide ficar na comunidade. O mensageiro segue com os preparativos,
+sem insistir para que ele mude de ideia.
+
+Perto do depósito, a responsável pelo registro conversa com um agricultor.
+O mensageiro local passa pela rua carregando uma bolsa. Há trabalho,
+mas ninguém oferece pagamento sem explicar primeiro o serviço.
+
+ESCOLHA:
+A) Procurar a responsável pelo depósito.
+B) Conversar com o agricultor.
+C) Perguntar ao mensageiro se há outra tarefa local.
+
+16-B1 — A RESPONSÁVEL PELO DEPÓSITO
+
+A responsável reconhece Gabriel apenas se ele já esteve na casa do registro.
+Caso contrário, apresenta-se e explica sua função.
+
+RESPONSÁVEL:
+— Preciso conferir uma lista de ferramentas antes de fechar o depósito.
+  Não é difícil, mas exige atenção. Você já trabalhou com registros?
+
+Gabriel pode explicar sua experiência real ou dizer que não conhece o serviço.
+A responsável mostra as condições e o pagamento antes de pedir uma resposta.
+O valor deve ser definido pelo sistema de economia do jogo, sem ser
+inventado pela narração.
+
+ESCOLHA:
+A) Aceitar depois de ouvir as condições.
+B) Recusar e procurar outra oportunidade.
+
+RESULTADO SE ACEITAR:
+- O serviço só começa após a confirmação das condições.
+- O pagamento só é liberado depois da conferência.
+- Um erro precisa ser corrigido antes da conclusão.
+- A responsável avalia o trabalho realizado, não o passado de Gabriel.
+
+RESULTADO SE RECUSAR:
+- Gabriel não recebe pagamento.
+- A responsável mantém a possibilidade de oferecer outro serviço.
+- Nenhuma relação é prejudicada automaticamente.
+
+16-B2 — O AGRICULTOR
+
+O agricultor está separando ferramentas perto de uma cerca.
+Se Gabriel já conversou com ele, a conversa continua de onde parou.
+Se não o conhece, o agricultor explica o problema antes de pedir ajuda.
+
+AGRICULTOR:
+— Preciso separar as peças que ainda servem das que precisam de reparo.
+  Não quero que alguém tente consertar sem saber o que está fazendo.
+
+O agricultor informa o pagamento e o tempo esperado antes de Gabriel aceitar.
+A tarefa não exige que ele atravesse a propriedade ou entre em áreas
+que não foram autorizadas.
+
+RESULTADO:
+- Se aceitar, Gabriel realiza apenas o serviço combinado.
+- O pagamento ocorre depois da conferência.
+- Se abandonar, recebe somente o que tiver sido combinado para trabalho parcial,
+  caso essa condição tenha sido informada antes.
+- O agricultor pode voltar a contratá-lo se o acordo for cumprido.
+
+16-B3 — OUTRA TAREFA COM O MENSAGEIRO
+
+O mensageiro explica que não tem uma segunda entrega naquele momento.
+Pode, porém, indicar quem organiza os serviços locais, desde que Gabriel
+ainda não tenha recebido essa informação.
+
+MENSAGEIRO:
+— Não vou inventar trabalho só para ocupar seu dia. Pergunte no depósito
+  ou com o pessoal dos campos.
+
+RESULTADO:
+- Gabriel recebe uma indicação de locais onde procurar trabalho.
+- Não recebe uma tarefa nem pagamento.
+- Se já conhece esses locais, a conversa não concede informação repetida.
+- A relação permanece cordial, sem se tornar amizade automática.
+
+------------------------------
+16-C — PARTIR SOZINHO
+------------------------------
+
+Gabriel decide deixar Namar sem acompanhar o mensageiro.
+A estrada se divide depois dos últimos campos. Uma placa antiga aponta
+para o norte; outra indicação está desgastada e não permite identificar
+com segurança o destino.
+
+Ele não sabe quanto tempo levará até encontrar outra comunidade.
+
+ESCOLHA:
+A) Seguir a direção norte indicada na placa.
+B) Procurar informações antes de sair de Namar.
+C) Permanecer na estrada principal, sem escolher o caminho desgastado.
+
+16-C1 — SEGUIR PARA O NORTE
+
+Gabriel segue a indicação. O caminho passa por cercas baixas e trechos
+de terra batida. Depois de algum tempo, encontra marcas recentes de rodas.
+Não há carroça à vista.
+
+RESULTADO:
+- Gabriel avança pela rota norte.
+- As marcas não provam que o mensageiro passou por ali.
+- Marco de Sal ainda não foi alcançado.
+- A próxima cena deve apresentar um ponto de referência novo, sem
+  confirmar destinos por suposição.
+
+16-C2 — BUSCAR INFORMAÇÕES
+
+Gabriel retorna à área habitada e procura alguém que conheça as estradas.
+A pessoa consultada precisa ser apresentada como personagem presente
+na cena; não presumir que todos os moradores conheçam Gabriel.
+
+O morador explica que existem caminhos usados por viajantes, mas não
+garante qual deles está livre naquele dia.
+
+RESULTADO:
+- Gabriel recebe apenas informações que o morador realmente conhece.
+- Rumores são identificados como rumores.
+- Nenhuma rota é confirmada como segura sem evidência.
+- A decisão de partir continua pertencendo ao jogador.
+
+16-C3 — MANTER A ESTRADA PRINCIPAL
+
+Gabriel evita a indicação desgastada e continua pela estrada mais usada.
+Encontra marcas de carroças e sinais de manutenção recente, mas não vê
+ninguém que possa confirmar o destino.
+
+RESULTADO:
+- Gabriel permanece em uma estrada conhecida por viajantes.
+- Não chega automaticamente a Marco de Sal.
+- Não recebe recursos.
+- Uma nova bifurcação poderá surgir em uma continuação futura.
+
+============================================================
+REGRAS DE CONTINUIDADE — PARTE 16
+============================================================
+
+1. VIAGEM COM O MENSAGEIRO
+Acompanhar o mensageiro depende de acordo explícito. Não conceder carona
+automática por ter conversado com ele.
+
+2. MARCO DE SAL
+O destino só é visitado quando a viagem realmente começa e a cena
+de chegada é escrita. Conhecer o nome não equivale a chegar ao local.
+
+3. NAMAR
+Permanecer na comunidade abre oportunidades locais, mas não garante
+trabalho, pagamento, hospedagem ou amizade.
+
+4. PAGAMENTOS
+Valores de serviços devem vir do sistema de economia ou de uma definição
+explícita anterior. A narração não deve inventar moedas.
+
+5. RELAÇÕES
+Recusar uma proposta com respeito não reduz confiança automaticamente.
+Cumprir acordos pode melhorar a relação; conversar, por si só, não basta.
+
+6. CONHECIMENTO
+Personagens só podem usar informações que receberam ou presenciaram.
+Não transferir para Gabriel pistas que pertencem a outra rota.
+
+7. ESCOLHAS
+Cada opção confirmada é permanente. Não permitir voltar à escolha anterior
+para experimentar outro resultado.
+
+8. ROTAS INDEPENDENTES
+16-A, 16-B e 16-C não convergem automaticamente. Cada uma precisa de
+continuação própria e pode revelar partes diferentes do mundo.
+
+9. TOM
+Manter fantasia sombria por meio de tensão, incerteza, ambiente e
+consequências. Não usar violência gráfica ou abuso sexualizado.
+
+============================================================
+ESTADO DO DOCUMENTO — VERSÃO 7
+============================================================
+
+Versão 7 — Continuação da manhã em Namar.
+
+Esta versão acrescenta:
+- Negociação opcional para acompanhar o mensageiro até Marco de Sal.
+- Possibilidade de recusar a viagem sem punição artificial.
+- Trabalhos locais com condições e pagamento definidos antes da aceitação.
+- Saída independente de Namar por caminhos distintos.
+- Regras para preservar relações, informações e recursos.
+
+O primeiro arco continua aberto. Marco de Sal ainda não foi visitado
+nesta parte. As três rotas permanecem independentes e aguardam suas
+próprias continuações.
+
+FIM DA VERSÃO 7
