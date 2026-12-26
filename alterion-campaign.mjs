@@ -135,7 +135,7 @@ function storyMission(campaign,node) {
  const text=replaceName(node.text,name).replace(/^[=\\-]{5,}$/gm,"").trim();
  const rawChoices=node.choices.length?node.choices:[{key:"CONTINUAR",label:"Continuar a história."}];
  const choices=rawChoices.map((choice,index)=>{
-  const target=node.choices.length?targetForChoice(campaign,node,index):nextTargetFor(campaign,node);
+  const target=node.code==="18-B"?findNode(n=>n.code==="18-B"+String(index+1)):node.choices.length?targetForChoice(campaign,node,index):nextTargetFor(campaign,node);
   const description=node.choices.length?"Sua decisão será registrada e terá consequência no caminho seguinte.":"A cena termina e a jornada segue para a próxima etapa disponível.";
   const key=node.choices.length?choice.key.toLowerCase():"continue";
   return {id:key,label:choice.label,description,followups:[{id:"confirm",label:"Confirmar escolha",outcome:{id:node.id+"-"+key,text:node.choices.length?"Você escolheu: "+choice.label:description,branch:{id:key,label:node.choices.length?"Opção "+choice.key:"Continuação"},nextSceneText:node.choices.length?"Escolha registrada: "+choice.label:description,target,effects:{world:1,trust:0,reputation:{},routes:{[key]:1}},flags:[node.id,key]}}]};
