@@ -3976,6 +3976,10 @@ Gabriel viajará como acompanhante, deverá seguir as orientações da rota
 e não poderá abrir ou transportar mensagens fechadas sem autorização.
 O acordo não inclui pagamento em dinheiro.
 
+ESCOLHA:
+A) Aceitar o acordo e acompanhar o mensageiro.
+B) Recusar e escolher outro caminho.
+
 Se Gabriel aceitar, o mensageiro aponta o lugar onde poderá caminhar
 ao lado da carroça. A partida só acontece depois de os dois confirmarem
 o acordo.
@@ -3996,9 +4000,11 @@ MENSAGEIRO:
 — Não tenho pagamento separado para isso. Se precisa de dinheiro,
   procure um serviço em Namar. Não vou prometer o que não posso pagar.
 
-Gabriel pode aceitar acompanhar sem remuneração, caso queira, ou
-encerrar a conversa. Nenhum valor é inventado ou negociado sem
-a confirmação do mensageiro.
+ESCOLHA:
+A) Aceitar acompanhar a viagem sem remuneração.
+B) Recusar e seguir outro caminho.
+
+Nenhum valor é inventado ou negociado sem a confirmação do mensageiro.
 
 RESULTADO:
 - Gabriel descobre que não há pagamento disponível para acompanhante.
@@ -4080,6 +4086,10 @@ AGRICULTOR:
 O agricultor informa o pagamento e o tempo esperado antes de Gabriel aceitar.
 A tarefa não exige que ele atravesse a propriedade ou entre em áreas
 que não foram autorizadas.
+
+ESCOLHA:
+A) Aceitar o serviço depois de ouvir as condições.
+B) Recusar e continuar procurando outra oportunidade.
 
 RESULTADO:
 - Se aceitar, Gabriel realiza apenas o serviço combinado.
@@ -4280,7 +4290,9 @@ RESULTADO:
 - O acordo permanece intacto.
 - A viagem continua sem atraso causado por Gabriel.
 
-CHEGADA A MARCO DE SAL
+------------------------------
+17-A-CHEGADA — MARCO DE SAL
+------------------------------
 
 A estrada alcança uma elevação. Surgem telhados baixos e uma estrutura
 de pedra junto à entrada da comunidade. O mensageiro identifica o lugar
