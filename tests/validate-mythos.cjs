@@ -518,13 +518,12 @@ async function main() {
     assert.equal(currentCode(routeSave), "17-B");
     continueScene(routeSave);
     assert.equal(currentCode(routeSave), expectedTask);
-    assert.equal(routeSave.namarTask, jobIndex === 0 ? "depot" : "farmer", "Namar must remember which accepted task it routed into.");
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "17-B4");
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "18-B");
     continueScene(routeSave);
-    assert.equal(currentCode(routeSave), expectedTask.replace("17-","18-"));
+    assert.equal(currentCode(routeSave), "18-B1", "Choice A in Namar must open the service opportunity scene.");
     choose(routeSave, 0);
     assert.equal(routeSave.ending.id, "namar-parte-18");
   }
@@ -555,8 +554,10 @@ async function main() {
     choose(localSave, choice);
     assert.equal(currentCode(localSave), "18-B");
     continueScene(localSave);
-    assert.equal(currentCode(localSave), "18-B3");
+    assert.equal(currentCode(localSave), expected);
     assert.ok(localSave.flags.includes("namar_next_step_" + ["a","b","c"][choice]));
+    choose(localSave, 0);
+    assert.equal(localSave.ending.id, "namar-parte-18");
   }
 
   // Leaving alone remains separate from the messenger and Namar routes.
