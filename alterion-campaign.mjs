@@ -4,7 +4,7 @@ import { createMissionRuntime, reconcileMissionRuntime, completeMission } from "
  * Campanha recriada: O Eclipse Vermelho.
  * 3 missões de prólogo + 1 capítulo inicial × 5 etapas × 10 missões = 53 missões.
  */
-export const CAMPAIGN_VERSION="3.4.0";
+export const CAMPAIGN_VERSION="3.5.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino de Ferro"],
