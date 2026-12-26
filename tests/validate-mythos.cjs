@@ -484,6 +484,8 @@ async function main() {
   const refusedMessenger = makeAt("PARTE 16", "messenger-refused-initially");
   choose(refusedMessenger, 0);
   choose(refusedMessenger, 2);
+  assert.equal(currentCode(refusedMessenger), "16-A3");
+  continueScene(refusedMessenger);
   assert.equal(currentCode(refusedMessenger), "16-C");
 
   // Marco de Sal is reached only after the agreement and the travel route.
