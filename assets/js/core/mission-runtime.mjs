@@ -31,14 +31,16 @@ export function reconcileMissionRuntime(runtime, missionOrder = [], completed = 
   ]).filter(id => order.includes(id));
   // A próxima missão é sempre a primeira pendente. Um ponteiro salvo incorreto
   // nunca pode pular etapas nem deixar a campanha presa em uma missão inválida.
+  const requested = typeof previous.current === "string" ? previous.current : null;
   const current = order.find(id => !done.includes(id)) || null;
+  const recovered = requested !== current;
   const appliedEvents = uniqueIds(previous.appliedEvents).slice(-300);
   return {
     version: MISSION_RUNTIME_VERSION,
     order,
     completed: done,
     current,
-    status: current ? (previous.status === "active" ? "active" : "ready") : "complete",
+    status: current ? (!recovered && previous.status === "active" ? "active" : "ready") : "complete",
     appliedEvents
   };
 }
