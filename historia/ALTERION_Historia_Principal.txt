@@ -534,4 +534,853 @@ PONTOS A DESENVOLVER:
 - Criar os próximos conjuntos de escolhas para cada subrota.
 - Definir sistemas de recursos, condições físicas, inventário e morte permanente.
 
-FIM DO DOCUMENTO — VERSÃO 1
+============================================================
+PARTE 4 — CONTINUAÇÃO DAS ROTAS INICIAIS
+============================================================
+
+REGRAS DE CONTINUIDADE:
+- Cada seção abaixo pertence somente à rota indicada.
+- Não misturar personagens, itens, informações ou resultados de rotas diferentes.
+- O jogador só recebe as opções da seção que corresponde ao seu histórico.
+- Uma escolha confirmada é permanente.
+- Não conceder recompensas antes de a ação acontecer.
+- Não presumir que um personagem confia no protagonista só porque conversou com ele.
+- As consequências podem afetar relações, oportunidades e missões futuras.
+- O sistema deve registrar os acontecimentos importantes, sem mostrar ao jogador
+  uma lista técnica de variáveis ou o total de missões.
+
+============================================================
+CONTINUAÇÃO DO CAMINHO A — GUILDA
+============================================================
+
+------------------------------
+A1 — O QUADRO DE SERVIÇOS
+------------------------------
+
+Gabriel continua diante do quadro menor da guilda. Há três avisos escritos
+com letras diferentes. Nenhum deles exige registro oficial.
+
+O atendente percebe que Gabriel está lendo os papéis.
+
+ATENDENTE:
+— Não escolha só pelo pagamento. Leia o que estão pedindo.
+
+Os serviços disponíveis são:
+
+1. ORGANIZAR O DEPÓSITO
+Pagamento: 3 moedas de cobre.
+O trabalho consiste em separar caixas e deixar livre a passagem do depósito.
+É um serviço simples, mas exige algumas horas de esforço.
+
+2. TRANSPORTAR SUPRIMENTOS
+Pagamento: 5 moedas de cobre.
+Um funcionário precisa levar pequenos pacotes até uma loja próxima.
+O serviço exige caminhar pela vila e entregar tudo ao responsável indicado.
+
+3. AJUDAR NO ARQUIVO
+Pagamento: 4 moedas de cobre.
+A guilda precisa de alguém para separar documentos antigos e organizar
+contratos por região. O trabalho é feito dentro do prédio.
+
+GABRIEL:
+— Posso fazer qualquer um deles?
+
+ATENDENTE:
+— Pode tentar. Mas só recebe depois que o responsável confirmar o serviço.
+
+TERCEIRA ESCOLHA DA ROTA A1:
+
+A) Organizar o depósito.
+B) Transportar os suprimentos.
+C) Ajudar no arquivo da guilda.
+
+A1-A — ORGANIZAR O DEPÓSITO
+
+Um funcionário chamado Orven entrega a Gabriel uma lista de caixas que precisam
+ser separadas.
+
+ORVEN:
+— Não precisa correr. Só não bloqueie a saída e não mexa nas caixas marcadas
+com o selo vermelho.
+
+Gabriel começa o trabalho. O depósito é maior do que parecia e algumas caixas
+estão sem identificação.
+
+RESULTADO:
+- O trabalho ainda não foi concluído.
+- Orven será responsável por avaliar o serviço.
+- Gabriel não recebe as 3 moedas de cobre antes da aprovação.
+
+A1-B — TRANSPORTAR OS SUPRIMENTOS
+
+Uma funcionária entrega a Gabriel três pequenos pacotes e informa o endereço
+de uma loja na rua dos ferreiros.
+
+FUNCIONÁRIA:
+— Entregue diretamente ao comerciante. Não deixe os pacotes na rua e peça
+que ele confirme o recebimento.
+
+Gabriel guarda os endereços na memória e sai da guilda.
+
+RESULTADO:
+- Gabriel recebe uma tarefa de entrega.
+- O pagamento depende da confirmação do comerciante.
+- A rota passa por uma parte movimentada de Estuter.
+
+A1-C — AJUDAR NO ARQUIVO
+
+Um escriba chamado Iven coloca uma pilha de documentos sobre uma mesa.
+
+IVEN:
+— Separe os contratos por região. Se encontrar algum documento sem selo,
+deixe nesta caixa. Não tente adivinhar de onde veio.
+
+Gabriel percebe que alguns papéis são muito antigos. Um deles menciona
+desaparecimentos em estradas da região Norte, mas não há informações suficientes
+para entender o caso.
+
+RESULTADO:
+- Gabriel recebe uma tarefa dentro da guilda.
+- O pagamento depende da organização correta dos documentos.
+- Ele encontra uma referência a desaparecimentos na região Norte.
+- A informação não revela quem está por trás dos casos.
+
+------------------------------
+A2 — CONSEGUIU UMA NOITE NA HOSPEDARIA
+------------------------------
+
+Na manhã seguinte, Gabriel acorda no quarto simples que recebeu em troca
+de trabalho. O responsável bate à porta.
+
+RESPONSÁVEL:
+— Levanta. A limpeza não vai se fazer sozinha.
+
+Gabriel desce e encontra um salão que precisa ser organizado. Há mesas para
+limpar, caixas para guardar e suprimentos para levar até a cozinha.
+
+RESPONSÁVEL:
+— Você vai ajudar até terminar. Depois conversamos sobre o pagamento.
+
+GABRIEL:
+— Mas o senhor disse que era pela hospedagem.
+
+RESPONSÁVEL:
+— E foi. Se quiser receber alguma coisa além disso, precisa combinar antes.
+
+TERCEIRA ESCOLHA DA ROTA A2 — SUCESSO:
+
+A) Fazer somente o trabalho combinado e depois procurar outro serviço.
+B) Perguntar se existe algum trabalho pago na hospedaria.
+C) Terminar rapidamente e sair para procurar a guilda.
+
+A2-A — CUMPRIR O COMBINADO
+
+Gabriel faz a limpeza e organiza as caixas. Quando termina, o responsável
+confere o salão.
+
+RESPONSÁVEL:
+— Está bom. A dívida pela noite está paga.
+
+Gabriel pergunta se pode ficar mais um pouco, mas o homem informa que não
+pode oferecer outro quarto gratuitamente.
+
+RESULTADO:
+- A hospedagem foi paga com trabalho.
+- Gabriel não recebe dinheiro extra.
+- Ele pode procurar trabalho em outro lugar.
+- O responsável reconhece que Gabriel cumpriu o acordo.
+
+A2-B — PERGUNTAR POR TRABALHO PAGO
+
+Gabriel termina a limpeza e procura o responsável.
+
+GABRIEL:
+— Existe algum serviço que pague alguma coisa?
+
+RESPONSÁVEL:
+— Talvez. Um fornecedor deixou algumas caixas ontem. Preciso conferir
+a lista e separar o que vai para a cozinha.
+
+O responsável explica que o pagamento será combinado antes de qualquer
+novo serviço.
+
+RESULTADO:
+- Gabriel descobre uma possibilidade de trabalho pago.
+- Nenhum pagamento foi recebido ainda.
+- O serviço depende de um novo acordo com o responsável.
+
+A2-C — SAIR PARA A GUILDA
+
+Gabriel termina o trabalho combinado e pergunta onde fica a guilda.
+O responsável aponta a direção da rua dos ferreiros.
+
+RESPONSÁVEL:
+— Siga a rua principal e vire depois da oficina. O prédio tem um símbolo
+de espada e escudo.
+
+Gabriel deixa a hospedaria.
+
+RESULTADO:
+- A hospedagem foi paga com trabalho.
+- Gabriel recebe a direção da guilda.
+- Ele não recebe dinheiro.
+- A rota continua na guilda de Estuter.
+
+------------------------------
+A2 — FOI RECUSADO NA HOSPEDARIA
+------------------------------
+
+Gabriel deixa a hospedaria depois da recusa. A noite está próxima e ele
+precisa encontrar uma alternativa.
+
+TERCEIRA ESCOLHA DA ROTA A2 — RECUSA:
+
+A) Procurar trabalho no mercado antes que as barracas fechem.
+B) Ir até a praça e procurar um lugar público onde possa descansar.
+C) Sair da vila e procurar abrigo fora das ruas movimentadas.
+
+A2-D — PROCURAR TRABALHO NO MERCADO
+
+Gabriel encontra alguns comerciantes recolhendo suas mercadorias.
+
+GABRIEL:
+— Precisa de ajuda? Posso carregar caixas ou organizar alguma coisa.
+
+Um comerciante chamado Breno olha para as próprias mercadorias.
+
+BRENO:
+— Se quer trabalho, volte amanhã cedo. Agora estou fechando.
+
+RESULTADO:
+- Gabriel encontra um possível contato para trabalho.
+- Não recebe comida nem dinheiro naquela noite.
+- Breno pode oferecer um serviço se Gabriel voltar pela manhã.
+
+A2-E — PROCURAR UM LUGAR PÚBLICO
+
+Gabriel vai até a praça. Algumas pessoas ainda conversam, mas a movimentação
+diminui conforme escurece.
+
+Ele encontra um banco de pedra perto de uma fonte. Um guarda da vila se aproxima.
+
+GUARDA:
+— Não pode passar a noite aqui.
+
+GABRIEL:
+— Só preciso descansar um pouco.
+
+GUARDA:
+— Pode ficar até a praça fechar. Depois vai precisar sair.
+
+RESULTADO:
+- Gabriel consegue descansar por pouco tempo.
+- Não recebe abrigo durante a noite.
+- O guarda deixa claro que ele não pode permanecer na praça até amanhecer.
+
+A2-F — SAIR DA VILA
+
+Gabriel deixa Estuter pela estrada menos movimentada. A distância das casas
+faz o barulho da vila desaparecer.
+
+Ele encontra uma pequena construção de pedra usada por viajantes como ponto
+de parada. A porta está aberta, mas não há sinal de moradores.
+
+RESULTADO:
+- Gabriel sai de Estuter.
+- Não recebe comida ou dinheiro.
+- Encontra um possível abrigo de viajantes.
+- Ainda não sabe se o local está realmente vazio.
+
+------------------------------
+A3 — CONSEGUIU INFORMAÇÕES DOS MORADORES
+------------------------------
+
+A moradora aponta a direção da guilda e comenta sobre os comerciantes
+que precisam de ajuda.
+
+GABRIEL:
+— Obrigado. Vou tentar encontrar algum trabalho.
+
+MORADORA:
+— E não confie em qualquer pessoa só porque ela oferece ajuda.
+
+TERCEIRA ESCOLHA DA ROTA A3 — AJUDA RECEBIDA:
+
+A) Ir diretamente à guilda.
+B) Procurar os comerciantes no mercado.
+C) Perguntar à moradora sobre os viajantes desaparecidos.
+
+A3-A — IR À GUILDA
+
+Gabriel segue a direção indicada e encontra o prédio da guilda.
+O atendente explica que o registro custa 20 moedas de prata e que existem
+serviços simples para quem ainda não é membro.
+
+RESULTADO:
+- Gabriel encontra a guilda sem precisar procurar por toda a vila.
+- Descobre a taxa de registro.
+- Pode tentar conseguir dinheiro com serviços básicos.
+
+A3-B — PROCURAR COMERCIANTES
+
+Gabriel chega ao mercado e procura alguém que precise de ajuda.
+
+Um comerciante chamado Breno está conferindo mercadorias.
+
+GABRIEL:
+— A senhora da praça disse que alguns comerciantes precisam de ajuda.
+
+BRENO:
+— Talvez. Preciso descarregar algumas caixas amanhã cedo. Se aparecer,
+conversamos sobre o pagamento.
+
+RESULTADO:
+- Gabriel encontra uma possibilidade de trabalho.
+- O serviço ainda não foi aceito nem concluído.
+- Breno espera que ele volte pela manhã.
+
+A3-C — PERGUNTAR SOBRE OS DESAPARECIMENTOS
+
+A moradora olha para os lados antes de responder.
+
+MORADORA:
+— Não gosto de falar disso perto da estrada.
+
+GABRIEL:
+— O que está acontecendo?
+
+MORADORA:
+— Alguns viajantes não chegam ao destino. Às vezes, só encontramos
+as carroças. Ninguém sabe se são bandidos ou alguma coisa pior.
+
+GABRIEL:
+— A guilda está investigando?
+
+MORADORA:
+— Não sei. Se quiser respostas, procure alguém que trabalhe com essas rotas.
+
+RESULTADO:
+- Gabriel descobre que há relatos de viajantes desaparecidos.
+- Não recebe provas nem nomes de suspeitos.
+- A informação pode abrir uma investigação futura, mas não confirma
+  a causa dos desaparecimentos.
+
+------------------------------
+A3 — NÃO CONSEGUIU INFORMAÇÕES
+------------------------------
+
+Depois de receber respostas negativas, Gabriel percebe que insistir com
+os moradores não vai ajudar.
+
+TERCEIRA ESCOLHA DA ROTA A3 — SEM AJUDA:
+
+A) Procurar a guilda por conta própria.
+B) Tentar encontrar trabalho no mercado.
+C) Deixar Estuter e seguir pela estrada.
+
+A3-D — PROCURAR A GUILDA
+
+Gabriel caminha pelas ruas até encontrar o prédio com o símbolo de espada
+e escudo. O atendente explica a taxa de registro e os serviços simples.
+
+RESULTADO:
+- Gabriel encontra a guilda por conta própria.
+- Não recebe ajuda dos moradores.
+- Pode procurar serviços básicos para juntar dinheiro.
+
+A3-E — PROCURAR TRABALHO NO MERCADO
+
+Gabriel tenta conversar com os comerciantes. Alguns já estão fechando
+as barracas, mas um deles informa que pode precisar de ajuda no dia seguinte.
+
+RESULTADO:
+- Gabriel encontra uma possível oportunidade.
+- Não recebe pagamento imediato.
+- Precisa voltar ao mercado no próximo dia.
+
+A3-F — DEIXAR ESTUTER
+
+Gabriel percebe que não vai conseguir ajuda naquela noite e decide continuar
+pela estrada.
+
+Depois de algum tempo, as casas ficam para trás. A estrada se divide perto
+de uma placa antiga, quase apagada pela chuva.
+
+RESULTADO:
+- Gabriel deixa Estuter.
+- Não recebe dinheiro, comida ou abrigo.
+- Encontra uma bifurcação que poderá definir seu próximo destino.
+
+============================================================
+CONTINUAÇÃO DO CAMINHO B — ARMADILHA
+============================================================
+
+------------------------------
+B1 — INVESTIGOU O BARULHO
+------------------------------
+
+O galho estala atrás de Gabriel.
+
+Ele se vira, mas não vê ninguém. As folhas continuam se mexendo por alguns
+segundos e depois ficam imóveis.
+
+Gabriel percebe que permanecer ali sem saber o que está por perto pode ser
+uma péssima ideia.
+
+TERCEIRA ESCOLHA DA ROTA B1:
+
+A) Recuar lentamente em direção ao riacho.
+B) Subir em uma parte baixa da árvore caída para observar a área.
+C) Gritar perguntando se há alguém por perto.
+
+B1-A — RECUAR ATÉ O RIACHO
+
+Gabriel recua sem tirar os olhos dos arbustos. Quando chega à margem,
+o barulho da água volta a encobrir os sons da floresta.
+
+Ele não vê o que provocou o estalo.
+
+RESULTADO:
+- Gabriel evita se aproximar do desconhecido.
+- Não consegue comida.
+- Continua sabendo que há pegadas maiores na região.
+- O caminho de volta ao riacho permanece disponível.
+
+B1-B — OBSERVAR DE UM PONTO MAIS ALTO
+
+Gabriel sobe com cuidado na parte baixa de uma árvore caída.
+Dali consegue enxergar um trecho maior da floresta.
+
+Entre as árvores, percebe uma forma se movendo ao longe. Não consegue
+identificar se é um animal ou uma pessoa.
+
+A forma desaparece atrás da vegetação.
+
+RESULTADO:
+- Gabriel vê movimento na floresta, mas não identifica sua origem.
+- Não consegue comida.
+- Descobre que há algo circulando perto do local.
+- Não deve ser informado ao jogador que a forma é uma criatura específica
+  antes de a história confirmar isso.
+
+B1-C — CHAMAR POR ALGUÉM
+
+Gabriel respira fundo e chama:
+
+GABRIEL:
+— Tem alguém aí?
+
+Ninguém responde.
+
+Depois de alguns segundos, uma voz distante devolve a pergunta:
+
+VOZ:
+— Quem está aí?
+
+Gabriel não consegue ver de onde veio a resposta.
+
+RESULTADO:
+- Gabriel confirma que pode haver outra pessoa na floresta.
+- A identidade da voz permanece desconhecida.
+- Não presumir que a pessoa seja amiga ou inimiga.
+
+------------------------------
+B2 — CONSEGUIU PEGAR UM ANIMAL
+------------------------------
+
+Gabriel observa o pequeno animal preso e percebe que finalmente conseguiu
+alguma comida. A armadilha, porém, está danificada.
+
+Ele precisa decidir o que fazer antes que escureça completamente.
+
+TERCEIRA ESCOLHA DA ROTA B2:
+
+A) Procurar um local seguro para preparar o alimento.
+B) Guardar o alimento e procurar abrigo antes de anoitecer.
+C) Permanecer perto do riacho e tentar consertar a armadilha.
+
+B2-A — PROCURAR UM LOCAL PARA PREPARAR O ALIMENTO
+
+Gabriel se afasta da armadilha e procura um espaço aberto, longe dos arbustos
+mais fechados. Ele tenta encontrar um lugar onde possa preparar a comida
+sem ficar completamente exposto.
+
+RESULTADO:
+- Gabriel mantém o alimento que conseguiu.
+- Ainda precisa concluir o preparo.
+- O barulho e o cheiro podem chamar atenção de animais próximos.
+- A armadilha permanece danificada.
+
+B2-B — GUARDAR O ALIMENTO E PROCURAR ABRIGO
+
+Gabriel decide não perder tempo preparando a comida ali.
+Ele guarda o alimento com cuidado e procura um lugar protegido.
+
+Depois de caminhar um pouco, encontra uma área sob raízes expostas
+de uma árvore grande. O espaço é apertado, mas reduz sua exposição.
+
+RESULTADO:
+- Gabriel mantém o alimento.
+- Encontra um possível lugar para passar parte da noite.
+- Não recupera a armadilha.
+- Ainda precisa decidir como vai se alimentar.
+
+B2-C — TENTAR CONSERTAR A ARMADILHA
+
+Gabriel volta a observar os galhos e os cipós. Percebe que não tem material
+suficiente para reconstruir tudo, mas talvez consiga aproveitar parte da estrutura.
+
+RESULTADO:
+- Gabriel mantém o alimento que conseguiu.
+- A armadilha ainda não está pronta para outra captura.
+- O conserto depende de encontrar material adequado.
+- Permanecer no local consome tempo.
+
+------------------------------
+B3 — ABANDONOU A ARMADILHA
+------------------------------
+
+Gabriel observa as marcas na lama e os restos de frutas.
+O local parece ter sido usado recentemente, mas ele não sabe por quem.
+
+TERCEIRA ESCOLHA DA ROTA B3:
+
+A) Examinar as pegadas na lama.
+B) Verificar a árvore caída e os arredores.
+C) Continuar seguindo o riacho.
+
+B3-A — EXAMINAR AS PEGADAS
+
+Gabriel se agacha e observa as marcas. Algumas parecem pertencer a animais
+pequenos; outras são mais difíceis de identificar.
+
+Ele percebe que as pegadas seguem em direção à mata fechada.
+
+RESULTADO:
+- Gabriel descobre uma direção seguida por algum animal ou criatura.
+- Não consegue comida.
+- A origem das marcas permanece desconhecida.
+- Seguir as pegadas pode afastá-lo do riacho.
+
+B3-B — VERIFICAR A ÁRVORE CAÍDA
+
+Gabriel examina a árvore e encontra uma pequena bolsa de tecido presa
+entre as raízes. Ela está vazia, exceto por um pedaço de papel molhado.
+
+O papel tem uma marca desenhada: três linhas cruzadas sobre um círculo.
+Gabriel não reconhece o símbolo.
+
+RESULTADO:
+- Gabriel encontra um papel com um símbolo desconhecido.
+- Não encontra dinheiro, comida ou equipamento.
+- O símbolo pode voltar a aparecer em outra parte da história.
+- Não explicar seu significado antes de uma descoberta futura.
+
+B3-C — SEGUIR O RIACHO
+
+Gabriel decide continuar acompanhando a água.
+Depois de algum tempo, encontra uma passagem estreita entre pedras.
+Do outro lado, vê fumaça subindo por trás das árvores.
+
+Ele não consegue identificar se é uma fogueira ou algum outro tipo de fumaça.
+
+RESULTADO:
+- Gabriel encontra um possível sinal de presença humana.
+- Ainda não sabe quem está naquela direção.
+- Não recebe comida nem abrigo.
+- A próxima decisão deve definir se investiga a fumaça ou evita o local.
+
+============================================================
+CONTINUAÇÃO DO CAMINHO C — COMIDA NA ESTRADA
+============================================================
+
+------------------------------
+C1 — ESPEROU OS HOMENS SAÍREM
+------------------------------
+
+Os homens terminam de organizar a carroça e começam a partir.
+Gabriel permanece escondido até que o veículo se afaste.
+
+A construção abandonada continua perto da estrada. A caixa que estava aberta
+já não está no mesmo lugar.
+
+Gabriel não sabe se os homens levaram todos os alimentos ou deixaram alguma coisa.
+
+TERCEIRA ESCOLHA DA ROTA C1:
+
+A) Aproximar-se da construção e verificar o que ficou para trás.
+B) Seguir a carroça à distância para descobrir seu destino.
+C) Evitar os homens e continuar pela estrada em direção à vila.
+
+C1-A — VERIFICAR A CONSTRUÇÃO
+
+Gabriel espera mais um pouco e se aproxima da construção.
+Perto da entrada encontra algumas embalagens vazias e marcas recentes
+de caixas arrastadas.
+
+Ele não encontra comida imediatamente.
+
+RESULTADO:
+- Gabriel confirma que a construção foi usada recentemente.
+- Não consegue comida.
+- Encontra marcas que podem ajudar a entender a movimentação dos homens.
+- O interior ainda não foi explorado.
+
+C1-B — SEGUIR A CARROÇA
+
+Gabriel mantém distância e acompanha a carroça por um trecho da estrada.
+Os homens conversam, mas ele não consegue ouvir tudo.
+
+Depois de uma curva, a carroça entra em uma rota que leva a um pequeno posto
+de transporte. Gabriel não sabe se deve continuar.
+
+RESULTADO:
+- Gabriel descobre a direção seguida pelos homens.
+- Não consegue comida.
+- Descobre que existe um posto de transporte na região.
+- Os homens ainda não perceberam que estão sendo observados.
+
+C1-C — IR EM DIREÇÃO À VILA
+
+Gabriel decide não se envolver com a carroça.
+Segue pela estrada e, depois de algum tempo, avista as primeiras casas
+de Estuter ao longe.
+
+RESULTADO:
+- Gabriel se afasta da construção abandonada.
+- Não consegue comida.
+- Encontra o caminho de volta para Estuter.
+- A situação dos homens e da carroça permanece sem investigação.
+
+------------------------------
+C2 — PEDIU COMIDA AOS HOMENS
+------------------------------
+
+Os dois homens continuam olhando para Gabriel.
+O mais velho, que até então permanecia em silêncio, coloca uma das caixas
+sobre a carroça.
+
+HOMEM 1:
+— Você está sozinho?
+
+GABRIEL:
+— Estou.
+
+HOMEM 2:
+— E não tem ninguém procurando por você?
+
+GABRIEL:
+— Não que eu saiba.
+
+Os homens conversam em voz baixa. O mais velho parece menos desconfiado,
+mas não quer se comprometer.
+
+TERCEIRA ESCOLHA DA ROTA C2:
+
+A) Explicar que fugiu do cativeiro e pedir apenas um pouco de comida.
+B) Oferecer ajuda para descarregar as caixas em troca de alimento.
+C) Agradecer e se afastar sem insistir.
+
+C2-A — CONTAR SOBRE O CATIVEIRO
+
+Gabriel explica que passou anos preso no Reino ForKen e que conseguiu fugir
+durante uma revolta.
+
+Os homens ficam em silêncio por alguns instantes.
+
+HOMEM 1:
+— ForKen? Você tem certeza do que está dizendo?
+
+GABRIEL:
+— Tenho.
+
+O mais velho pega um pequeno pedaço de pão de uma sacola e coloca sobre
+uma caixa próxima.
+
+HOMEM 2:
+— Não posso levar você comigo. Mas pode ficar com isso.
+
+RESULTADO:
+- Gabriel recebe uma pequena porção de comida.
+- Os homens não oferecem transporte nem abrigo.
+- O homem mais velho demonstra compaixão, mas mantém distância.
+- Gabriel revela parte de seu passado a desconhecidos.
+
+C2-B — OFERECER TRABALHO EM TROCA DE COMIDA
+
+Gabriel aponta para as caixas.
+
+GABRIEL:
+— Posso ajudar a descarregar. Só preciso de alguma coisa para comer.
+
+O homem mais novo olha para o companheiro.
+
+HOMEM 1:
+— Não temos tempo para contratar ninguém.
+
+HOMEM 2:
+— São poucas caixas. Podemos terminar mais rápido.
+
+O mais velho concorda em explicar o serviço, mas deixa claro que Gabriel
+precisa terminar antes de a carroça partir.
+
+RESULTADO:
+- Gabriel recebe uma oportunidade de trabalho.
+- Não recebe comida antes de concluir o serviço.
+- Os homens ainda não confiam totalmente nele.
+- O resultado depende de Gabriel completar a tarefa.
+
+C2-C — AFASTAR-SE
+
+Gabriel percebe que os homens não estão dispostos a ajudá-lo.
+Ele agradece e se afasta da carroça.
+
+HOMEM 1:
+— Melhor continuar pela estrada principal. Não fique por aqui depois
+que escurecer.
+
+Gabriel não responde. Continua caminhando.
+
+RESULTADO:
+- Gabriel não recebe comida.
+- Evita prolongar a conversa com os desconhecidos.
+- Recebe um aviso para não permanecer na estrada à noite.
+- Os homens não se tornam aliados nem inimigos confirmados.
+
+------------------------------
+C3 — ENCONTROU A CONSTRUÇÃO ABANDONADA
+------------------------------
+
+Gabriel permanece diante da porta entreaberta.
+O som que veio de dentro não se repete imediatamente.
+
+Ele observa o chão e percebe que as pegadas entram na construção.
+Não consegue saber se alguém ainda está lá.
+
+TERCEIRA ESCOLHA DA ROTA C3:
+
+A) Chamar antes de entrar.
+B) Observar o exterior e procurar outra entrada.
+C) Afastar-se e continuar pela estrada.
+
+C3-A — CHAMAR ANTES DE ENTRAR
+
+GABRIEL:
+— Tem alguém aí?
+
+O som para.
+
+Depois de alguns segundos, uma voz responde do interior:
+
+VOZ:
+— Quem está perguntando?
+
+Gabriel não consegue ver a pessoa.
+
+GABRIEL:
+— Só estou procurando comida e um lugar para descansar.
+
+VOZ:
+— Então fique onde está.
+
+RESULTADO:
+- Gabriel confirma que há alguém dentro.
+- A pessoa não se identificou.
+- Gabriel ainda não recebeu comida ou abrigo.
+- A próxima interação depende da reação do jogador.
+
+C3-B — OBSERVAR O EXTERIOR
+
+Gabriel dá a volta na construção, mantendo distância das janelas.
+Encontra uma pequena área coberta nos fundos e percebe que parte do telhado
+está danificada.
+
+Perto da parede há uma marca feita com carvão: três linhas cruzadas
+sobre um círculo.
+
+Gabriel reconhece o desenho do papel que encontrou em outro contexto?
+Não. Essa associação não deve acontecer automaticamente. Nesta rota, ele
+apenas encontra a marca pela primeira vez.
+
+RESULTADO:
+- Gabriel encontra uma marca desconhecida na parte externa.
+- Descobre uma área coberta nos fundos.
+- Não sabe quem utiliza a construção.
+- Ainda não conseguiu comida.
+
+C3-C — CONTINUAR PELA ESTRADA
+
+Gabriel decide não investigar a construção.
+Volta para a estrada e segue até encontrar uma placa indicando a direção
+de Estuter.
+
+O caminho parece mais movimentado do que o trecho anterior.
+
+RESULTADO:
+- Gabriel deixa a construção para trás.
+- Não consegue comida.
+- Encontra a direção de Estuter.
+- Pode tentar chegar à vila antes de anoitecer.
+
+============================================================
+CONTROLE DE CONTINUIDADE E CONSEQUÊNCIAS
+============================================================
+
+REGISTROS QUE O SISTEMA DEVE MANTER:
+
+1. CAMINHO ESCOLHIDO
+Registrar se o jogador começou pela guilda, pela armadilha ou pela tentativa
+de conseguir comida na estrada. Nenhuma cena de outro caminho deve aparecer
+como se tivesse acontecido.
+
+2. RESULTADO DE CADA AÇÃO
+Registrar somente o que realmente aconteceu: comida recebida, trabalho aceito,
+pagamento confirmado, abrigo conseguido, informação descoberta ou contato feito.
+
+3. PERSONAGENS
+Registrar nomes de personagens conhecidos, o que cada um sabe e como reagiu
+ao protagonista. Um personagem não pode conhecer informações que nunca recebeu.
+
+4. RELACIONAMENTOS
+A confiança deve mudar por ações concretas. Uma conversa isolada não transforma
+automaticamente um desconhecido em amigo ou aliado.
+
+5. CONSEQUÊNCIAS PERMANENTES
+Uma oportunidade perdida pode não voltar. Um personagem pode deixar de ajudar,
+romper uma relação ou morrer em acontecimentos futuros, desde que a história
+tenha construído essa possibilidade de forma coerente.
+
+6. RECURSOS
+Nunca adicionar moedas, comida, itens ou equipamentos só porque uma missão
+terminou. O jogador recebe apenas o que a cena confirma.
+
+7. RETOMADA
+Ao carregar o jogo, continuar exatamente depois da última escolha confirmada.
+Não repetir recompensas, não repetir diálogos de conclusão e não desfazer
+consequências permanentes.
+
+8. CAMINHOS
+As rotas podem voltar a se encontrar no futuro somente quando existir uma
+transição escrita e coerente. Até esse momento, permanecem independentes.
+
+============================================================
+ESTADO DO DOCUMENTO
+============================================================
+
+Versão 2 — Continuação das nove subrotas iniciais.
+
+Foram desenvolvidas novas cenas e escolhas para:
+- A1: serviços da guilda.
+- A2: sucesso e recusa na hospedaria.
+- A3: sucesso e falha ao pedir informações.
+- B1: investigação do barulho.
+- B2: captura de alimento.
+- B3: abandono da armadilha.
+- C1: observação da carroça.
+- C2: pedido de comida aos viajantes.
+- C3: descoberta da construção abandonada.
+
+As novas escolhas ainda precisam receber suas próprias consequências na
+próxima etapa de escrita. Não considerar nenhuma dessas rotas concluída.
+
+FIM DO DOCUMENTO — VERSÃO 2
