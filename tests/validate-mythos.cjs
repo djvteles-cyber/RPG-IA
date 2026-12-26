@@ -376,7 +376,7 @@ async function main() {
   assert.equal(restoredHunter.player.specialty, beforeReload.specialty);
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
-  assert.equal(campaign.CAMPAIGN_VERSION, "3.4.0");
+  assert.equal(campaign.CAMPAIGN_VERSION, "3.5.0");
   const missionRuntime = await import(pathToFileURL(path.join(root, "assets/js/core/mission-runtime.mjs")));
   const runtimeOrder = ["mission-a", "mission-b", "mission-c"];
   let runtimeState = missionRuntime.createMissionRuntime(runtimeOrder);
