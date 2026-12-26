@@ -26,6 +26,7 @@ on:
       - 'pages/**'
       - 'docs/**'
       - 'alterion-campaign.mjs'
+      - 'alterion-story-v6.mjs'
       - 'alterion-exploration.mjs'
       - 'README.md'
       - 'robots.txt'
