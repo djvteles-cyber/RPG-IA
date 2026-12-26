@@ -50,9 +50,45 @@ window.ALTERION_CAMPAIGN = campaignApi;
   function currentMission() {
     return campaign && api ? api.getMission(campaign) : null;
   }
+  function renderConsequences() {
+    const target = document.getElementById("campaignConsequences");
+    if (!target || !campaign) return;
+    const names = {
+      daren: "Daren",
+      breno: "Breno",
+      lysa: "Lysa",
+      guild: "Guilda",
+      traveler: "Viajante",
+      recordkeeper: "Responsável pelos registros",
+      messenger: "Mensageiro"
+    };
+    const relations = Object.entries(campaign.relationships || {})
+      .filter(([key, value]) => names[key] && Number(value) > 0)
+      .map(([key, value]) => names[key] + ": " + (value >= 2 ? "confiança crescente" : "contato positivo"));
+    const flags = new Set(campaign.flags || []);
+    const notes = [
+      ["daren_plan_trusted", "Você confiou no plano de Daren."],
+      ["prisoners_organized", "Você ajudou a organizar os prisioneiros."],
+      ["side_passage_observed", "Você memorizou uma passagem lateral."],
+      ["capture_direction_remembered", "Você guardou a direção em que sua família foi levada."],
+      ["met_lysa", "Você conheceu Lysa na floresta."],
+      ["lysa_knows_forken", "Lysa sabe que você escapou de ForKen."],
+      ["breno_offered_work", "Breno ofereceu uma oportunidade de trabalho."],
+      ["guild_honest_report", "A guilda registrou seu relato honesto."],
+      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."]
+    ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
+    const routeNames = { a: "Guilda de Estuter", b: "Floresta", c: "Estrada e carroças" };
+    const route = campaign.initialRoute ? routeNames[campaign.initialRoute] : null;
+    const postRoute = campaign.postRoute ? ({ a: "Acompanhar o grupo", b: "Esperar a guilda", c: "Seguir pela estrada" })[campaign.postRoute] : null;
+    target.innerHTML =
+      '<b>Relações</b><p>' + (relations.length ? relations.map(escapeHTML).join(" · ") : "Nenhuma relação mudou de nível até agora.") + '</p>' +
+      '<b>Caminho escolhido</b><p>' + escapeHTML(route || "Ainda não definido") + (postRoute ? " · " + escapeHTML(postRoute) : "") + '</p>' +
+      '<b>Registros importantes</b><p>' + (notes.length ? notes.map(escapeHTML).join(" · ") : "As consequências das primeiras escolhas aparecerão aqui.") + '</p>';
+  }
   function render() {
     if (!campaign || !api) return;
     const summary = api.getCampaignSummary(campaign);
+    renderConsequences();
     document.getElementById("campaignOpening").innerHTML = campaign.age===12
       ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O Eclipse Vermelho começa. Criaturas invadem sua cidade e sua família tenta encontrar uma saída. Suas primeiras decisões começam aqui.</p>'
       : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Quatro anos se passaram no Reino ForKen. Aos dezesseis anos, você encontra uma oportunidade de escapar durante uma revolta. O que viveu e decidiu até aqui acompanha sua jornada.</p>';
@@ -90,7 +126,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       }
     }
     panel.innerHTML = html;
-    document.getElementById("campaignConsequences").textContent = "As decisões confirmadas são permanentes. Antes de confirmar, você verá um aviso; depois, não será possível voltar ou editar a escolha.";
+
   }
   function boot(isNew) {
     const b = bridge();
