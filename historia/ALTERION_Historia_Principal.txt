@@ -4568,3 +4568,479 @@ em uma sequência única. Os próximos acontecimentos dependem do estado
 real de cada caminho.
 
 FIM DA VERSÃO 8
+
+
+==================================================
+PARTE 18 — O PREÇO DE CADA CAMINHO
+==================================================
+
+OBJETIVO:
+Dar continuidade às três rotas sem reuni-las artificialmente.
+Cada seção depende do estado registrado na Parte 17. O jogador não recebe
+cenas de caminhos que não percorreu.
+
+REGRAS:
+- A rota 18-A exige que Gabriel tenha chegado a Marco de Sal.
+- A rota 18-B exige que Gabriel tenha permanecido em Namar.
+- A rota 18-C exige que Gabriel tenha partido sozinho.
+- Não conceder dinheiro, abrigo, itens ou aliados sem uma oferta aceita
+  e uma condição cumprida.
+- Personagens devem lembrar apenas do que presenciaram ou souberam.
+- Uma escolha confirmada não pode ser desfeita.
+- Não transformar cordialidade em amizade imediata.
+- As consequências devem permanecer registradas nas próximas partes.
+
+------------------------------
+18-A — MARCO DE SAL: PORTAS ABERTAS, CONFIANÇA FECHADA
+------------------------------
+
+Esta rota só começa depois da chegada de Gabriel a Marco de Sal.
+
+A comunidade é maior do que parecia da estrada. Construções de pedra
+ocupam os dois lados da rua principal. Há comerciantes recolhendo
+mercadorias e trabalhadores levando caixas para um armazém.
+
+Gabriel percebe que algumas pessoas observam os recém-chegados com cuidado.
+Não é hostilidade aberta. É o comportamento de quem aprendeu a não confiar
+em desconhecidos.
+
+Se Gabriel esperou a confirmação da entrega na Parte 17, o mensageiro
+termina o serviço e se despede antes de seguir para seus próprios assuntos.
+Se Gabriel entrou por conta própria, o mensageiro não é tratado como
+responsável por sua presença.
+Se Gabriel procurou serviço, a indicação recebida continua sendo apenas
+um local onde anúncios podem ser encontrados.
+
+Um funcionário da entrada se aproxima.
+
+FUNCIONÁRIO:
+— Está procurando alguém ou algum lugar?
+
+GABRIEL:
+— Ainda estou tentando entender como funciona a comunidade.
+
+FUNCIONÁRIO:
+— Então comece pelo que é público. O quadro de avisos fica perto do mercado.
+  Para entrar em áreas de trabalho, precisa falar com quem responde por elas.
+
+Gabriel olha para a rua. Há três possibilidades imediatas.
+
+ESCOLHA:
+A) Ir ao quadro público de avisos.
+B) Procurar um lugar onde possa descansar e perguntar pelas condições.
+C) Conversar com o funcionário sobre a comunidade antes de seguir.
+
+18-A1 — O QUADRO DE AVISOS
+
+Gabriel encontra avisos de transporte, manutenção e serviços temporários.
+Alguns já estão marcados como encerrados. Outros não apresentam pagamento
+ou prazo, apenas o nome de quem deve ser procurado.
+
+Uma mulher retira um aviso antigo e percebe que Gabriel está lendo.
+
+MULHER:
+— Se pretende trabalhar, pergunte antes de aceitar. Tem gente que coloca
+  serviço no quadro e depois muda as condições.
+
+GABRIEL:
+— Isso acontece muito?
+
+MULHER:
+— O bastante para eu dizer que você não deve confiar só no papel.
+
+ESCOLHA:
+A) Perguntar sobre um aviso que tenha responsável identificado.
+B) Procurar o responsável pelo quadro e perguntar como os serviços são registrados.
+C) Não aceitar nada ainda e observar os avisos disponíveis.
+
+RESULTADOS:
+- A opção A inicia uma conversa apenas com o responsável identificado
+  no aviso escolhido. O trabalho não é aceito automaticamente.
+- A opção B permite conhecer as regras locais de contratação, sem garantir vaga.
+- A opção C mantém Gabriel livre para decidir depois.
+- Nenhuma opção concede pagamento ou reputação.
+
+18-A2 — PROCURAR DESCANSO
+
+Gabriel encontra uma hospedaria perto do mercado. O responsável explica
+o preço e as condições antes de perguntar se ele deseja ficar.
+
+RESPONSÁVEL:
+— Não trabalho com promessa. O valor está escrito ali. Se não puder pagar,
+  posso dizer onde costumam anunciar serviços, mas não posso oferecer
+  um quarto de graça.
+
+Gabriel observa o salão. Há viajantes conversando em voz baixa e uma mesa
+reservada para pessoas que aguardam transporte.
+
+ESCOLHA:
+A) Perguntar se existe trabalho temporário na hospedaria.
+B) Procurar o quadro público antes de decidir.
+C) Recusar a hospedagem e continuar pela área pública.
+
+RESULTADOS:
+- A opção A só abre uma proposta depois que o responsável explicar
+  tarefa, pagamento e horário. Gabriel ainda poderá aceitar ou recusar.
+- A opção B não cria dívida nem reserva um quarto.
+- A opção C encerra a conversa sem prejuízo automático.
+- Não registrar hospedagem até que Gabriel aceite as condições e cumpra
+  o pagamento ou acordo informado.
+
+18-A3 — CONHECER A COMUNIDADE
+
+O funcionário explica que Marco de Sal depende do comércio das estradas.
+As entregas são registradas na entrada, e as áreas de armazenamento
+possuem responsáveis próprios.
+
+FUNCIONÁRIO:
+— Quando uma carga chega sem registro, ninguém sabe quem deve responder
+  por ela. Por isso conferimos tudo, mesmo quando parece perda de tempo.
+
+GABRIEL:
+— Já aconteceu alguma coisa?
+
+FUNCIONÁRIO:
+— Acontecem erros. Às vezes são só erros. Não vou chamar de crime
+  algo que ainda não foi investigado.
+
+O funcionário aponta três lugares públicos: mercado, quadro de avisos
+e praça central.
+
+ESCOLHA:
+A) Ir ao mercado.
+B) Ir à praça central.
+C) Voltar ao quadro de avisos.
+
+RESULTADOS:
+- Gabriel conhece apenas o local escolhido.
+- A informação sobre registros de carga fica disponível para conversas futuras.
+- Nenhuma suspeita é confirmada.
+- O funcionário pode reconhecer Gabriel em encontros posteriores,
+  mas isso não significa confiança pessoal.
+
+------------------------------
+18-B — NAMAR: O QUE FICA DEPOIS DO TRABALHO
+------------------------------
+
+Esta rota só começa se Gabriel permaneceu em Namar.
+
+A manhã seguinte chega sem qualquer anúncio especial. Os moradores
+retomam suas atividades. O resultado do dia anterior depende do que
+Gabriel realmente fez.
+
+Se concluiu o serviço no depósito, a responsável registra a tarefa
+como concluída somente após conferir os dados.
+Se deixou uma pendência, ela continua anotada.
+Se ajudou o agricultor, as peças separadas permanecem identificadas.
+Se não aceitou trabalho, ninguém pode cobrar uma tarefa que não foi combinada.
+
+Gabriel passa pela área do poço. O agricultor está conversando com uma
+moradora que segura uma pequena lista.
+
+MORADORA:
+— Estão tentando organizar as próximas entregas, mas ainda falta confirmar
+  quem vai cuidar de cada trecho.
+
+AGRICULTOR:
+— Não adianta distribuir tarefa antes de saber quem está disponível.
+
+A conversa não é um convite automático. Gabriel precisa decidir se participa.
+
+ESCOLHA:
+A) Perguntar se há algum serviço com condições definidas.
+B) Perguntar sobre as estradas e as próximas entregas.
+C) Não se envolver e cuidar dos próprios planos.
+
+18-B1 — PROCURAR UM SERVIÇO DEFINIDO
+
+A moradora explica que existe uma tarefa de organização, mas ainda precisa
+confirmar o responsável e as condições.
+
+MORADORA:
+— Posso perguntar se precisam de ajuda. Não vou prometer pagamento
+  antes de falar com quem responde pelo serviço.
+
+Gabriel aguarda enquanto ela conversa com outra pessoa. Quando retorna,
+apresenta o que foi confirmado: a tarefa, o responsável, o prazo e o pagamento
+devem ser informados pelo sistema de economia antes da escolha do jogador.
+
+ESCOLHA:
+A) Aceitar depois de ouvir todas as condições.
+B) Pedir tempo para pensar.
+C) Recusar.
+
+RESULTADOS:
+- A opção A registra um novo acordo, sem concluir o serviço imediatamente.
+- A opção B mantém a proposta disponível somente pelo prazo informado.
+- A opção C encerra a proposta sem reduzir confiança automaticamente.
+- O pagamento só ocorre depois da conclusão e conferência.
+
+18-B2 — PERGUNTAR SOBRE AS ESTRADAS
+
+O agricultor explica que ouviu relatos diferentes sobre os caminhos.
+Um viajante disse que a estrada principal estava movimentada; outro
+afirmou que encontrou um trecho difícil mais ao norte.
+
+AGRICULTOR:
+— Não vi nenhum dos dois caminhos hoje. Posso contar o que ouvi,
+  mas não vou dizer que sei qual está melhor.
+
+ESCOLHA:
+A) Perguntar quem trouxe cada informação.
+B) Perguntar se alguém pretende viajar em breve.
+C) Não depender dos relatos e continuar com os próprios planos.
+
+RESULTADOS:
+- A opção A permite identificar a origem dos relatos, se os moradores
+  realmente souberem quem os contou.
+- A opção B pode revelar uma viagem planejada, não uma carona garantida.
+- A opção C encerra a conversa sem perder oportunidades já conquistadas.
+- Rumores não devem virar fatos confirmados.
+
+18-B3 — CUIDAR DOS PRÓPRIOS PLANOS
+
+Gabriel deixa a conversa e procura um lugar tranquilo para organizar
+o que pretende fazer. Ele ainda precisa considerar seus recursos,
+os acordos pendentes e o estado em que se encontra.
+
+ESCOLHA:
+A) Permanecer em Namar por mais um período.
+B) Preparar a saída, sem partir ainda.
+C) Procurar alguém que possa explicar as rotas disponíveis.
+
+RESULTADOS:
+- A opção A mantém Gabriel na comunidade e não cria trabalho obrigatório.
+- A opção B registra a intenção de partir, mas a viagem só começa após
+  uma escolha posterior.
+- A opção C abre uma conversa com alguém presente na cena; não garante
+  informação completa nem caminho seguro.
+
+------------------------------
+18-C — A ESTRADA SOLITÁRIA: SINAIS SEM RESPOSTAS
+------------------------------
+
+Esta rota só começa se Gabriel partiu sozinho e seguiu uma das opções
+da bifurcação da Parte 17.
+
+O terreno muda conforme o caminho escolhido.
+
+Se Gabriel seguiu pelo terreno aberto, o marco de manutenção continua
+sendo sua última referência confiável.
+Se seguiu pela área de árvores, as marcas antigas permanecem sem data
+ou autoria confirmadas.
+Se parou para observar, ele ainda precisa escolher um dos caminhos.
+Não presumir que a observação revelou qual rota é segura.
+
+Depois de algum tempo, Gabriel encontra uma pequena construção de pedra
+junto à estrada. A porta está fechada. Uma placa caída não permite ler
+o nome do lugar.
+
+Há uma lamparina apagada perto da entrada e sinais de uso recente,
+mas nada indica quem esteve ali.
+
+Gabriel escuta passos do outro lado da construção.
+
+Uma voz adulta fala sem abrir a porta.
+
+VOZ:
+— Se está procurando abrigo, diga primeiro quem é.
+
+Gabriel não conhece a pessoa e não sabe se ela está sozinha.
+
+ESCOLHA:
+A) Responder e explicar que está viajando.
+B) Perguntar quem está do outro lado.
+C) Afastar-se da construção e continuar pela estrada.
+
+18-C1 — RESPONDER
+
+Gabriel mantém distância da porta.
+
+GABRIEL:
+— Meu nome é Gabriel. Estou viajando e procuro informações sobre a região.
+
+A pessoa demora a responder.
+
+VOZ:
+— Informação custa tempo. E eu não sei se tenho alguma que sirva para você.
+
+A porta continua fechada.
+
+ESCOLHA:
+A) Perguntar se existe uma comunidade próxima.
+B) Perguntar se há algum serviço público na região.
+C) Agradecer e encerrar a conversa.
+
+RESULTADOS:
+- A opção A só fornece informação que a pessoa consiga confirmar.
+- A opção B pode revelar uma indicação de trabalho, nunca uma vaga garantida.
+- A opção C encerra o contato sem criar inimizade.
+- A pessoa não abre a porta nem oferece abrigo automaticamente.
+
+18-C2 — PERGUNTAR QUEM ESTÁ ALI
+
+Gabriel pergunta quem está do outro lado.
+
+VOZ:
+— Alguém que prefere saber quem está na estrada antes de abrir a porta.
+
+GABRIEL:
+— Não estou procurando problema.
+
+VOZ:
+— Isso não responde à pergunta.
+
+A conversa fica suspensa. Gabriel percebe que insistir não vai obrigar
+a pessoa a confiar nele.
+
+ESCOLHA:
+A) Apresentar-se e explicar o motivo da viagem.
+B) Dizer que não precisa de ajuda e se afastar.
+C) Perguntar se a pessoa conhece o caminho até uma comunidade.
+
+RESULTADOS:
+- A opção A permite que a conversa continue, sem garantir acolhimento.
+- A opção B encerra o encontro.
+- A opção C recebe somente informações que a pessoa declarar conhecer.
+- Não presumir que a voz pertence ao viajante encontrado na Parte 17.
+
+18-C3 — SEGUIR PELA ESTRADA
+
+Gabriel decide não conversar. A construção fica para trás.
+
+A estrada passa por um trecho elevado. Ao longe, ele vê uma coluna fina
+de fumaça. Não consegue identificar se vem de uma casa, de uma fogueira
+ou de alguma atividade distante.
+
+O caminho também apresenta uma passagem estreita entre pedras.
+
+ESCOLHA:
+A) Seguir na direção da fumaça.
+B) Examinar a passagem entre as pedras antes de continuar.
+C) Manter a estrada atual e não investigar nenhum dos sinais.
+
+RESULTADOS:
+- A opção A aproxima Gabriel da origem da fumaça, mas não confirma
+  que exista uma comunidade.
+- A opção B permite observar as condições visíveis da passagem,
+  sem garantir que seja possível atravessá-la.
+- A opção C mantém a rota atual e deixa os dois sinais sem investigação.
+- Nenhuma opção concede recursos ou revela quem está na região.
+
+18-C4 — OBSERVAR ANTES DE AGIR
+
+Esta seção só é usada se Gabriel ainda não escolheu uma direção após
+a bifurcação da Parte 17.
+
+Gabriel permanece no ponto de observação. O vento muda e ele consegue
+perceber que o caminho aberto tem marcas mais recentes, enquanto a área
+de árvores parece ter sido usada em épocas diferentes.
+
+Isso não prova que um caminho esteja livre ou seja mais seguro.
+
+ESCOLHA:
+A) Escolher o terreno aberto.
+B) Escolher a área de árvores.
+C) Abandonar a bifurcação e procurar outra referência.
+
+RESULTADOS:
+- A opção A inicia a continuação correspondente ao terreno aberto.
+- A opção B inicia a continuação correspondente à área de árvores.
+- A opção C mantém Gabriel fora das duas rotas e exige uma nova cena
+  própria, sem reutilizar resultados que ele não alcançou.
+
+18-C4A — ESCOLHER O TERRENO ABERTO
+
+Gabriel decide seguir pelo terreno aberto. A visibilidade ajuda a acompanhar
+o relevo, mas não revela o que existe depois da próxima curva.
+
+RESULTADO:
+- Registrar que Gabriel escolheu o terreno aberto.
+- Não declarar a rota segura.
+- A próxima cena começa na construção de pedra, sem presumir quem está lá.
+
+18-C4B — ESCOLHER A ÁREA DE ÁRVORES
+
+Gabriel entra na área de árvores. O caminho fica menos visível e as marcas
+antigas continuam sem data ou autoria confirmadas.
+
+RESULTADO:
+- Registrar que Gabriel escolheu a área de árvores.
+- Não afirmar que está sendo seguido.
+- A próxima cena começa na construção de pedra, sem presumir quem está lá.
+
+18-C4C — ABANDONAR A BIFURCAÇÃO
+
+Gabriel decide não seguir por nenhum dos dois caminhos. Procura outra
+referência na estrada e mantém distância da passagem entre as pedras.
+
+RESULTADO:
+- Registrar que Gabriel abandonou a bifurcação.
+- Não reutilizar pistas dos caminhos que não escolheu.
+- A próxima cena apresenta a construção de pedra como um novo ponto
+  de referência, sem confirmar sua origem.
+
+==================================================
+REGRAS DE CONTINUIDADE — PARTE 18
+==================================================
+
+1. SEPARAÇÃO DAS ROTAS
+18-A, 18-B e 18-C continuam independentes. Não reunir Gabriel com
+personagens de outra rota sem uma transição escrita e justificada.
+
+2. MARCO DE SAL
+Apenas quem chegou pela rota 17-A pode estar em Marco de Sal.
+A chegada não concede autoridade, abrigo ou confiança.
+
+3. NAMAR
+A permanência em Namar depende da decisão do jogador. Trabalho não aceito
+não pode virar obrigação. Trabalho aceito precisa respeitar as condições
+apresentadas antes do início.
+
+4. ESTRADA SOLITÁRIA
+A rota 18-C não pode usar informações de Marco de Sal ou de Namar.
+A construção, a voz e os sinais da estrada são novos elementos desta rota.
+
+5. ECONOMIA
+Valores e pagamentos continuam vinculados ao sistema econômico.
+Não criar moedas, itens, comida, transporte ou hospedagem por conveniência.
+
+6. RELAÇÕES
+Reconhecimento, cordialidade, confiança e amizade são estados diferentes.
+Uma conversa isolada não cria amizade nem aliança.
+
+7. CONSEQUÊNCIAS
+Registrar propostas aceitas ou recusadas, tarefas concluídas, pendências,
+pistas observadas e informações recebidas. Esses registros devem afetar
+as cenas futuras de forma coerente.
+
+8. ESCOLHAS PERMANENTES
+Toda escolha confirmada é definitiva. Não permitir voltar para testar
+outra opção.
+
+9. TOM NARRATIVO
+Manter fantasia sombria com tensão, mistério, escassez e consequências.
+Não descrever violência gráfica, tortura detalhada ou abuso sexualizado.
+
+10. CONTINUIDADE
+Cada final de seção deve preservar o estado exato da rota e aguardar
+a próxima decisão do jogador. Não avançar automaticamente para uma
+cena que dependa de uma escolha ainda não feita.
+
+==================================================
+ESTADO DO DOCUMENTO — VERSÃO 9
+==================================================
+
+Versão 9 — Continuação das três rotas após a Parte 17.
+
+Esta versão acrescenta:
+- Primeiras oportunidades e interações públicas em Marco de Sal.
+- Continuação opcional de trabalho e planejamento em Namar.
+- Um encontro independente na estrada solitária.
+- Consequências condicionais para acordos, informações e relações.
+- Novas escolhas permanentes sem convergência automática.
+
+O primeiro arco permanece aberto. Cada rota mantém seus próprios
+personagens, informações e consequências.
+
+FIM DA VERSÃO 9
