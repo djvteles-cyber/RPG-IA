@@ -4218,3 +4218,341 @@ nesta parte. As três rotas permanecem independentes e aguardam suas
 próprias continuações.
 
 FIM DA VERSÃO 7
+
+==================================================
+PARTE 17 — CAMINHOS QUE NÃO SE CRUZAM
+==================================================
+
+OBJETIVO:
+Continuar as três decisões da Parte 16 sem obrigar as rotas a convergir.
+Cada caminho preserva suas próprias informações, relações e consequências.
+
+------------------------------
+17-A — A ESTRADA PARA MARCO DE SAL
+------------------------------
+
+Esta rota só começa se Gabriel aceitou acompanhar o mensageiro.
+
+A carroça deixa Namar depois dos preparativos. Gabriel segue ao lado dela,
+conforme o acordo. O mensageiro mantém os documentos guardados e confere
+as marcas da estrada em silêncio.
+
+Depois de um trecho, a carroça para diante de um marco de pedra. Há riscos
+antigos na superfície. Alguns parecem letras, mas o desgaste impede uma
+leitura completa.
+
+MENSAGEIRO:
+— Esse marco serve para conferir a distância. Não sei quem fez os riscos.
+  Não vou inventar uma história para eles.
+
+Uma das marcas recentes foi feita sobre uma inscrição mais antiga.
+O mensageiro termina de conferir a roda e a carga.
+
+ESCOLHA:
+A) Perguntar se a parada faz parte da entrega.
+B) Observar a inscrição sem tocar na carroça ou nos documentos.
+C) Não investigar e continuar conforme o acordo.
+
+17-A1 — CONFIRMAR A PARADA
+O mensageiro explica que precisava conferir a roda e a carga.
+A parada não foi causada pela inscrição.
+
+RESULTADO:
+- Gabriel entende o motivo real da parada.
+- Nenhuma pista nova é confirmada.
+- O acordo continua válido e a viagem segue após a conferência.
+
+17-A2 — OBSERVAR A INSCRIÇÃO
+Gabriel distingue parte de um símbolo repetido em pedras próximas,
+mas não consegue identificar seu significado. O mensageiro o chama
+quando termina a conferência.
+
+RESULTADO:
+- Registrar a pista: símbolo antigo no marco da estrada.
+- Não revelar seu significado sem uma fonte confiável.
+- A viagem continua e o acordo permanece intacto.
+
+17-A3 — NÃO INVESTIGAR
+Gabriel volta a acompanhar a carroça. O marco fica para trás.
+
+RESULTADO:
+- Nenhuma pista é registrada.
+- O acordo permanece intacto.
+- A viagem continua sem atraso causado por Gabriel.
+
+CHEGADA A MARCO DE SAL
+
+A estrada alcança uma elevação. Surgem telhados baixos e uma estrutura
+de pedra junto à entrada da comunidade. O mensageiro identifica o lugar
+como Marco de Sal e procura o responsável pela entrega.
+
+A chegada não dá a Gabriel permissão para entrar em depósitos ou consultar
+registros. O mensageiro apresenta os documentos e aguarda a conferência.
+
+MENSAGEIRO:
+— Minha parte termina quando confirmarem a entrega. O que você fará
+  depois é decisão sua.
+
+ESCOLHA:
+A) Esperar a confirmação e perguntar onde pode procurar abrigo.
+B) Entrar na comunidade por conta própria.
+C) Perguntar se existe algum serviço disponível.
+
+17-A4 — ESPERAR A ENTREGA
+Gabriel aguarda em local público. A entrega só é considerada concluída
+depois que o responsável confere os documentos.
+
+RESULTADO:
+- O mensageiro reconhece a ajuda somente se Gabriel cumpriu o acordo.
+- Gabriel pode perguntar por abrigo, mas não recebe hospedagem automática.
+- A relação registra o cumprimento do combinado, sem criar amizade automática.
+
+17-A5 — ENTRAR POR CONTA PRÓPRIA
+Gabriel segue para a entrada da comunidade. Um morador pergunta o que
+ele procura. Gabriel explica sua situação sem alegar autorização que não tem.
+
+RESULTADO:
+- Gabriel entra na área pública de Marco de Sal.
+- Não recebe acesso especial por ter viajado com o mensageiro.
+- A próxima interação depende da resposta do morador.
+
+17-A6 — PROCURAR SERVIÇO
+O mensageiro informa que não pode prometer trabalho em nome de outras
+pessoas. Indica apenas a área pública onde costumam anunciar serviços.
+
+RESULTADO:
+- Gabriel recebe uma indicação, não uma vaga garantida.
+- Não recebe pagamento.
+- A obrigação do mensageiro termina com a entrega.
+
+------------------------------
+17-B — UM DIA EM NAMAR
+------------------------------
+
+Esta rota só começa se Gabriel escolheu permanecer em Namar.
+
+A manhã avança. O depósito, os campos e a área de entregas continuam
+funcionando, mas ninguém presume que Gabriel esteja disponível para trabalhar.
+
+Se ele aceitou um serviço na Parte 16, a cena retoma exatamente esse acordo.
+Se recusou, não recebe pagamento nem é tratado como devedor. Se não aceitou
+nenhum trabalho, pode conversar com os moradores sem obrigação de trabalhar.
+
+17-B1 — CONFERÊNCIA NO DEPÓSITO
+Se Gabriel aceitou a tarefa, a responsável entrega a lista. Duas anotações
+não correspondem às ferramentas presentes. Ela pede uma nova conferência.
+
+ESCOLHA:
+A) Conferir as anotações junto com a responsável.
+B) Informar que não consegue confirmar os registros.
+C) Encerrar a tarefa antes da conclusão.
+
+RESULTADO:
+- A opção A permite registrar somente os dados confirmados.
+- A opção B impede que uma informação incerta seja tratada como fato.
+- A opção C encerra o serviço sem declarar a tarefa concluída.
+- O pagamento segue o acordo informado antes do trabalho.
+
+17-B2 — SERVIÇO COM O AGRICULTOR
+Se Gabriel aceitou ajudar o agricultor, as peças separadas são conferidas.
+Algumas precisam da avaliação de alguém especializado.
+
+AGRICULTOR:
+— O que precisa de reparo não deve voltar para uso só porque parece inteiro.
+
+ESCOLHA:
+A) Separar as peças confirmadas como utilizáveis.
+B) Deixar as peças duvidosas para avaliação.
+C) Encerrar o trabalho antes da conferência final.
+
+RESULTADO:
+- A opção A conclui apenas a separação das peças verificadas.
+- A opção B registra uma pendência sem inventar um diagnóstico.
+- A opção C encerra a tarefa conforme as condições previamente aceitas.
+- O pagamento depende do combinado inicial e do serviço concluído.
+
+17-B3 — SEM SERVIÇO ACEITO
+Se Gabriel não aceitou trabalho, continua livre para circular pelas áreas
+públicas. Perto do poço, ouve dois moradores discutindo sobre uma lista
+de transporte. Um afirma que uma entrega está atrasada; o outro não sabe
+se a lista está atualizada.
+
+Gabriel não tem motivo para tratar a conversa como prova de sabotagem
+ou desaparecimento.
+
+ESCOLHA:
+A) Perguntar se precisam de ajuda para conferir a lista.
+B) Perguntar apenas de qual entrega estão falando.
+C) Não se envolver.
+
+RESULTADO:
+- A opção A pode abrir uma tarefa, mas somente após condições e pagamento
+  serem apresentados.
+- A opção B fornece apenas o que os moradores realmente sabem.
+- A opção C encerra a cena sem punição artificial.
+- Nenhuma opção revela automaticamente o destino da entrega.
+
+17-B4 — DECIDIR O PRÓXIMO PASSO
+Ao fim do dia, Gabriel decide o que fará depois.
+
+ESCOLHA:
+A) Permanecer em Namar por mais um dia.
+B) Procurar informações sobre as estradas.
+C) Preparar a saída da comunidade.
+
+RESULTADO:
+- A opção A mantém a rota local aberta.
+- A opção B abre uma conversa sobre caminhos, sem garantir segurança.
+- A opção C prepara a saída, mas não inicia uma viagem sem confirmação.
+- Gabriel não é obrigado a seguir o mensageiro ou ir para Marco de Sal.
+
+------------------------------
+17-C — ALÉM DA PLACA
+------------------------------
+
+Esta rota só começa se Gabriel partiu sozinho.
+
+A paisagem muda aos poucos. O caminho não oferece sinais suficientes
+para determinar a distância até outra comunidade. Gabriel encontra
+uma pequena carroça parada junto à margem. Uma pessoa adulta está ao lado,
+tentando organizar a carga.
+
+VIAJANTE:
+— A roda saiu do eixo. Não vou conseguir seguir assim.
+
+O viajante não conhece Gabriel e explica o problema antes de pedir ajuda.
+
+ESCOLHA:
+A) Perguntar se há algo simples em que possa ajudar.
+B) Perguntar qual comunidade fica mais próxima.
+C) Manter distância e continuar pela estrada.
+
+17-C1 — OFERECER AJUDA
+O viajante explica que precisa manter a carga estável enquanto verifica
+o encaixe da roda. Não pede que Gabriel faça um reparo que não sabe fazer.
+
+Se Gabriel aceitar, a ajuda se limita a segurar parte da carga conforme
+a orientação recebida.
+
+RESULTADO:
+- A ajuda só acontece depois da aceitação.
+- O viajante verifica a roda por conta própria.
+- Não conceder pagamento, item ou carona sem oferta explícita.
+- A conversa pode criar cordialidade, não uma aliança automática.
+
+17-C2 — PERGUNTAR PELA COMUNIDADE
+O viajante diz que conhece um povoado adiante, mas não sabe se a estrada
+está livre naquele dia.
+
+VIAJANTE:
+— Se seguir por aqui, vai encontrar uma bifurcação. Não posso garantir
+  o que existe depois dela.
+
+RESULTADO:
+- Registrar apenas a existência de um povoado e de uma bifurcação.
+- A informação não confirma o nome Marco de Sal.
+- O viajante não garante que o caminho esteja seguro.
+
+17-C3 — CONTINUAR SEM AJUDAR
+Gabriel mantém distância e segue pela estrada. O viajante não tenta impedi-lo.
+
+RESULTADO:
+- Nenhuma relação é criada.
+- Nenhum recurso é recebido.
+- Gabriel continua sozinho.
+- A carroça não reaparece sem justificativa.
+
+17-C4 — A BIFURCAÇÃO
+Mais adiante, Gabriel encontra duas direções. Uma passa por terreno aberto;
+a outra entra em uma área de árvores mais densas. Não há placas legíveis.
+
+ESCOLHA:
+A) Seguir pelo terreno aberto.
+B) Seguir pela área de árvores.
+C) Parar e observar antes de escolher.
+
+17-C4A — TERRENO ABERTO
+O caminho permite ver uma parte maior da paisagem. Gabriel encontra
+um marco recente de manutenção, mas nenhuma indicação de destino.
+
+RESULTADO:
+- Registrar a presença do marco.
+- Não confirmar que o caminho leva a uma comunidade específica.
+- A rota permanece independente.
+
+17-C4B — ÁREA DE ÁRVORES
+A vegetação reduz a visão da estrada. Gabriel encontra marcas antigas
+de passagem, mas não consegue saber quando foram feitas.
+
+RESULTADO:
+- Registrar marcas antigas sem atribuir autoria ou data.
+- Não afirmar que alguém está seguindo Gabriel.
+- A rota permanece independente.
+
+17-C4C — OBSERVAR ANTES DE ESCOLHER
+Gabriel percebe que os dois caminhos foram utilizados em momentos
+diferentes, mas não sabe qual deles está em melhores condições.
+
+RESULTADO:
+- A comparação fica limitada aos sinais visíveis.
+- Nenhum caminho é declarado seguro.
+- A escolha continua pendente até a confirmação do jogador.
+
+==================================================
+REGRAS DE CONTINUIDADE — PARTE 17
+==================================================
+
+1. ROTAS
+17-A, 17-B e 17-C são caminhos separados. Não misturar cenas, pistas,
+personagens ou relações entre eles sem uma transição escrita.
+
+2. MARCO DE SAL
+Somente a rota 17-A chega a Marco de Sal nesta parte, após a viagem
+com o mensageiro ter sido aceita e iniciada.
+
+3. NAMAR
+A permanência em Namar não deve virar uma sequência obrigatória de tarefas.
+O jogador pode trabalhar, conversar, preparar a saída ou permanecer.
+
+4. ECONOMIA
+Não inventar valores, itens, comida, hospedagem ou transporte.
+Usar o sistema econômico do jogo ou condições definidas explicitamente.
+
+5. CONHECIMENTO
+Rumores continuam sendo rumores. Inscrições e marcas não revelam
+significados sem fonte ou investigação posterior.
+
+6. RELAÇÕES
+Cumprir acordos pode alterar confiança. Recusar propostas respeitosamente
+não causa punição automática. Ajuda pontual não cria amizade instantânea.
+
+7. ESCOLHAS PERMANENTES
+Toda escolha confirmada é definitiva. Não permitir retorno para testar
+outra opção nem apagar consequências já registradas.
+
+8. TOM
+Manter tensão pelo ambiente, pelas incertezas e pelas consequências.
+Não usar violência gráfica, tortura detalhada ou abuso sexualizado.
+
+9. FRONTEIRA NARRATIVA
+O fim de cada subcena mantém o estado da rota. Não criar convergência
+automática na próxima parte.
+
+==================================================
+ESTADO DO DOCUMENTO — VERSÃO 8
+==================================================
+
+Versão 8 — Desenvolvimento independente das três rotas após Namar.
+
+Esta versão acrescenta:
+- Continuação da viagem com o mensageiro e chegada a Marco de Sal.
+- Conclusão ou recusa de serviços em Namar, com pagamentos condicionais.
+- Encontro opcional com um viajante na rota independente.
+- Nova bifurcação com informações limitadas e escolhas permanentes.
+- Regras para preservar conhecimento, economia e relações.
+
+O primeiro arco permanece aberto. As rotas A, B e C não foram reunidas
+em uma sequência única. Os próximos acontecimentos dependem do estado
+real de cada caminho.
+
+FIM DA VERSÃO 8
