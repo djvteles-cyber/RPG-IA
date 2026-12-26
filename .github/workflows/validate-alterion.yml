@@ -1,4 +1,4 @@
-name: Validate Alterion
+name: Validate Alterion V8
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate game and V6 campaign
+    name: Validate game and V8 campaign
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,5 +23,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.14.0
-      - name: Run project validation
+      - name: Run project and V8 route validation
         run: node tests/validate-mythos.cjs
