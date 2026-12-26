@@ -33,35 +33,37 @@ function hashSeed(seed){let hash=2166136261;for(const char of String(seed)){hash
 const findNode=(predicate)=>STORY_NODES.find(predicate)?.id||null;
 const partDecision=(part,decision=1)=>findNode(node=>node.code==="PARTE "+part&&(node.id.endsWith("-decisao-"+decision)||(decision===1&&!node.id.includes("-decisao-"))));
 function nextTargetFor(campaign,node){
+ const after=(code)=>findNode(n=>n.code===code&&n.sourceLine>node.sourceLine);
+ const route=campaign.postRoute||campaign.initialRoute||"a";
  if(node.code==="A2"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=10?findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("RECUSADO"));
  if(node.code==="A3"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=50?findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("NÃO CONSEGUIU"));
- if(node.sourceLine<1366&&/^(B1|C1|C2|C3)-[ABC]$/.test(node.code))return findNode(n=>n.code===node.code&&n.sourceLine>1366);
  const aliases={"A1-A":"A1-1","A1-B":"A1-2","A1-C":"A1-3","A2-A":"A2-S1","A2-B":"A2-S2","A2-C":"A2-S3","A2-D":"A2-F1","A2-E":"A2-F2","A2-F":"A2-F3","A3-A":"A3-S1","A3-B":"A3-S2","A3-C":"A3-S3","A3-D":"A3-F1","A3-E":"A3-F2","A3-F":"A3-F3"};
- if(aliases[node.code])return findNode(n=>n.code===aliases[node.code]&&n.sourceLine>node.sourceLine);
+ if(aliases[node.code])return after(aliases[node.code]);
  if(/^(A1-[123]|A2-[SF][123]|A3-[SF][123])$/.test(node.code))return findNode(n=>n.code==="CAMINHO A"&&n.sourceLine>1800&&n.choices.length>0);
- const bTargets={"B1-A":"B4-A","B1-B":"B4-B","B1-C":"B4-C","B3-A":"B4-B","B3-C":"B4-D"};
- if(bTargets[node.code])return findNode(n=>n.code===bTargets[node.code]&&n.sourceLine>node.sourceLine);
+ const bTargets={"B1-A":"B4-A","B1-B":"B4-B","B1-C":"B4-C","B2-A":"B4-A","B2-B":"B4-D","B2-C":"B4-A","B3-A":"B4-B","B3-B":"B4-B","B3-C":"B4-D"};
+ if(bTargets[node.code])return after(bTargets[node.code]);
  const cTargets={"C1-A":"C4-A","C1-B":"C4-B","C1-C":"C4-C","C2-A":"C4-C","C2-B":"C4-B","C2-C":"C4-C","C3-A":"C4-A","C3-B":"C4-A","C3-C":"C4-C"};
- if(cTargets[node.code])return findNode(n=>n.code===cTargets[node.code]&&n.sourceLine>node.sourceLine);
+ if(cTargets[node.code])return after(cTargets[node.code]);
  if(node.code==="A4-C")return findNode(n=>n.code==="A4-D");
  if(node.code==="A4-D")return findNode(n=>n.code==="A4-E");
- if(node.code==="A4-F"||node.code==="C4-A3"||node.code==="C4-B1"||node.code==="C4-B3"||node.code==="C4-C1"||node.code==="C4-C2")return findNode(n=>n.code==="PARTE 7");
+ if(node.code==="A4-F"||node.code==="A4-H"||node.code==="C4-A3"||node.code==="C4-B1"||node.code==="C4-B2"||node.code==="C4-B3"||node.code==="C4-C1"||node.code==="C4-C2"||node.code==="C4-C3")return findNode(n=>n.code==="PARTE 7");
+ if(node.code==="A4-G")return findNode(n=>n.code==="CAMINHO A"&&n.sourceLine>1800);
  if(node.code.startsWith("VÁRZEA-"))return findNode(n=>n.code==="PARTE 8");
  if(node.code.startsWith("INCIDENTE-"))return findNode(n=>n.code==="PARTE 9");
- if(node.code.startsWith("PONTO-"))return partDecision(10,node.code==="PONTO-A"?1:node.code==="PONTO-B"?2:3);
- if(node.code==="PARTE 10")return partDecision(11,Number((node.id.match(/decisao-(\d+)/)||[])[1]||1));
- if(node.code==="PARTE 11"){
-  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
-  if(decision===3)return partDecision(13,4);
-  return partDecision(12,1);
- }
- if(node.code==="PARTE 12")return campaign.postRoute==="b"?partDecision(13,3):campaign.postRoute==="c"?partDecision(13,4):partDecision(13,1);
- if(node.code==="PARTE 13"){
-  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
-  if(decision===2||decision===3||decision===4)return findNode(n=>n.code==="PARTE 14");
- }
- if(node.code==="PARTE 7")return findNode(n=>n.code==="PARTE 8");
- if(node.code==="PARTE 14")return findNode(n=>n.code==="PARTE 15");
+ if(node.code.startsWith("PONTO-"))return findNode(n=>n.code==="PARTE 10");
+ if(node.code==="PARTE 10")return findNode(n=>n.code==="PARTE 11");
+ if(node.code==="PARTE 11")return findNode(n=>n.code==="11-"+route.toUpperCase());
+ if(/^11-[ABC][123]$/.test(node.code))return findNode(n=>n.code==="PARTE 12");
+ if(node.code==="PARTE 12")return findNode(n=>n.code==="12-"+route.toUpperCase());
+ if(/^12-A[123]$/.test(node.code)||node.code==="12-B"||node.code==="12-C")return findNode(n=>n.code==="PARTE 13");
+ if(node.code==="PARTE 13")return findNode(n=>n.code==="13-"+route.toUpperCase());
+ if(node.code==="13-A1-A"||node.code==="13-A1-C"||node.code==="13-A2"||node.code==="13-A3"||node.code.startsWith("13-B1-")||node.code==="13-C1"||node.code==="13-C3")return findNode(n=>n.code==="PARTE 15");
+ if(node.code==="13-A1-B"||node.code==="13-C2")return findNode(n=>n.code==="PARTE 14");
+ if(node.code==="13-B")return findNode(n=>n.code==="13-B1");
+ if(node.code==="PARTE 14")return null;
+ if(node.code.startsWith("14-"))return findNode(n=>n.code==="PARTE 15");
+ if(node.code==="PARTE 15")return null;
+ if(node.code.startsWith("15-"))return null;
  return STORY_NEXT[node.id]||null;
 }
 function targetForChoice(campaign,node,index){
