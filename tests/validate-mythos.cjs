@@ -479,7 +479,8 @@ async function main() {
       assert.ok(steps < 100, "The route must terminate or reach an authored open point.");
     }
     assert.ok(routeSave.ending);
-    if (routeIndex === 2) assert.equal(routeSave.ending.id, "marco-de-sal");
+    if (routeIndex === 2 && finalChoiceIndex === 0) assert.equal(routeSave.ending.id, "marco-de-sal");
+    else if (routeIndex === 2) assert.equal(routeSave.ending.id, "namar-noite");
     else assert.equal(routeSave.ending.id, "rota-em-aberto", "Routes without a written continuation must remain open instead of being forced into Namar.");
     return {route: routeSave.pathHistory[3].choice, steps, ending: routeSave.ending.id};
   }
