@@ -8,6 +8,9 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const browserSmoke = fs.readFileSync(path.join(__dirname, "browser-smoke.js"), "utf8");
+const publishWorkflow = fs.readFileSync(path.join(root, ".github/workflows/publicar-mythos-main.yml"), "utf8");
+assert.ok(publishWorkflow.includes("'alterion-story-v6.mjs'"), "Narrative module changes must trigger a deployment.");
+assert.ok(publishWorkflow.includes("cp alterion-story-v6.mjs _site/alterion-story-v6.mjs"), "The published artifact must include the V6 narrative module.");
 
 async function main() {
   const loaderPath = path.join(root, "assets/js/ui/page-loader.js");
