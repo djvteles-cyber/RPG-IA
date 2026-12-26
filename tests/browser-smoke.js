@@ -54,6 +54,7 @@
       add("Arena pode ser aberta mesmo com a aba Campanha selecionada", !document.getElementById("battleOverlay")?.classList.contains("hidden") && document.getElementById("battleOverlay")?.getAttribute("role") === "dialog");
       document.getElementById("battleFindEnemy")?.click();
       add("Buscar adversário inicia combate na arena", !!liveState?.combat && !!document.getElementById("battleEnemyName")?.textContent);
+      if (liveState?.combat) { liveState.combat.hp = 500; liveState.combat.maxHp = 500; gameBridge.render(); }
       const racialButtons = [...document.querySelectorAll("#battleRacialSkills [data-battle-skill]")];
       add("Dez habilidades da combinação aparecem na arena", racialButtons.length === 10, racialButtons.length + " habilidades");
       const racialSkill = document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]');
