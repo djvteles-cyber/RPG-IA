@@ -40,18 +40,19 @@ function nextTargetFor(campaign,node){
  const aliases={"A1-A":"A1-1","A1-B":"A1-2","A1-C":"A1-3","A2-A":"A2-S1","A2-B":"A2-S2","A2-C":"A2-S3","A2-D":"A2-F1","A2-E":"A2-F2","A2-F":"A2-F3","A3-A":"A3-S1","A3-B":"A3-S2","A3-C":"A3-S3","A3-D":"A3-F1","A3-E":"A3-F2","A3-F":"A3-F3"};
  if(aliases[node.code])return after(aliases[node.code]);
  if(/^(A1-[123]|A2-[SF][123]|A3-[SF][123])$/.test(node.code))return findNode(n=>n.code==="CAMINHO A"&&n.sourceLine>1800&&n.choices.length>0);
- const bTargets={"B1-A":"B4-A","B1-B":"B4-B","B1-C":"B4-C","B2-A":"B4-A","B2-B":"B4-D","B2-C":"B4-A","B3-A":"B4-B","B3-B":"B4-B","B3-C":"B4-D"};
+ const bTargets={"B1-A":"B4-A","B1-B":"B4-B","B1-C":"B4-C","B3-A":"B4-B","B3-B":"B4-B","B3-C":"B4-D"};
  if(bTargets[node.code])return after(bTargets[node.code]);
- const cTargets={"C1-A":"C4-A","C1-B":"C4-B","C1-C":"C4-C","C2-A":"C4-C","C2-B":"C4-B","C2-C":"C4-C","C3-A":"C4-A","C3-B":"C4-A","C3-C":"C4-C"};
+ const cTargets={"C1-A":"C4-A","C1-B":"C4-B","C1-C":"C4-C","C3-C":"C4-C"};
  if(cTargets[node.code])return after(cTargets[node.code]);
  if(node.code==="A4-C")return findNode(n=>n.code==="A4-D");
  if(node.code==="A4-D")return findNode(n=>n.code==="A4-E");
- if(node.code==="A4-F"||node.code==="A4-H"||node.code==="C4-A3"||node.code==="C4-B1"||node.code==="C4-B2"||node.code==="C4-B3"||node.code==="C4-C1"||node.code==="C4-C2"||node.code==="C4-C3")return findNode(n=>n.code==="PARTE 7");
+ if(node.code==="A4-F"||node.code==="A4-H"||node.code==="C4-A3"||node.code==="C4-B1"||node.code==="C4-B3"||node.code==="C4-C1"||node.code==="C4-C2"||node.code==="C4-C3")return findNode(n=>n.code==="PARTE 7");
  if(node.code==="A4-G")return findNode(n=>n.code==="CAMINHO A"&&n.sourceLine>1800);
  if(node.code.startsWith("VÁRZEA-"))return findNode(n=>n.code==="PARTE 8");
  if(node.code.startsWith("INCIDENTE-"))return findNode(n=>n.code==="PARTE 9");
  if(node.code.startsWith("PONTO-"))return findNode(n=>n.code==="PARTE 10");
- if(node.code==="PARTE 10")return findNode(n=>n.code==="PARTE 11");
+ if(node.code==="PARTE 10")return findNode(n=>n.code==="10-"+route.toUpperCase());
+ if(/^10-[ABC][123]$/.test(node.code))return findNode(n=>n.code==="PARTE 11");
  if(node.code==="PARTE 11")return findNode(n=>n.code==="11-"+route.toUpperCase());
  if(/^11-[ABC][123]$/.test(node.code))return findNode(n=>n.code==="PARTE 12");
  if(node.code==="PARTE 12")return findNode(n=>n.code==="12-"+route.toUpperCase());
@@ -60,26 +61,13 @@ function nextTargetFor(campaign,node){
  if(node.code==="13-A1-A"||node.code==="13-A1-C"||node.code==="13-A2"||node.code==="13-A3"||node.code.startsWith("13-B1-")||node.code==="13-C1"||node.code==="13-C3")return findNode(n=>n.code==="PARTE 15");
  if(node.code==="13-A1-B"||node.code==="13-C2")return findNode(n=>n.code==="PARTE 14");
  if(node.code==="13-B")return findNode(n=>n.code==="13-B1");
- if(node.code==="PARTE 14")return null;
  if(node.code.startsWith("14-"))return findNode(n=>n.code==="PARTE 15");
- if(node.code==="PARTE 15")return null;
+ if(node.code==="PARTE 14"||node.code==="PARTE 15")return null;
  if(node.code.startsWith("15-"))return null;
  return STORY_NEXT[node.id]||null;
 }
 function targetForChoice(campaign,node,index){
- if(node.code==="PARTE 10")return partDecision(11,Number((node.id.match(/decisao-(\d+)/)||[])[1]||1));
- if(node.code==="PARTE 11"){
-  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
-  if(decision===1&&index===2)return partDecision(11,4);
-  if(decision===3)return partDecision(13,4);
-  return partDecision(12,1);
- }
- if(node.code==="PARTE 12")return campaign.postRoute==="b"?partDecision(13,3):campaign.postRoute==="c"?partDecision(13,4):partDecision(13,1);
- if(node.code==="PARTE 13"){
-  const decision=Number((node.id.match(/decisao-(\d+)/)||[])[1]||1);
-  if(decision===1&&index===0)return partDecision(13,2);
-  return findNode(n=>n.code==="PARTE 14");
- }
+ if(node.code==="11-A3")return findNode(n=>n.code==="PARTE 12");
  return node.targets[index]||null;
 }
 
@@ -183,8 +171,10 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  return {outcome,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
 export function calculateEnding(campaign) {
- const reachedNamar=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="15-A");
- if(reachedNamar)return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
+ const reachedMarco=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="15-A");
+ const reachedNamar=campaign.completed.some(id=>/^15-[ABC]$/.test(STORY_BY_ID.get(id)?.code||""));
+ if(reachedMarco)return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"O mensageiro revela o nome Marco de Sal e deixa a possibilidade de uma viagem para a manhã seguinte. Nenhum acordo de transporte foi fechado. A investigação sobre a Passagem de Arven continua em aberto.",familyReunited:false,openArc:true};
+ if(reachedNamar)return {id:"namar-noite",title:"Uma noite em Namar",text:"A conversa termina e a comunidade segue sua rotina. O que Gabriel descobriu depende da escolha registrada. A investigação permanece aberta, e a próxima etapa ainda não foi decidida.",familyReunited:false,openArc:true};
  return {id:"rota-em-aberto",title:"A estrada continua",text:"O caminho escolhido segue além do que você consegue ver. As decisões desta rota foram registradas, mas o destino ainda não está confirmado.",familyReunited:false,openArc:true};
 }
 export function getCampaignSummary(campaign) {
