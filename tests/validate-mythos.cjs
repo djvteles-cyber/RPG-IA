@@ -439,7 +439,7 @@ async function main() {
     }
   }
 
-  function finishRoute(routeIndex) {
+  function finishRoute(routeIndex, finalChoiceIndex = 0) {
     const routeSave = campaign.createCampaign("route-" + routeIndex);
     for (let i = 0; i < 3; i++) {
       const mission = campaign.getMission(routeSave);
@@ -458,7 +458,7 @@ async function main() {
       assert.ok(!seen.has(mission.id), "A route must not loop: " + mission.id);
       seen.add(mission.id);
       assert.ok(mission.firstDecision.choices.length > 0);
-      const choiceIndex = routeIndex === 2 && mission.sourceCode === "PARTE 15" ? 0 : routeIndex % mission.firstDecision.choices.length;
+      const choiceIndex = routeIndex === 2 && mission.sourceCode === "PARTE 15" ? finalChoiceIndex : routeIndex % mission.firstDecision.choices.length;
       const choice = mission.firstDecision.choices[choiceIndex];
       campaign.resolveChoice(routeSave, mission.id, choice.id, "confirm");
       steps++;
@@ -471,6 +471,8 @@ async function main() {
   }
   const routeResults = [finishRoute(0), finishRoute(1), finishRoute(2)];
   assert.deepEqual(routeResults.map(item => item.route), ["a", "b", "c"]);
+  const alternateNamar = finishRoute(2, 1);
+  assert.equal(alternateNamar.ending, "namar-noite", "The other Namar choices must not reveal Marco de Sal.");
   assert.equal(campaign.getCampaignSummary(save).age, 16);
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "total"));
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "percentage"));
