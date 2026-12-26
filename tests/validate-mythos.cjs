@@ -18,7 +18,7 @@ async function main() {
   new vm.Script(loader, { filename: "assets/js/ui/page-loader.js" });
   const scriptPaths = [...loader.matchAll(/src: ["']([^"']+\.m?js)["']/g)].map(match => match[1]);
   const pagePaths = [...loader.matchAll(/file: ["']([^"']+\.html)["']/g)].map(match => match[1]);
-  assert.equal(scriptPaths.length, 19, "The loader must start all game scripts in the original order.");
+  assert.equal(scriptPaths.length, 20, "The loader must start all game scripts in the original order.");
   assert.equal(pagePaths.length, 8, "Each static game page must have its own HTML file.");
   const scriptSources = new Map();
   for (const src of scriptPaths) {
@@ -29,6 +29,33 @@ async function main() {
     new vm.Script(scriptSource, { filename: src });
     scriptSources.set(src, scriptSource);
   }
+
+  const combinationSource = scriptSources.get("./assets/js/pages/character/combination-skills.js");
+  assert.ok(combinationSource, "The racial-class skill catalogue must load.");
+  const testRaces = Array.from({ length: 251 }, (_, i) => ({
+    name: i === 0 ? "Descendente do Rei Demônio" : "Raça de Teste " + i,
+    heritage: { name: "Herança de Teste " + i, passive: "Tradição própria da linhagem " + i + ".", stats: { strength: 2, intellect: 1 } }
+  }));
+  const testClasses = Array.from({ length: 80 }, (_, i) => ({ value: i === 0 ? "Invocador" : "Classe de Teste " + i }));
+  const roleSelect = { options: testClasses, querySelector: () => ({}) };
+  const combinationContext = {
+    window: { MYTHOS_RACES: testRaces },
+    document: {
+      getElementById: id => id === "role" ? roleSelect : null,
+      addEventListener: () => {}
+    }
+  };
+  vm.runInNewContext(combinationSource, combinationContext, { filename: "combination-skills.js" });
+  const skillCatalogue = combinationContext.window.ALTERION_COMBINATION_SKILLS;
+  assert.equal(skillCatalogue.combinationCount(), 251 * 80, "Every race/class pairing must exist.");
+  assert.equal(skillCatalogue.totalSkillCount(), 251 * 80 * 10, "Every pairing must expose ten skills.");
+  for (const [raceName, className] of [["Raça de Teste 1", "Classe de Teste 1"], ["Raça de Teste 2", "Classe de Teste 2"], ["Descendente do Rei Demônio", "Invocador"]]) {
+    const abilities = skillCatalogue.getCombinationSkills(raceName, className);
+    assert.equal(abilities.length, 10, "Each pairing must expose exactly ten skills: " + raceName + " + " + className);
+    assert.equal(new Set(abilities.map(skill => skill.id)).size, 10, "Skill IDs must be unique within a pairing.");
+    assert.equal(new Set(abilities.map(skill => skill.name)).size, 10, "Skill names must be unique within a pairing.");
+  }
+
   const pageMarkup = [];
   for (const pagePath of pagePaths) {
     const file = path.join(root, pagePath.replace(/^\.\//, ""));
@@ -665,7 +692,7 @@ async function main() {
   assert.ok(Object.values(exploration.totalEquipmentStats(exhaustivePlayer)).some(value => value > 0), "Equipped items must contribute real stats.");
   assert.equal(exploration.unequip(exhaustivePlayer, exploration.EQUIPMENT[firstEquipment].slot).ok, true, "Equipped items must be removable.");
 
-  console.log("PASS: 19 external game scripts parse.");
+  console.log("PASS: 20 external game scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
   console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");

@@ -31,6 +31,18 @@
     bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(limit));
     bar.setAttribute("aria-valuenow",String(current));bar.setAttribute("aria-valuetext",current+" de "+limit);
   }
+  function renderRacialSkills(c,p){
+    const mount=$b("battleRacialSkills");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getCombinationProfile?.(p.race,p.role);
+    if(!profile){mount.innerHTML='<p class="tiny muted">Nenhuma habilidade disponível para esta combinação.</p>';return;}
+    const cooldowns=c?.skillCooldowns||{};
+    mount.innerHTML=profile.abilities.map(skill=>{
+      const level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<skill.cost;
+      const disabled=locked||cd>0||lowEnergy||!c;
+      const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':'Disponível';
+      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+Number(skill.cost||0)+' energia</small></button>';
+    }).join("");
+  }
   function render(){
     if(!state)return;
     const c=state.combat,p=state.player;
@@ -57,6 +69,7 @@
     progress("battlePlayerManaBar",p.energy,p.maxEnergy);
     $b("battlePlayerSigil").textContent=(p.name||"A").trim().slice(0,1).toUpperCase();
     $b("battleIntent").querySelector("span").textContent=intentLabels[c.intent]||"Observe o adversário.";
+    renderRacialSkills(c,p);
     $b("battleFeed").innerHTML=(c.log||[]).slice(-6).map(line=>"<p>"+esc(line)+"</p>").join("");
     $b("battleNotice").textContent="Sua vez · escolha uma ação.";
     document.querySelectorAll("[data-battle-action]").forEach(button=>{
@@ -83,6 +96,7 @@
   overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
   document.querySelectorAll("[data-battle-action]").forEach(button=>button.addEventListener("click",()=>act(button.dataset.battleAction)));
   $b("battleUseItem").addEventListener("click",()=>act("item:"+$b("battleItem").value));
+  $b("battleRacialSkills")?.addEventListener("click",event=>{const button=event.target.closest("[data-battle-skill]");if(button&&!button.disabled)act("racial:"+button.dataset.battleSkill);});
   $b("battleRetreat").addEventListener("click",()=>{const message=M.retreatCombat(state);say("Combate",message);render();persist();});
   document.addEventListener("keydown",event=>{
     if(overlay.classList.contains("hidden"))return;
