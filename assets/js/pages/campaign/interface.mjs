@@ -119,7 +119,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
           Object.assign(campaign, saved);
         }
       }
-      base.storyCampaign = campaign;
+      campaign.playerName = base.player?.name || base.player?.username || base.character?.name || "";\n      base.storyCampaign = campaign;
       selectedApproach = null;
       persistCampaign();
       render();
@@ -153,8 +153,6 @@ window.ALTERION_CAMPAIGN = campaignApi;
         const b = bridge();
         const player = b?.getState()?.player;
         if (player) {
-          player.xp = (player.xp || 0) + 10;
-          player.gold = (player.gold || 0) + 2;
           for (const [faction, value] of Object.entries(result.outcome.effects.reputation || {})) {
             if (player.rep && Object.prototype.hasOwnProperty.call(player.rep, faction)) player.rep[faction] += value;
           }
