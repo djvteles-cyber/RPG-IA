@@ -1298,9 +1298,8 @@ está danificada.
 Perto da parede há uma marca feita com carvão: três linhas cruzadas
 sobre um círculo.
 
-Gabriel reconhece o desenho do papel que encontrou em outro contexto?
-Não. Essa associação não deve acontecer automaticamente. Nesta rota, ele
-apenas encontra a marca pela primeira vez.
+Gabriel não reconhece o desenho. Para ele, é apenas uma marca desconhecida
+feita por alguém que passou pela construção.
 
 RESULTADO:
 - Gabriel encontra uma marca desconhecida na parte externa.
