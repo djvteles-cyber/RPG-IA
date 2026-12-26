@@ -26,6 +26,7 @@
     { src: "./assets/js/pages/character/races.js" },
     { src: "./assets/js/pages/lexicon/lexicon.js", id: "MYTHOS_LEXICON_500K" },
     { src: "./assets/js/pages/character/specialties.js", id: "mythos-specialty-expansion" },
+    { src: "./assets/js/pages/character/combination-skills.js", id: "alterion-combination-skills" },
     { src: "./assets/js/ui/intro.js" },
     { src: "./assets/js/ui/mobile-controls.js", id: "alterion-mobile-controls" },
     { src: "./assets/js/ui/mobile-menu.js", id: "alterion-mobile-menu-drawer" },
