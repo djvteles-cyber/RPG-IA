@@ -41,7 +41,6 @@ function nextTargetFor(campaign,node){
  if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
  if(["17-C4A","17-C4B"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="17-C4C")return findNode(n=>n.code==="18-C4");
- if(node.code==="18-B")return findNode(n=>n.code===(campaign.flags.includes("namar_next_step_a")?"18-B1":campaign.flags.includes("namar_next_step_b")?"18-B2":"18-B3"));
  if(["18-C4A","18-C4B","18-C4C"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="16-A3")return findNode(n=>n.code==="16-C");
  if(["16-C1","16-C2","16-C3"].includes(node.code))return findNode(n=>n.code==="17-C");
