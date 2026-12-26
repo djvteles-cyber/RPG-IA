@@ -178,7 +178,9 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  return {outcome,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
 export function calculateEnding(campaign) {
- return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
+ const reachedNamar=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="PARTE 15");
+ if(reachedNamar)return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
+ return {id:"rota-em-aberto",title:"A estrada continua",text:"O caminho escolhido segue além do que você consegue ver. As decisões desta rota foram registradas, mas o destino ainda não está confirmado.",familyReunited:false,openArc:true};
 }
 export function getCampaignSummary(campaign) {
  const current=campaign.currentMission?getMission(campaign)?.title:(campaign.ending?.id==="marco-de-sal"?"Primeiro arco concluído":"A jornada segue em aberto");
