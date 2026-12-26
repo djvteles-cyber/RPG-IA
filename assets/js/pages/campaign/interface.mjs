@@ -19,7 +19,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   }
   section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 3.3</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 6.0.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
   main.appendChild(section);
   function activateCampaignTab() {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
@@ -50,13 +50,52 @@ window.ALTERION_CAMPAIGN = campaignApi;
   function currentMission() {
     return campaign && api ? api.getMission(campaign) : null;
   }
+  function renderConsequences() {
+    const target = document.getElementById("campaignConsequences");
+    if (!target || !campaign) return;
+    const names = {
+      daren: "Daren",
+      breno: "Breno",
+      lysa: "Lysa",
+      guild: "Guilda",
+      traveler: "Viajante",
+      recordkeeper: "Responsável pelos registros",
+      messenger: "Mensageiro"
+    };
+    const relations = Object.entries(campaign.relationships || {})
+      .filter(([key, value]) => names[key] && Number(value) > 0)
+      .map(([key, value]) => names[key] + ": " + (value >= 2 ? "confiança crescente" : "contato positivo"));
+    const flags = new Set(campaign.flags || []);
+    const notes = [
+      ["daren_plan_trusted", "Você confiou no plano de Daren."],
+      ["prisoners_organized", "Você ajudou a organizar os prisioneiros."],
+      ["side_passage_observed", "Você memorizou uma passagem lateral."],
+      ["capture_direction_remembered", "Você guardou a direção em que sua família foi levada."],
+      ["met_lysa", "Você conheceu Lysa na floresta."],
+      ["lysa_knows_forken", "Lysa sabe que você escapou de ForKen."],
+      ["breno_offered_work", "Breno ofereceu uma oportunidade de trabalho."],
+      ["guild_honest_report", "A guilda registrou seu relato honesto."],
+      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."]
+    ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
+    const routeNames = { a: "Guilda de Estuter", b: "Floresta", c: "Estrada e carroças" };
+    const route = campaign.initialRoute ? routeNames[campaign.initialRoute] : null;
+    const postRoute = campaign.postRoute ? ({ a: "Acompanhar o grupo", b: "Esperar a guilda", c: "Seguir pela estrada" })[campaign.postRoute] : null;
+    target.innerHTML =
+      '<b>Relações</b><p>' + (relations.length ? relations.map(escapeHTML).join(" · ") : "Nenhuma relação mudou de nível até agora.") + '</p>' +
+      '<b>Caminho escolhido</b><p>' + escapeHTML(route || "Ainda não definido") + (postRoute ? " · " + escapeHTML(postRoute) : "") + '</p>' +
+      '<b>Registros importantes</b><p>' + (notes.length ? notes.map(escapeHTML).join(" · ") : "As consequências das primeiras escolhas aparecerão aqui.") + '</p>';
+  }
   function render() {
     if (!campaign || !api) return;
     const summary = api.getCampaignSummary(campaign);
+    renderConsequences();
     document.getElementById("campaignOpening").innerHTML = campaign.age===12
-      ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O dia começa como qualquer outro, até o céu ficar vermelho e criaturas invadirem sua cidade. Seus pais tentam manter a família unida. Suas decisões começam aqui.</p>'
-      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. Agora, a busca pela mãe e pela irmã começa nas ruínas da cidade natal.</p>';
+      ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O Eclipse Vermelho começa. Criaturas invadem sua cidade e sua família tenta encontrar uma saída. Suas primeiras decisões começam aqui.</p>'
+      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Quatro anos se passaram no Reino ForKen. Aos dezesseis anos, você encontra uma oportunidade de escapar durante uma revolta. O que viveu e decidiu até aqui acompanha sua jornada.</p>';
     document.getElementById("campaignProgress").textContent = campaign.age===12 ? "Prólogo · aos 12 anos" : "Depois da fuga · aos 16 anos";
+    if (campaign.migrationNotice) {
+      document.getElementById("campaignOpening").innerHTML += '<p class="muted tiny">' + escapeHTML(campaign.migrationNotice) + '</p>';
+    }
     const panel = document.getElementById("campaignMission");
     const mission = currentMission();
     if (campaign.lastOutcome) {
@@ -69,7 +108,8 @@ window.ALTERION_CAMPAIGN = campaignApi;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      panel.innerHTML = '<div class="eyebrow">Final alternativo</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Você concluiu esta jornada.</p>';
+      const label = ending.id === "marco-de-sal" ? "Ponto de pausa · Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : "Rota em aberto";
+      panel.innerHTML = '<div class="eyebrow">' + label + '</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Seu progresso e suas decisões foram salvos. Esta rota continua em aberto.</p>';
       return;
     }
     const choices = mission.firstDecision.choices;
@@ -86,7 +126,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
       }
     }
     panel.innerHTML = html;
-    document.getElementById("campaignConsequences").textContent = "As decisões confirmadas são permanentes. Antes de confirmar, você verá um aviso; depois, não será possível voltar ou editar a escolha.";
+
   }
   function boot(isNew) {
     const b = bridge();
@@ -109,7 +149,18 @@ window.ALTERION_CAMPAIGN = campaignApi;
           try { saved = JSON.parse(localStorage.getItem(legacySaveKey) || "null"); } catch (_) { saved = null; }
         }
         if (!saved || saved.version !== api.CAMPAIGN_VERSION) {
-          campaign = api.createCampaign();
+          if (saved) {
+            base.storyCampaignArchive ||= [];
+            base.storyCampaignArchive.push({
+              archivedAt: new Date().toISOString(),
+              previousVersion: saved.version || "desconhecida",
+              data: saved
+            });
+            campaign = api.createCampaign();
+            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V6 começa em um novo registro para não misturar decisões incompatíveis.";
+          } else {
+            campaign = api.createCampaign();
+          }
         } else if (saved.missions && Object.keys(saved.missions).length) {
           // Compatibilidade com salvamentos antigos que continham todas as missões.
           campaign = saved;
@@ -119,6 +170,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
           Object.assign(campaign, saved);
         }
       }
+      campaign.playerName = base.player?.name || base.player?.username || base.character?.name || "";
       base.storyCampaign = campaign;
       selectedApproach = null;
       persistCampaign();
@@ -153,12 +205,10 @@ window.ALTERION_CAMPAIGN = campaignApi;
         const b = bridge();
         const player = b?.getState()?.player;
         if (player) {
-          player.xp = (player.xp || 0) + 10;
-          player.gold = (player.gold || 0) + 2;
           for (const [faction, value] of Object.entries(result.outcome.effects.reputation || {})) {
             if (player.rep && Object.prototype.hasOwnProperty.call(player.rep, faction)) player.rep[faction] += value;
           }
-          b.say("Campanha", "Escolha registrada: caminho " + (result.outcome.branch?.label || "alternativo") + ". Essa decisão poderá alterar as próximas cenas e o final da campanha. Você recebeu 10 XP e 2 moedas.");
+          b.say("Campanha", "Escolha registrada: " + (result.outcome.branch?.label || "continuação") + ". A decisão foi salva e não poderá ser desfeita.");
           b.render();
           b.persist();
         }
@@ -191,7 +241,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "3.3.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "6.0.0", boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
