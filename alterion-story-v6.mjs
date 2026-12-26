@@ -34,25 +34,17 @@ function findTarget(h,choice,after,optionIndex) {
   else if(h.kind==="part" && h.code==="PARTE 7") found=headings.filter(x=>x.index>after&&x.code==="VÁRZEA-"+letter);
   else if(h.kind==="part" && h.code==="PARTE 8") found=headings.filter(x=>x.index>after&&x.code==="INCIDENTE-"+letter);
   else if(h.kind==="part" && h.code==="PARTE 9") found=headings.filter(x=>x.index>after&&x.code==="PONTO-"+letter);
-  else if(h.kind==="part" && h.code==="PARTE 14") found=headings.filter(x=>x.index>after&&x.code==="14-"+letter);
-  else if(h.kind==="part" && h.code==="PARTE 15") found=headings.filter(x=>x.index>after&&x.code==="15-"+letter);
-  else if(h.kind==="route") {
+  else if(h.kind==="part" && (h.code==="PARTE 14"||h.code==="PARTE 15")) {
+    const prefix=h.code==="PARTE 14"?"14-":"15-";
+    found=headings.filter(x=>x.index>after&&x.code===prefix+letter);
+  } else if(h.kind==="route") {
     const route=h.code.slice(-1);
-    if(h.index<1800) {
-      const wanted=route+String(optionIndex+1);
-      found=headings.filter(x=>x.index>after&&x.code===wanted);
-    } else {
-      const wanted=route+"4-"+letter;
-      found=headings.filter(x=>x.index>after&&x.code===wanted);
-    }
+    const wanted=h.index<1800?route+String(optionIndex+1):route+"4-"+letter;
+    found=headings.filter(x=>x.index>after&&x.code===wanted);
   } else if(h.kind==="branch") {
-    const letter=choice.key;
     if(/^\\d+-[A-Z]$/.test(h.code)) {
       found=headings.filter(x=>x.index>after&&x.code===h.code+String(optionIndex+1));
-    } else if(h.code==="13-A1"||h.code==="13-B1") {
-      found=headings.filter(x=>x.index>after&&x.code===h.code+"-"+letter);
-
-    if(h.code==="A2" && h.index>=729 && h.index<794) {
+    } else if(h.code==="A2" && h.index>=729 && h.index<794) {
       found=headings.filter(x=>x.index>after&&x.code===["A2-D","A2-E","A2-F"][optionIndex]);
     } else if(h.code==="A3" && h.index>=868 && h.index<918) {
       found=headings.filter(x=>x.index>after&&x.code===["A3-D","A3-E","A3-F"][optionIndex]);
@@ -73,6 +65,7 @@ function findTarget(h,choice,after,optionIndex) {
   }
   return null;
 }
+
 const nodes=[];
 for(let hi=0;hi<headings.length;hi++) {
   const h=headings[hi], end=headings[hi+1]?.index ?? lines.length;
