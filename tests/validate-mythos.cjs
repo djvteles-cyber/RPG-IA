@@ -518,6 +518,7 @@ async function main() {
     assert.equal(currentCode(routeSave), "17-B");
     continueScene(routeSave);
     assert.equal(currentCode(routeSave), expectedTask);
+    assert.equal(routeSave.namarTask, jobIndex === 0 ? "depot" : "farmer", "Namar must remember which accepted task it routed into.");
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "17-B4");
     choose(routeSave, 0);
