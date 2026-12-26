@@ -41,13 +41,13 @@ function nextTargetFor(campaign,node){
  if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
  if(["17-C4A","17-C4B"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="17-C4C")return findNode(n=>n.code==="18-C4");
- if(node.code==="18-B")return findNode(n=>n.code===(campaign.flags.includes("namar_followup_depot")?"18-B1":campaign.flags.includes("namar_followup_farmer")?"18-B2":"18-B3"));
+ if(node.code==="18-B")return findNode(n=>n.code===(campaign.namarTask==="depot"?"18-B1":campaign.namarTask==="farmer"?"18-B2":"18-B3"));
  if(["18-C4A","18-C4B","18-C4C"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="16-A3")return findNode(n=>n.code==="16-C");
  if(["16-C1","16-C2","16-C3"].includes(node.code))return findNode(n=>n.code==="17-C");
  if(node.code==="16-B3")return findNode(n=>n.code==="17-B");
  if(["17-A1","17-A2","17-A3"].includes(node.code))return findNode(n=>n.code==="17-A-CHEGADA");
- if(node.code==="17-B")return findNode(n=>n.code===(campaign.flags.includes("namar_depot_job_accepted")?"17-B1":campaign.flags.includes("namar_farmer_job_accepted")?"17-B2":"17-B3"));
+ if(node.code==="17-B"){campaign.namarTask=campaign.flags.includes("namar_depot_job_accepted")?"depot":campaign.flags.includes("namar_farmer_job_accepted")?"farmer":"none";return findNode(n=>n.code===(campaign.namarTask==="depot"?"17-B1":campaign.namarTask==="farmer"?"17-B2":"17-B3"));}
  if(["17-C1","17-C2","17-C3"].includes(node.code))return findNode(n=>n.code==="17-C4");
  const route=campaign.postRoute||campaign.initialRoute||"a";
  if(node.code==="A2"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=10?findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("RECUSADO"));
