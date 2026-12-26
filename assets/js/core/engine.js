@@ -43,7 +43,7 @@ const battleEnemies={
  ironpost:[{name:"Sentinela de Ferro",description:"Um guardião resistente que anuncia golpes pesados.",hp:112,attack:16,defense:4,xp:66,gold:34},{name:"Saqueador de Ferro",description:"Um combatente treinado para pressionar viajantes.",hp:104,attack:15,defense:3,xp:62,gold:32}]
 };
 function nextBattleIntent(){const roll=Math.random();return roll<.38?"strike":roll<.66?"charge":roll<.86?"brace":"recover";}
-function beginCombat(s,enemy){if(s.combat)return "Você já está em combate.";if(s.player.hp<=1)return "Recupere um pouco de vida antes de entrar na arena.";const pool=battleEnemies[s.player.region]||battleEnemies.ruins;const t=enemy?pool.find(x=>x.name===enemy)||{...pool[0],name:enemy}:pool[Math.floor(Math.random()*pool.length)];const ds={story:.8,normal:1,veteran:1.12,hard:1.28,nightmare:1.45}[s.difficulty]||1,scale=ds*(1+Math.max(0,(s.player.level||1)-1)*.055),hp=Math.round(t.hp*scale);s.lastBattle=null;s.combat={system:"alterion-turns-v1",enemy:t.name,description:t.description,hp,maxHp:hp,attack:Math.round(t.attack*scale),defense:t.defense,experience:t.xp,rewardGold:t.gold,round:1,momentum:0,intent:nextBattleIntent(),playerGuard:false,log:[t.name+" entrou na arena.","Observe a intenção do adversário antes de escolher sua ação."]};log(s,"Combate iniciado: "+t.name+".");return "Um adversário apareceu: "+t.name+".";}
+function beginCombat(s,enemy){if(s.combat)return "Você já está em combate.";if(s.player.hp<=1)return "Recupere um pouco de vida antes de entrar na arena.";const pool=battleEnemies[s.player.region]||battleEnemies.ruins;const t=enemy&&typeof enemy==="object"?{...enemy}:enemy?pool.find(x=>x.name===enemy)||{...pool[0],name:enemy}:pool[Math.floor(Math.random()*pool.length)];const ds={story:.8,normal:1,veteran:1.12,hard:1.28,nightmare:1.45}[s.difficulty]||1,scale=ds*(1+Math.max(0,(s.player.level||1)-1)*.055),hp=Math.round(t.hp*scale);s.lastBattle=null;s.combat={system:"alterion-turns-v1",enemy:t.name,description:t.description,hp,maxHp:hp,attack:Math.round(t.attack*scale),defense:t.defense,experience:t.xp,rewardGold:t.gold,round:1,momentum:0,intent:nextBattleIntent(),playerGuard:false,log:[t.name+" entrou na arena.","Observe a intenção do adversário antes de escolher sua ação."]};log(s,"Combate iniciado: "+t.name+".");return "Um adversário apareceu: "+t.name+".";}
 function combat(s,action="attack"){const c=s.combat;if(!c)return "Não há combate ativo.";const p=s.player,b=window.ALTERION_EQUIPMENT_BONUS?.(p)||{},st=p.stats||{},weapon=DATA.items[p.weapon]?.attack||0,intent=c.intent,add=t=>{c.log.push(t);c.log=c.log.slice(-6);};let dmg=0,interrupted=false;
 if(action==="attack"){dmg=Math.max(5,Math.round(10+(st.strength||5)*1.45+(st.agility||5)*.35+(b.attack||0)+weapon-c.defense));if(intent==="brace")dmg=Math.max(3,Math.round(dmg*.45));c.hp=Math.max(0,c.hp-dmg);}
 else if(action==="technique"||action==="skill"){if(p.energy<20)return "Energia insuficiente (mana).";p.energy-=20;dmg=Math.max(8,Math.round(17+(st.intellect||5)*1.55+(st.strength||5)*.35+(b.intellect||0)-c.defense));if(intent==="brace")dmg=Math.max(4,Math.round(dmg*.55));c.hp=Math.max(0,c.hp-dmg);if(intent==="charge"){interrupted=true;c.momentum=Math.min(3,c.momentum+1);}}
@@ -145,5 +145,8 @@ window.ALTERION_GAME_BRIDGE = {
   getState: () => state,
   say: (author, text) => say(author, text),
   render: () => render(),
-  persist: () => persist()
+  persist: () => persist(),
+  startCombat: enemy => M.beginCombat(state, enemy),
+  combatAction: action => M.combat(state, action),
+  retreatCombat: () => M.retreatCombat(state)
 };
