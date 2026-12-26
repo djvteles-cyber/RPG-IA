@@ -19,7 +19,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   }
   section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 6.0.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 9.0.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
   main.appendChild(section);
   function activateCampaignTab() {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
@@ -75,7 +75,11 @@ window.ALTERION_CAMPAIGN = campaignApi;
       ["lysa_knows_forken", "Lysa sabe que você escapou de ForKen."],
       ["breno_offered_work", "Breno ofereceu uma oportunidade de trabalho."],
       ["guild_honest_report", "A guilda registrou seu relato honesto."],
-      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."]
+      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."],
+      ["messenger_trip_accepted", "Você aceitou acompanhar o mensageiro."],
+      ["ancient_marker_symbol_observed", "Você observou um símbolo antigo na estrada."],
+      ["namar_depot_job_accepted", "Você aceitou um serviço no depósito de Namar."],
+      ["namar_farmer_job_accepted", "Você aceitou um serviço com o agricultor."]
     ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
     const routeNames = { a: "Guilda de Estuter", b: "Floresta", c: "Estrada e carroças" };
     const route = campaign.initialRoute ? routeNames[campaign.initialRoute] : null;
@@ -108,7 +112,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      const label = ending.id === "marco-de-sal" ? "Ponto de pausa · Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : "Rota em aberto";
+      const label = ending.id === "marco-de-sal" ? "Marco de Sal" : ending.id === "namar-continuacao" ? "Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : ending.id === "estrada-independente" ? "Estrada independente" : "Rota em aberto";
       panel.innerHTML = '<div class="eyebrow">' + label + '</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Seu progresso e suas decisões foram salvos. Esta rota continua em aberto.</p>';
       return;
     }
@@ -157,7 +161,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
               data: saved
             });
             campaign = api.createCampaign();
-            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V6 começa em um novo registro para não misturar decisões incompatíveis.";
+            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V9 começa em um novo registro para não misturar decisões incompatíveis.";
           } else {
             campaign = api.createCampaign();
           }
@@ -241,7 +245,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "6.0.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "9.0.0", boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
