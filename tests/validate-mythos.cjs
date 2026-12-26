@@ -517,13 +517,13 @@ async function main() {
     choose(routeSave, acceptIndex);
     assert.equal(currentCode(routeSave), "17-B");
     continueScene(routeSave);
-    assert.equal(currentCode(routeSave), expectedTask.replace("17-","18-"));
+    assert.equal(currentCode(routeSave), expectedTask);
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "17-B4");
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "18-B");
     continueScene(routeSave);
-    assert.equal(currentCode(routeSave), expectedTask);
+    assert.equal(currentCode(routeSave), expectedTask.replace("17-","18-"));
     choose(routeSave, 0);
     assert.equal(routeSave.ending.id, "namar-parte-18");
   }
