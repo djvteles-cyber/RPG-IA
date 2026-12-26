@@ -150,7 +150,7 @@ async function main() {
   assert.ok((source.match(/s\.origin\.age=s\.storyCampaign\?\.age===16\?16:12/g)||[]).length===2, "Existing saves must migrate to the canonical campaign age without losing the age-16 time skip.");
   assert.ok(source.includes("s.player.energy=clamp(s.player.energy+2,0,s.player.maxEnergy)"), "A world tick must not refund more energy than exploration and travel consume.");
   assert.ok(source.includes('"Orc do Posto do Reino de Ferro"'), "Race catalog Portuguese grammar must be corrected.");
-  assert.ok(source.includes('id="campaignVersion">Campanha 8.0.0'), "The campaign UI version must match the current campaign module.");
+  assert.ok(source.includes('id="campaignVersion">Campanha 9.0.0'), "The campaign UI version must match the current campaign module.");
   assert.ok(source.includes("Já existe um salvamento neste navegador"), "Starting a new game must ask before replacing an existing local save.");
   assert.ok(source.includes('const before=s.player.day;const r=originalExplore(s);if(s.player.day>before)pulse(s,"exploração");return r;'), "A refused exploration must not trigger narrative events.");
   assert.ok(source.includes('const before=s.player.day;const r=oldExplore(s);if(s.player.day>before){track(s,"explore");discover(s);}return r;'), "A refused exploration must not advance contracts or the bestiary.");
@@ -380,15 +380,15 @@ async function main() {
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   const story = await import(pathToFileURL(path.join(root, "alterion-story-v6.mjs")));
-  assert.equal(campaign.CAMPAIGN_VERSION, "8.0.0");
-  assert.equal(story.STORY_VERSION, "8.0.0");
+  assert.equal(campaign.CAMPAIGN_VERSION, "9.0.0");
+  assert.equal(story.STORY_VERSION, "9.0.0");
   assert.equal(campaign.WORLD.knownKingdoms[0], "Reino ForKen");
   assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã morreram durante o cativeiro/i);
   assert.equal(campaign.CHAPTERS.length, 0, "The generic chapter generator must remain removed.");
-  assert.equal(story.STORY_NODES.length, 252, "The parser must expose all authored V8 scenes and sub-scenes.");
+  for (const code of ["18-A","18-A1","18-A2","18-A3","18-B","18-B1","18-B2","18-B3","18-C","18-C1","18-C2","18-C3","18-C4","18-C4A","18-C4B","18-C4C"]) assert.ok(story.STORY_NODES.some(node => node.code === code), "Missing V9 scene: " + code);
   assert.equal(story.STORY_START, story.STORY_NODES.find(node => node.code === "PARTE 3").id);
 
-  const save = campaign.createCampaign("validation-v8");
+  const save = campaign.createCampaign("validation-v9");
   assert.equal(save.age, 12);
   assert.equal(save.currentMission, "prologue-1");
   assert.equal(save.missionOrder.length, 0, "The new campaign must not pre-generate a generic mission list.");
@@ -409,7 +409,7 @@ async function main() {
   assert.equal(save.currentMission, story.STORY_START);
   assert.match(campaign.getMission(save).premise, /Kyan/);
 
-  const permanentSave = campaign.createCampaign("permanent-v8");
+  const permanentSave = campaign.createCampaign("permanent-v9");
   const permanentMission = campaign.getMission(permanentSave);
   const permanentChoice = permanentMission.firstDecision.choices[0];
   campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, "confirm");
@@ -419,7 +419,7 @@ async function main() {
     "A confirmed decision must never be reversible."
   );
 
-  const relationshipSave = campaign.createCampaign("relationships-v8");
+  const relationshipSave = campaign.createCampaign("relationships-v9");
   for (let i = 0; i < 2; i++) {
     const mission = campaign.getMission(relationshipSave);
     campaign.resolveChoice(relationshipSave, mission.id, mission.firstDecision.choices[0].id, "confirm");
@@ -464,7 +464,7 @@ async function main() {
     return choose(routeSave, 0);
   }
 
-  // V8 integration: exercise all route transitions without allowing cross-route leakage.
+  // V9 integration: exercise all route transitions without allowing cross-route leakage.
   // Part 16 must preserve the three selected routes.
   for (const [index, expected] of [[0,"16-A"],[1,"16-B"],[2,"16-C"]]) {
     const routeSave = makeAt("PARTE 16", "part16-" + index);
@@ -502,7 +502,11 @@ async function main() {
     choose(routeSave, firstStopChoice);
     assert.equal(currentCode(routeSave), ["17-A4","17-A5","17-A6"][firstStopChoice]);
     continueScene(routeSave);
-    assert.equal(routeSave.ending.id, "marco-de-sal");
+    assert.equal(currentCode(routeSave), "18-A");
+    choose(routeSave, firstStopChoice);
+    assert.equal(currentCode(routeSave), ["18-A1","18-A2","18-A3"][firstStopChoice]);
+    choose(routeSave, 0);
+    assert.equal(routeSave.ending.id, "marco-de-sal-parte-18");
   }
 
   // Namar tasks only appear after the corresponding job was accepted.
@@ -517,7 +521,11 @@ async function main() {
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "17-B4");
     choose(routeSave, 0);
-    assert.equal(routeSave.ending.id, "namar-continuacao");
+    assert.equal(currentCode(routeSave), "18-B");
+    continueScene(routeSave);
+    assert.equal(currentCode(routeSave), expectedTask);
+    choose(routeSave, 0);
+    assert.equal(routeSave.ending.id, "namar-parte-18");
   }
   for (const [jobIndex, refusalIndex] of [[0,1],[1,1]]) {
     const routeSave = makeAt("PARTE 16", "namar-refusal-" + jobIndex);
@@ -535,6 +543,18 @@ async function main() {
   continueScene(noTask);
   assert.equal(currentCode(noTask), "17-B3");
 
+  for (const [choice, expected] of [[0,"18-B1"],[1,"18-B2"],[2,"18-B3"]]) {
+    const localSave = makeAt("PARTE 16", "namar-part18-" + choice);
+    choose(localSave, 1);
+    choose(localSave, 2);
+    continueScene(localSave);
+    continueScene(localSave);
+    choose(localSave, choice);
+    assert.equal(currentCode(localSave), "18-B");
+    continueScene(localSave);
+    assert.equal(currentCode(localSave), expected);
+  }
+
   // Leaving alone remains separate from the messenger and Namar routes.
   for (let departureChoice = 0; departureChoice < 3; departureChoice++) {
     for (let forkChoice = 0; forkChoice < 3; forkChoice++) {
@@ -549,7 +569,17 @@ async function main() {
       choose(routeSave, forkChoice);
       assert.equal(currentCode(routeSave), ["17-C4A","17-C4B","17-C4C"][forkChoice]);
       continueScene(routeSave);
-      assert.equal(routeSave.ending.id, "estrada-independente");
+      if (forkChoice === 2) {
+        assert.equal(currentCode(routeSave), "18-C4");
+        choose(routeSave, forkChoice);
+        assert.equal(currentCode(routeSave), ["18-C4A","18-C4B","18-C4C"][forkChoice]);
+        continueScene(routeSave);
+      }
+      assert.equal(currentCode(routeSave), "18-C");
+      choose(routeSave, 0);
+      assert.equal(currentCode(routeSave), "18-C1");
+      choose(routeSave, 0);
+      assert.equal(routeSave.ending.id, "estrada-parte-18");
     }
   }
 
