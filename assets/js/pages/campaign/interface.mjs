@@ -33,6 +33,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   let campaign = null;
   let legacySaveKey = null;
   let selectedApproach = null;
+  let resolvingChoice = false;
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const bridge = () => window.ALTERION_GAME_BRIDGE;
@@ -45,7 +46,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     base.storyCampaign = savedProgress;
     base.origin ||= {};
     base.origin.age = campaign.age;
-    b.persist();
+    return b.persist();
   }
   function currentMission() {
     return campaign && api ? api.getMission(campaign) : null;
@@ -55,7 +56,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     const summary = api.getCampaignSummary(campaign);
     document.getElementById("campaignOpening").innerHTML = campaign.age===12
       ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O dia começa como qualquer outro, até o céu ficar vermelho e criaturas invadirem sua cidade. Seus pais tentam manter a família unida. Suas decisões começam aqui.</p>'
-      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. Agora, a busca pela mãe e pela irmã começa nas ruínas da cidade natal.</p>';
+      : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Depois de escapar do Reino de Ferro durante uma revolta, você encontra Maya, Leon e Nina. O grupo retorna às ruínas para entender o Eclipse Vermelho e proteger outros sobreviventes.</p>';
     document.getElementById("campaignProgress").textContent = campaign.age===12 ? "Prólogo · aos 12 anos" : "Depois da fuga · aos 16 anos";
     const panel = document.getElementById("campaignMission");
     const mission = currentMission();
@@ -108,16 +109,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
         if (!saved) {
           try { saved = JSON.parse(localStorage.getItem(legacySaveKey) || "null"); } catch (_) { saved = null; }
         }
-        if (!saved || saved.version !== api.CAMPAIGN_VERSION) {
-          campaign = api.createCampaign();
-        } else if (saved.missions && Object.keys(saved.missions).length) {
-          // Compatibilidade com salvamentos antigos que continham todas as missões.
-          campaign = saved;
-        } else {
-          // Recria o conteúdo determinístico e reaplica somente o progresso do jogador.
-          campaign = api.createCampaign(saved.seed);
-          Object.assign(campaign, saved);
-        }
+        campaign = saved ? api.migrateCampaign(saved) : api.createCampaign();
       }
       base.storyCampaign = campaign;
       selectedApproach = null;
@@ -138,14 +130,20 @@ window.ALTERION_CAMPAIGN = campaignApi;
       return;
     }
     if (followButton && campaign && api) {
+      if (resolvingChoice) return;
       const mission = currentMission();
       const choice = selectedApproach;
       const selectedFollowup = followButton.dataset.campaignFollowup;
-      const followup = mission.firstDecision.choices.find(item => item.id === choice)?.followups.find(item => item.id === selectedFollowup);
-      if (!followup) return;
+      const followup = mission?.firstDecision?.choices?.find(item => item.id === choice)?.followups?.find(item => item.id === selectedFollowup);
+      if (!mission || !choice || !followup) {
+        render();
+        return;
+      }
       const confirmed = window.confirm("CONFIRMAR ESCOLHA DEFINITIVA?\\n\\n" + followup.outcome.text + "\\n\\nDepois de confirmar, esta decisão será salva e não poderá ser desfeita nem editada. Deseja continuar?");
       if (!confirmed) return;
       try {
+        resolvingChoice = true;
+        followButton.disabled = true;
         const result = api.resolveChoice(campaign, mission.id, choice, selectedFollowup);
         campaign.lastOutcome = result.outcome;
         campaign.lastOutcomeMission = mission.id;
@@ -162,11 +160,17 @@ window.ALTERION_CAMPAIGN = campaignApi;
           b.render();
           b.persist();
         }
-        persistCampaign();
+        const saved = persistCampaign();
         render();
+        if (!saved) {
+          document.getElementById("campaignMission").insertAdjacentHTML("afterbegin",
+            '<p class="danger" role="alert">A missão avançou, mas o navegador não confirmou o salvamento. Use “Salvar agora” antes de sair.</p>');
+        }
       } catch (error) {
         document.getElementById("campaignMission").insertAdjacentHTML("afterbegin",
-          '<p class="danger">' + escapeHTML(error.message || error) + '</p>');
+          '<p class="danger" role="alert">' + escapeHTML(error.message || error) + '</p>');
+      } finally {
+        resolvingChoice = false;
       }
       return;
     }
@@ -191,7 +195,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "3.3.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: api.CAMPAIGN_VERSION, boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
