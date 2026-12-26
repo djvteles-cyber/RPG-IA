@@ -3,14 +3,15 @@
  * Campanha recriada: O Eclipse Vermelho.
  * 3 missões de prólogo + 1 capítulo inicial × 5 etapas × 10 missões = 53 missões.
  */
-export const CAMPAIGN_VERSION="3.4.0";
+import { STORY_NODES, STORY_NEXT, STORY_START, STORY_VERSION } from "./alterion-story-v6.mjs";
+export const CAMPAIGN_VERSION="6.0.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino de Ferro"],
  premise:"O Eclipse Vermelho atingiu os dez reinos. Criaturas atravessaram o continente, atacaram cidades e levaram moradores. Quem conseguiu escapar agora tenta encontrar abrigo e entender o que aconteceu.",
- protagonist:"Sem nome definido. Tinha doze anos durante o ataque à sua cidade e agora tem dezesseis.",
+ protagonist:"Nome escolhido pelo jogador. Tinha doze anos durante o Eclipse Vermelho e agora tem dezesseis.",
  centralConflict:"Lidar com as consequências do cativeiro, buscar justiça pelas perdas da família, proteger sobreviventes e descobrir a origem do Eclipse.",
- canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã foram capturadas, torturadas e abusadas durante o cativeiro, e morreram; o protagonista presenciou o que aconteceu, sem descrições gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino de Ferro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
+ canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro; a perda e suas consequências fazem parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino de Ferro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
  maya:{name:"Maya",role:"comerciante aventureira",voice:"prática, perspicaz e independente",desire:"manter rotas seguras entre os sobreviventes",secret:"conhece caminhos escondidos por territórios tomados pelas criaturas"},
@@ -129,63 +130,101 @@ function makeMission(chapter,si,bi,number,campaign){
  });
  return {id:chapter.id+"-s"+String(si+1).padStart(2,"0")+"-b"+String(bi+1).padStart(2,"0"),number,chapter:chapter.id,chapterTitle:chapter.title,stage,region:chapter.region,title:beat+" — "+stage,premise:chapter.synopsis+" Nesta etapa, o grupo precisa "+focus+". A pista atual é: "+beat.toLowerCase()+"."+(campaign?.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:"Concluir "+stage.toLowerCase()+", proteger o grupo e registrar o que foi descoberto.",characters:chapter.cast,firstDecision:{prompt:"Como você pretende agir?",choices}};
 }
-export function createCampaign(seed=makeSeed()){
- const rng=rngFor(seed),missionOrder=PROLOGUE.map(x=>x.id);
- for(const c of CHAPTERS)for(let s=0;s<c.stages.length;s++)for(const b of shuffle(c.beats.map((_,i)=>i),rng))missionOrder.push(c.id+"-s"+String(s+1).padStart(2,"0")+"-b"+String(b+1).padStart(2,"0"));
- const openings=["A rotina da cidade é interrompida quando o céu começa a ficar vermelho. Você ainda está com sua família e tenta entender o que está acontecendo.","Os primeiros sinais do Eclipse Vermelho surgem sobre a cidade natal. Seus pais procuram um lugar seguro para todos.","Antes que alguém consiga explicar o fenômeno, criaturas começam a aparecer nas ruas. Você precisa permanecer perto da sua família."];
- return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"As lembranças da família e a busca por justiça",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
+
+const OPENING_SCENES = [
+ {id:"prologue-1",title:"O Eclipse Vermelho",region:"Cidade natal",text:"Você tem doze anos. Uma sombra avermelhada cobre o céu. O silêncio dura pouco: um portal se abre perto das casas e criaturas desconhecidas invadem a cidade. Seu pai pede que você fique perto da família enquanto todos tentam encontrar abrigo.",choices:[
+  ["stay","Ficar perto da família","Você permanece ao lado dos seus pais enquanto a rua começa a se esvaziar."],
+  ["neighbor","Ajudar uma vizinha a sair da rua","Você ajuda uma moradora a alcançar uma passagem segura antes de voltar para sua família."],
+  ["lookout","Observar a rua antes de atravessar","Você identifica uma rota menos exposta e avisa sua família."]
+ ]},
+ {id:"prologue-2",title:"A queda da cidade",region:"Cidade natal",text:"A fuga é interrompida. Seu pai morre tentando proteger a família. No caos que se segue, sua mãe e sua irmã são capturadas pelas criaturas. Você tenta alcançá-las, mas soldados do Reino ForKen retiram você da região. A perda fica marcada na sua memória.",choices:[
+  ["call","Chamar por sua mãe e irmã","Você tenta não perder de vista a direção em que foram levadas."],
+  ["mark","Guardar a direção da captura","Mesmo sendo afastado pelos soldados, você memoriza os últimos pontos que conseguiu ver."],
+  ["resist","Tentar voltar para a cidade","Os soldados impedem seu retorno. Você não consegue mudar o que aconteceu, mas não esquece o lugar."]
+ ]},
+ {id:"prologue-3",title:"Quatro anos em ForKen",region:"Reino ForKen",text:"Os anos seguintes são passados em cativeiro. Você trabalha sob vigilância, enfrenta privações e aprende a observar os guardas. Daren, um prisioneiro mais velho, percebe que você está esperando uma chance de sair. Agora, aos dezesseis anos, sinais de uma revolta começam a surgir entre os prisioneiros.",choices:[
+  ["daren","Confiar no plano de Daren","Você combina um sinal com Daren e espera o momento certo para agir."],
+  ["prisoners","Ajudar outros prisioneiros a se organizar","Você procura manter o grupo unido durante a confusão que se aproxima."],
+  ["passage","Observar uma passagem lateral","Você memoriza uma rota alternativa, sem saber se estará livre quando a oportunidade surgir."]
+ ]}
+];
+const OPENING_NEXT = {"prologue-1":"prologue-2","prologue-2":"prologue-3","prologue-3":STORY_START};
+const STORY_BY_ID = new Map(STORY_NODES.map(node=>[node.id,node]));
+const replaceName = (value,name) => String(value||"").replace(/Gabriel/g,name||"protagonista").replace(/GABRIEL/g,(name||"protagonista").toLocaleUpperCase("pt-BR"));
+function openingMission(campaign,id) {
+ const scene=OPENING_SCENES.find(item=>item.id===id);
+ if(!scene)return null;
+ return {id:scene.id,number:campaign.completed.length+1,chapter:"prologue",chapterTitle:"O Eclipse Vermelho",stage:scene.title,region:scene.region,title:scene.title,premise:scene.text,objective:"Escolher como agir nesta etapa da história.",characters:[],firstDecision:{prompt:"O que você faz?",choices:scene.choices.map(([key,label,description])=>({id:key,label,description,followups:[{id:"confirm",label:"Confirmar escolha",outcome:{id:scene.id+"-"+key,text:description,branch:{id:key,label},nextSceneText:description,effects:{world:1,trust:0,reputation:{},routes:{[key]:1},flags:[scene.id,key]},flags:[scene.id,key]}}]}))}};
 }
-export function getMission(campaign,missionId=campaign.currentMission){
- if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
- const prologueIndex=PROLOGUE.findIndex(x=>x.id===missionId);if(prologueIndex>=0)return campaign.missions[missionId]=makePrologueMission(prologueIndex,campaign);
- const m=String(missionId).match(/^c(\d{2})-s(\d{2})-b(\d{2})$/);if(!m)return null;
- const c=CHAPTERS[Number(m[1])-1],si=Number(m[2])-1,bi=Number(m[3])-1,n=campaign.missionOrder.indexOf(missionId)+1;
- if(!c||si<0||si>=c.stages.length||bi<0||bi>=c.beats.length||n<1)return null;
- return campaign.missions[missionId]=makeMission(c,si,bi,n,campaign);
+function regionFor(node) {
+ const text=(node.code+" "+node.title).toLocaleUpperCase("pt-BR");
+ if(text.includes("NAMAR"))return "Namar";
+ if(text.includes("VÁRZEA")||text.includes("PONTO"))return "Posto de Várzea";
+ if(text.includes("ESTUTER")||/^[ABC][123]/.test(node.code))return "Estuter e arredores";
+ if(text.includes("PONTE")||text.includes("ARVEN"))return "Passagem de Arven";
+ if(text.includes("FLORESTA"))return "Floresta";
+ return "Estrada entre regiões";
 }
-export function resolveChoice(campaign,missionId,approachId,followupId){
- const mission=getMission(campaign,missionId);if(!mission)throw Error("Missão não encontrada.");
- if(campaign.completed.includes(missionId))throw Error("Esta missão já foi concluída.");
- const a=mission.firstDecision.choices.find(x=>x.id===approachId),f=a?.followups.find(x=>x.id===followupId);if(!a||!f)throw Error("Escolha inválida.");
- const result=structuredClone(f.outcome);
- campaign.decisions[missionId]={approach:approachId,followup:followupId,outcome:result.id,branch:result.branch?.id||null};
- campaign.pathHistory||=[];
- campaign.pathScores||={family:0,truth:0,alliance:0,freedom:0};
- campaign.pathHistory.push({missionId,approach:approachId,followup:followupId,branch:result.branch?.id||null});
+function storyMission(campaign,node) {
+ const name=campaign.playerName||"protagonista";
+ const text=replaceName(node.text,name);
+ const rawChoices=node.choices.length?node.choices:[{key:"CONTINUAR",label:"Continuar a história."}];
+ const choices=rawChoices.map((choice,index)=>{
+  const target=node.targets[index]||STORY_NEXT[node.id]||null;
+  const description=node.choices.length?"Sua decisão será registrada e terá consequência no caminho seguinte.":"A cena termina e a jornada segue para a próxima etapa disponível.";
+  const key=node.choices.length?choice.key.toLowerCase():"continue";
+  return {id:key,label:choice.label,description,followups:[{id:"confirm",label:"Confirmar escolha",outcome:{id:node.id+"-"+key,text:node.choices.length?"Você escolheu: "+choice.label:description,branch:{id:key,label:node.choices.length?"Opção "+choice.key:"Continuação"},nextSceneText:node.choices.length?"Escolha registrada: "+choice.label:description,target,effects:{world:1,trust:0,reputation:{},routes:{[key]:1}},flags:[node.id,key]}}]};
+ });
+ return {id:node.id,number:campaign.completed.length+1,chapter:node.kind==="part"?"story":"route",chapterTitle:node.title,title:node.title,stage:node.title,region:regionFor(node),premise:text+(campaign.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:node.choices.length?"Escolher como seguir, considerando o que você já descobriu.":"Acompanhar a cena e continuar quando estiver pronto.",characters:[],firstDecision:{prompt:node.choices.length?"Qual será sua decisão?":"Continue quando terminar de ler.",choices}};
+}
+export function createCampaign(seed=makeSeed()) {
+ return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},pathHistory:[],pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
+}
+export function getMission(campaign,missionId=campaign.currentMission) {
+ if(!missionId)return null;
+ campaign.missions||={};
+ if(campaign.missions[missionId])return campaign.missions[missionId];
+ const opening=openingMission(campaign,missionId);
+ if(opening)return campaign.missions[missionId]=opening;
+ const node=STORY_BY_ID.get(missionId);
+ if(!node)return null;
+ return campaign.missions[missionId]=storyMission(campaign,node);
+}
+export function resolveChoice(campaign,missionId,approachId,followupId) {
+ if(!campaign||missionId!==campaign.currentMission)throw Error("Esta etapa não é a etapa atual.");
+ if(campaign.completed.includes(missionId))throw Error("Esta etapa já foi concluída.");
+ const mission=getMission(campaign,missionId);
+ if(!mission)throw Error("Etapa não encontrada.");
+ const approach=mission.firstDecision.choices.find(item=>item.id===approachId);
+ const followup=approach?.followups.find(item=>item.id===followupId);
+ if(!approach||!followup)throw Error("Escolha inválida.");
+ const outcome=structuredClone(followup.outcome);
+ campaign.decisions[missionId]={choice:approachId,confirmation:followupId,outcome:outcome.id};
+ campaign.pathHistory.push({missionId,choice:approachId});
  campaign.completed.push(missionId);
- campaign.flags.push(...result.flags);
- for(const [id,v] of Object.entries(result.effects.reputation))campaign.reputation[id]=(campaign.reputation[id]||0)+v;
- for(const [id,v] of Object.entries(result.effects.routes||{}))campaign.pathScores[id]=(campaign.pathScores[id]||0)+v;
- const chapter=CHAPTERS.find(x=>x.id===mission.chapter);
- if(chapter)campaign.worldState[chapter.core]=(campaign.worldState[chapter.core]||0)+result.effects.world;
- else campaign.worldState.prologue=(campaign.worldState.prologue||0)+1;
- for(const id of mission.characters)campaign.relationships[id]=(campaign.relationships[id]||0)+result.effects.trust;
- campaign.family.reunited=false;
- campaign.nextSceneContext=result.nextSceneText||result.text;
- if(mission.id==="prologue-3"){
+ campaign.missionOrder.push(missionId);
+ campaign.flags.push(...(outcome.flags||[]));
+ campaign.nextSceneContext=outcome.nextSceneText||outcome.text;
+ let next=outcome.target||null;
+ if(OPENING_NEXT[missionId])next=OPENING_NEXT[missionId];
+ if(missionId==="prologue-3") {
   campaign.age=16;
   campaign.timeSkipPending=true;
-  result.transition={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram no cativeiro do Reino de Ferro. Durante uma revolta entre os prisioneiros, você consegue escapar. O caminho que escolheu durante o cativeiro influencia quem ajudou na fuga e quais pistas você conseguiu guardar. Agora, aos dezesseis anos, encontra Maya, Leon e Nina. As lembranças da morte da mãe e da irmã ainda o acompanham; ele decide voltar às ruínas para entender o que aconteceu e impedir que outros passem pelo mesmo."};
-  result.text=result.transition.text;
-  campaign.nextSceneContext="Durante o cativeiro, sua escolha foi: "+result.nextSceneText;
+  outcome.transition={id:"four-years-later",title:"Quatro anos depois",text:"Quatro anos se passaram. Você agora tem dezesseis anos. Uma revolta começa entre os prisioneiros do Reino ForKen, e a confusão abre uma oportunidade de fuga. O caminho escolhido durante o cativeiro influencia as pistas e os contatos que você conseguiu preservar."};
+  outcome.text=outcome.transition.text;
+  campaign.nextSceneContext="Durante o cativeiro, sua escolha foi registrada: "+approach.label;
  }
- const next=campaign.missionOrder.find(id=>!campaign.completed.includes(id));
- campaign.currentMission=next||null;
+ if(next&&!STORY_BY_ID.has(next)&&!OPENING_SCENES.some(x=>x.id===next))next=null;
+ campaign.currentMission=next;
  if(next)delete campaign.missions[next];
- if(!next)campaign.ending=calculateEnding(campaign);
- return {outcome:result,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
+ else campaign.ending=calculateEnding(campaign);
+ return {outcome,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
-export function calculateEnding(campaign){
- const scores=campaign.pathScores||{};
- const options=[
-  {id:"freedom",score:scores.freedom||0,title:"O Caminho dos Livres",text:"As rotas e os contatos conquistados ajudam os sobreviventes a escapar do controle das fortalezas. Povoados independentes começam a decidir o próprio futuro."},
-  {id:"family",score:scores.family||0,title:"O Legado da Família",text:"As decisões que priorizaram pessoas e testemunhas ajudam a proteger os sobreviventes. O protagonista transforma as lembranças da mãe e da irmã em compromisso para que outras famílias não sofram o mesmo destino."},
-  {id:"truth",score:scores.truth||0,title:"A Verdade do Eclipse",text:"As pistas e os registros reunidos revelam uma parte decisiva da origem do Eclipse Vermelho. O conhecimento conquistado muda o futuro de Alterion."},
-  {id:"alliance",score:scores.alliance||0,title:"Os Dez Reinos Unidos",text:"Os acordos construídos ao longo da jornada aproximam comunidades e reinos. Pela primeira vez, existe uma aliança capaz de enfrentar a ameaça em conjunto."}
- ];
- options.sort((a,b)=>b.score-a.score);
- const selected=options[0];
- return {...selected,familyReunited:false,allScores:{...scores}};
+export function calculateEnding(campaign) {
+ return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
 }
-export function getCampaignSummary(campaign){return {title:CAMPAIGN_TITLE,age:campaign.age,current:campaign.currentMission?getMission(campaign)?.title:"Campanha concluída",opening:campaign.opening.text,origin:campaign.origin,strongestFaction:Object.entries(campaign.reputation).sort((a,b)=>b[1]-a[1])[0]?.[0]||null};}
+export function getCampaignSummary(campaign) {
+ const current=campaign.currentMission?getMission(campaign)?.title:"Primeiro arco concluído";
+ return {title:CAMPAIGN_TITLE,age:campaign.age,current,opening:campaign.opening.text,origin:campaign.origin,playerName:campaign.playerName||null};
+}
 export {CHAPTERS};
