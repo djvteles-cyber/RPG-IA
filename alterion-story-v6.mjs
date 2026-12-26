@@ -25,7 +25,7 @@ function parseChoices(block) {
   }
   return out;
 }
-function findTarget(h,choice,after) {
+function findTarget(h,choice,after,optionIndex) {
   const letter=choice.key;
   let found=[];
   if(h.kind==="part" && h.code==="PARTE 3") found=headings.filter(x=>x.index>after&&x.kind==="route"&&x.code==="CAMINHO "+letter);
@@ -37,7 +37,7 @@ function findTarget(h,choice,after) {
     found=headings.filter(x=>x.index>after&&x.code===prefix);
     if(!found.length) found=headings.filter(x=>x.index>after&&x.code.startsWith(prefix+"-"));
   }
-  return found[0]?.id || null;
+  if(found.length) return found[0].id;\n  if(h.kind==="part") { const n=Number(h.code.replace("PARTE ","")); const next=headings.find(x=>x.kind==="part"&&Number(x.code.replace("PARTE ",""))===n+1); return next?.id||null; }\n  return null;
 }
 const nodes=[];
 for(let hi=0;hi<headings.length;hi++) {
@@ -56,11 +56,11 @@ for(let hi=0;hi<headings.length;hi++) {
     const start=bi===0?0:blocks[bi-1].markerIndex+1;
     const prose=body.slice(start,blocks[bi].markerIndex).join("\n").trim();
     const choices=blocks[bi].choices;
-    nodes.push({id:blocks.length===1?h.id:h.id+"-decisao-"+(bi+1),title:h.title+(blocks.length>1?" · Decisão "+(bi+1):""),code:h.code,kind:h.kind,text:prose,choices,targets:choices.map(ch=>findTarget(h,ch,h.index+blocks[bi].markerIndex)),sourceLine:h.index+1});
+    nodes.push({id:blocks.length===1?h.id:h.id+"-decisao-"+(bi+1),title:h.title+(blocks.length>1?" · Decisão "+(bi+1):""),code:h.code,kind:h.kind,text:prose,choices,targets:choices.map((ch,ci)=>findTarget(h,ch,h.index+blocks[bi].markerIndex,ci)),sourceLine:h.index+1});
   }
 }
 export const STORY_VERSION="6.0.0";
 export const STORY_SOURCE_LINES=lines.length;
 export const STORY_NODES=nodes;
-export const STORY_START=nodes.find(n=>n.code==="PARTE 3")?.id||null;
+export const STORY_START=nodes.find(n=>n.code==="PARTE 3")?.id||null;\nexport const STORY_NEXT = Object.fromEntries(nodes.map((node,index)=>{\n  const same=nodes.slice(index+1).find(n=>n.code===node.code);\n  const alias={"A1-A":"A1-1","A1-B":"A1-2","A1-C":"A1-3","A2-A":"A2-S1","A2-B":"A2-S2","A2-C":"A2-S3","A2-D":"A2-F1","A2-E":"A2-F2","A2-F":"A2-F3","A3-A":"A3-S1","A3-B":"A3-S2","A3-C":"A3-S3","A3-D":"A3-F1","A3-E":"A3-F2","A3-F":"A3-F3"};\n  const aliasNode=alias[node.code]?nodes.slice(index+1).find(n=>n.code===alias[node.code]):null;\n  const part=Number((node.code.match(/^PARTE (\\d+)$/)||[])[1]);\n  const nextPart=part?nodes.slice(index+1).find(n=>n.code==="PARTE "+(part+1)):null;\n  return [node.id,same?.id||aliasNode?.id||nextPart?.id||null];\n}));
 export const STORY_RAW=RAW;
