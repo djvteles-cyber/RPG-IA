@@ -42,7 +42,7 @@ function findTarget(h,choice,after,optionIndex) {
     const wanted=h.index<1800?route+String(optionIndex+1):route+"4-"+letter;
     found=headings.filter(x=>x.index>after&&x.code===wanted);
   } else if(h.kind==="branch") {
-    if(/^\\d+-[A-Z]$/.test(h.code)) {
+    if(/^\d+-[A-Z]$/.test(h.code)) {
       found=headings.filter(x=>x.index>after&&x.code===h.code+String(optionIndex+1));
     } else if(h.code==="A2" && h.index>=729 && h.index<794) {
       found=headings.filter(x=>x.index>after&&x.code===["A2-D","A2-E","A2-F"][optionIndex]);
