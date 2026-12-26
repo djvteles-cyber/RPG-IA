@@ -18,12 +18,15 @@ export const CAST={
  breno:{name:"Breno",role:"comerciante de Estuter",voice:"prático e cauteloso",desire:"manter seus negócios funcionando sem assumir riscos desnecessários"},
  lysa:{name:"Lysa",role:"viajante encontrada na floresta",voice:"reservada e independente",desire:"seguir seu próprio caminho sem depender de desconhecidos"},
  mother:{name:"Mãe do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como protetora"},
- sister:{name:"Irmã do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como parte de sua família"}
+ sister:{name:"Irmã do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como parte de sua família"},
+ traveler:{name:"Viajante experiente",role:"conhece as estradas próximas à ponte",voice:"prudente e direto",desire:"evitar que pessoas despreparadas se coloquem em risco"},
+ recordkeeper:{name:"Responsável pelo registro",role:"cuida dos documentos de Namar",voice:"cuidadosa e objetiva",desire:"manter os registros corretos sem acusar ninguém sem provas"},
+ messenger:{name:"Mensageiro local",role:"faz entregas entre comunidades",voice:"reservado e prático",desire:"cumprir suas entregas sem assumir compromissos precipitados"}
 };
 export const FACTIONS={
  survivors:{name:"Aliança dos Sobreviventes",belief:"Comunidades isoladas precisam cooperar.",conflict:"A falta de recursos dificulta os acordos."},
  caravans:{name:"Caravanas Livres",belief:"Rotas seguras ajudam os reinos a se reconstruir.",conflict:"Alguns comerciantes tentam controlar passagens."},
- iron:{name:"Reino de Ferro",belief:"Ordem e força protegem as fronteiras.",conflict:"Parte da liderança usa o cativeiro para manter o poder."},
+ iron:{name:"Reino ForKen",belief:"Ordem e força protegem as fronteiras.",conflict:"Parte da liderança usa o cativeiro para manter o poder."},
  watchers:{name:"Vigias do Eclipse",belief:"As criaturas devem ser estudadas para proteger os povoados.",conflict:"A investigação nem sempre chega a tempo."},
  free:{name:"Povoados Livres",belief:"Nenhum reino deve decidir sozinho o futuro dos sobreviventes.",conflict:"Comunidades independentes nem sempre agem em conjunto."}
 };
@@ -125,7 +128,7 @@ function storyMission(campaign,node) {
  return {id:node.id,sourceCode:node.code,sourceLine:node.sourceLine,number:campaign.completed.length+1,chapter:node.kind==="part"?"story":"route",chapterTitle:node.title,title:node.title,stage:node.title,region:regionFor(node),premise:text+(campaign.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:node.choices.length?"Escolher como seguir, considerando o que você já descobriu.":"Acompanhar a cena e continuar quando estiver pronto.",characters:[],firstDecision:{prompt:node.choices.length?"Qual será sua decisão?":"Continue quando terminar de ler.",choices}};
 }
 export function createCampaign(seed=makeSeed()) {
- return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],initialRoute:null,postRoute:null,routeScores:{},pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{daren:0,breno:0,lysa:0,guild:0,messenger:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
+ return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],initialRoute:null,postRoute:null,routeScores:{},pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{daren:0,breno:0,lysa:0,guild:0,messenger:0,traveler:0,recordkeeper:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
 }
 export function getMission(campaign,missionId=campaign.currentMission) {
  if(!missionId)return null;
@@ -137,14 +140,58 @@ export function getMission(campaign,missionId=campaign.currentMission) {
  if(!node)return null;
  return campaign.missions[missionId]=storyMission(campaign,node);
 }
+function applyChoiceConsequences(campaign,missionId,node,choiceId){
+ const relationships=campaign.relationships||={};
+ const world=campaign.worldState||={};
+ const path=campaign.pathScores||={};
+ const add=(object,key,value=1)=>{object[key]=(object[key]||0)+value;};
+ const mark=(flag)=>{if(!campaign.flags.includes(flag))campaign.flags.push(flag);};
+ if(missionId==="prologue-1"){
+  if(choiceId==="stay"){add(path,"family");mark("stayed_with_family");}
+  if(choiceId==="neighbor"){add(path,"alliance");mark("helped_neighbor");}
+  if(choiceId==="lookout"){add(path,"truth");mark("route_observed");}
+ }
+ if(missionId==="prologue-2"){
+  if(choiceId==="call"){add(path,"family");mark("called_for_family");}
+  if(choiceId==="mark"){add(path,"truth");mark("capture_direction_remembered");}
+  if(choiceId==="resist"){add(path,"freedom");mark("tried_to_return");}
+ }
+ if(missionId==="prologue-3"){
+  if(choiceId==="daren"){add(relationships,"daren",2);add(world,"alliance");mark("daren_plan_trusted");}
+  if(choiceId==="prisoners"){add(world,"alliance",2);mark("prisoners_organized");}
+  if(choiceId==="passage"){add(world,"freedom");mark("side_passage_observed");}
+ }
+ if(node?.code==="PARTE 3"){
+  campaign.initialRoute=choiceId;
+  if(choiceId==="a"){add(path,"alliance");mark("route_guild");}
+  if(choiceId==="b"){add(path,"survival");mark("route_forest");}
+  if(choiceId==="c"){add(path,"survival");mark("route_road");}
+ }
+ if(node?.code==="B4-C"){
+  mark("met_lysa");
+  if(choiceId==="a")mark("lysa_knows_forken");
+  if(choiceId==="b")mark("lysa_shared_her_route");
+  if(choiceId==="c")mark("lysa_contact_ended_respectfully");
+ }
+ if(node?.code==="A4-C")mark("breno_offered_work");
+ if(node?.code==="10-A"&&choiceId==="b"){add(relationships,"traveler");mark("traveler_discussion");}
+ if(node?.code==="10-B"&&choiceId==="a"){add(relationships,"guild");mark("guild_honest_report");}
+ if(node?.code==="13-A1"&&choiceId==="c")mark("met_namar_messenger");
+ if(node?.code==="13-B1"&&choiceId==="a"){add(relationships,"guild");mark("guild_followup_report");}
+ if(node?.code==="PARTE 14"&&choiceId==="a"){add(relationships,"recordkeeper");mark("recordkeeper_helped");}
+ if(node?.code==="PARTE 9"){
+  campaign.postRoute=choiceId;
+  if(choiceId==="a")add(world,"alliance");
+  if(choiceId==="b")add(world,"truth");
+  if(choiceId==="c")add(world,"freedom");
+ }
+}
 export function resolveChoice(campaign,missionId,approachId,followupId) {
  if(!campaign)throw Error("Salvamento da campanha inválido.");
  if(campaign.completed.includes(missionId))throw Error("Esta etapa já foi concluída.");
  if(missionId!==campaign.currentMission)throw Error("Esta etapa não é a etapa atual.");
  const mission=getMission(campaign,missionId);
  const sourceNode=STORY_BY_ID.get(missionId);
- if(sourceNode?.code==="PARTE 3")campaign.initialRoute=approachId;
- if(sourceNode?.code==="PARTE 9")campaign.postRoute=approachId;
  if(!mission)throw Error("Etapa não encontrada.");
  const approach=mission.firstDecision.choices.find(item=>item.id===approachId);
  const followup=approach?.followups.find(item=>item.id===followupId);
@@ -155,6 +202,7 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  campaign.completed.push(missionId);
  campaign.missionOrder.push(missionId);
  campaign.flags.push(...(outcome.flags||[]));
+ applyChoiceConsequences(campaign,missionId,sourceNode,approachId);
  campaign.nextSceneContext=outcome.nextSceneText||outcome.text;
  let next=outcome.target||null;
  if(OPENING_NEXT[missionId])next=OPENING_NEXT[missionId];
