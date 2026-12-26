@@ -141,6 +141,7 @@ export function getMission(campaign,missionId){
  campaign.missionOrder=Array.isArray(campaign.missionOrder)?campaign.missionOrder:[];
  campaign.completed=Array.isArray(campaign.completed)?campaign.completed:[];
  campaign.missionRuntime=reconcileMissionRuntime(campaign.missionRuntime,campaign.missionOrder,campaign.completed);
+ campaign.completed=[...campaign.missionRuntime.completed];
  campaign.currentMission=campaign.missionRuntime.current;
  missionId=missionId||campaign.currentMission;
  if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
@@ -181,6 +182,7 @@ export function resolveChoice(campaign,missionId,approachId,followupId){
  const completion=completeMission(campaign.missionRuntime,missionId,"choice:"+missionId);
  if(!completion.ok)throw Error(completion.duplicate?"Esta decisão já foi registrada.":"Não foi possível avançar a missão atual.");
  campaign.missionRuntime=completion.runtime;
+ campaign.completed=[...campaign.missionRuntime.completed];
  const next=completion.nextMissionId;
  campaign.currentMission=next||null;
  if(next)delete campaign.missions[next];
@@ -207,6 +209,7 @@ export function migrateCampaign(saved){
  migrated.family={...fresh.family,...(saved.family||{}),reunited:false};
  migrated.missions={};
  migrated.missionRuntime=reconcileMissionRuntime(saved.missionRuntime,migrated.missionOrder,migrated.completed);
+ migrated.completed=[...migrated.missionRuntime.completed];
  migrated.currentMission=migrated.missionRuntime.current;
  if(migrated.completed.includes("prologue-3"))migrated.age=16;
  if(!migrated.currentMission)migrated.ending=migrated.ending||calculateEnding(migrated);
