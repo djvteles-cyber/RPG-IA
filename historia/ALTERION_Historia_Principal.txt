@@ -3985,7 +3985,7 @@ ao lado da carroça. A partida só acontece depois de os dois confirmarem
 o acordo.
 
 RESULTADO:
-- Gabriel pode acompanhar o mensageiro até Marco de Sal.
+- Se aceitar, Gabriel pode acompanhar o mensageiro até Marco de Sal.
 - O acordo é de ajuda durante a viagem, sem pagamento em moedas.
 - O mensageiro não se torna amigo ou aliado automaticamente.
 - A confiança dependerá de Gabriel cumprir o combinado.
