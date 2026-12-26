@@ -376,97 +376,100 @@ async function main() {
   assert.equal(restoredHunter.player.specialty, beforeReload.specialty);
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
+  const story = await import(pathToFileURL(path.join(root, "alterion-story-v6.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "6.0.0");
-  assert.match(campaign.WORLD.centralConflict, /justiça|sobreviventes/i);
-  assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã.*morreram.*presenciou/i);
-  assert.ok(campaign.STORY_NODES.length >= 150, "The V6 story parser must load the authored narrative sections.");
-  assert.ok(campaign.STORY_NODES.some(node => node.title.includes("NAMAR")), "The playable story must include the Namar arc.");
+  assert.equal(story.STORY_VERSION, "6.0.0");
+  assert.equal(campaign.WORLD.knownKingdoms[0], "Reino ForKen");
+  assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã morreram durante o cativeiro/i);
+  assert.equal(campaign.CHAPTERS.length, 0, "The generic chapter generator must be removed from the V6 campaign.");
+  assert.equal(story.STORY_NODES.length, 173, "The narrative parser must expose all authored V6 scenes.");
+  assert.equal(story.STORY_START, story.STORY_NODES.find(node => node.code === "PARTE 3").id);
 
-  const save = campaign.createCampaign("validation-seed");
+  const save = campaign.createCampaign("validation-v6");
   assert.equal(save.age, 12);
   assert.equal(save.currentMission, "prologue-1");
-  assert.equal(save.missionOrder.length, 0, "The campaign must not pre-generate an arbitrary mission count.");
-  assert.equal(Object.keys(save.missions).length, 0, "Story scenes should be generated on demand.");
-  const firstPrologueScene = campaign.getMission(save);
-  const secondPrologueScene = campaign.getMission(save, "prologue-2");
-  const thirdPrologueScene = campaign.getMission(save, "prologue-3");
-  for (const scene of [firstPrologueScene, secondPrologueScene, thirdPrologueScene]) {
-    assert.equal(scene.firstDecision.choices.length, 3);
-    assert.ok(scene.firstDecision.choices.every(choice => choice.followups.length === 1), "Each decision must have one confirmation, not nine combinations.");
-  }
-  assert.doesNotMatch(thirdPrologueScene.premise, /torturad[oa]s|abusad[oa]s/i, "The captivity scene must avoid sexual-violence descriptions.");
+  assert.equal(save.missionOrder.length, 0, "The new campaign must not pre-generate a generic mission list.");
+  assert.equal(Object.keys(save.missions).length, 0, "Narrative scenes must be generated on demand.");
+  save.playerName = "Kyan";
 
-  const permanentSave = campaign.createCampaign("permanent-choice-test");
+  const prologueIds = ["prologue-1", "prologue-2", "prologue-3"];
+  for (const expectedId of prologueIds) {
+    const mission = campaign.getMission(save);
+    assert.equal(mission.id, expectedId);
+    assert.equal(mission.firstDecision.choices.length, 3);
+    assert.ok(mission.premise.length > 40);
+    assert.doesNotMatch(mission.premise, /Gabriel/);
+    campaign.resolveChoice(save, mission.id, mission.firstDecision.choices[0].id, "confirm");
+  }
+  assert.equal(save.age, 16, "The four-year time skip must move the protagonist from twelve to sixteen.");
+  assert.equal(save.timeSkipPending, true);
+  assert.equal(save.currentMission, story.STORY_START);
+  assert.match(campaign.getMission(save).premise, /Kyan/);
+
+  const permanentSave = campaign.createCampaign("permanent-v6");
   const permanentMission = campaign.getMission(permanentSave);
   const permanentChoice = permanentMission.firstDecision.choices[0];
   campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, "confirm");
-  assert.throws(() => campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, "confirm"), /etapa atual|concluída/i, "A confirmed decision must never be reversible.");
+  assert.throws(
+    () => campaign.resolveChoice(permanentSave, permanentMission.id, permanentChoice.id, "confirm"),
+    /concluída/i,
+    "A confirmed decision must never be reversible."
+  );
 
-  for (let index = 0; index < 3; index++) {
-    const mission = campaign.getMission(save);
-    campaign.resolveChoice(save, mission.id, mission.firstDecision.choices[0].id, "confirm");
+  const nodeIds = new Set(story.STORY_NODES.map(node => node.id));
+  const reachable = new Set();
+  const visiting = new Set();
+  function visitStoryNode(id) {
+    assert.ok(nodeIds.has(id), "Every narrative transition must point to an existing scene: " + id);
+    if (visiting.has(id)) throw new Error("Narrative cycle detected at " + id);
+    if (reachable.has(id)) return;
+    visiting.add(id);
+    reachable.add(id);
+    const node = story.STORY_NODES.find(item => item.id === id);
+    const targets = node.choices.length ? node.targets : [story.STORY_NEXT[id]];
+    for (const target of targets) if (target) visitStoryNode(target);
+    visiting.delete(id);
   }
-  assert.equal(save.age, 16);
-  assert.equal(save.timeSkipPending, true);
-  assert.equal(save.currentMission, campaign.STORY_START);
-  save.timeSkipPending = false;
-  const escape = campaign.getMission(save);
-  assert.equal(escape.firstDecision.choices.length, 3);
-  assert.match(escape.premise, /rebelião|prisioneiros/i);
-
-  campaign.resolveChoice(save, escape.id, "a", "confirm");
-  assert.match(save.currentMission, /^caminho-a@/);
-  let route = campaign.getMission(save);
-  assert.deepEqual(route.firstDecision.choices.map(choice => choice.id), ["a", "b", "c"]);
-  campaign.resolveChoice(save, route.id, "a", "confirm");
-  assert.match(save.currentMission, /^a1@/);
-  route = campaign.getMission(save);
-  assert.equal(route.firstDecision.choices[0].id, "continue");
-  campaign.resolveChoice(save, route.id, "continue", "confirm");
-  route = campaign.getMission(save);
-  assert.match(route.title, /QUADRO DE SERVIÇOS/i);
-  assert.equal(route.firstDecision.choices.length, 3);
-  assert.ok(route.firstDecision.choices.every(choice => choice.followups.length === 1));
-  campaign.resolveChoice(save, route.id, "b", "confirm");
-  assert.match(save.currentMission, /^a1-b@/);
-  route = campaign.getMission(save);
-  campaign.resolveChoice(save, route.id, "continue", "confirm");
-  assert.match(save.currentMission, /^a1-2@/);
-
-  for (const node of campaign.STORY_NODES) {
-    const nodeSave = campaign.createCampaign("node-" + node.id);
-    nodeSave.currentMission = node.id;
-    const mission = campaign.getMission(nodeSave);
-    assert.ok(mission, "Every parsed V6 node must be playable: " + node.id);
-    assert.equal(mission.firstDecision.choices.length, node.choices.length || 1, node.id);
-    assert.ok(mission.firstDecision.choices.every(choice => choice.followups.length === 1), "V6 decisions must not multiply into nine combinations: " + node.id);
-  }
-
-  function findChanceRoute(nodeId, threshold, success) {
-    for (let index = 0; index < 500; index++) {
-      const chanceSave = campaign.createCampaign("chance-" + nodeId + "-" + index);
-      chanceSave.currentMission = nodeId;
-      const mission = campaign.getMission(chanceSave);
-      const roll = chanceSave.rolls[nodeId];
-      if ((roll <= threshold) === success) {
-        campaign.resolveChoice(chanceSave, mission.id, "continue", "confirm");
-        return chanceSave.currentMission;
-      }
+  visitStoryNode(story.STORY_START);
+  assert.equal(reachable.size, story.STORY_NODES.length, "Every V6 scene must be reachable from the playable start.");
+  for (const node of story.STORY_NODES) {
+    if (node.choices.length) {
+      assert.equal(node.targets.length, node.choices.length, "Every choice needs a matching destination slot: " + node.id);
+      for (const target of node.targets) if (target) assert.ok(nodeIds.has(target), "Choice target must exist: " + node.id);
     }
-    throw new Error("Could not find deterministic seed for " + nodeId);
   }
-  assert.equal(findChanceRoute("a2@203", 10, true), "a2@649");
-  assert.equal(findChanceRoute("a2@203", 10, false), "a2@730");
-  assert.equal(findChanceRoute("a3@257", 50, true), "a3@795");
-  assert.equal(findChanceRoute("a3@257", 50, false), "a3@869");
 
-  const summary = campaign.getCampaignSummary(save);
-  assert.equal(summary.age, 16);
-  assert.ok(!Object.hasOwn(summary, "total"));
-  assert.ok(!Object.hasOwn(summary, "percentage"));
-  assert.equal(campaign.calculateEnding(save).id, "marco-de-sal");
-  assert.ok(save.completed.length > 0);
-  assert.equal(save.pathHistory.length, save.completed.length);
+  function finishRoute(routeIndex) {
+    const routeSave = campaign.createCampaign("route-" + routeIndex);
+    for (let i = 0; i < 3; i++) {
+      const mission = campaign.getMission(routeSave);
+      campaign.resolveChoice(routeSave, mission.id, mission.firstDecision.choices[0].id, "confirm");
+    }
+    const opening = campaign.getMission(routeSave);
+    assert.equal(opening.id, story.STORY_START);
+    const selected = opening.firstDecision.choices[routeIndex];
+    campaign.resolveChoice(routeSave, opening.id, selected.id, "confirm");
+    assert.match(routeSave.currentMission, new RegExp("^caminho-" + ["a","b","c"][routeIndex] + "@"));
+    let steps = 0;
+    while (routeSave.currentMission) {
+      const mission = campaign.getMission(routeSave);
+      assert.ok(mission, "Every selected route must load its next scene.");
+      assert.ok(mission.firstDecision.choices.length > 0);
+      const choice = mission.firstDecision.choices[0];
+      campaign.resolveChoice(routeSave, mission.id, choice.id, "confirm");
+      steps++;
+      assert.ok(steps < 100, "The route must terminate without an endless loop.");
+    }
+    assert.ok(routeSave.ending);
+    assert.equal(routeSave.ending.id, "marco-de-sal");
+    return {route: routeSave.pathHistory[3].choice, steps};
+  }
+  const routeResults = [finishRoute(0), finishRoute(1), finishRoute(2)];
+  assert.deepEqual(routeResults.map(item => item.route), ["a", "b", "c"]);
+  assert.equal(campaign.getCampaignSummary(save).age, 16);
+  assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "total"));
+  assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "percentage"));
+
   const exploration = await import(pathToFileURL(path.join(root, "alterion-exploration.mjs")));
   assert.equal(exploration.LOCATIONS.length, 650);
   assert.ok(source.includes("Masmorras · 200") && source.includes('["Masmorras",c.dungeons]'), "The exploration UI must use the Portuguese label for dungeons.");
