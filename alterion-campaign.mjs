@@ -14,11 +14,11 @@ export const WORLD={
  canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro. A perda faz parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino ForKen.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
- maya:{name:"Maya",role:"comerciante aventureira",voice:"prática, perspicaz e independente",desire:"manter rotas seguras entre os sobreviventes",secret:"conhece caminhos escondidos por territórios tomados pelas criaturas"},
- leon:{name:"Leon",role:"ex-soldado",voice:"reservado, disciplinado e desconfiado",desire:"impedir novos cativeiros",secret:"conhece as fortalezas e os registros militares do Reino de Ferro"},
- nina:{name:"Nina",role:"exploradora",voice:"observadora e cautelosa",desire:"descobrir a origem do Eclipse",secret:"encontrou sinais de que algumas criaturas seguem um chamado"},
- sister:{name:"Irmã do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como corajosa e determinada"},
- mother:{name:"Mãe do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como protetora e firme"}
+ daren:{name:"Daren",role:"prisioneiro mais velho de ForKen",voice:"direto, atento e pouco paciente",desire:"encontrar uma saída sem abandonar os outros prisioneiros"},
+ breno:{name:"Breno",role:"comerciante de Estuter",voice:"prático e cauteloso",desire:"manter seus negócios funcionando sem assumir riscos desnecessários"},
+ lysa:{name:"Lysa",role:"viajante encontrada na floresta",voice:"reservada e independente",desire:"seguir seu próprio caminho sem depender de desconhecidos"},
+ mother:{name:"Mãe do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como protetora"},
+ sister:{name:"Irmã do protagonista",role:"falecida durante o cativeiro",voice:"lembrada pelo protagonista como parte de sua família"}
 };
 export const FACTIONS={
  survivors:{name:"Aliança dos Sobreviventes",belief:"Comunidades isoladas precisam cooperar.",conflict:"A falta de recursos dificulta os acordos."},
@@ -137,7 +137,7 @@ function storyMission(campaign,node) {
  return {id:node.id,sourceCode:node.code,sourceLine:node.sourceLine,number:campaign.completed.length+1,chapter:node.kind==="part"?"story":"route",chapterTitle:node.title,title:node.title,stage:node.title,region:regionFor(node),premise:text+(campaign.nextSceneContext?"\n\nConsequência da escolha anterior: "+campaign.nextSceneContext:""),objective:node.choices.length?"Escolher como seguir, considerando o que você já descobriu.":"Acompanhar a cena e continuar quando estiver pronto.",characters:[],firstDecision:{prompt:node.choices.length?"Qual será sua decisão?":"Continue quando terminar de ler.",choices}};
 }
 export function createCampaign(seed=makeSeed()) {
- return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],initialRoute:null,postRoute:null,routeScores:{},pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
+ return {version:CAMPAIGN_VERSION,storyVersion:STORY_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,playerName:"",opening:{text:"O Eclipse Vermelho começa na cidade natal."},origin:"A cidade natal e os acontecimentos do Eclipse Vermelho",currentMission:"prologue-1",missionOrder:[],missions:{},completed:[],decisions:{},rolls:{},pathHistory:[],initialRoute:null,postRoute:null,routeScores:{},pathScores:{family:0,truth:0,alliance:0,freedom:0},nextSceneContext:"",lastOutcome:null,timeSkipPending:false,flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{daren:0,breno:0,lysa:0,guild:0,messenger:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0},ending:null};
 }
 export function getMission(campaign,missionId=campaign.currentMission) {
  if(!missionId)return null;
@@ -153,6 +153,9 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  if(!campaign||missionId!==campaign.currentMission)throw Error("Esta etapa não é a etapa atual.");
  if(campaign.completed.includes(missionId))throw Error("Esta etapa já foi concluída.");
  const mission=getMission(campaign,missionId);
+ const sourceNode=STORY_BY_ID.get(missionId);
+ if(sourceNode?.code==="PARTE 3")campaign.initialRoute=approachId;
+ if(sourceNode?.code==="PARTE 9")campaign.postRoute=approachId;
  if(!mission)throw Error("Etapa não encontrada.");
  const approach=mission.firstDecision.choices.find(item=>item.id===approachId);
  const followup=approach?.followups.find(item=>item.id===followupId);
@@ -180,7 +183,7 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  return {outcome,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
 export function calculateEnding(campaign) {
- const reachedNamar=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="PARTE 15");
+ const reachedNamar=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="15-A");
  if(reachedNamar)return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"A noite em Namar termina com um novo destino no horizonte. A investigação sobre a Passagem de Arven e os desaparecimentos continua em aberto. O primeiro arco termina aqui; a próxima jornada dependerá das decisões que ainda serão escritas.",familyReunited:false,openArc:true};
  return {id:"rota-em-aberto",title:"A estrada continua",text:"O caminho escolhido segue além do que você consegue ver. As decisões desta rota foram registradas, mas o destino ainda não está confirmado.",familyReunited:false,openArc:true};
 }
