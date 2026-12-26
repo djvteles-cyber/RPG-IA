@@ -274,7 +274,8 @@
     const entry = combinations[key];
     if(entry) return entry.abilities.map(skill => ({ ...skill, summon: skill.summon ? { ...skill.summon } : undefined, effect: { ...skill.effect } }));
     const raceRecord=(window.MYTHOS_RACES||[]).find(r=>normalize(r.name)===normalize(race));
-    if(!raceRecord || !document.getElementById("role")?.querySelector('option[value="'+String(characterClass).replace(/"/g,'\\"')+'"]')) return [];
+    const classExists=[...(document.getElementById("role")?.options||[])].some(o=>normalize(o.value)===normalize(characterClass));
+    if(!raceRecord || !classExists) return [];
     return generatedProfile(normalize(race),normalize(characterClass),raceRecord).abilities;
   }
 
