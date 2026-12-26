@@ -4949,6 +4949,37 @@ RESULTADOS:
 - A opção C mantém Gabriel fora das duas rotas e exige uma nova cena
   própria, sem reutilizar resultados que ele não alcançou.
 
+18-C4A — ESCOLHER O TERRENO ABERTO
+
+Gabriel decide seguir pelo terreno aberto. A visibilidade ajuda a acompanhar
+o relevo, mas não revela o que existe depois da próxima curva.
+
+RESULTADO:
+- Registrar que Gabriel escolheu o terreno aberto.
+- Não declarar a rota segura.
+- A próxima cena começa na construção de pedra, sem presumir quem está lá.
+
+18-C4B — ESCOLHER A ÁREA DE ÁRVORES
+
+Gabriel entra na área de árvores. O caminho fica menos visível e as marcas
+antigas continuam sem data ou autoria confirmadas.
+
+RESULTADO:
+- Registrar que Gabriel escolheu a área de árvores.
+- Não afirmar que está sendo seguido.
+- A próxima cena começa na construção de pedra, sem presumir quem está lá.
+
+18-C4C — ABANDONAR A BIFURCAÇÃO
+
+Gabriel decide não seguir por nenhum dos dois caminhos. Procura outra
+referência na estrada e mantém distância da passagem entre as pedras.
+
+RESULTADO:
+- Registrar que Gabriel abandonou a bifurcação.
+- Não reutilizar pistas dos caminhos que não escolheu.
+- A próxima cena apresenta a construção de pedra como um novo ponto
+  de referência, sem confirmar sua origem.
+
 ==================================================
 REGRAS DE CONTINUIDADE — PARTE 18
 ==================================================
