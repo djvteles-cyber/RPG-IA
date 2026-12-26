@@ -4,7 +4,7 @@
  * Campanha baseada nas rotas narrativas da V6, com escolhas permanentes.
  */
 import { STORY_NODES, STORY_NEXT, STORY_START, STORY_VERSION } from "./alterion-story-v6.mjs";
-export const CAMPAIGN_VERSION="8.0.0";
+export const CAMPAIGN_VERSION="9.0.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino ForKen"],
@@ -37,6 +37,12 @@ const findNode=(predicate)=>STORY_NODES.find(predicate)?.id||null;
 const partDecision=(part,decision=1)=>findNode(node=>node.code==="PARTE "+part&&(node.id.endsWith("-decisao-"+decision)||(decision===1&&!node.id.includes("-decisao-"))));
 function nextTargetFor(campaign,node){
  const after=(code)=>findNode(n=>n.code===code&&n.sourceLine>node.sourceLine);
+ if(["17-A4","17-A5","17-A6"].includes(node.code))return findNode(n=>n.code==="18-A");
+ if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
+ if(["17-C4A","17-C4B"].includes(node.code))return findNode(n=>n.code==="18-C");
+ if(node.code==="17-C4C")return findNode(n=>n.code==="18-C4");
+ if(node.code==="18-B")return findNode(n=>n.code===(campaign.flags.includes("namar_next_step_a")?"18-B1":campaign.flags.includes("namar_next_step_b")?"18-B2":"18-B3"));
+ if(["18-C4A","18-C4B","18-C4C"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="16-A3")return findNode(n=>n.code==="16-C");
  if(["16-C1","16-C2","16-C3"].includes(node.code))return findNode(n=>n.code==="17-C");
  if(node.code==="16-B3")return findNode(n=>n.code==="17-B");
@@ -77,6 +83,8 @@ function nextTargetFor(campaign,node){
 }
 function targetForChoice(campaign,node,index){
  if(node.code==="11-A3")return findNode(n=>n.code==="PARTE 12");
+ if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
+ if(node.code==="18-C4")return findNode(n=>n.code==="18-C4"+String.fromCharCode(65+index));
  return node.targets[index]||null;
 }
 
@@ -196,6 +204,7 @@ function applyChoiceConsequences(campaign,missionId,node,choiceId){
  if(node?.code==="17-B4")mark("namar_next_step_"+choiceId);
  if(node?.code==="17-C4")mark("independent_fork_"+choiceId);
  if(node?.code==="17-C2")mark("heard_of_unconfirmed_settlement");
+ if(/^18-[ABC]/.test(node?.code||""))mark("part18_"+node.code.toLowerCase()+"_"+choiceId);
  if(node?.code==="PARTE 9"){
   campaign.postRoute=choiceId;
   if(choiceId==="a")add(world,"alliance");
@@ -238,6 +247,9 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
 }
 export function calculateEnding(campaign) {
  const codes=campaign.completed.map(id=>STORY_BY_ID.get(id)?.code).filter(Boolean);
+ if(codes.some(code=>["18-A1","18-A2","18-A3"].includes(code)))return {id:"marco-de-sal-parte-18",title:"Marco de Sal: primeiros passos",text:"Você começou a construir seu lugar em Marco de Sal. As relações e oportunidades dependem do que realmente foi combinado.",familyReunited:false,openArc:true};
+ if(codes.some(code=>["18-B1","18-B2","18-B3"].includes(code)))return {id:"namar-parte-18",title:"Namar: decisões locais",text:"Você definiu seu próximo passo em Namar. A comunidade permanece aberta, sem transformar propostas em obrigações.",familyReunited:false,openArc:true};
+ if(codes.some(code=>["18-C1","18-C2","18-C3"].includes(code)))return {id:"estrada-parte-18",title:"A estrada solitária",text:"O encontro na construção terminou, mas a região ainda guarda perguntas sem resposta.",familyReunited:false,openArc:true};
  if(codes.some(code=>["17-A4","17-A5","17-A6"].includes(code)))return {id:"marco-de-sal",title:"Marco de Sal",text:"Você chegou a Marco de Sal. O que acontece depois depende das decisões tomadas na entrada e do que foi realmente combinado com o mensageiro.",familyReunited:false,openArc:true};
  if(codes.includes("17-B4"))return {id:"namar-continuacao",title:"Namar continua",text:"Você decidiu como seguirá em Namar. A comunidade permanece disponível, mas nenhum trabalho, pagamento ou viagem foi presumido além do que foi confirmado.",familyReunited:false,openArc:true};
  if(codes.some(code=>["17-C4A","17-C4B","17-C4C"].includes(code)))return {id:"estrada-independente",title:"A estrada continua",text:"Você seguiu por um dos caminhos depois da bifurcação. O destino ainda não foi confirmado e esta rota permanece independente.",familyReunited:false,openArc:true};
