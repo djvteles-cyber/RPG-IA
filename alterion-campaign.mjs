@@ -11,7 +11,7 @@ export const WORLD={
  premise:"O Eclipse Vermelho atingiu os dez reinos. Criaturas atravessaram o continente, atacaram cidades e levaram moradores. Quem conseguiu escapar agora tenta encontrar abrigo e entender o que aconteceu.",
  protagonist:"Nome escolhido pelo jogador. Tinha doze anos durante o Eclipse Vermelho e agora tem dezesseis.",
  centralConflict:"Lidar com as consequências do cativeiro, buscar justiça pelas perdas da família, proteger sobreviventes e descobrir a origem do Eclipse.",
- canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro; a perda e suas consequências fazem parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino de Ferro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
+ canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro, e o protagonista presenciou a morte delas; sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino de Ferro.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Depois da fuga, encontrou Maya, Leon e Nina.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
  maya:{name:"Maya",role:"comerciante aventureira",voice:"prática, perspicaz e independente",desire:"manter rotas seguras entre os sobreviventes",secret:"conhece caminhos escondidos por territórios tomados pelas criaturas"},
@@ -237,4 +237,4 @@ export function getCampaignSummary(campaign) {
  const current=campaign.currentMission?getMission(campaign)?.title:"Primeiro arco concluído";
  return {title:CAMPAIGN_TITLE,age:campaign.age,current,opening:campaign.opening.text,origin:campaign.origin,playerName:campaign.playerName||null};
 }
-export {CHAPTERS};
+export {CHAPTERS, STORY_NODES, STORY_NEXT, STORY_START};
