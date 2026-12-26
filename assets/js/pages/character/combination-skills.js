@@ -200,14 +200,14 @@
   function trackForClass(className) {
     const n=String(className||"").toLowerCase();
     if(/invoc|necrom|demonolog|xamã|domador|espírit/.test(n)) return "invocacao";
-    if(/mago|arcan|feitice|brux|runom|ilusion|oráculo|temporal|elemental|sacerdot|exorc|paladino|templário/.test(n)) return "magia";
-    if(/assass|ladino|infiltr|espião|fantasma|sombra|batedor|rastreador/.test(n)) return "furtividade";
-    if(/curandeiro|clérigo|sacerd|monge|druida|diplomata|bardo/.test(n)) return /diplomata|bardo/.test(n)?"social":"suporte";
-    if(/artífice|alquim|ferreiro|engenho|mestre/.test(n)) return "criacao";
-    if(/druida|caçador de monstros|guardião astral/.test(n)) return "natureza";
-    if(/arqueiro|atirador|patrulheiro/.test(n)) return "distancia";
-    if(/diplomata|bardo/.test(n)) return "social";
     if(/oráculo/.test(n)) return "pressagio";
+    if(/druida|caçador de monstros|guardião astral/.test(n)) return "natureza";
+    if(/mago|arcan|feitice|brux|runom|ilusion|temporal|elemental|sacerdot|exorc|paladino|templário/.test(n)) return "magia";
+    if(/assass|ladino|infiltr|espião|fantasma|sombra|batedor|rastreador/.test(n)) return "furtividade";
+    if(/diplomata|bardo/.test(n)) return "social";
+    if(/curandeiro|clérigo|sacerd|monge/.test(n)) return "suporte";
+    if(/artífice|alquim|ferreiro|engenho|mestre/.test(n)) return "criacao";
+    if(/arqueiro|atirador|patrulheiro/.test(n)) return "distancia";
     return "combate";
   }
   const skillUnlocks=[1,3,5,8,12,16,20,25,30,40];
@@ -226,7 +226,7 @@
     const abilities=track.actions.map((action,i)=>{
       const tier=i+1,scale=1+tier*0.18+(Number(sig.stats[sig.dominant]||0)*0.035);
       const cost=tier===1?0:Math.round((6+tier*5)*(track.types[i].includes("heal")?0.9:1));
-      const title=track.verbs[i]+" "+raceName+": "+action;
+      const title=className+" · "+track.verbs[i]+" de "+raceName+" · "+action;
       const effect={
         type:track.types[i],
         power:Math.round((8+tier*7)*scale),
