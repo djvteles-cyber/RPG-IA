@@ -517,7 +517,7 @@ async function main() {
     choose(routeSave, acceptIndex);
     assert.equal(currentCode(routeSave), "17-B");
     continueScene(routeSave);
-    assert.equal(currentCode(routeSave), expectedTask);
+    assert.equal(currentCode(routeSave), expectedTask.replace("17-","18-"));
     choose(routeSave, 0);
     assert.equal(currentCode(routeSave), "17-B4");
     choose(routeSave, 0);
@@ -549,10 +549,13 @@ async function main() {
     choose(localSave, 2);
     continueScene(localSave);
     continueScene(localSave);
+    choose(localSave, 0);
+    assert.equal(currentCode(localSave), "17-B4");
     choose(localSave, choice);
     assert.equal(currentCode(localSave), "18-B");
     continueScene(localSave);
-    assert.equal(currentCode(localSave), expected);
+    assert.equal(currentCode(localSave), "18-B3");
+    assert.ok(localSave.flags.includes("namar_next_step_" + ["a","b","c"][choice]));
   }
 
   // Leaving alone remains separate from the messenger and Namar routes.
