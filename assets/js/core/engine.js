@@ -50,8 +50,9 @@ const skillId=action.slice(7),api=window.ALTERION_COMBINATION_SKILLS,profile=api
 if(!skill)return "Habilidade não encontrada para esta combinação.";
 if((p.level||1)<skill.unlockLevel)return "Você ainda não alcançou o nível necessário para essa habilidade.";
 c.skillCooldowns||={};const remaining=Number(c.skillCooldowns[skillId]||0);if(remaining>0)return "Essa habilidade estará disponível em "+remaining+" rodada(s).";
-if(p.energy<skill.cost)return "Energia insuficiente. Necessário: "+skill.cost+".";
 const fx=skill.effect||{},kind=String(fx.type||"").toLowerCase();
+const effectiveCost=Math.max(0,Number(skill.cost||0)-((skill.summon||kind.includes("summon"))?Number(c.nextSummonBonus?.costReduction||0):0));
+if(p.energy<effectiveCost)return "Energia insuficiente. Necessário: "+effectiveCost+".";
 const summon=skill.summon||null;
 if(kind==="blood_pact"||fx.hpCost){const hpCost=Math.max(0,Number(fx.hpCost||0));if(p.hp-hpCost<Math.max(1,Number(fx.minimumHp||1)))return "Vida insuficiente para firmar esse pacto.";}
 p.energy-=effectiveCost;
