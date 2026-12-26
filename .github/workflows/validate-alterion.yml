@@ -1,0 +1,27 @@
+name: Validate Alterion
+on:
+  push:
+    branches:
+      - main
+      - release/alterion-v6-campaign
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate game and V6 campaign
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+      - name: Run project validation
+        run: node tests/validate-mythos.cjs
