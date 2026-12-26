@@ -3403,24 +3403,505 @@ ou obrigar uma convergência artificial.
 
 ============================================================
 ============================================================
+PARTE 13 — OS CAMPOS DE NAMAR
+============================================================
+
+OBJETIVO NARRATIVO:
+Ampliar o mundo para além do Posto de Várzea e da ponte velha.
+Esta parte apresenta a região de Namar por entradas diferentes, sem
+obrigar todas as rotas a se encontrarem. O jogador deve perceber que
+a estrada faz parte de uma região habitada, com problemas próprios,
+rotinas e pessoas que não existem apenas para entregar missões.
+
+13-A — QUEM RETORNOU AO POSTO
+
+CONDIÇÃO:
+Gabriel retornou ao Posto de Várzea depois da verificação da ponte,
+ou permaneceu no local aguardando a decisão da guilda.
+
+Na manhã seguinte, o responsável informa que a estrada principal
+continuará parcialmente fechada. Os comerciantes começaram a usar
+um caminho de terra que atravessa os campos de Namar.
+
+RESPONSÁVEL:
+— Não é uma rota boa para carroças grandes. Mas as pessoas daqui
+  precisam continuar se deslocando.
+
+Ele mostra um mapa simples. Há uma pequena comunidade a algumas horas
+de caminhada. O nome escrito no papel é Namar.
+
+RESPONSÁVEL:
+— Se for para lá, não diga que está representando o posto.
+  Você vai por conta própria.
+
+ESCOLHA:
+A) Seguir para Namar e procurar trabalho.
+B) Perguntar se alguém precisa de uma mensagem.
+C) Permanecer no posto até receber novas informações.
+
+13-A1 — PROCURAR TRABALHO EM NAMAR
+
+Gabriel segue pelo caminho indicado. Os campos são divididos por cercas
+baixas e pequenos canais de água. Algumas áreas estão sem cultivo.
+Ao longe, vê telhados de madeira e uma torre curta de pedra.
+
+Na entrada, uma mulher organiza ferramentas perto de um depósito.
+
+MULHER:
+— Se veio procurar serviço, fale com a pessoa responsável.
+  Se veio vender alguma coisa, não temos muito dinheiro.
+
+GABRIEL:
+— Estou procurando trabalho.
+
+MULHER:
+— Então comece perguntando antes de prometer.
+
+Ela indica três pessoas que podem precisar de ajuda: um agricultor,
+uma responsável pelo depósito e um mensageiro local.
+
+ESCOLHA:
+A) Conversar com o agricultor.
+B) Conversar com a responsável pelo depósito.
+C) Procurar o mensageiro.
+
+13-A1-A — O AGRICULTOR
+
+O agricultor explica que uma parte da cerca caiu depois das últimas chuvas.
+Ele precisa de ajuda para organizar o material e avaliar o trecho danificado.
+
+AGRICULTOR:
+— Não vou pagar por uma cerca que ainda não foi consertada.
+  Primeiro combinamos o serviço. Depois acertamos o valor.
+
+Gabriel pode aceitar ou recusar. O pagamento deve ser informado antes
+de começar o trabalho.
+
+RESULTADO:
+- Se aceitar e concluir a tarefa, recebe somente o valor combinado.
+- Se aceitar e abandonar, não recebe o pagamento integral.
+- O agricultor pode oferecer outro serviço se o acordo for cumprido.
+- Não há recompensa automática por apenas conversar.
+
+13-A1-B — O DEPÓSITO
+
+A responsável pelo depósito compara anotações de entrada e saída.
+Um conjunto de ferramentas foi registrado, mas não aparece no local.
+
+RESPONSÁVEL:
+— Pode ser erro de anotação. Antes de acusar alguém, preciso conferir.
+
+Gabriel pode ajudar a comparar as páginas do registro ou deixar o assunto.
+
+RESULTADO:
+- Se ajudar, Gabriel encontra uma diferença entre duas anotações.
+- A diferença não prova roubo.
+- A responsável confere os registros antes de tirar conclusões.
+- A relação pode melhorar se Gabriel agir com cuidado.
+
+13-A1-C — O MENSAGEIRO
+
+O mensageiro local está preparando uma viagem curta para uma comunidade
+vizinha. Ele precisa entregar um aviso e procura alguém que conheça
+o caminho até a primeira bifurcação.
+
+MENSAGEIRO:
+— Posso explicar a rota. Não vou entregar uma mensagem fechada
+  a alguém que acabei de conhecer.
+
+Gabriel pode oferecer companhia até a bifurcação ou seguir sozinho.
+
+RESULTADO:
+- Se acompanhar, conhece parte do caminho e recebe orientações.
+- Não recebe acesso ao conteúdo de mensagens de terceiros.
+- Se seguir sozinho, mantém sua liberdade e não cria vínculo.
+- A comunidade vizinha não é revelada antes da viagem.
+
+13-A2 — LEVAR UMA MENSAGEM
+
+O responsável do posto entrega uma mensagem somente se Gabriel já
+tiver aceitado esse serviço e cumprido as condições registradas.
+Caso contrário, ele explica que não há entrega disponível.
+
+Se a tarefa estiver válida, Gabriel recebe o destino e as instruções.
+O conteúdo permanece fechado.
+
+RESULTADO:
+- O destino e o destinatário são registrados.
+- A mensagem só é considerada entregue quando o destinatário confirmar.
+- Não permitir que o jogador receba pagamento antes da confirmação.
+- Se Gabriel não tiver aceitado a tarefa anteriormente, esta opção
+  não aparece.
+
+13-A3 — PERMANECER NO POSTO
+
+Gabriel decide esperar. O responsável não o pressiona.
+
+Durante o dia, chegam viajantes com relatos diferentes sobre a estrada.
+Um diz que a ponte continua bloqueada. Outro afirma ter usado uma trilha
+mais ao norte, mas não sabe se ela suporta carroças.
+
+RESULTADO:
+- Gabriel pode ouvir relatos, mas deve registrar quem contou cada um.
+- Nenhum relato confirma que a trilha esteja segura.
+- Permanecer no posto não gera pagamento nem recompensa automática.
+- A saída para Namar continua disponível depois, se a rota permitir.
+
+13-B — QUEM TEVE CONTATO COM A GUILDA
+
+CONDIÇÃO:
+Gabriel falou com a representante da guilda e recebeu informação de que
+os registros seriam comparados.
+
+Alguns dias depois, a representante envia uma mensagem ao local onde
+Gabriel está, mas somente se ele tiver informado um endereço, contato
+ou ponto de encontro válido. Se não forneceu nenhum meio de contato,
+não inventar uma mensagem que o encontre.
+
+A mensagem informa que a guilda não autorizou a travessia da ponte.
+Em vez disso, está reunindo relatos na comunidade de Namar, onde passa
+uma rota alternativa.
+
+13-B1 — IR A NAMAR
+
+Gabriel decide procurar a representante. Ao chegar, encontra um pequeno
+escritório usado pela guilda para registrar serviços e ocorrências.
+
+A representante está conferindo documentos.
+
+REPRESENTANTE:
+— Você veio por causa da ponte?
+
+GABRIEL:
+— Quero saber se descobriram alguma coisa.
+
+REPRESENTANTE:
+— Descobrimos que existem versões diferentes. Ainda não descobrimos
+  qual delas está correta.
+
+ESCOLHA:
+A) Oferecer o próprio relato, se ainda não o entregou.
+B) Perguntar sobre a rota alternativa.
+C) Encerrar a conversa e explorar Namar.
+
+13-B1-A — OFERECER O RELATO
+
+A representante compara o que Gabriel conta com os registros disponíveis.
+Ela faz perguntas sobre a origem de cada informação.
+
+RESULTADO:
+- Só entram no relatório fatos que Gabriel realmente descobriu.
+- A representante separa observações de hipóteses.
+- Se Gabriel já entregou o mesmo relato, não recebe crédito duplicado.
+- A guilda mantém a investigação aberta.
+
+13-B1-B — PERGUNTAR SOBRE A ROTA
+
+A representante mostra um mapa com a rota alternativa marcada.
+Ela avisa que o caminho é usado por moradores, mas não foi avaliado
+para transporte pesado.
+
+REPRESENTANTE:
+— Pessoas a pé passam por lá. Isso não quer dizer que uma carroça
+  consiga atravessar.
+
+RESULTADO:
+- Gabriel descobre a localização aproximada da rota.
+- Não recebe garantia de segurança.
+- A informação pode abrir uma exploração futura.
+- A guilda não pede que Gabriel investigue sozinho.
+
+13-B1-C — EXPLORAR NAMAR
+
+Gabriel encerra a conversa e conhece a comunidade por conta própria.
+Pode procurar hospedagem, trabalho ou conversar com moradores, conforme
+os recursos que possui.
+
+RESULTADO:
+- A guilda não interpreta a escolha como desrespeito.
+- Nenhuma pista nova é concedida pela conversa encerrada.
+- As oportunidades locais continuam disponíveis.
+
+13-C — QUEM SEGUIU PELA ESTRADA
+
+CONDIÇÃO:
+Gabriel deixou o Posto de Várzea e continuou pela estrada, sem contato
+confirmado com a guilda.
+
+Depois de seguir a placa antiga ou deixar a torre para trás, Gabriel
+alcança uma área de campos baixos. O caminho passa por pequenas casas
+distantes umas das outras. Algumas janelas estão fechadas, mas há fumaça
+saindo de uma chaminé.
+
+Uma placa indica: NAMAR.
+
+Não há sinal de que a comunidade esteja abandonada. Pessoas trabalham
+perto de um poço e um carroceiro conversa com uma criança sobre o caminho.
+
+Gabriel chega sem conhecer ninguém.
+
+ESCOLHA:
+A) Procurar um lugar para descansar.
+B) Perguntar onde pode encontrar trabalho.
+C) Observar a comunidade antes de entrar.
+
+13-C1 — PROCURAR DESCANSO
+
+Gabriel pergunta por hospedagem. Um morador indica uma casa que recebe
+viajantes, mas avisa que o preço precisa ser combinado com a responsável.
+
+RESULTADO:
+- O custo é informado antes de qualquer pagamento.
+- Se Gabriel não tiver moedas suficientes, não pode confirmar a estadia.
+- Uma alternativa de trabalho pode ser oferecida, se a responsável
+  realmente precisar de ajuda.
+- Não conceder descanso gratuito sem acordo.
+
+13-C2 — PROCURAR TRABALHO
+
+Gabriel pergunta no poço e recebe a indicação do depósito local.
+A responsável explica que precisa conferir os registros de ferramentas.
+
+Esta cena segue a tarefa do depósito descrita em 13-A1-B, mas não presume
+que Gabriel tenha conhecido o agricultor ou o mensageiro.
+
+RESULTADO:
+- Gabriel conhece apenas a responsável pelo depósito.
+- A tarefa começa com a explicação do serviço e do acordo.
+- Nenhum contato anterior do posto é presumido.
+
+13-C3 — OBSERVAR ANTES DE ENTRAR
+
+Gabriel permanece perto da entrada por alguns minutos.
+Percebe que a comunidade mantém uma rotina simples: pessoas carregam
+água, organizam ferramentas e conversam sobre o tempo.
+
+Um homem que passa com uma cesta percebe que Gabriel está parado.
+
+MORADOR:
+— Está esperando alguém?
+
+GABRIEL:
+— Não. Só tentando entender onde cheguei.
+
+MORADOR:
+— Então entre. Ficar parado na estrada não vai explicar muita coisa.
+
+RESULTADO:
+- Gabriel recebe uma indicação informal para entrar.
+- Não cria amizade instantânea com o morador.
+- Pode procurar trabalho ou descanso depois.
+- Nenhuma informação sobre a ponte é revelada.
+
+============================================================
+PARTE 14 — A CASA DO REGISTRO
+============================================================
+
+CONDIÇÃO:
+Esta parte fica disponível para quem encontrou a responsável pelo depósito
+ou foi encaminhado à casa do registro por alguém de Namar.
+Não aparece para quem nunca procurou esse local.
+
+A casa do registro é uma construção estreita, com prateleiras e caixas
+identificadas por ano. A responsável explica que guarda documentos
+de transporte, ferramentas e acordos feitos na comunidade.
+
+RESPONSÁVEL:
+— Muita gente chega aqui querendo descobrir quem está errado.
+  Eu só posso mostrar o que foi anotado.
+
+Ela apresenta três opções de ajuda.
+
+ESCOLHA:
+A) Comparar registros de ferramentas.
+B) Organizar documentos de transporte.
+C) Perguntar se há registros antigos da ponte.
+
+14-A — COMPARAR REGISTROS DE FERRAMENTAS
+
+A responsável mostra duas páginas com datas diferentes.
+Gabriel precisa observar os nomes e quantidades registrados.
+
+A diferença aparece porque uma das ferramentas foi devolvida em uma data
+posterior, mas o registro de entrada ainda não havia sido atualizado.
+
+RESPONSÁVEL:
+— Era isso. Um atraso na anotação, não um desaparecimento.
+
+RESULTADO:
+- O problema das ferramentas é esclarecido.
+- Nenhuma pessoa é acusada.
+- Se Gabriel ajudou com cuidado, a responsável pode oferecer outra tarefa.
+- O caso não deve ser ligado aos desaparecimentos da estrada.
+
+14-B — ORGANIZAR DOCUMENTOS DE TRANSPORTE
+
+A responsável entrega um conjunto de folhas já separadas por data.
+Gabriel deve organizar os documentos sem alterar o conteúdo.
+
+Uma folha menciona uma entrega que passou por Namar e seguiu para
+uma região ao norte. O campo de destino está parcialmente apagado.
+
+RESULTADO:
+- Gabriel encontra uma referência a uma rota ao norte.
+- O destino exato continua ilegível.
+- Não é permitido completar o nome por suposição.
+- A responsável registra a folha como documento incompleto.
+
+14-C — REGISTROS ANTIGOS DA PONTE
+
+A responsável procura em uma caixa de documentos antigos.
+Encontra um mapa em que a ponte velha aparece com outro nome.
+
+RESPONSÁVEL:
+— Aqui está escrito "Passagem de Arven". Não sei quando começaram
+  a chamar de ponte velha.
+
+O mapa mostra a passagem ligada a uma antiga rota comercial.
+Não explica por que ela foi bloqueada nem quem construiu a estrutura.
+
+RESULTADO:
+- Gabriel descobre o nome antigo: Passagem de Arven.
+- A informação só entra no histórico se ele realmente consultar o mapa.
+- O nome não revela a origem do símbolo encontrado na ponte.
+- A responsável não possui outros documentos sobre o assunto.
+
+============================================================
+PARTE 15 — UMA NOITE EM NAMAR
+============================================================
+
+CONDIÇÃO:
+Esta parte acontece quando Gabriel permanece em Namar até o anoitecer.
+O local de descanso e a forma como passou o dia devem respeitar o inventário,
+os acordos e as relações já estabelecidas.
+
+A noite chega sem festa ou alarme. As portas são fechadas e as conversas
+diminuem. Gabriel percebe que a comunidade não está acostumada a receber
+muitos viajantes ao mesmo tempo.
+
+Se tiver pago por hospedagem, a responsável indica o quarto combinado.
+Se tiver trabalhado em troca de descanso, recebe somente o que foi acertado.
+Se não tiver conseguido abrigo, a narrativa precisa considerar essa condição
+sem conceder uma cama ou proteção que não foram obtidas.
+
+Mais tarde, alguém bate à porta do estabelecimento ou chama Gabriel
+no espaço comum, conforme o lugar em que ele estiver.
+
+É o mensageiro local, caso Gabriel já o conheça. Se não o conhece,
+a pessoa se apresenta antes de falar.
+
+MENSAGEIRO:
+— Amanhã vou sair cedo. Tem uma entrega para a região norte.
+  Não sei se é o mesmo caminho que você procura.
+
+ESCOLHA:
+A) Perguntar qual é o destino.
+B) Perguntar se ele ouviu algo sobre a ponte.
+C) Agradecer e encerrar a conversa.
+
+15-A — PERGUNTAR O DESTINO
+
+O mensageiro explica que vai até um pequeno entreposto chamado
+Marco de Sal. A viagem é curta para quem conhece o caminho, mas ele
+não oferece carona sem combinar as condições.
+
+MENSAGEIRO:
+— Se quiser ir junto, conversamos de manhã. Não vou decidir agora.
+
+RESULTADO:
+- Gabriel descobre o nome Marco de Sal.
+- A possibilidade de acompanhar o mensageiro fica pendente.
+- Não há compromisso nem custo confirmado.
+- A decisão final depende de uma conversa no dia seguinte.
+
+15-B — PERGUNTAR SOBRE A PONTE
+
+O mensageiro diz que ouviu versões diferentes. Um viajante falou
+de um bloqueio; outro afirmou que a passagem estava livre para pedestres.
+Ele não esteve no local.
+
+RESULTADO:
+- Gabriel recebe relatos contraditórios.
+- Nenhum relato é tratado como confirmação.
+- A origem dos relatos deve ser registrada como desconhecida.
+- Não alterar o estado real da ponte com base nessa conversa.
+
+15-C — ENCERRAR A CONVERSA
+
+Gabriel agradece e encerra o assunto.
+O mensageiro deseja uma boa noite e segue com seus preparativos.
+
+RESULTADO:
+- Nenhuma informação adicional é obtida.
+- O mensageiro não fica ofendido.
+- A possibilidade de encontrá-lo no dia seguinte depende de ele ainda
+  estar em Namar.
+
+============================================================
+REGRAS DE CONTINUIDADE — VERSÃO 6
+============================================================
+
+1. NAMAR
+Namar é uma comunidade habitada, não uma vila abandonada nem um posto
+militar. Seus moradores possuem rotinas, trabalhos e problemas próprios.
+
+2. ENTRADAS
+A Parte 13 possui entradas diferentes conforme a rota anterior.
+Não presumir que Gabriel conheceu o posto, a guilda ou os moradores
+se não houve encontro registrado.
+
+3. TRABALHOS
+Todo serviço precisa informar condições e pagamento antes da aceitação.
+Pagamento só ocorre depois da conclusão e conferência do serviço.
+
+4. REGISTROS
+Documentos incompletos não podem ser preenchidos por imaginação.
+Erros administrativos não devem ser transformados automaticamente
+em crimes ou conspirações.
+
+5. PASSAGEM DE ARVEN
+"Passagem de Arven" é o nome antigo registrado no mapa da ponte velha.
+O nome não revela sua origem nem explica o bloqueio.
+
+6. MARCO DE SAL
+É um destino mencionado pelo mensageiro. Sua localização e suas
+características ainda precisam ser apresentadas em uma cena futura.
+
+7. RELAÇÕES
+Moradores podem ser educados sem se tornarem aliados. A confiança
+depende de acordos cumpridos e atitudes observáveis.
+
+8. NOITE E DESCANSO
+Respeitar o local de descanso realmente obtido. Não conceder abrigo,
+comida, dinheiro ou proteção sem justificativa narrativa e registro.
+
+9. PISTAS
+Relatos de terceiros devem manter sua origem e seu grau de certeza.
+Rumores contraditórios não alteram fatos confirmados.
+
+10. ROTAS
+A história continua mesmo se Gabriel nunca retornar à ponte ou ao posto.
+Namar é uma nova região de exploração, não uma convergência obrigatória.
+
+============================================================
+============================================================
 ESTADO DO DOCUMENTO
 ============================================================
 
-Versão 5 — Continuação após a decisão da ponte velha.
+Versão 6 — Expansão de Namar e abertura de novas rotas regionais.
 
 Esta versão acrescenta:
-- Três entradas de história conforme a escolha feita no Posto de Várzea.
-- Verificação da ponte por grupo organizado ou equipe da guilda.
-- Continuação independente para quem deixou o posto.
-- Descoberta de uma construção de viajantes e de uma anotação incompleta.
-- Um som metálico de origem ainda não confirmada.
-- Registro de marcas e observações sem conclusões precipitadas.
-- Relatórios condicionais e novas consequências de confiança.
-- Regras para manter as rotas separadas e preservar o histórico do jogador.
+- Três entradas para chegar a Namar, respeitando o histórico individual.
+- Oportunidades de trabalho com condições e pagamentos registrados.
+- Agricultor, responsável pelo depósito e mensageiro local.
+- A casa do registro e documentos incompletos de transporte.
+- A descoberta do nome antigo da ponte: Passagem de Arven.
+- Uma noite em Namar e a apresentação do destino Marco de Sal.
+- Regras para manter as relações, pistas e recursos coerentes.
 
-O primeiro arco continua em desenvolvimento. A ponte velha e os
-desaparecimentos permanecem mistérios em aberto. A próxima continuação
-deve partir do estado individual de cada rota, sem apagar escolhas
-ou forçar todos os caminhos a se encontrarem.
+O primeiro arco permanece aberto. A investigação da ponte e dos
+desaparecimentos não foi resolvida. A próxima continuação deve desenvolver
+as consequências das escolhas em Namar e a possibilidade de seguir
+para Marco de Sal, sem obrigar o jogador a aceitar a viagem.
 
-FIM DO DOCUMENTO — VERSÃO 5
+FIM DO DOCUMENTO — VERSÃO 6
