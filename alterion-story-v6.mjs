@@ -41,9 +41,20 @@ function findTarget(h,choice,after,optionIndex) {
       found=headings.filter(x=>x.index>after&&x.code===wanted);
     }
   } else if(h.kind==="branch") {
-    const prefix=h.code+"-"+letter;
-    found=headings.filter(x=>x.index>after&&x.code===prefix);
-    if(!found.length) found=headings.filter(x=>x.index>after&&x.code.startsWith(prefix+"-"));
+    const letter=choice.key;
+    if(h.code==="A2" && h.index>=730 && h.index<795) {
+      found=headings.filter(x=>x.index>after&&x.code===["A2-D","A2-E","A2-F"][optionIndex]);
+    } else if(h.code==="A3" && h.index>=869 && h.index<919) {
+      found=headings.filter(x=>x.index>after&&x.code===["A3-D","A3-E","A3-F"][optionIndex]);
+    } else if(/^VÁRZEA-[ABC]$/.test(h.code) || /^(?:B4-[A-D]|C4-[A-C])$/.test(h.code)) {
+      found=headings.filter(x=>x.index>after&&x.code===h.code+String(optionIndex+1));
+    } else if(h.code==="A4-E") {
+      found=headings.filter(x=>x.index>after&&x.code===["A4-F","A4-G","A4-H"][optionIndex]);
+    } else {
+      const prefix=h.code+"-"+letter;
+      found=headings.filter(x=>x.index>after&&x.code===prefix);
+      if(!found.length) found=headings.filter(x=>x.index>after&&x.code.startsWith(prefix+"-"));
+    }
   }
   if(found.length) return found[0].id;
   if(h.kind==="part") {
