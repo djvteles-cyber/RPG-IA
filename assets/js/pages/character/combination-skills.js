@@ -162,4 +162,49 @@
     getCombinationProfile,
     list: () => Object.keys(combinations)
   });
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  }
+  function renderSkillBook() {
+    const state = window.state;
+    const mount = document.getElementById("attributes");
+    if (!state?.player || !mount) return;
+    const profile = getCombinationProfile(state.player.race, state.player.role);
+    let card = document.getElementById("combinationSkillBook");
+    if (!profile) {
+      card?.remove();
+      return;
+    }
+    if (!card) {
+      card = document.createElement("section");
+      card.id = "combinationSkillBook";
+      card.className = "origin-card";
+      mount.appendChild(card);
+    }
+    const level = Number(state.player.level || 1);
+    const unlocked = profile.abilities.filter(skill => level >= skill.unlockLevel).length;
+    card.innerHTML = '<b>Habilidades da combinação · ' + escapeHtml(profile.race) + ' + ' + escapeHtml(profile.class) + '</b>' +
+      '<p>' + escapeHtml(profile.identity) + '</p>' +
+      '<p><b>' + unlocked + '/' + profile.abilities.length + ' habilidades liberadas</b> · As demais aparecem conforme seu nível aumenta.</p>' +
+      profile.abilities.map(skill => {
+        const isUnlocked = level >= skill.unlockLevel;
+        return '<article class="combination-skill-entry" style="padding:10px 0;border-top:1px solid rgba(180,190,210,.16)">' +
+          '<b>' + escapeHtml(skill.name) + '</b> <span class="muted">· ' + (isUnlocked ? 'Liberada' : 'Nível ' + skill.unlockLevel) + '</span>' +
+          '<div class="tiny muted">' + escapeHtml(skill.category) + ' · Custo: ' + skill.cost + ' energia · Recarga: ' + skill.cooldown + ' rodadas</div>' +
+          '<p>' + escapeHtml(skill.description) + '</p>' +
+          (skill.summon ? '<div class="tiny muted">Invocação: ' + escapeHtml(skill.summon.name) + (skill.summon.count ? ' (' + skill.summon.count + ')' : '') + ' · duração: ' + skill.summon.duration + ' rodadas</div>' : '') +
+          '</article>';
+      }).join("");
+  }
+  const previousRender = window.render;
+  if (typeof previousRender === "function") {
+    window.render = function(...args) {
+      const result = previousRender.apply(this, args);
+      renderSkillBook();
+      return result;
+    };
+  }
+  document.addEventListener("DOMContentLoaded", renderSkillBook);
+
 })();
