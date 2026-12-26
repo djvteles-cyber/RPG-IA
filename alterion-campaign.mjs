@@ -11,7 +11,7 @@ export const WORLD={
  premise:"O Eclipse Vermelho atingiu os dez reinos. Criaturas atravessaram o continente, atacaram cidades e levaram moradores. Quem conseguiu escapar agora tenta encontrar abrigo e entender o que aconteceu.",
  protagonist:"Nome escolhido pelo jogador. Tinha doze anos durante o Eclipse Vermelho e agora tem dezesseis.",
  centralConflict:"Lidar com as consequências do cativeiro, buscar justiça pelas perdas da família, proteger sobreviventes e descobrir a origem do Eclipse.",
- canon:["O pai do protagonista morreu durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro. A perda faz parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino ForKen.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Daren é um dos prisioneiros que influencia as possibilidades de fuga, conforme as decisões do jogador.","O protagonista permanece sem nome até o jogador escolher um."]
+ canon:["O pai do protagonista morreu durante o ataque à cidade natal.","Durante o ataque, o protagonista presencia a mãe e a irmã sendo estupradas pelas criaturas enquanto é levado pelos soldados; elas morrem depois, durante o cativeiro. O acontecimento é tratado sem descrição gráfica.","O protagonista permaneceu quatro anos em cativeiro no Reino ForKen.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Daren é um dos prisioneiros que influencia as possibilidades de fuga, conforme as decisões do jogador.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
  daren:{name:"Daren",role:"prisioneiro mais velho de ForKen",voice:"direto, atento e pouco paciente",desire:"encontrar uma saída sem abandonar os outros prisioneiros"},
@@ -94,7 +94,7 @@ const OPENING_SCENES = [
   ["neighbor","Ajudar uma vizinha a sair da rua","Você ajuda uma moradora a alcançar uma passagem segura antes de voltar para sua família."],
   ["lookout","Observar a rua antes de atravessar","Você identifica uma rota menos exposta e avisa sua família."]
  ]},
- {id:"prologue-2",title:"A queda da cidade",region:"Cidade natal",text:"A fuga é interrompida. Seu pai morre tentando proteger a família. No caos que se segue, sua mãe e sua irmã são capturadas pelas criaturas. Você tenta alcançá-las, mas soldados do Reino ForKen retiram você da região. A perda fica marcada na sua memória.",choices:[
+ {id:"prologue-2",title:"A queda da cidade",region:"Cidade natal",text:"A fuga é interrompida. Seu pai morre tentando proteger a família. No caos que se segue, sua mãe e sua irmã são capturadas pelas criaturas. Enquanto os soldados do Reino ForKen arrastam você para longe, você ainda consegue vê-las sendo estupradas pelas criaturas. Você grita e tenta voltar, mas os soldados impedem. A imagem fica marcada na sua memória.",choices:[
   ["call","Chamar por sua mãe e irmã","Você tenta não perder de vista a direção em que foram levadas."],
   ["mark","Guardar a direção da captura","Mesmo sendo afastado pelos soldados, você memoriza os últimos pontos que conseguiu ver."],
   ["resist","Tentar voltar para a cidade","Os soldados impedem seu retorno. Você não consegue mudar o que aconteceu, mas não esquece o lugar."]
