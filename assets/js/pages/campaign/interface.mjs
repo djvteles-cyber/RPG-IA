@@ -19,7 +19,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   }
   section.className = "tabs campaign-embedded";
   section.id = "tab-campaign";
-  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 6.0.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
+  section.innerHTML = '<div class="panel"><div class="eyebrow">O Eclipse Vermelho · campanha principal</div><div class="row"><div><h2>Suas escolhas mudam o rumo da história.</h2><p class="muted">Suas escolhas mudam o caminho da história.</p></div><span class="tag" id="campaignVersion">Campanha 8.0.0</span></div><div id="campaignOpening" class="entry"></div><div class="row"><b id="campaignProgress">Prólogo · aos doze anos</b></div></div><div class="panel" id="campaignMission"><p class="muted">A campanha começa assim que você criar o personagem.</p></div><div class="panel"><div class="eyebrow">Consequências do salvamento</div><div id="campaignConsequences" class="muted tiny">Suas escolhas e seus efeitos aparecem aqui.</div></div>';
   main.appendChild(section);
   function activateCampaignTab() {
     document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
@@ -157,7 +157,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
               data: saved
             });
             campaign = api.createCampaign();
-            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V6 começa em um novo registro para não misturar decisões incompatíveis.";
+            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V8 começa em um novo registro para não misturar decisões incompatíveis.";
           } else {
             campaign = api.createCampaign();
           }
@@ -241,7 +241,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
   resetButton?.addEventListener("click", () => {
     if (legacySaveKey) localStorage.removeItem(legacySaveKey);
   });
-  window.ALTERION_CAMPAIGN_UI = { version: "6.0.0", boot, getCampaign: () => campaign, refresh: render };
+  window.ALTERION_CAMPAIGN_UI = { version: "8.0.0", boot, getCampaign: () => campaign, refresh: render };
   const pendingBoot = window.ALTERION_PENDING_CAMPAIGN_BOOT;
   if (pendingBoot) {
     delete window.ALTERION_PENDING_CAMPAIGN_BOOT;
