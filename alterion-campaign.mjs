@@ -11,7 +11,7 @@ export const WORLD={
  premise:"O Eclipse Vermelho atingiu os dez reinos. Criaturas atravessaram o continente, atacaram cidades e levaram moradores. Quem conseguiu escapar agora tenta encontrar abrigo e entender o que aconteceu.",
  protagonist:"Nome escolhido pelo jogador. Tinha doze anos durante o Eclipse Vermelho e agora tem dezesseis.",
  centralConflict:"Lidar com as consequências do cativeiro, buscar justiça pelas perdas da família, proteger sobreviventes e descobrir a origem do Eclipse.",
- canon:["Os pais do protagonista morreram durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro. A perda faz parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino ForKen.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Daren é um dos prisioneiros que influencia as possibilidades de fuga, conforme as decisões do jogador.","O protagonista permanece sem nome até o jogador escolher um."]
+ canon:["O pai do protagonista morreu durante o ataque à cidade natal.","A mãe e a irmã morreram durante o cativeiro. A perda faz parte da história, sem cenas gráficas.","O protagonista permaneceu quatro anos em cativeiro no Reino ForKen.","Aos dezesseis anos, escapou durante uma revolta entre prisioneiros.","Daren é um dos prisioneiros que influencia as possibilidades de fuga, conforme as decisões do jogador.","O protagonista permanece sem nome até o jogador escolher um."]
 };
 export const CAST={
  daren:{name:"Daren",role:"prisioneiro mais velho de ForKen",voice:"direto, atento e pouco paciente",desire:"encontrar uma saída sem abandonar os outros prisioneiros"},
