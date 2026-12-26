@@ -171,7 +171,7 @@ function storyMission(campaign,node) {
  const rawChoices=node.choices.length?node.choices:[{key:"CONTINUAR",label:"Continuar a história."}];
  const choices=rawChoices.map((choice,index)=>{
   const sequential=STORY_BY_ID.get(STORY_NEXT[node.id]);
-  const target=sequential&&sequential.code===node.code?sequential.id:(node.targets[index]||STORY_NEXT[node.id]||null);
+  const target=node.id.includes("-decisao-")&&sequential&&sequential.code===node.code?sequential.id:(node.targets[index]||STORY_NEXT[node.id]||null);
   const description=node.choices.length?"Sua decisão será registrada e terá consequência no caminho seguinte.":"A cena termina e a jornada segue para a próxima etapa disponível.";
   const key=node.choices.length?choice.key.toLowerCase():"continue";
   return {id:key,label:choice.label,description,followups:[{id:"confirm",label:"Confirmar escolha",outcome:{id:node.id+"-"+key,text:node.choices.length?"Você escolheu: "+choice.label:description,branch:{id:key,label:node.choices.length?"Opção "+choice.key:"Continuação"},nextSceneText:node.choices.length?"Escolha registrada: "+choice.label:description,target,effects:{world:1,trust:0,reputation:{},routes:{[key]:1}},flags:[node.id,key]}}]};
