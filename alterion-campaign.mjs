@@ -154,8 +154,8 @@ export function getMission(campaign,missionId){
 export function resolveChoice(campaign,missionId,approachId,followupId){
  const mission=getMission(campaign,missionId);if(!mission)throw Error("Missão não encontrada.");
  campaign.missionRuntime=reconcileMissionRuntime(campaign.missionRuntime,campaign.missionOrder,campaign.completed);
- if(campaign.missionRuntime.current!==missionId)throw Error("Esta missão não é a etapa atual.");
  if(campaign.completed.includes(missionId))throw Error("Esta missão já foi concluída.");
+ if(campaign.missionRuntime.current!==missionId)throw Error("Esta missão não é a etapa atual.");
  const a=mission.firstDecision.choices.find(x=>x.id===approachId),f=a?.followups.find(x=>x.id===followupId);if(!a||!f)throw Error("Escolha inválida.");
  const result=structuredClone(f.outcome);
  campaign.decisions[missionId]={approach:approachId,followup:followupId,outcome:result.id,branch:result.branch?.id||null};
