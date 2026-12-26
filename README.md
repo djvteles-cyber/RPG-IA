@@ -1,6 +1,6 @@
 # ALTERION — O MUNDO DESTRUÍDO
 
-**Jogo 1.5.0 · Campanha 3.4.0**
+**Jogo 1.5.0 · Campanha 3.5.0**
 
 ALTERION é um RPG de fantasia medieval para navegador. Você cria um personagem, escolhe sua origem e explora um mundo que mudou depois do Eclipse Vermelho.
 
