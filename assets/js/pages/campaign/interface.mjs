@@ -75,7 +75,11 @@ window.ALTERION_CAMPAIGN = campaignApi;
       ["lysa_knows_forken", "Lysa sabe que você escapou de ForKen."],
       ["breno_offered_work", "Breno ofereceu uma oportunidade de trabalho."],
       ["guild_honest_report", "A guilda registrou seu relato honesto."],
-      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."]
+      ["recordkeeper_helped", "Você ajudou a responsável pelos registros."],
+      ["messenger_trip_accepted", "Você aceitou acompanhar o mensageiro."],
+      ["ancient_marker_symbol_observed", "Você observou um símbolo antigo na estrada."],
+      ["namar_depot_job_accepted", "Você aceitou um serviço no depósito de Namar."],
+      ["namar_farmer_job_accepted", "Você aceitou um serviço com o agricultor."]
     ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
     const routeNames = { a: "Guilda de Estuter", b: "Floresta", c: "Estrada e carroças" };
     const route = campaign.initialRoute ? routeNames[campaign.initialRoute] : null;
@@ -108,7 +112,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      const label = ending.id === "marco-de-sal" ? "Ponto de pausa · Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : "Rota em aberto";
+      const label = ending.id === "marco-de-sal" ? "Marco de Sal" : ending.id === "namar-continuacao" ? "Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : ending.id === "estrada-independente" ? "Estrada independente" : "Rota em aberto";
       panel.innerHTML = '<div class="eyebrow">' + label + '</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Seu progresso e suas decisões foram salvos. Esta rota continua em aberto.</p>';
       return;
     }
