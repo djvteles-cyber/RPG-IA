@@ -531,6 +531,8 @@ async function main() {
   choose(noTask, 1);
   choose(noTask, 2);
   continueScene(noTask);
+  assert.equal(currentCode(noTask), "17-B");
+  continueScene(noTask);
   assert.equal(currentCode(noTask), "17-B3");
 
   // Leaving alone remains separate from the messenger and Namar routes.
