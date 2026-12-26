@@ -28,6 +28,12 @@
       const introClosed = await waitFor(() => !document.getElementById("mythosIntro"), 1800);
       add("Botão COMEÇAR abre a criação de personagem", introClosed);
       add("Criação de personagem fica visível", !document.getElementById("creation")?.classList.contains("hidden"));
+      const racePicker = document.getElementById("race");
+      const classPicker = document.getElementById("role");
+      if (racePicker && [...racePicker.options].some(option => option.value === "Descendente do Rei Demônio")) racePicker.value = "Descendente do Rei Demônio";
+      if (classPicker && [...classPicker.options].some(option => option.value === "Invocador")) classPicker.value = "Invocador";
+      racePicker?.dispatchEvent(new Event("change", { bubbles: true }));
+      classPicker?.dispatchEvent(new Event("change", { bubbles: true }));
       document.getElementById("newGame")?.click();
       await sleep(100);
       const gameStarted = !!window.ALTERION_GAME_BRIDGE?.getState?.()?.player && !document.getElementById("game")?.classList.contains("hidden");
@@ -37,6 +43,10 @@
 
       const gameBridge = window.ALTERION_GAME_BRIDGE;
       const liveState = gameBridge?.getState?.();
+      liveState.player.level = 40;
+      liveState.player.energy = liveState.player.maxEnergy;
+      liveState.player.hp = liveState.player.maxHp;
+      gameBridge.render();
       const battleSnapshot = JSON.stringify(liveState);
       const battleSaveSnapshot = localStorage.getItem("alterion.save.v14");
       const battleLaunch = document.getElementById("openBattle");
@@ -44,6 +54,15 @@
       add("Arena pode ser aberta mesmo com a aba Campanha selecionada", !document.getElementById("battleOverlay")?.classList.contains("hidden") && document.getElementById("battleOverlay")?.getAttribute("role") === "dialog");
       document.getElementById("battleFindEnemy")?.click();
       add("Buscar adversário inicia combate na arena", !!liveState?.combat && !!document.getElementById("battleEnemyName")?.textContent);
+      const racialButtons = [...document.querySelectorAll("#battleRacialSkills [data-battle-skill]")];
+      add("Dez habilidades da combinação aparecem na arena", racialButtons.length === 10, racialButtons.length + " habilidades");
+      const racialSkill = document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]');
+      const manaBeforeRacialSkill = liveState?.player?.energy;
+      racialSkill?.click();
+      add("Habilidade racial invoca criatura e consome energia", !!liveState?.combat?.summons?.some(ally => ally.id === "vhar_ashhound") && liveState.player.energy < manaBeforeRacialSkill);
+      add("Recarga da habilidade racial é registrada", liveState?.combat?.skillCooldowns?.dkr_inv_02 === 3);
+      liveState.combat.intent = "strike";
+      gameBridge.render();
       const initialEnemyHp = liveState?.combat?.hp;
       document.querySelector('[data-battle-action="attack"]')?.click();
       add("Golpe básico reduz a vida do adversário e avança o turno", !!liveState?.combat && liveState.combat.hp < initialEnemyHp && liveState.combat.round >= 2);
