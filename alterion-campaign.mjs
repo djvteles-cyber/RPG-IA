@@ -138,8 +138,9 @@ export function getMission(campaign,missionId=campaign.currentMission) {
  return campaign.missions[missionId]=storyMission(campaign,node);
 }
 export function resolveChoice(campaign,missionId,approachId,followupId) {
- if(!campaign||missionId!==campaign.currentMission)throw Error("Esta etapa não é a etapa atual.");
+ if(!campaign)throw Error("Salvamento da campanha inválido.");
  if(campaign.completed.includes(missionId))throw Error("Esta etapa já foi concluída.");
+ if(missionId!==campaign.currentMission)throw Error("Esta etapa não é a etapa atual.");
  const mission=getMission(campaign,missionId);
  const sourceNode=STORY_BY_ID.get(missionId);
  if(sourceNode?.code==="PARTE 3")campaign.initialRoute=approachId;
