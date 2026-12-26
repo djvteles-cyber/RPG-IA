@@ -506,7 +506,7 @@ async function main() {
   }
 
   // Namar tasks only appear after the corresponding job was accepted.
-  for (const [jobIndex, acceptIndex, expectedTask] of [[0,0,"17-B1"],[1,1,"17-B2"]]) {
+  for (const [jobIndex, acceptIndex, expectedTask] of [[0,0,"17-B1"],[1,0,"17-B2"]]) {
     const routeSave = makeAt("PARTE 16", "namar-job-" + jobIndex);
     choose(routeSave, 1);
     choose(routeSave, jobIndex);
