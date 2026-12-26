@@ -1806,16 +1806,1062 @@ REGRAS DE REGISTRO — VERSÃO 3
 - Não unir as rotas A, B e C nesta etapa.
 
 ============================================================
+PARTE 6 — A ESTRADA ATÉ O POSTO DE VÁRZEA
+============================================================
+
+OBJETIVO NARRATIVO:
+Esta parte aproxima o protagonista de um ponto importante da região:
+o Posto de Várzea, uma antiga parada de viajantes na estrada Norte.
+A chegada não é obrigatória nem acontece automaticamente. Cada rota
+precisa construir seu próprio motivo para chegar até lá.
+
+O Posto de Várzea não é uma guilda, não é uma cidade e não oferece segurança
+garantida. É um ponto de passagem usado por comerciantes, mensageiros
+e pessoas que evitam viajar durante a noite.
+
+As rotas continuam independentes até que o jogador escolha seguir uma
+direção que realmente leve ao posto.
+
+============================================================
+CAMINHO A — ESTUTER E AS PRIMEIRAS OPORTUNIDADES
+============================================================
+
+CONTINUIDADE DOS SERVIÇOS DA GUILDA
+
+Se Gabriel concluiu um serviço na guilda, pode voltar ao quadro menor.
+O atendente reconhece o trabalho anterior, mas deixa claro que isso
+não substitui o registro oficial.
+
+ATENDENTE:
+— Você terminou o que aceitou. Isso conta. Mas ainda não é membro.
+
+GABRIEL:
+— E se eu quiser continuar trabalhando?
+
+ATENDENTE:
+— Então escolha outro serviço. Ou junte as vinte moedas de prata
+  e faça seu registro.
+
+QUARTA ESCOLHA — DEPOIS DE UM SERVIÇO CONCLUÍDO:
+
+A) Continuar aceitando serviços básicos.
+B) Perguntar sobre o registro oficial e os requisitos.
+C) Procurar trabalho fora da guilda.
+
+A4-A — CONTINUAR NOS SERVIÇOS
+
+O atendente aponta os avisos disponíveis. Há tarefas de limpeza,
+organização e entrega. Gabriel escolhe um novo serviço, mas precisa
+ler as condições antes de aceitar.
+
+RESULTADO:
+- Um novo trabalho pode ser aceito.
+- O pagamento só é concedido após a conclusão.
+- O atendente passa a reconhecer Gabriel como trabalhador recorrente.
+- Não há desconto automático na taxa de registro.
+
+A4-B — PERGUNTAR SOBRE O REGISTRO
+
+O atendente explica que o registro custa vinte moedas de prata.
+Também informa que candidatos precisam declarar nome, idade aproximada
+e região de origem. A guilda pode recusar alguém que apresente informações
+falsas ou que esteja envolvido em crimes dentro da vila.
+
+GABRIEL:
+— E se eu não tiver documentos?
+
+ATENDENTE:
+— Acontece. Você pode solicitar uma avaliação presencial. Não é garantia
+  de aprovação, mas é melhor do que inventar uma história.
+
+RESULTADO:
+- Gabriel descobre que existe uma avaliação para quem não tem documentos.
+- A taxa continua sendo vinte moedas de prata.
+- Nenhum registro é concedido nessa conversa.
+- A possibilidade de avaliação fica disponível para uma etapa futura.
+
+A4-C — PROCURAR TRABALHO FORA DA GUILDA
+
+Gabriel sai do prédio e procura os comerciantes.
+Alguns não precisam de ajuda. Outros dizem que só contratam quem já conhecem.
+
+Perto do mercado, Breno está fechando uma caixa de mercadorias.
+
+BRENO:
+— Você de novo. Está procurando serviço?
+
+GABRIEL:
+— Se tiver algum.
+
+BRENO:
+— Amanhã chega uma carga. Posso precisar de alguém para conferir
+  as caixas. Apareça cedo.
+
+RESULTADO:
+- Gabriel encontra uma possível tarefa com Breno.
+- O trabalho ainda não foi aceito nem concluído.
+- A relação permanece profissional e cautelosa.
+- A oportunidade depende de Gabriel voltar no horário combinado.
+
+CONTINUIDADE DA HOSPEDARIA — QUEM CUMPRIU O ACORDO
+
+Se Gabriel cumpriu o trabalho da hospedaria, o responsável o reconhece
+quando ele passa pela entrada.
+
+RESPONSÁVEL:
+— Fez o que prometeu. Isso já é mais do que muita gente faz.
+
+GABRIEL:
+— Tem algum trabalho hoje?
+
+RESPONSÁVEL:
+— Hoje não. Mas um mensageiro deve chegar amanhã. Talvez precise
+  de ajuda com as malas.
+
+RESULTADO:
+- O responsável mantém uma impressão positiva sobre Gabriel.
+- Surge uma possibilidade de trabalho futuro.
+- Não há pagamento, refeição ou hospedagem adicional nesta cena.
+
+CONTINUIDADE DA HOSPEDARIA — QUEM NÃO CUMPRIU OU NÃO ACEITOU
+
+Se Gabriel não cumpriu o acordo, o responsável não oferece uma nova vaga.
+
+RESPONSÁVEL:
+— Você teve uma oportunidade. Não vou oferecer outra agora.
+
+RESULTADO:
+- A hospedaria não oferece novo trabalho neste momento.
+- O responsável mantém distância.
+- Essa recusa não impede Gabriel de procurar outros lugares em Estuter.
+
+A4-D — A CARGA QUE NÃO CHEGOU
+
+Se Gabriel aceitou voltar ao mercado para trabalhar com Breno, chega
+na manhã seguinte. O comerciante está irritado: a carga ainda não apareceu.
+
+BRENO:
+— Era para estar aqui antes do sol nascer.
+
+GABRIEL:
+— Aconteceu alguma coisa?
+
+BRENO:
+— Não sei. O transportador não chegou e ninguém trouxe notícia.
+
+Breno não acusa ninguém. Apenas pede que Gabriel espere enquanto
+confere os registros da entrega.
+
+RESULTADO:
+- O trabalho ainda não pode ser realizado.
+- Gabriel não recebe pagamento.
+- Breno pode pedir ajuda para verificar o registro da carga.
+- A ausência do transportador é uma informação nova, não uma prova
+  de ligação com os desaparecimentos.
+
+A4-E — O REGISTRO DA ENTREGA
+
+Se Gabriel aceitar ajudar Breno, recebe uma folha com o número da carga,
+o nome parcial do transportador e a última parada conhecida.
+
+Breno:
+— Não quero que você vá atrás de ninguém. Só confira se a informação
+  bate com o livro de entregas da guilda.
+
+Gabriel pode levar o registro até a guilda ou devolver a folha.
+
+RESULTADO:
+- A tarefa é de conferência, não de investigação perigosa.
+- Se a informação for conferida, Breno paga o valor combinado em uma
+  cena posterior.
+- Não conceder pagamento antes da conferência.
+- O nome parcial não deve ser completado por suposição.
+
+CONTINUIDADE DE QUEM DEIXOU ESTUTER
+
+Se Gabriel deixou a vila por uma das rotas A2-F3 ou A3-F3, ele chega
+a uma bifurcação maior. Uma placa indica três direções: Estuter,
+Posto de Várzea e uma estrada sem identificação.
+
+QUARTA ESCOLHA — NA BIFURCAÇÃO:
+
+A) Seguir em direção ao Posto de Várzea.
+B) Voltar para Estuter.
+C) Seguir pela estrada sem identificação.
+
+A4-F — SEGUIR PARA O POSTO
+
+Gabriel segue a estrada indicada. O caminho tem marcas de rodas e pegadas
+de viajantes. Depois de algum tempo, encontra uma placa menor confirmando
+que o posto ainda está adiante.
+
+RESULTADO:
+- Gabriel avança na direção do Posto de Várzea.
+- Ainda não chegou ao destino.
+- Não recebe comida ou abrigo.
+- O trajeto pode ser interrompido por acontecimentos próprios dessa rota.
+
+A4-G — VOLTAR PARA ESTUTER
+
+Gabriel retorna à vila. As pessoas continuam ocupadas com suas tarefas.
+Ninguém parece ter notado sua ausência.
+
+RESULTADO:
+- Gabriel volta a ter acesso às oportunidades de Estuter.
+- Não recebe recursos por retornar.
+- Os trabalhos perdidos não são automaticamente recuperados.
+
+A4-H — ESTRADA SEM IDENTIFICAÇÃO
+
+Gabriel escolhe o caminho sem placa. A estrada fica estreita e a vegetação
+se aproxima das margens. Depois de algum tempo, ele encontra uma carroça
+parada, sem ninguém por perto.
+
+RESULTADO:
+- Gabriel encontra uma carroça abandonada.
+- Não sabe quem é o dono nem por que ela está ali.
+- Não recebe itens ou recursos automaticamente.
+- A próxima escolha deve decidir se observa, chama por alguém ou se afasta.
+
+============================================================
+CAMINHO B — A FLORESTA E OS SINAIS DE PRESENÇA
+============================================================
+
+B4-A — VOLTAR AO RIACHO
+
+Se Gabriel recuou até o riacho ou decidiu retornar a ele, encontra
+a água mais turva do que antes. Há marcas de chuva recente na margem.
+
+Ele percebe um pedaço de tecido preso em um galho baixo.
+Não sabe se foi deixado por um viajante ou levado pela correnteza.
+
+QUARTA ESCOLHA:
+
+A) Examinar o tecido.
+B) Seguir o riacho na direção contrária.
+C) Procurar um lugar para passar a noite.
+
+B4-A1 — EXAMINAR O TECIDO
+
+Gabriel retira o tecido do galho. É parte de uma faixa simples,
+sem símbolo ou identificação. Há um pequeno rasgo na extremidade.
+
+RESULTADO:
+- Gabriel encontra um pedaço de tecido sem valor confirmado.
+- Não descobre a quem pertence.
+- Não recebe comida ou dinheiro.
+- Pode guardar o tecido ou deixá-lo no local.
+
+B4-A2 — SEGUIR A ÁGUA
+
+Gabriel acompanha o riacho até encontrar uma passagem entre pedras.
+O caminho leva a uma área menos fechada, onde há marcas de rodas antigas.
+
+RESULTADO:
+- Gabriel encontra sinais de passagem de uma carroça.
+- Não sabe quando ela passou.
+- A trilha segue para fora da parte mais densa da floresta.
+- Ainda não chegou a uma estrada principal.
+
+B4-A3 — PROCURAR ABRIGO
+
+Gabriel procura uma área protegida do vento e encontra uma cavidade
+entre raízes e pedras. Não é confortável, mas permite que ele descanse
+por algumas horas.
+
+RESULTADO:
+- Gabriel encontra abrigo temporário.
+- Não recebe comida.
+- O descanso não recupera automaticamente todas as condições físicas.
+- A floresta continua sendo um local de risco.
+
+B4-B — A FORMA NA VEGETAÇÃO
+
+Se Gabriel viu uma forma se movendo ao longe, pode seguir a faixa
+de vegetação amassada que encontrou.
+
+A trilha termina perto de uma área rochosa. Há marcas no chão,
+mas nenhuma presença visível.
+
+QUARTA ESCOLHA:
+
+A) Examinar as marcas.
+B) Contornar a área rochosa.
+C) Voltar para o local onde viu a forma.
+
+B4-B1 — EXAMINAR AS MARCAS
+
+As marcas são irregulares e aparecem em intervalos diferentes.
+Gabriel não consegue concluir se foram feitas por um animal grande,
+por uma pessoa carregando peso ou por outra coisa.
+
+RESULTADO:
+- Gabriel encontra sinais difíceis de identificar.
+- Não confirma a presença de monstros.
+- Não encontra equipamento ou comida.
+- A pista permanece inconclusiva.
+
+B4-B2 — CONTORNAR AS PEDRAS
+
+Gabriel evita atravessar a área e contorna as pedras.
+Do outro lado, encontra uma trilha estreita que desce até uma estrada
+de terra pouco movimentada.
+
+RESULTADO:
+- Gabriel encontra uma possível saída da floresta.
+- Ainda não sabe onde a estrada termina.
+- Não recebe recursos.
+- Pode seguir a estrada ou procurar um ponto mais alto para observar.
+
+B4-B3 — VOLTAR AO LOCAL
+
+Gabriel retorna ao ponto onde viu a forma.
+Não encontra ninguém. A vegetação continua amassada, mas o vento
+já começa a apagar alguns sinais.
+
+RESULTADO:
+- A forma não é encontrada.
+- Gabriel perde tempo voltando ao local.
+- Não descobre a identidade do que viu.
+- Pode abandonar a busca ou continuar procurando.
+
+B4-C — A VOZ DESCONHECIDA
+
+Se Gabriel ouviu a voz que pediu para ele não se aproximar,
+a resposta não vem novamente de imediato.
+
+Gabriel espera. Depois de algum tempo, uma pessoa aparece entre as árvores.
+É uma jovem viajante chamada Lysa, carregando uma bolsa de tecido.
+Ela mantém distância.
+
+LYSA:
+— Você está sozinho?
+
+GABRIEL:
+— Estou.
+
+LYSA:
+— Então não devia ficar chamando qualquer pessoa no meio da mata.
+
+GABRIEL:
+— Foi você que respondeu?
+
+LYSA:
+— Fui. E ainda não decidi se foi uma boa ideia.
+
+QUARTA ESCOLHA:
+
+A) Contar que fugiu de ForKen.
+B) Perguntar por que ela está sozinha na floresta.
+C) Encerrar a conversa e seguir outro caminho.
+
+B4-C1 — CONTAR SOBRE FORKEN
+
+Gabriel conta apenas que esteve preso no Reino ForKen e conseguiu escapar.
+Lysa não demonstra pena, mas presta atenção.
+
+LYSA:
+— Já ouvi histórias sobre os prisioneiros de lá. Não sei o que é verdade.
+
+RESULTADO:
+- Lysa conhece parte do passado de Gabriel.
+- Ela não promete ajudá-lo.
+- A conversa pode construir confiança se Gabriel respeitar os limites dela.
+- Nenhum item ou abrigo é concedido.
+
+B4-C2 — PERGUNTAR SOBRE LYSA
+
+Lysa responde que estava acompanhando uma rota de viajantes,
+mas se separou do grupo depois de uma discussão.
+
+LYSA:
+— Não estou perdida. Só não quero voltar com eles agora.
+
+RESULTADO:
+- Gabriel descobre que Lysa estava com um grupo de viajantes.
+- Não sabe onde o grupo está.
+- Lysa não se torna aliada automaticamente.
+- A informação pode ajudar a entender a região.
+
+B4-C3 — ENCERRAR A CONVERSA
+
+Gabriel percebe que Lysa não quer se aproximar e decide partir.
+Ela não tenta impedi-lo.
+
+LYSA:
+— Se encontrar a estrada, siga para o norte. Mas não viaje depois
+  que escurecer.
+
+RESULTADO:
+- Gabriel encerra o contato sem conflito.
+- Recebe uma indicação geral da direção norte.
+- Lysa não acompanha o protagonista.
+- Não há amizade ou promessa entre os dois.
+
+B4-D — O POSSÍVEL ACAMPAMENTO
+
+Se Gabriel encontrou fumaça, ele se aproxima apenas até conseguir
+observar uma pequena estrutura de madeira.
+
+Há uma panela vazia do lado de fora e marcas de passos recentes.
+Ninguém aparece.
+
+QUARTA ESCOLHA:
+
+A) Chamar de longe.
+B) Observar por mais tempo.
+C) Não se aproximar e seguir a trilha das rodas.
+
+B4-D1 — CHAMAR DE LONGE
+
+Gabriel chama, mas ninguém responde.
+Uma porta de madeira se move com o vento.
+
+RESULTADO:
+- Não há resposta confirmada.
+- O acampamento pode estar vazio ou seus ocupantes podem estar ausentes.
+- Gabriel não recebe abrigo ou comida.
+- Não deve entrar sem uma nova decisão.
+
+B4-D2 — OBSERVAR
+
+Gabriel espera por algum tempo. Um viajante aparece carregando lenha,
+olha em volta e entra na estrutura sem perceber Gabriel.
+
+RESULTADO:
+- Gabriel confirma que alguém usa o acampamento.
+- Não conhece o viajante.
+- Não sabe se será bem recebido.
+- A próxima ação deve definir se tenta conversar ou deixa o local.
+
+B4-D3 — SEGUIR AS MARCAS DE RODAS
+
+Gabriel encontra uma trilha que parece seguir na direção de uma estrada.
+As marcas são antigas, mas ainda visíveis em alguns trechos.
+
+RESULTADO:
+- Gabriel encontra uma direção para sair da floresta.
+- Não chega imediatamente ao Posto de Várzea.
+- Não recebe recursos.
+- A trilha poderá levar a uma estrada usada por viajantes.
+
+============================================================
+CAMINHO C — ESTRADA, CARROÇAS E DESCONHECIDOS
+============================================================
+
+C4-A — A ANOTAÇÃO INCOMPLETA
+
+Se Gabriel encontrou a anotação rasgada na construção, pode procurar
+o destino mencionado ou mostrar o papel a alguém que conheça a região.
+
+QUARTA ESCOLHA:
+
+A) Levar a anotação até Estuter.
+B) Procurar o destino por conta própria.
+C) Deixar a anotação e seguir pela estrada.
+
+C4-A1 — LEVAR A ANOTAÇÃO A ESTUTER
+
+Gabriel retorna à vila e procura alguém que conheça as rotas comerciais.
+Um funcionário da guilda observa o papel.
+
+FUNCIONÁRIO:
+— Está incompleto. Não dá para confirmar o destino.
+
+RESULTADO:
+- Gabriel descobre que a anotação não basta para identificar o local.
+- A guilda não abre uma investigação formal.
+- O papel pode ser guardado como pista.
+- Gabriel não recebe pagamento.
+
+C4-A2 — PROCURAR O DESTINO
+
+Gabriel tenta comparar o nome incompleto com as placas da estrada.
+Encontra duas indicações parecidas, mas nenhuma corresponde com certeza.
+
+RESULTADO:
+- Gabriel não identifica o destino.
+- Descobre que há mais de uma rota possível.
+- Não deve escolher uma como correta sem outra evidência.
+- Pode voltar à estrada principal.
+
+C4-A3 — DEIXAR A ANOTAÇÃO
+
+Gabriel decide não gastar mais tempo com o papel.
+Continua pela estrada e encontra uma placa indicando o Posto de Várzea.
+
+RESULTADO:
+- Gabriel abandona a investigação da anotação.
+- Encontra a direção do Posto de Várzea.
+- Não recebe recursos.
+- A pista deixa de estar disponível se o jogador não tiver guardado uma cópia.
+
+C4-B — O POSTO DE TRANSPORTE
+
+Se Gabriel seguiu a carroça até o posto de transporte, observa funcionários
+conferindo caixas e registrando entregas.
+
+Um funcionário percebe sua presença.
+
+FUNCIONÁRIO:
+— Está procurando alguém?
+
+GABRIEL:
+— Só tentando entender para onde essa estrada vai.
+
+FUNCIONÁRIO:
+— Para Várzea, se continuar ao norte. Mas o posto de transporte não
+  é lugar para ficar parado.
+
+QUARTA ESCOLHA:
+
+A) Perguntar como chegar ao Posto de Várzea.
+B) Oferecer ajuda com as entregas.
+C) Ir embora sem chamar mais atenção.
+
+C4-B1 — PERGUNTAR A DIREÇÃO
+
+O funcionário aponta a estrada e explica que o posto fica depois
+de uma ponte de pedra.
+
+RESULTADO:
+- Gabriel recebe uma direção clara.
+- Não recebe transporte ou comida.
+- O funcionário não assume responsabilidade por ele.
+- O Posto de Várzea passa a ser um destino conhecido.
+
+C4-B2 — OFERECER AJUDA
+
+O funcionário explica que não pode contratar alguém sem autorização
+do responsável pelo transporte. Pede que Gabriel procure o escritório.
+
+RESULTADO:
+- Gabriel descobre onde fica o escritório.
+- Nenhum trabalho é aceito ainda.
+- Não recebe pagamento.
+- O posto de transporte permanece uma opção, não um aliado.
+
+C4-B3 — IR EMBORA
+
+Gabriel se afasta do posto e volta à estrada.
+A placa para Várzea continua visível.
+
+RESULTADO:
+- Gabriel evita contato com os funcionários.
+- Mantém a direção do Posto de Várzea como possibilidade.
+- Não recebe recursos.
+- Nenhuma relação é criada.
+
+C4-C — O VIAJANTE NA ESTRADA
+
+Se Gabriel encontrou o homem com o pequeno carrinho, pode tentar conversar.
+
+GABRIEL:
+— Está indo para algum lugar próximo?
+
+VIAJANTE:
+— Depende de quem pergunta.
+
+GABRIEL:
+— Só estou procurando uma vila.
+
+VIAJANTE:
+— Então siga até a ponte. Se continuar depois dela, vai encontrar
+  o Posto de Várzea.
+
+QUARTA ESCOLHA:
+
+A) Perguntar se pode acompanhar o viajante.
+B) Agradecer e seguir sozinho.
+C) Perguntar sobre os desaparecimentos.
+
+C4-C1 — PEDIR PARA ACOMPANHAR
+
+O viajante observa Gabriel e pensa por alguns segundos.
+
+VIAJANTE:
+— Pode caminhar atrás do carrinho. Não mexa nas minhas coisas
+  e não espere que eu resolva seus problemas.
+
+RESULTADO:
+- O viajante permite que Gabriel acompanhe o carrinho até a ponte.
+- Não oferece comida nem abrigo.
+- A confiança é limitada e depende do comportamento do protagonista.
+- Se Gabriel desrespeitar o acordo, o viajante pode mandá-lo embora.
+
+C4-C2 — SEGUIR SOZINHO
+
+Gabriel agradece e continua pela estrada.
+O viajante segue em outra direção.
+
+RESULTADO:
+- Gabriel mantém sua independência.
+- Recebe a direção da ponte.
+- Não cria vínculo com o viajante.
+- O caminho para Várzea continua disponível.
+
+C4-C3 — PERGUNTAR SOBRE OS DESAPARECIMENTOS
+
+O viajante para de empurrar o carrinho.
+
+VIAJANTE:
+— Não gosto de falar disso. Já perdi tempo demais com gente
+  que queria saber mais do que devia.
+
+GABRIEL:
+— Você sabe alguma coisa?
+
+VIAJANTE:
+— Sei que algumas rotas deixaram de ser usadas. Isso é tudo.
+
+RESULTADO:
+- Gabriel descobre que certas rotas comerciais foram abandonadas.
+- Não recebe nomes ou provas.
+- O viajante encerra o assunto.
+- A informação pode ser comparada com relatos de Estuter no futuro.
+
+============================================================
+PARTE 7 — O POSTO DE VÁRZEA
+============================================================
+
+CONDIÇÃO DE ACESSO:
+Esta parte só aparece quando o histórico do jogador confirma que Gabriel
+chegou ao Posto de Várzea por uma das rotas anteriores. A chegada deve
+respeitar o estado físico, os recursos e os contatos que ele realmente possui.
+
+CENA DE CHEGADA
+
+A estrada atravessa uma ponte antiga de pedra.
+Do outro lado, há uma construção cercada por uma paliçada baixa.
+Duas carroças estão paradas perto de um galpão. Algumas pessoas conversam
+perto de uma fogueira controlada.
+
+Uma placa de madeira indica:
+
+POSTO DE VÁRZEA — PARADA DE VIAJANTES
+
+Gabriel percebe que o lugar não é grande o bastante para ser uma vila.
+Também não parece abandonado.
+
+Um homem sentado perto da entrada observa quem chega.
+Ele usa um casaco gasto e mantém um livro de registros sobre os joelhos.
+
+RESPONSÁVEL:
+— Vai passar ou está procurando alguém?
+
+GABRIEL:
+— Ainda não sei.
+
+RESPONSÁVEL:
+— Então descubra antes de escurecer. Aqui ninguém fica sem motivo.
+
+O homem volta a olhar o livro.
+
+PRIMEIRA ESCOLHA NO POSTO:
+
+A) Perguntar se existe trabalho.
+B) Perguntar se há algum lugar para descansar.
+C) Perguntar sobre as estradas e os viajantes desaparecidos.
+
+VÁRZEA-A — PROCURAR TRABALHO
+
+O responsável explica que o posto precisa de ajuda para tarefas simples,
+mas não contrata qualquer pessoa sem saber o que ela consegue fazer.
+
+RESPONSÁVEL:
+— Posso precisar de alguém para organizar as cargas. Também tem limpeza
+  e pequenos recados. Nada disso paga muito.
+
+GABRIEL:
+— Eu aceito.
+
+RESPONSÁVEL:
+— Não tão rápido. Primeiro quero saber se você consegue cumprir
+  o que promete.
+
+QUARTA ESCOLHA DO POSTO:
+
+A) Aceitar a organização das cargas.
+B) Perguntar sobre os recados.
+C) Recusar e procurar outra coisa.
+
+VÁRZEA-A1 — ORGANIZAR AS CARGAS
+
+O responsável mostra três áreas de armazenamento.
+Gabriel precisa separar os volumes de acordo com as marcas dos comerciantes.
+Uma caixa está sem identificação e deve ficar isolada até alguém reconhecê-la.
+
+RESULTADO:
+- Se Gabriel separar corretamente as cargas, conclui o serviço.
+- O pagamento é definido e entregue somente na conferência final.
+- A caixa sem identificação permanece isolada.
+- O responsável avalia o cuidado do protagonista, não sua força.
+
+VÁRZEA-A2 — FAZER RECADOS
+
+O responsável entrega uma mensagem fechada para uma comerciante
+que está no outro lado do posto.
+
+RESPONSÁVEL:
+— Entregue diretamente a ela. Não precisa abrir.
+
+RESULTADO:
+- Gabriel recebe uma tarefa de entrega.
+- A recompensa só é concedida quando a destinatária confirmar o recebimento.
+- Abrir ou perder a mensagem pode encerrar a oportunidade.
+- O conteúdo não deve ser revelado antes de uma escolha que justifique isso.
+
+VÁRZEA-A3 — RECUSAR O TRABALHO
+
+Gabriel agradece e se afasta.
+O responsável não insiste.
+
+RESULTADO:
+- Nenhum trabalho é aceito.
+- Nenhum pagamento é recebido.
+- Gabriel pode procurar descanso ou conversar com viajantes.
+- O responsável não considera a recusa uma ofensa.
+
+VÁRZEA-B — PROCURAR DESCANSO
+
+O responsável explica que existe um salão comum.
+O espaço é simples e só pode ser usado por quem paga ou presta um serviço.
+
+RESPONSÁVEL:
+— Se não tem dinheiro, posso deixar você ficar um pouco na área comum.
+  A noite inteira é outra conversa.
+
+QUARTA ESCOLHA:
+
+A) Perguntar se pode trabalhar pelo descanso.
+B) Pagar, se tiver moedas suficientes e o preço tiver sido informado.
+C) Aceitar apenas a pausa temporária.
+
+VÁRZEA-B1 — TRABALHAR PELO DESCANSO
+
+O responsável oferece uma tarefa curta de limpeza.
+O acordo é explicado antes de Gabriel aceitar.
+
+RESULTADO:
+- Se concluir o serviço, recebe permissão para descansar no salão naquela noite.
+- Não recebe dinheiro.
+- Se abandonar a tarefa, não recebe o descanso combinado.
+- O posto não se torna um lar permanente.
+
+VÁRZEA-B2 — PAGAR PELO DESCANSO
+
+O responsável informa o preço antes de cobrar.
+O sistema deve verificar se Gabriel realmente possui o valor.
+
+RESULTADO:
+- Se tiver moedas suficientes e confirmar o pagamento, recebe acesso
+  ao salão comum.
+- O valor exato deve ser registrado no inventário.
+- Se não tiver o valor, a opção não pode ser confirmada.
+- Não permitir saldo negativo ou cobrança inventada.
+
+VÁRZEA-B3 — ACEITAR A PAUSA
+
+Gabriel permanece na área comum enquanto o posto está aberto.
+Pode sentar e recuperar o fôlego, mas precisa sair quando o responsável
+fechar o espaço.
+
+RESULTADO:
+- Gabriel consegue descansar por pouco tempo.
+- Não recebe cama ou abrigo noturno.
+- Não paga por algo que não recebeu.
+- O posto não assume responsabilidade por ele durante a noite.
+
+VÁRZEA-C — PERGUNTAR SOBRE OS DESAPARECIMENTOS
+
+O responsável fecha o livro e observa Gabriel.
+
+RESPONSÁVEL:
+— Quem anda perguntando isso por aqui?
+
+GABRIEL:
+— Ouvi falar de viajantes que não chegaram ao destino.
+
+RESPONSÁVEL:
+— Isso acontece. Nem sempre pelo mesmo motivo.
+
+GABRIEL:
+— E ninguém investiga?
+
+RESPONSÁVEL:
+— A guilda registra ocorrências. Os comerciantes protegem as próprias cargas.
+  E quem vive na estrada aprende a não fazer perguntas sem necessidade.
+
+QUARTA ESCOLHA:
+
+A) Perguntar se existe um registro público.
+B) Contar o que ouviu em Estuter ou na estrada, se realmente ouviu.
+C) Encerrar o assunto.
+
+VÁRZEA-C1 — PROCURAR O REGISTRO
+
+O responsável indica uma pequena sala onde ficam avisos de transporte.
+Gabriel encontra registros de rotas atrasadas, entregas canceladas
+e alguns relatos sem conclusão.
+
+Um nome aparece mais de uma vez, mas as anotações não explicam o motivo.
+
+RESULTADO:
+- Gabriel encontra registros de problemas nas estradas.
+- Não encontra prova de uma única causa para os desaparecimentos.
+- O nome repetido deve ser registrado exatamente como aparece no documento.
+- Não transformar a descoberta em uma acusação.
+
+VÁRZEA-C2 — COMPARTILHAR O QUE SABE
+
+Se Gabriel realmente ouviu relatos em Estuter, viu a carroça ou conversou
+com viajantes, pode contar somente o que presenciou ou ouviu.
+O responsável compara as informações com o livro.
+
+RESPONSÁVEL:
+— Algumas coisas parecem combinar. Mas ainda não temos certeza.
+
+RESULTADO:
+- O responsável recebe informações que Gabriel realmente possui.
+- Informações não descobertas não podem ser mencionadas.
+- O livro pode confirmar semelhanças, mas não prova ligação entre os casos.
+- A relação com o responsável pode melhorar um pouco se Gabriel for honesto.
+
+VÁRZEA-C3 — ENCERRAR O ASSUNTO
+
+Gabriel percebe que não conseguirá mais informações naquele momento.
+O responsável volta ao livro.
+
+RESULTADO:
+- A conversa termina sem conflito.
+- Nenhuma pista nova é registrada.
+- O responsável não passa a desconfiar de Gabriel apenas por ele perguntar.
+- O jogador pode procurar trabalho ou descanso.
+
+============================================================
+PARTE 8 — O INCIDENTE DA CARGA
+============================================================
+
+CONDIÇÃO:
+Esta parte acontece apenas depois que Gabriel passou algum tempo no Posto
+de Várzea e teve oportunidade de observar sua rotina. Não ocorre no mesmo
+instante da chegada e não deve ignorar tarefas, descanso ou escolhas pendentes.
+
+Durante uma tarde nublada, uma carroça chega ao posto sem a carga esperada.
+O condutor está cansado e pede para falar com o responsável.
+
+CONDUTOR:
+— A entrega foi interrompida. Não consegui trazer tudo.
+
+RESPONSÁVEL:
+— O que aconteceu?
+
+CONDUTOR:
+— A estrada estava bloqueada. Encontrei marcas perto da ponte velha.
+  Não fiquei para descobrir mais.
+
+O responsável pede que os viajantes mantenham distância da estrada
+até entenderem a situação.
+
+Gabriel percebe que algumas pessoas começam a discutir.
+Um comerciante acusa o condutor de ter perdido a carga. O condutor
+responde que não arriscaria a vida por caixas.
+
+Nenhum deles apresenta provas suficientes.
+
+ESCOLHA PRINCIPAL:
+
+A) Permanecer no posto e ajudar a organizar as pessoas.
+B) Conversar com o condutor para entender o que aconteceu.
+C) Não se envolver e cuidar das próprias necessidades.
+
+INCIDENTE-A — AJUDAR A ORGANIZAR
+
+Gabriel ajuda o responsável a manter a passagem livre e separar
+as pessoas que discutem. Não tenta decidir quem está certo.
+
+RESPONSÁVEL:
+— Obrigado. Não precisamos de mais confusão.
+
+RESULTADO:
+- Gabriel ajuda a evitar que a discussão aumente.
+- O responsável percebe sua postura.
+- Não recebe pagamento automático.
+- A carga continua desaparecida.
+- Nenhuma culpa é atribuída ao condutor.
+
+INCIDENTE-B — CONVERSAR COM O CONDUTOR
+
+O condutor aceita conversar, desde que Gabriel não atrapalhe seu descanso.
+
+CONDUTOR:
+— Eu vi marcas no barro. Não sei de quem eram.
+  Também ouvi alguma coisa perto das árvores, mas não vi ninguém.
+
+GABRIEL:
+— Você acha que foi um ataque?
+
+CONDUTOR:
+— Acho que não tenho informação suficiente para dizer isso.
+
+RESULTADO:
+- Gabriel descobre que havia marcas e um som na região da ponte velha.
+- Não sabe o que provocou o bloqueio.
+- O condutor não confirma a presença de monstros ou criminosos.
+- A informação pode orientar uma investigação futura.
+
+INCIDENTE-C — NÃO SE ENVOLVER
+
+Gabriel se afasta da discussão e procura um lugar tranquilo.
+O responsável não o repreende.
+
+RESULTADO:
+- Gabriel não participa do incidente.
+- Não ganha nem perde confiança com os envolvidos.
+- Continua podendo usar os serviços disponíveis no posto, conforme seus recursos.
+- A informação sobre a carga pode ser descoberta depois por outra fonte.
+
+============================================================
+PARTE 9 — O PRIMEIRO GRANDE PONTO DE DECISÃO
+============================================================
+
+Depois do incidente, o responsável reúne quem está no posto.
+Ele explica que a ponte velha precisa ser verificada antes que outras cargas
+sejam enviadas por aquela rota.
+
+RESPONSÁVEL:
+— Não vou mandar ninguém sem preparo. Também não vou obrigar ninguém
+  a sair daqui. Mas precisamos descobrir se a estrada pode ser usada.
+
+Um viajante sugere esperar a guilda. Outro diz que a demora pode prejudicar
+os comerciantes. O condutor permanece em silêncio.
+
+Gabriel entende que essa decisão pode mudar como as pessoas do posto
+passarão a tratá-lo.
+
+CONDIÇÃO:
+O jogador só recebe esta escolha se tiver permanecido no Posto de Várzea
+até a reunião. Se tiver deixado o local, a história continua pela rota
+correspondente e não força seu retorno.
+
+ESCOLHA:
+
+A) Oferecer-se para acompanhar um grupo autorizado até a ponte velha.
+B) Recomendar que esperem a guilda e não saiam sem apoio.
+C) Deixar o Posto de Várzea antes que a situação piore.
+
+PONTO-A — ACOMPANHAR O GRUPO
+
+O responsável explica que Gabriel não irá sozinho.
+Um viajante experiente e um funcionário do posto farão parte do grupo.
+A tarefa será observar a estrada e retornar se houver risco.
+
+RESPONSÁVEL:
+— Você não precisa provar nada para ninguém. Se a situação estiver ruim,
+  voltamos. Entendeu?
+
+GABRIEL:
+— Entendi.
+
+RESULTADO:
+- Gabriel se oferece para acompanhar uma verificação organizada.
+- A saída ainda depende da preparação e da confirmação dos demais.
+- Não recebe arma ou equipamento sem registro de entrega.
+- A confiança do responsável aumenta apenas de forma limitada.
+
+PONTO-B — ESPERAR A GUILDA
+
+Gabriel diz que o posto não deveria enviar pessoas sem informações.
+O responsável considera a sugestão.
+
+RESPONSÁVEL:
+— Pode ser a decisão mais segura. Mas vai atrasar as entregas.
+
+RESULTADO:
+- O posto envia um pedido de apoio à guilda.
+- Gabriel não participa de uma saída imediata.
+- Alguns comerciantes ficam frustrados com a demora.
+- O responsável reconhece que Gabriel apresentou um argumento prudente.
+- A espera pode trazer novas informações ou novos problemas.
+
+PONTO-C — DEIXAR O POSTO
+
+Gabriel decide que não quer se envolver.
+Organiza o que realmente possui e deixa o posto pela estrada principal.
+
+RESULTADO:
+- Gabriel deixa o Posto de Várzea.
+- Não recebe recompensa por acontecimentos dos quais não participou.
+- Os personagens do posto seguem suas próprias decisões.
+- A história continua pela estrada, sem forçar o protagonista a voltar.
+
+============================================================
+REGRAS DE CONTINUIDADE — VERSÃO 4
+============================================================
+
+1. CHEGADA AO POSTO
+Registrar qual caminho levou Gabriel ao Posto de Várzea. A chegada não
+pode apagar os acontecimentos anteriores nem criar itens retroativos.
+
+2. ESTUTER
+Registrar trabalhos concluídos, pagamentos recebidos, acordos cumpridos
+e oportunidades perdidas. Breno, o atendente e o responsável da hospedaria
+não devem compartilhar informações que não receberam.
+
+3. FLORESTA
+Registrar separadamente o contato com Lysa, o pedaço de tecido, as marcas
+no solo, a fumaça e qualquer trilha encontrada. Não colocar todos esses
+elementos no inventário de um mesmo jogador.
+
+4. ESTRADA
+Registrar a anotação incompleta, o posto de transporte, o viajante e
+a carroça abandonada apenas quando o jogador realmente encontrar cada um.
+
+5. POSTO DE VÁRZEA
+Registrar trabalho, descanso, pagamentos, mensagens e conversas.
+O posto não oferece abrigo gratuito permanente.
+
+6. INCIDENTE DA CARGA
+Nenhuma hipótese deve virar verdade sem confirmação. Marcas no chão,
+ruídos e atrasos são pistas, não provas de ataque.
+
+7. RELAÇÕES
+Confiança deve crescer ou diminuir por ações observáveis. Ser educado
+não cria amizade instantânea. Discordar de alguém não transforma
+automaticamente essa pessoa em inimiga.
+
+8. ESCOLHAS PERMANENTES
+Depois de confirmada, uma escolha não pode ser desfeita pelo jogador.
+O sistema deve avisar antes da confirmação quando a decisão tiver
+consequência permanente importante.
+
+9. RECURSOS
+Não inventar preço, pagamento, item ou equipamento. Quando uma cena
+depender de um valor ainda não definido, apresentar o valor antes
+da confirmação da compra ou do serviço.
+
+10. ROTAS
+As rotas podem se encontrar no Posto de Várzea somente se o jogador
+realmente chegar até lá. Quem escolher outro caminho continua em sua
+própria linha narrativa.
+
+============================================================
 ESTADO DO DOCUMENTO
 ============================================================
 
-Versão 3 — Consequências das terceiras escolhas.
+Versão 4 — Expansão até o primeiro grande ponto de decisão do Posto de Várzea.
 
-Esta etapa desenvolve os resultados imediatos das escolhas das rotas A, B e C,
-incluindo trabalhos, recursos, pistas e contatos. Nenhuma rota foi encerrada
-e nenhuma convergência entre caminhos foi criada.
+Esta versão acrescenta:
+- Continuação das oportunidades de Estuter.
+- Novos caminhos de exploração da floresta.
+- Consequências dos contatos na estrada.
+- Chegada condicional ao Posto de Várzea.
+- Trabalhos, descanso e registros do posto.
+- Incidente envolvendo uma carga atrasada.
+- Primeiro grande ponto de decisão sobre a ponte velha.
 
-As próximas cenas devem continuar a partir do resultado exato registrado
-para cada jogador, sem repetir acontecimentos ou conceder recompensas.
+Este é um marco intermediário do primeiro arco, não o encerramento
+da história. O desenvolvimento deve continuar a partir das consequências
+reais de cada escolha, mantendo as rotas que não chegaram ao posto ativas.
 
-FIM DO DOCUMENTO — VERSÃO 3
+FIM DO DOCUMENTO — VERSÃO 4
