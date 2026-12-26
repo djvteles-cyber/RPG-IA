@@ -377,6 +377,28 @@ async function main() {
 
   const campaign = await import(pathToFileURL(path.join(root, "alterion-campaign.mjs")));
   assert.equal(campaign.CAMPAIGN_VERSION, "3.4.0");
+  const missionRuntime = await import(pathToFileURL(path.join(root, "assets/js/core/mission-runtime.mjs")));
+  const runtimeOrder = ["mission-a", "mission-b", "mission-c"];
+  let runtimeState = missionRuntime.createMissionRuntime(runtimeOrder);
+  assert.equal(runtimeState.current, "mission-a");
+  const startedMission = missionRuntime.beginMission(runtimeState, "mission-a");
+  assert.equal(startedMission.ok, true);
+  runtimeState = startedMission.runtime;
+  const completedMission = missionRuntime.completeMission(runtimeState, "mission-a", "choice:mission-a");
+  assert.equal(completedMission.ok, true);
+  assert.equal(completedMission.nextMissionId, "mission-b");
+  const duplicateMission = missionRuntime.completeMission(completedMission.runtime, "mission-a", "choice:mission-a");
+  assert.equal(duplicateMission.duplicate, true, "Repeated mission events must not apply twice.");
+  assert.equal(duplicateMission.runtime.current, "mission-b", "A duplicate event must not move the campaign.");
+  const outOfOrderMission = missionRuntime.completeMission(completedMission.runtime, "mission-c");
+  assert.equal(outOfOrderMission.ok, false, "A future mission cannot be completed out of order.");
+  const recoveredRuntime = missionRuntime.reconcileMissionRuntime(
+    { current: "missing-mission", completed: ["mission-a"], status: "active" },
+    runtimeOrder,
+    ["mission-a"]
+  );
+  assert.equal(recoveredRuntime.current, "mission-b", "A broken current mission must recover to the next pending mission.");
+  assert.equal(recoveredRuntime.status, "ready");
   assert.match(campaign.WORLD.centralConflict, /justiça|sobreviventes/i, "The campaign focus must no longer be a family reunion.");
   assert.match(campaign.WORLD.canon.join(" "), /mãe e a irmã.*morreram.*presenciou/i, "The mother and sister must be canonically deceased and witnessed by the protagonist.");
 
@@ -385,6 +407,18 @@ async function main() {
   assert.equal(campaign.CHAPTERS[0].beats.length, 10);
 
   const save = campaign.createCampaign("validation-seed");
+  assert.equal(save.missionRuntime.current, save.currentMission, "The mission runtime and campaign pointer must start in sync.");
+  const legacyCampaignSave = campaign.createCampaign("legacy-save-test");
+  const legacyFirst = campaign.getMission(legacyCampaignSave);
+  const legacyChoice = legacyFirst.firstDecision.choices[0];
+  const legacyFollowup = legacyChoice.followups[0];
+  campaign.resolveChoice(legacyCampaignSave, legacyFirst.id, legacyChoice.id, legacyFollowup.id);
+  const legacyPayload = { ...legacyCampaignSave, version: "3.2.0", missionRuntime: undefined, missions: { stale: true } };
+  const migratedCampaign = campaign.migrateCampaign(legacyPayload);
+  assert.equal(migratedCampaign.completed.length, 1, "Migration must preserve completed missions.");
+  assert.equal(migratedCampaign.currentMission, "prologue-2", "Migration must resume at the next pending mission.");
+  assert.equal(migratedCampaign.missionRuntime.current, migratedCampaign.currentMission);
+  assert.deepEqual(migratedCampaign.missions, {}, "Cached mission definitions must be rebuilt on demand.");
 
 
   const otherSave = campaign.createCampaign("other-seed");
@@ -447,9 +481,16 @@ async function main() {
       assert.ok(!result.outcome.ending, "The time skip is a transition, not a campaign ending."); }
   }
   assert.equal(save.completed.length, 53);
+  assert.equal(save.missionRuntime.completed.length, 53, "The mission runtime must track every completed campaign mission.");
+  assert.equal(save.missionRuntime.current, null);
+  assert.equal(save.missionRuntime.status, "complete");
   assert.equal(campaign.getCampaignSummary(save).age, 16);
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "total"));
   assert.ok(!Object.hasOwn(campaign.getCampaignSummary(save), "percentage"));
+  const campaignUi = fs.readFileSync(path.join(root, "assets/js/pages/campaign/interface.mjs"), "utf8");
+  assert.ok(campaignUi.includes("api.migrateCampaign(saved)"), "Older campaign saves must migrate instead of silently resetting.");
+  assert.ok(campaignUi.includes("resolvingChoice"), "The campaign UI must block duplicate rapid choice submissions.");
+  assert.ok(campaignUi.includes("não confirmou o salvamento"), "The UI must report when local persistence fails.");
   assert.ok(save.ending, "The campaign should calculate an ending after the final mission.");
   assert.equal(save.pathHistory.length, 53);
   assert.ok(save.pathScores.truth + save.pathScores.family + save.pathScores.alliance + save.pathScores.freedom > 0);
