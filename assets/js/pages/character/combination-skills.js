@@ -167,10 +167,10 @@
     return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   }
   function renderSkillBook() {
-    const state = window.state;
+    const gameState = typeof state !== "undefined" ? state : window.state;
     const mount = document.getElementById("attributes");
-    if (!state?.player || !mount) return;
-    const profile = getCombinationProfile(state.player.race, state.player.role);
+    if (!gameState?.player || !mount) return;
+    const profile = getCombinationProfile(gameState.player.race, gameState.player.role);
     let card = document.getElementById("combinationSkillBook");
     if (!profile) {
       card?.remove();
@@ -182,7 +182,7 @@
       card.className = "origin-card";
       mount.appendChild(card);
     }
-    const level = Number(state.player.level || 1);
+    const level = Number(gameState.player.level || 1);
     const unlocked = profile.abilities.filter(skill => level >= skill.unlockLevel).length;
     card.innerHTML = '<b>Habilidades da combinação · ' + escapeHtml(profile.race) + ' + ' + escapeHtml(profile.class) + '</b>' +
       '<p>' + escapeHtml(profile.identity) + '</p>' +
