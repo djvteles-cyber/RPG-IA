@@ -10,7 +10,7 @@ const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const browserSmoke = fs.readFileSync(path.join(__dirname, "browser-smoke.js"), "utf8");
 const publishWorkflow = fs.readFileSync(path.join(root, ".github/workflows/publicar-mythos-main.yml"), "utf8");
 assert.ok(publishWorkflow.includes("'alterion-story-v6.mjs'"), "Narrative module changes must trigger a deployment.");
-assert.ok(publishWorkflow.includes("cp alterion-story-v6.mjs _site/alterion-story-v6.mjs"), "The published artifact must include the V6 narrative module.");
+assert.ok(publishWorkflow.includes("cp alterion-story-v6.mjs _site/alterion-story-v6.mjs"), "The published artifact must include the V8 narrative module.");
 
 async function main() {
   const loaderPath = path.join(root, "assets/js/ui/page-loader.js");
@@ -464,6 +464,7 @@ async function main() {
     return choose(routeSave, 0);
   }
 
+  // V8 integration: exercise all route transitions without allowing cross-route leakage.
   // Part 16 must preserve the three selected routes.
   for (const [index, expected] of [[0,"16-A"],[1,"16-B"],[2,"16-C"]]) {
     const routeSave = makeAt("PARTE 16", "part16-" + index);
