@@ -112,7 +112,7 @@ window.ALTERION_CAMPAIGN = campaignApi;
     const note = victory
       ? "Durante a fuga, você venceu o guarda que bloqueava a passagem."
       : "Durante a fuga, você recuou do confronto e conseguiu escapar por outra passagem.";
-    campaign.nextSceneContext = [campaign.nextSceneContext, note].filter(Boolean).join("\\n\\n");
+    campaign.nextSceneContext = [campaign.nextSceneContext, note].filter(Boolean).join("\n\n");
     persistCampaign();
   }
   function render() {
