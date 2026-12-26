@@ -32,8 +32,14 @@ function findTarget(h,choice,after,optionIndex) {
   else if(h.kind==="part" && h.code==="PARTE 7") found=headings.filter(x=>x.index>after&&x.code==="VÁRZEA-"+letter);
   else if(h.kind==="part" && h.code==="PARTE 9") found=headings.filter(x=>x.index>after&&x.code==="PONTO-"+letter);
   else if(h.kind==="route") {
-    const wanted=h.code.slice(-1)+String(optionIndex+1);
-    found=headings.filter(x=>x.index>after&&x.code===wanted);
+    const route=h.code.slice(-1);
+    if(h.index<1800) {
+      const wanted=route+String(optionIndex+1);
+      found=headings.filter(x=>x.index>after&&x.code===wanted);
+    } else {
+      const wanted=route+"4-"+letter;
+      found=headings.filter(x=>x.index>after&&x.code===wanted);
+    }
   } else if(h.kind==="branch") {
     const prefix=h.code+"-"+letter;
     found=headings.filter(x=>x.index>after&&x.code===prefix);
