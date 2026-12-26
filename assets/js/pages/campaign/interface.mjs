@@ -79,7 +79,9 @@ window.ALTERION_CAMPAIGN = campaignApi;
       ["messenger_trip_accepted", "Você aceitou acompanhar o mensageiro."],
       ["ancient_marker_symbol_observed", "Você observou um símbolo antigo na estrada."],
       ["namar_depot_job_accepted", "Você aceitou um serviço no depósito de Namar."],
-      ["namar_farmer_job_accepted", "Você aceitou um serviço com o agricultor."]
+      ["namar_farmer_job_accepted", "Você aceitou um serviço com o agricultor."],
+      ["escape_guard_defeated", "Você venceu o guarda ForKen durante a fuga."],
+      ["escape_guard_evaded", "Você evitou o confronto e escapou por outra passagem."]
     ].filter(([flag]) => flags.has(flag)).map(([, label]) => label);
     const routeNames = { a: "Guilda de Estuter", b: "Floresta", c: "Estrada e carroças" };
     const route = campaign.initialRoute ? routeNames[campaign.initialRoute] : null;
@@ -88,6 +90,30 @@ window.ALTERION_CAMPAIGN = campaignApi;
       '<b>Relações</b><p>' + (relations.length ? relations.map(escapeHTML).join(" · ") : "Nenhuma relação mudou de nível até agora.") + '</p>' +
       '<b>Caminho escolhido</b><p>' + escapeHTML(route || "Ainda não definido") + (postRoute ? " · " + escapeHTML(postRoute) : "") + '</p>' +
       '<b>Registros importantes</b><p>' + (notes.length ? notes.map(escapeHTML).join(" · ") : "As consequências das primeiras escolhas aparecerão aqui.") + '</p>';
+  }
+  const escapeGuard = {
+    name: "Guarda ForKen",
+    description: "Um soldado tenta impedir sua saída durante a revolta.",
+    hp: 58,
+    attack: 9,
+    defense: 1,
+    xp: 45,
+    gold: 0
+  };
+  function recordEscapeEncounter(result) {
+    if (!campaign || (campaign.flags || []).includes("escape_combat_resolved")) return;
+    campaign.flags ||= [];
+    campaign.flags.push("escape_combat_resolved");
+    const victory = result?.result === "victory";
+    campaign.flags.push(victory ? "escape_guard_defeated" : "escape_guard_evaded");
+    campaign.worldState ||= {};
+    const key = victory ? "survival" : "freedom";
+    campaign.worldState[key] = (campaign.worldState[key] || 0) + 1;
+    const note = victory
+      ? "Durante a fuga, você venceu o guarda que bloqueava a passagem."
+      : "Durante a fuga, você recuou do confronto e conseguiu escapar por outra passagem.";
+    campaign.nextSceneContext = [campaign.nextSceneContext, note].filter(Boolean).join("\\n\\n");
+    persistCampaign();
   }
   function render() {
     if (!campaign || !api) return;
@@ -115,6 +141,61 @@ window.ALTERION_CAMPAIGN = campaignApi;
       const label = ending.id === "marco-de-sal" ? "Marco de Sal" : ending.id === "namar-continuacao" ? "Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : ending.id === "estrada-independente" ? "Estrada independente" : "Rota em aberto";
       panel.innerHTML = '<div class="eyebrow">' + label + '</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Seu progresso e suas decisões foram salvos. Esta rota continua em aberto.</p>';
       return;
+    }
+    const escapeCombatDone = (campaign.flags || []).includes("escape_combat_resolved");
+    if (mission.sourceCode === "PARTE 3" && !escapeCombatDone) {
+      const gameState = bridge()?.getState?.();
+      const activeCombat = gameState?.combat;
+      const lastBattle = gameState?.lastBattle;
+      if (!activeCombat && lastBattle?.enemy === "Guarda ForKen") {
+        recordEscapeEncounter(lastBattle);
+      }
+      if ((campaign.flags || []).includes("escape_combat_resolved")) {
+        // A batalha foi concluída antes de a tela ser atualizada.
+      } else if (activeCombat?.enemy === "Guarda ForKen") {
+        const intentLabels = {
+          strike: "Golpe direto: prepare-se para defender.",
+          charge: "Investida pesada: defenda ou interrompa com uma técnica.",
+          brace: "Postura defensiva: o inimigo reduzirá o dano recebido.",
+          recover: "Recuperação: o inimigo tentará recuperar vida."
+        };
+        const enemyPercent = Math.max(0, Math.min(100, activeCombat.hp / activeCombat.maxHp * 100));
+        const player = gameState.player;
+        const playerPercent = Math.max(0, Math.min(100, player.hp / player.maxHp * 100));
+        const manaPercent = Math.max(0, Math.min(100, player.energy / player.maxEnergy * 100));
+        const battleLog = (activeCombat.log || []).slice(-5).map(line => "<p>" + escapeHTML(line) + "</p>").join("");
+        panel.innerHTML =
+          '<div class="eyebrow">Combate da campanha · fuga de ForKen</div>' +
+          '<h2>Guarda ForKen</h2><p>O guarda bloqueia a passagem durante a revolta. Leia a intenção dele e escolha sua ação.</p>' +
+          '<div class="entry"><div class="row"><b>Guarda ForKen</b><span class="tag">Rodada ' + activeCombat.round + '</span></div>' +
+          '<div class="meter"><i style="width:' + enemyPercent + '%"></i></div><p class="tiny muted">' + activeCombat.hp + '/' + activeCombat.maxHp + ' vida</p>' +
+          '<p class="tiny">' + escapeHTML(intentLabels[activeCombat.intent] || "Observe o adversário.") + '</p></div>' +
+          '<div class="entry"><b>' + escapeHTML(player.name) + '</b><div class="meter"><i style="width:' + playerPercent + '%"></i></div><p class="tiny muted">' + player.hp + '/' + player.maxHp + ' vida</p>' +
+          '<div class="meter"><i style="width:' + manaPercent + '%"></i></div><p class="tiny muted">' + player.energy + '/' + player.maxEnergy + ' mana · Ritmo ' + activeCombat.momentum + '/3</p></div>' +
+          '<div class="row" style="flex-wrap:wrap;gap:8px">' +
+          '<button data-campaign-combat-action="attack">Atacar</button>' +
+          '<button data-campaign-combat-action="technique" ' + (player.energy < 20 ? "disabled" : "") + '>Técnica · 20 mana</button>' +
+          '<button data-campaign-combat-action="guard">Defender</button>' +
+          '<button data-campaign-combat-action="focus" ' + (player.energy >= player.maxEnergy ? "disabled" : "") + '>Concentrar</button>' +
+          '<button data-campaign-combat-action="burst" ' + (player.energy < 25 || activeCombat.momentum < 2 ? "disabled" : "") + '>Ruptura</button>' +
+          '<button class="danger" data-campaign-combat-retreat>Recuar</button></div>' +
+          '<div class="entry"><b>Registro do confronto</b>' + battleLog + '</div>';
+        return;
+      } else if (activeCombat) {
+        panel.innerHTML = '<div class="eyebrow">Combate em andamento</div><h2>Finalize o confronto atual</h2><p>Há outro combate ativo. Termine-o antes de continuar a fuga da campanha.</p><button id="campaignOpenBattle">Abrir combate</button>';
+        return;
+      } else {
+        panel.innerHTML =
+          '<div class="eyebrow">Combate da campanha · fuga de ForKen</div>' +
+          '<h2>A passagem está bloqueada</h2>' +
+          '<p>Durante a revolta, um guarda ForKen percebe sua tentativa de fuga e bloqueia a saída. Você está sem equipamento; use os recursos básicos do combate por turnos para abrir caminho.</p>' +
+          '<div class="entry"><b>Confronto obrigatório da história</b><p>O combate usa sua vida, mana e atributos atuais. Vencer concede experiência. Recuar também permite continuar a fuga, mas sem recompensa.</p></div>' +
+          '<button class="primary" id="campaignStartEscapeBattle">Enfrentar o guarda</button>';
+        return;
+      }
+    }
+    if (mission.sourceCode === "PARTE 3" && (campaign.flags || []).includes("escape_combat_resolved")) {
+      // O resultado do confronto fica registrado nas consequências da campanha.
     }
     const choices = mission.firstDecision.choices;
     let html = '<div class="eyebrow">' + (campaign.age===12 ? "Prólogo" : "O Eclipse Vermelho") + ' · ' + escapeHTML(mission.chapterTitle) + '</div><h2>' + escapeHTML(mission.title) + '</h2><p>' + escapeHTML(mission.premise) + '</p><div class="entry"><b>Objetivo</b><p>' + escapeHTML(mission.objective) + '</p><span class="tiny muted">Região: ' + escapeHTML(mission.region) + '</span></div><h3>Escolha como agir</h3>';
@@ -186,6 +267,50 @@ window.ALTERION_CAMPAIGN = campaignApi;
     }
   }
   section.addEventListener("click", event => {
+    if (event.target.closest("#campaignStartEscapeBattle")) {
+      const b = bridge();
+      const gameState = b?.getState?.();
+      if (!b || !gameState) return;
+      const message = b.startCombat(escapeGuard);
+      b.say("Campanha", message);
+      b.render();
+      render();
+      persistCampaign();
+      return;
+    }
+    if (event.target.closest("#campaignOpenBattle")) {
+      window.ALTERION_BATTLE_UI?.open?.();
+      return;
+    }
+    const combatActionButton = event.target.closest("[data-campaign-combat-action]");
+    if (combatActionButton) {
+      const b = bridge();
+      const gameState = b?.getState?.();
+      if (!b || !gameState?.combat) return;
+      const message = b.combatAction(combatActionButton.dataset.campaignCombatAction);
+      b.say("Combate", message);
+      b.render();
+      if (!gameState.combat && gameState.lastBattle?.enemy === "Guarda ForKen") {
+        recordEscapeEncounter(gameState.lastBattle);
+      }
+      render();
+      persistCampaign();
+      return;
+    }
+    if (event.target.closest("[data-campaign-combat-retreat]")) {
+      const b = bridge();
+      const gameState = b?.getState?.();
+      if (!b || !gameState?.combat) return;
+      const message = b.retreatCombat();
+      b.say("Combate", message);
+      b.render();
+      if (gameState.lastBattle?.enemy === "Guarda ForKen") {
+        recordEscapeEncounter(gameState.lastBattle);
+      }
+      render();
+      persistCampaign();
+      return;
+    }
     const approachButton = event.target.closest("[data-campaign-approach]");
     const followButton = event.target.closest("[data-campaign-followup]");
     if (approachButton) {
