@@ -4,7 +4,7 @@
  * Campanha baseada nas rotas narrativas da V6, com escolhas permanentes.
  */
 import { STORY_NODES, STORY_NEXT, STORY_START, STORY_VERSION } from "./alterion-story-v6.mjs";
-export const CAMPAIGN_VERSION="6.0.0";
+export const CAMPAIGN_VERSION="8.0.0";
 export const CAMPAIGN_TITLE="O Eclipse Vermelho";
 export const WORLD={
  name:"Alterion",subtitle:"O Mundo Destruído",kingdomCount:10,knownKingdoms:["Reino ForKen"],
@@ -37,6 +37,12 @@ const findNode=(predicate)=>STORY_NODES.find(predicate)?.id||null;
 const partDecision=(part,decision=1)=>findNode(node=>node.code==="PARTE "+part&&(node.id.endsWith("-decisao-"+decision)||(decision===1&&!node.id.includes("-decisao-"))));
 function nextTargetFor(campaign,node){
  const after=(code)=>findNode(n=>n.code===code&&n.sourceLine>node.sourceLine);
+ if(node.code==="16-A3")return findNode(n=>n.code==="16-C");
+ if(["16-C1","16-C2","16-C3"].includes(node.code))return findNode(n=>n.code==="17-C");
+ if(node.code==="16-B3")return findNode(n=>n.code==="17-B");
+ if(["17-A1","17-A2","17-A3"].includes(node.code))return findNode(n=>n.code==="17-A-CHEGADA");
+ if(node.code==="17-B")return findNode(n=>n.code===(campaign.flags.includes("namar_depot_job_accepted")?"17-B1":campaign.flags.includes("namar_farmer_job_accepted")?"17-B2":"17-B3"));
+ if(["17-C1","17-C2","17-C3"].includes(node.code))return findNode(n=>n.code==="17-C4");
  const route=campaign.postRoute||campaign.initialRoute||"a";
  if(node.code==="A2"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=10?findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A2"&&n.sourceLine>node.sourceLine&&n.title.includes("RECUSADO"));
  if(node.code==="A3"&&node.sourceLine<300)return rollForNode(campaign,node.id)<=50?findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("CONSEGUIU")):findNode(n=>n.code==="A3"&&n.sourceLine>node.sourceLine&&n.title.includes("NÃO CONSEGUIU"));
@@ -180,6 +186,16 @@ function applyChoiceConsequences(campaign,missionId,node,choiceId){
  if(node?.code==="13-A1"&&choiceId==="c")mark("met_namar_messenger");
  if(node?.code==="13-B1"&&choiceId==="a"){add(relationships,"guild");mark("guild_followup_report");}
  if(node?.code==="PARTE 14"&&choiceId==="a"){add(relationships,"recordkeeper");mark("recordkeeper_helped");}
+ if(node?.code==="16-A1"||node?.code==="16-A2"){if(choiceId==="a"){mark("messenger_trip_accepted");add(relationships,"messenger");}else mark("messenger_trip_refused");}
+ if(node?.code==="16-B1"){if(choiceId==="a")mark("namar_depot_job_accepted");else mark("namar_depot_job_refused");}
+ if(node?.code==="16-B2"){if(choiceId==="a")mark("namar_farmer_job_accepted");else mark("namar_farmer_job_refused");}
+ if(node?.code==="16-B3")mark("namar_no_service_accepted");
+ if(node?.code==="17-A-CHEGADA")mark(({a:"marco_delivery_wait",b:"marco_public_entry",c:"marco_service_search"})[choiceId]);
+ if(node?.code==="17-A2")mark("ancient_marker_symbol_observed");
+ if(node?.code==="17-B1"||node?.code==="17-B2"||node?.code==="17-B3")mark("namar_day_choice_"+node.code.toLowerCase()+"_"+choiceId);
+ if(node?.code==="17-B4")mark("namar_next_step_"+choiceId);
+ if(node?.code==="17-C4")mark("independent_fork_"+choiceId);
+ if(node?.code==="17-C2")mark("heard_of_unconfirmed_settlement");
  if(node?.code==="PARTE 9"){
   campaign.postRoute=choiceId;
   if(choiceId==="a")add(world,"alliance");
@@ -221,10 +237,14 @@ export function resolveChoice(campaign,missionId,approachId,followupId) {
  return {outcome,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
 export function calculateEnding(campaign) {
- const reachedMarco=campaign.completed.some(id=>STORY_BY_ID.get(id)?.code==="15-A");
- const reachedNamar=campaign.completed.some(id=>/^15-[ABC]$/.test(STORY_BY_ID.get(id)?.code||""));
- if(reachedMarco)return {id:"marco-de-sal",title:"O caminho para Marco de Sal",text:"O mensageiro revela o nome Marco de Sal e deixa a possibilidade de uma viagem para a manhã seguinte. Nenhum acordo de transporte foi fechado. A investigação sobre a Passagem de Arven continua em aberto.",familyReunited:false,openArc:true};
- if(reachedNamar)return {id:"namar-noite",title:"Uma noite em Namar",text:"A conversa termina e a comunidade segue sua rotina. O que Gabriel descobriu depende da escolha registrada. A investigação permanece aberta, e a próxima etapa ainda não foi decidida.",familyReunited:false,openArc:true};
+ const codes=campaign.completed.map(id=>STORY_BY_ID.get(id)?.code).filter(Boolean);
+ if(codes.some(code=>["17-A4","17-A5","17-A6"].includes(code)))return {id:"marco-de-sal",title:"Marco de Sal",text:"Você chegou a Marco de Sal. O que acontece depois depende das decisões tomadas na entrada e do que foi realmente combinado com o mensageiro.",familyReunited:false,openArc:true};
+ if(codes.includes("17-B4"))return {id:"namar-continuacao",title:"Namar continua",text:"Você decidiu como seguirá em Namar. A comunidade permanece disponível, mas nenhum trabalho, pagamento ou viagem foi presumido além do que foi confirmado.",familyReunited:false,openArc:true};
+ if(codes.some(code=>["17-C4A","17-C4B","17-C4C"].includes(code)))return {id:"estrada-independente",title:"A estrada continua",text:"Você seguiu por um dos caminhos depois da bifurcação. O destino ainda não foi confirmado e esta rota permanece independente.",familyReunited:false,openArc:true};
+ const reachedMarco=codes.includes("15-A");
+ const reachedNamar=codes.some(code=>/^15-[ABC]$/.test(code));
+ if(reachedMarco)return {id:"marco-de-sal-pendente",title:"O caminho para Marco de Sal",text:"O mensageiro mencionou Marco de Sal, mas nenhum acordo de transporte foi fechado. A viagem ainda depende de uma decisão posterior.",familyReunited:false,openArc:true};
+ if(reachedNamar)return {id:"namar-noite",title:"Uma noite em Namar",text:"A conversa termina e a comunidade segue sua rotina. A investigação permanece aberta.",familyReunited:false,openArc:true};
  return {id:"rota-em-aberto",title:"A estrada continua",text:"O caminho escolhido segue além do que você consegue ver. As decisões desta rota foram registradas, mas o destino ainda não está confirmado.",familyReunited:false,openArc:true};
 }
 export function getCampaignSummary(campaign) {
