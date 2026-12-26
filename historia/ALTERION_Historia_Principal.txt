@@ -2846,22 +2846,581 @@ realmente chegar até lá. Quem escolher outro caminho continua em sua
 própria linha narrativa.
 
 ============================================================
+PARTE 10 — A ESTRADA ATÉ A PONTE VELHA
+============================================================
+
+Esta parte possui três entradas independentes. O sistema deve carregar
+somente a entrada compatível com a decisão registrada na Parte 9.
+
+10-A — SAÍDA ORGANIZADA
+
+CONDIÇÃO:
+Gabriel escolheu acompanhar o grupo e a preparação foi concluída.
+O grupo é formado por Gabriel, pelo viajante experiente e por um funcionário
+do posto. Nenhum integrante deve ser substituído sem uma cena que explique
+a mudança.
+
+A manhã começa sem movimento na estrada. O responsável entrega ao grupo
+um mapa simples, com a ponte e os caminhos de retorno marcados.
+
+RESPONSÁVEL:
+— Não atravessem se não tiverem certeza de que o caminho está livre.
+  A tarefa é observar e voltar.
+
+O viajante experiente examina a estrada antes de seguir.
+O funcionário confere os registros da carga desaparecida.
+
+No caminho, Gabriel percebe que os sons habituais da região estão ausentes.
+Não há carroças, conversas ou animais próximos à estrada. O silêncio não
+prova que exista perigo, mas deixa o grupo atento.
+
+PRIMEIRA ESCOLHA:
+A) Seguir pelo caminho principal, junto ao grupo.
+B) Perguntar ao viajante sobre as marcas encontradas.
+C) Sugerir uma pausa para conferir o mapa e os registros.
+
+10-A1 — SEGUIR JUNTO AO GRUPO
+
+Gabriel acompanha os outros dois pela estrada.
+O grupo mantém distância da margem e evita se separar.
+
+Depois de algum tempo, encontram uma carroça vazia perto de uma árvore.
+Uma das rodas está danificada. Não há ninguém no local.
+
+FUNCIONÁRIO:
+— É parecida com a descrição da carga que não chegou.
+
+VIAJANTE:
+— Parecida não quer dizer que seja a mesma.
+
+RESULTADO:
+- O grupo encontra uma carroça vazia.
+- A identidade do veículo permanece sem confirmação.
+- Nenhum item é recolhido automaticamente.
+- O registro da descoberta depende do que Gabriel observar.
+- O grupo continua até um ponto de onde consegue ver a ponte.
+
+10-A2 — PERGUNTAR SOBRE AS MARCAS
+
+O viajante explica que marcas no barro podem ter várias origens.
+Ele não afirma reconhecer pegadas ou rastros específicos.
+
+VIAJANTE:
+— Se alguém disser que sabe exatamente o que aconteceu só olhando
+  para o chão, está tentando parecer mais esperto do que é.
+
+Gabriel pergunta por que ele aceitou participar.
+
+VIAJANTE:
+— Porque conheço a estrada. E porque não quero que mandem gente
+  despreparada para cá.
+
+RESULTADO:
+- Gabriel entende que o viajante conhece a região, mas não sabe a causa
+  do bloqueio.
+- A conversa pode melhorar a relação entre os dois.
+- Nenhuma pista nova é confirmada.
+- O grupo segue junto, sem alterar o destino.
+
+10-A3 — CONFERIR O MAPA E OS REGISTROS
+
+O funcionário abre o registro de transporte e compara as anotações
+com o mapa. Há uma diferença entre o trajeto previsto e o último ponto
+confirmado da carroça desaparecida.
+
+FUNCIONÁRIO:
+— Se o registro estiver certo, ela não deveria ter passado por aqui.
+
+VIAJANTE:
+— Ou alguém anotou o caminho errado.
+
+RESULTADO:
+- Gabriel encontra uma divergência nos registros.
+- A divergência não prova fraude nem ataque.
+- O funcionário anota a diferença para apresentar ao responsável.
+- O grupo segue com mais cautela.
+
+10-B — ESPERAR A GUILDA
+
+CONDIÇÃO:
+Gabriel escolheu esperar por apoio. O posto enviou o pedido e Gabriel
+permaneceu no local tempo suficiente para receber uma resposta.
+
+A resposta chega por um mensageiro. A guilda não envia uma tropa.
+Envia uma representante para conferir os registros e decidir se uma
+equipe maior será necessária.
+
+REPRESENTANTE DA GUILDA:
+— Não posso declarar uma estrada perigosa com base em boatos.
+  Quero ouvir quem esteve lá e comparar os documentos.
+
+O responsável apresenta os relatos disponíveis. Gabriel só pode falar
+sobre aquilo que realmente presenciou ou ouviu.
+
+ESCOLHA:
+A) Relatar pessoalmente o que sabe.
+B) Deixar o responsável apresentar os registros.
+C) Pedir para acompanhar a representante até a ponte, se ela autorizar.
+
+10-B1 — RELATAR O QUE SABE
+
+Gabriel conta apenas os acontecimentos que conhece.
+A representante faz perguntas para separar observações de suposições.
+
+REPRESENTANTE:
+— Você viu alguém bloqueando a estrada?
+
+GABRIEL:
+— Não.
+
+REPRESENTANTE:
+— Então isso fica como informação não confirmada.
+
+RESULTADO:
+- O relato de Gabriel é registrado sem ser tratado como prova.
+- A representante considera sua honestidade.
+- Nenhuma recompensa é concedida pela conversa.
+- A guilda decide verificar os documentos antes de autorizar uma saída.
+
+10-B2 — DEIXAR O RESPONSÁVEL FALAR
+
+O responsável apresenta os registros do posto e explica o atraso
+da carga. Gabriel permanece disponível caso seja questionado.
+
+RESULTADO:
+- A guilda recebe as informações oficiais do posto.
+- Gabriel não recebe crédito por relatos que não apresentou.
+- A decisão fica nas mãos da representante.
+- A relação com o responsável permanece estável.
+
+10-B3 — PEDIR AUTORIZAÇÃO PARA ACOMPANHAR
+
+A representante pergunta por que Gabriel deseja ir.
+
+GABRIEL:
+— Quero entender o que aconteceu.
+
+REPRESENTANTE:
+— Curiosidade não é preparo. Se eu autorizar, você seguirá as regras
+  da equipe e voltará quando mandarem.
+
+Ela não confirma a saída naquele instante. Primeiro, verifica se há
+pessoas disponíveis e se o responsável concorda.
+
+RESULTADO:
+- O pedido de Gabriel fica registrado.
+- A autorização depende da disponibilidade da equipe.
+- Não considerar a saída confirmada antes da resposta.
+- Se a autorização for negada, Gabriel continua no posto sem punição.
+
+10-C — ESTRADA SEM O POSTO
+
+CONDIÇÃO:
+Gabriel deixou o Posto de Várzea na Parte 9. Esta sequência não o leva
+de volta ao posto automaticamente.
+
+A estrada parece mais vazia depois da última curva. Gabriel encontra
+uma pequena construção usada por viajantes para se proteger da chuva.
+A porta está aberta. Não há sinal de moradores.
+
+Dentro, há uma mesa, um banco e um quadro com avisos antigos.
+A maioria das folhas perdeu a tinta. Uma delas menciona uma rota
+interrompida, mas a data está ilegível.
+
+ESCOLHA:
+A) Examinar os avisos.
+B) Observar a construção sem entrar mais.
+C) Continuar pela estrada.
+
+10-C1 — EXAMINAR OS AVISOS
+
+Gabriel encontra duas anotações incompletas sobre atrasos de transporte.
+Nenhuma identifica a causa dos problemas.
+
+No verso de uma folha existe uma frase escrita com pressa:
+
+"Se o sino tocar, não espere pela segunda vez."
+
+Não há assinatura. Gabriel não sabe quem escreveu nem a que sino
+a anotação se refere.
+
+RESULTADO:
+- Gabriel encontra uma frase sem autoria conhecida.
+- A frase é registrada como pista, não como instrução confiável.
+- Nenhuma conclusão sobre desaparecimentos é permitida.
+- O jogador pode comparar a anotação com outras pistas no futuro.
+
+10-C2 — OBSERVAR SEM ENTRAR
+
+Gabriel olha pela entrada e percebe que a construção está vazia.
+O lugar não oferece informação suficiente para justificar uma busca.
+
+RESULTADO:
+- Nenhum objeto é recolhido.
+- Gabriel evita perder tempo no local.
+- A construção pode ser visitada novamente se a rota permitir.
+
+10-C3 — CONTINUAR
+
+Gabriel deixa a construção para trás.
+A estrada segue em direção a uma região de campos baixos.
+
+RESULTADO:
+- A construção não é explorada.
+- A pista escrita não entra no histórico do jogador.
+- A rota continua sem retorno obrigatório.
+
+============================================================
+PARTE 11 — O SOM QUE NÃO SE REPETE
+============================================================
+
+CONDIÇÕES DE ENTRADA:
+Esta parte pode ser ativada por mais de uma rota, mas cada versão precisa
+respeitar o que Gabriel descobriu. A anotação sobre o sino só pode ser
+mencionada se o jogador a encontrou na Parte 10-C1.
+
+11-A — QUEM CHEGOU À PONTE COM O GRUPO
+
+O grupo alcança um ponto de observação antes da ponte velha.
+A estrutura continua de pé, mas parte do caminho está coberta por galhos
+e pedras. Não é possível confirmar se o bloqueio foi natural.
+
+O funcionário observa a margem.
+
+FUNCIONÁRIO:
+— Tem alguma coisa errada com esse lugar.
+
+VIAJANTE:
+— Tem uma estrada bloqueada. Isso já é motivo suficiente para voltar
+  se não tivermos como passar com segurança.
+
+Um som metálico atravessa o vale. Parece vir de longe.
+O grupo para. Ninguém consegue identificar a origem.
+
+O som não se repete.
+
+ESCOLHA:
+A) Registrar o local e retornar ao posto.
+B) Observar por mais alguns minutos, mantendo distância.
+C) Pedir ao viajante que avalie uma rota alternativa.
+
+11-A1 — REGISTRAR E RETORNAR
+
+Gabriel anota a posição do bloqueio e o som ouvido.
+O grupo não tenta atravessar.
+
+No retorno, o funcionário comenta que a decisão evita transformar
+uma verificação simples em um risco desnecessário.
+
+RESULTADO:
+- A localização do bloqueio é registrada.
+- O som metálico é descrito sem atribuir uma origem.
+- O grupo retorna junto.
+- O responsável recebe um relato útil, mas inconclusivo.
+- A ponte permanece sem inspeção completa.
+
+11-A2 — OBSERVAR À DISTÂNCIA
+
+O grupo espera em silêncio.
+O vento movimenta os galhos próximos à ponte. Por alguns instantes,
+Gabriel tem a impressão de ouvir passos do outro lado.
+
+O viajante não confirma ter ouvido o mesmo.
+
+VIAJANTE:
+— Não vamos transformar impressão em certeza. Já vimos o bastante.
+
+O grupo decide retornar.
+
+RESULTADO:
+- Gabriel registra uma impressão auditiva não confirmada.
+- Nenhum personagem afirma ter visto alguém.
+- A relação com o viajante depende de Gabriel respeitar a decisão
+  de voltar.
+- A ponte continua sem inspeção completa.
+
+11-A3 — AVALIAR UMA ROTA ALTERNATIVA
+
+O viajante examina o mapa e aponta um caminho mais longo.
+Ele explica que a rota não foi verificada recentemente.
+
+VIAJANTE:
+— Existe um caminho por fora. Não sei em que estado está.
+  Podemos voltar e pedir autorização, ou gastar tempo conferindo
+  o começo da trilha.
+
+ESCOLHA:
+A) Voltar ao posto e pedir autorização.
+B) Conferir somente o início da trilha e retornar.
+C) Encerrar a verificação por hoje.
+
+RESULTADOS:
+A) O grupo retorna e apresenta a possibilidade ao responsável.
+B) O grupo encontra o começo da trilha, mas não confirma que ela
+   chega ao outro lado. A descoberta é registrada.
+C) O grupo retorna sem explorar a alternativa. Nenhuma punição automática.
+
+11-B — QUEM AGUARDOU A GUILDA
+
+Se a guilda autorizou uma equipe, Gabriel pode participar somente
+se a autorização estiver registrada. Caso contrário, permanece no posto.
+
+A equipe chega à ponte com documentos e instruções para observar,
+não para atravessar o bloqueio sem avaliação.
+
+A representante examina o local e encontra uma marca no corrimão.
+Ela não reconhece o símbolo gravado ali.
+
+REPRESENTANTE:
+— Não vou registrar isso como sinal de uma organização.
+  Primeiro precisamos descobrir se é antigo ou recente.
+
+ESCOLHA:
+A) Perguntar se a marca aparece em outros registros.
+B) Anotar a posição e a aparência da marca.
+C) Não se aproximar e aguardar a avaliação da equipe.
+
+11-B1 — PERGUNTAR SOBRE OUTROS REGISTROS
+
+A representante consulta as folhas que trouxe.
+Não encontra correspondência clara.
+
+REPRESENTANTE:
+— Não está nos documentos que tenho. Isso não significa que nunca
+  tenha aparecido.
+
+RESULTADO:
+- A marca permanece sem identificação.
+- A guilda não associa o símbolo a um grupo.
+- A pergunta é registrada, sem criar uma resposta inexistente.
+
+11-B2 — ANOTAR A MARCA
+
+Gabriel descreve a marca no registro de campo.
+A representante confere a anotação e pede que não seja alterada
+por suposições.
+
+RESULTADO:
+- A descrição entra no relatório da equipe.
+- O símbolo pode ser comparado com registros futuros.
+- Gabriel não recebe uma recompensa automática.
+
+11-B3 — AGUARDAR A EQUIPE
+
+Gabriel permanece afastado enquanto a representante observa o corrimão.
+A equipe decide que não há condições para atravessar naquele momento.
+
+RESULTADO:
+- Gabriel não examina a marca de perto.
+- A guilda registra que o bloqueio continua sem avaliação completa.
+- A decisão não reduz a confiança da representante.
+
+11-C — QUEM SEGUIU PELA ESTRADA
+
+Gabriel continua pela rota escolhida. Ao fim da tarde, encontra uma
+pequena torre de sinalização fora de uso. A escada externa está danificada
+e a porta permanece fechada.
+
+No alto, uma peça metálica balança com o vento.
+O som é parecido com o que alguns viajantes descreveram, mas Gabriel
+não tem como saber se é a mesma origem.
+
+ESCOLHA:
+A) Observar a torre do caminho.
+B) Procurar outro abrigo antes de escurecer.
+C) Seguir até o próximo marco da estrada.
+
+11-C1 — OBSERVAR A TORRE
+
+Gabriel nota que a peça metálica está solta.
+Não tenta subir pela escada danificada.
+
+RESULTADO:
+- A torre é registrada como possível origem de sons metálicos na região.
+- Não se confirma que ela causou o som ouvido perto da ponte.
+- Nenhuma entrada na torre acontece.
+
+11-C2 — PROCURAR ABRIGO
+
+Gabriel deixa a torre para trás e procura um lugar seguro para passar
+a noite, conforme os recursos e as condições que possui.
+
+RESULTADO:
+- O abrigo encontrado depende do estado real da rota e dos recursos.
+- Não conceder cama, comida ou proteção sem uma cena que justifique.
+- A torre permanece sem investigação.
+
+11-C3 — SEGUIR ATÉ O PRÓXIMO MARCO
+
+Gabriel continua pela estrada até encontrar uma placa antiga.
+A indicação aponta para uma região que não aparece no mapa do posto.
+
+RESULTADO:
+- Uma nova direção é registrada.
+- A placa não revela o que existe no destino.
+- O próximo trecho deve ser desenvolvido sem obrigar Gabriel
+  a retornar à ponte ou ao Posto de Várzea.
+
+============================================================
+PARTE 12 — O RELATÓRIO INCOMPLETO
+============================================================
+
+CONDIÇÃO:
+Esta parte ocorre apenas para Gabriel se ele retornar ao Posto de Várzea
+ou tiver contato legítimo com a guilda. Personagens não podem conhecer
+relatos que não receberam.
+
+12-A — RETORNO AO POSTO
+
+Se Gabriel participou da saída organizada, o responsável ouve o relato
+e compara as informações com o incidente da carga.
+
+RESPONSÁVEL:
+— Então sabemos que a ponte está bloqueada. Ainda não sabemos por quê.
+
+Se Gabriel encontrou a carroça vazia, a divergência dos registros ou
+o som metálico, esses detalhes são acrescentados somente se tiverem sido
+descobertos.
+
+O responsável abre o livro e deixa uma página separada para o relatório.
+
+ESCOLHA:
+A) Entregar todas as observações verdadeiras.
+B) Entregar apenas as informações que considera confirmadas.
+C) Guardar o relato por enquanto.
+
+12-A1 — ENTREGAR TODAS AS OBSERVAÇÕES
+
+Gabriel conta o que viu e separa claramente observações de impressões.
+O responsável registra cada informação com sua origem.
+
+RESULTADO:
+- O posto recebe o relato completo do que Gabriel realmente descobriu.
+- Impressões continuam identificadas como não confirmadas.
+- A confiança do responsável pode aumentar pela transparência.
+- O relatório não resolve o mistério.
+
+12-A2 — ENTREGAR APENAS O CONFIRMADO
+
+Gabriel apresenta somente o bloqueio e os fatos que consegue descrever
+sem depender de interpretação.
+
+RESULTADO:
+- O relatório fica mais curto, mas mantém informações verificáveis.
+- Pistas incertas não são registradas como fatos.
+- O responsável respeita a cautela de Gabriel.
+- Nenhuma descoberta é apagada do histórico pessoal do jogador.
+
+12-A3 — GUARDAR O RELATO
+
+Gabriel decide não entregar as informações naquele momento.
+O responsável não insiste.
+
+RESULTADO:
+- O posto não recebe o relato.
+- As descobertas permanecem no histórico de Gabriel.
+- O responsável não pode usar informações que não conhece.
+- A oportunidade de relatar pode continuar disponível, se a situação
+  ainda permitir.
+
+12-B — CONTATO COM A GUILDA
+
+Se Gabriel teve contato com a representante, ela informa que o relatório
+será comparado com registros de outras rotas.
+
+REPRESENTANTE:
+— Temos ocorrências demais para declarar que todas têm a mesma origem.
+  Vou manter os casos separados até aparecer uma ligação confiável.
+
+Ela mostra uma página com três registros incompletos. Os locais são
+diferentes e as datas não coincidem.
+
+RESULTADO:
+- Gabriel descobre que existem outras ocorrências de estrada.
+- Não recebe uma lista de vítimas nem uma explicação definitiva.
+- A guilda não confirma uma conspiração.
+- O mistério ganha alcance, mas continua sem solução.
+
+12-C — SEM RETORNO OU CONTATO
+
+Se Gabriel deixou o posto e não encontrou a guilda, esta parte não ocorre.
+A história continua a partir da estrada, da torre ou do destino indicado
+pela placa, conforme o histórico individual.
+
+Não criar uma cena em que um mensageiro aparece apenas para entregar
+informações que o jogador não buscou.
+
+============================================================
+REGRAS DE CONTINUIDADE — VERSÃO 5
+============================================================
+
+1. ROTAS DA PARTE 10
+Carregar somente a entrada compatível com a decisão da Parte 9.
+Não reunir automaticamente quem saiu do posto, quem acompanhou o grupo
+e quem esperou pela guilda.
+
+2. PONTE VELHA
+A ponte está bloqueada, mas sua causa permanece desconhecida.
+Não confirmar ataque, sabotagem, criatura ou grupo responsável sem
+uma descoberta futura que sustente a conclusão.
+
+3. SOM METÁLICO
+O som pode ter origens diferentes. A torre de sinalização é uma hipótese
+possível somente para quem a observou. Não afirmar que ela causou o som
+da ponte.
+
+4. MARCAS E SÍMBOLOS
+Registrar aparência, local e contexto. Não atribuir dono, significado
+ou organização sem evidência.
+
+5. RELATÓRIOS
+Cada personagem conhece apenas o que presenciou ou recebeu.
+Relatos devem separar fatos, impressões e hipóteses.
+
+6. GUILDA
+A guilda age com cautela e não resolve o mistério imediatamente.
+Sua representante não deve transformar rumores em acusações.
+
+7. RECURSOS
+Viagens, abrigo e alimentação dependem do inventário e das condições
+reais. Não conceder itens, pagamentos ou equipamentos por conveniência.
+
+8. ESCOLHAS
+As decisões confirmadas permanecem no histórico. Não oferecer uma forma
+de desfazer escolhas permanentes. Antes de decisões importantes, explicar
+o risco conhecido sem revelar consequências que Gabriel ainda não poderia
+prever.
+
+9. TOM NARRATIVO
+Manter o clima sombrio por meio de silêncio, lugares abandonados,
+informações incompletas, tensão e consequências. Evitar violência gráfica
+ou descrições explícitas de sofrimento.
+
+10. CONTINUIDADE ENTRE ROTAS
+O jogador pode nunca voltar ao Posto de Várzea. Nesse caso, a história
+deve avançar pela rota escolhida, sem tratar a ausência como erro
+ou obrigar uma convergência artificial.
+
+============================================================
+============================================================
 ESTADO DO DOCUMENTO
 ============================================================
 
-Versão 4 — Expansão até o primeiro grande ponto de decisão do Posto de Várzea.
+Versão 5 — Continuação após a decisão da ponte velha.
 
 Esta versão acrescenta:
-- Continuação das oportunidades de Estuter.
-- Novos caminhos de exploração da floresta.
-- Consequências dos contatos na estrada.
-- Chegada condicional ao Posto de Várzea.
-- Trabalhos, descanso e registros do posto.
-- Incidente envolvendo uma carga atrasada.
-- Primeiro grande ponto de decisão sobre a ponte velha.
+- Três entradas de história conforme a escolha feita no Posto de Várzea.
+- Verificação da ponte por grupo organizado ou equipe da guilda.
+- Continuação independente para quem deixou o posto.
+- Descoberta de uma construção de viajantes e de uma anotação incompleta.
+- Um som metálico de origem ainda não confirmada.
+- Registro de marcas e observações sem conclusões precipitadas.
+- Relatórios condicionais e novas consequências de confiança.
+- Regras para manter as rotas separadas e preservar o histórico do jogador.
 
-Este é um marco intermediário do primeiro arco, não o encerramento
-da história. O desenvolvimento deve continuar a partir das consequências
-reais de cada escolha, mantendo as rotas que não chegaram ao posto ativas.
+O primeiro arco continua em desenvolvimento. A ponte velha e os
+desaparecimentos permanecem mistérios em aberto. A próxima continuação
+deve partir do estado individual de cada rota, sem apagar escolhas
+ou forçar todos os caminhos a se encontrarem.
 
-FIM DO DOCUMENTO — VERSÃO 4
+FIM DO DOCUMENTO — VERSÃO 5
