@@ -57,6 +57,9 @@ window.ALTERION_CAMPAIGN = campaignApi;
       ? '<div class="eyebrow">Prólogo · O Eclipse Vermelho</div><h2>Você tem doze anos.</h2><p>O Eclipse Vermelho começa. Criaturas invadem sua cidade e sua família tenta encontrar uma saída. Suas primeiras decisões começam aqui.</p>'
       : '<div class="eyebrow">Quatro anos depois</div><h2>Você tem dezesseis anos.</h2><p>Quatro anos se passaram no Reino ForKen. Aos dezesseis anos, você encontra uma oportunidade de escapar durante uma revolta. O que viveu e decidiu até aqui acompanha sua jornada.</p>';
     document.getElementById("campaignProgress").textContent = campaign.age===12 ? "Prólogo · aos 12 anos" : "Depois da fuga · aos 16 anos";
+    if (campaign.migrationNotice) {
+      document.getElementById("campaignOpening").innerHTML += '<p class="muted tiny">' + escapeHTML(campaign.migrationNotice) + '</p>';
+    }
     const panel = document.getElementById("campaignMission");
     const mission = currentMission();
     if (campaign.lastOutcome) {
@@ -69,7 +72,8 @@ window.ALTERION_CAMPAIGN = campaignApi;
     }
     if (!mission) {
       const ending = campaign.ending || api.calculateEnding(campaign);
-      panel.innerHTML = '<div class="eyebrow">Fim do primeiro arco</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">A investigação permanece aberta.</p>';
+      const label = ending.id === "marco-de-sal" ? "Ponto de pausa · Namar" : ending.id === "namar-noite" ? "Fim da noite · Namar" : "Rota em aberto";
+      panel.innerHTML = '<div class="eyebrow">' + label + '</div><h2>' + escapeHTML(ending.title) + '</h2><p>' + escapeHTML(ending.text) + '</p><p class="muted">Seu progresso e suas decisões foram salvos. Esta rota continua em aberto.</p>';
       return;
     }
     const choices = mission.firstDecision.choices;
@@ -109,7 +113,18 @@ window.ALTERION_CAMPAIGN = campaignApi;
           try { saved = JSON.parse(localStorage.getItem(legacySaveKey) || "null"); } catch (_) { saved = null; }
         }
         if (!saved || saved.version !== api.CAMPAIGN_VERSION) {
-          campaign = api.createCampaign();
+          if (saved) {
+            base.storyCampaignArchive ||= [];
+            base.storyCampaignArchive.push({
+              archivedAt: new Date().toISOString(),
+              previousVersion: saved.version || "desconhecida",
+              data: saved
+            });
+            campaign = api.createCampaign();
+            campaign.migrationNotice = "Seu salvamento anterior foi preservado no arquivo de versões antigas. A campanha V6 começa em um novo registro para não misturar decisões incompatíveis.";
+          } else {
+            campaign = api.createCampaign();
+          }
         } else if (saved.missions && Object.keys(saved.missions).length) {
           // Compatibilidade com salvamentos antigos que continham todas as missões.
           campaign = saved;
