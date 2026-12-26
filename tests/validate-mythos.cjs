@@ -416,6 +416,20 @@ async function main() {
     "A confirmed decision must never be reversible."
   );
 
+  const relationshipSave = campaign.createCampaign("relationships-v6");
+  for (let i = 0; i < 2; i++) {
+    const mission = campaign.getMission(relationshipSave);
+    campaign.resolveChoice(relationshipSave, mission.id, mission.firstDecision.choices[0].id, "confirm");
+  }
+  const escapeMission = campaign.getMission(relationshipSave);
+  campaign.resolveChoice(relationshipSave, escapeMission.id, "daren", "confirm");
+  assert.equal(relationshipSave.relationships.daren, 2, "Trust in Daren must be recorded from the chosen escape plan.");
+  assert.ok(relationshipSave.flags.includes("daren_plan_trusted"));
+  const firstRoute = campaign.getMission(relationshipSave);
+  campaign.resolveChoice(relationshipSave, firstRoute.id, "b", "confirm");
+  assert.equal(relationshipSave.initialRoute, "b");
+  assert.ok(relationshipSave.flags.includes("route_forest"));
+
   const nodeIds = new Set(story.STORY_NODES.map(node => node.id));
   const reachable = new Set();
   const visiting = new Set();
