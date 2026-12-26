@@ -109,6 +109,12 @@ export const STORY_NEXT = Object.fromEntries(nodes.map((node,index)=>{
     const same=nodes.slice(index+1).find(n=>n.code===node.code);
     return [node.id,same?.id||null];
   }
+  const explicitNext={
+    "16-A3":"16-C", "16-B3":"17-B", "16-C1":"17-C", "16-C2":"17-C", "16-C3":"17-C",
+    "17-A1":"17-A-CHEGADA", "17-A2":"17-A-CHEGADA", "17-A3":"17-A-CHEGADA",
+    "17-C1":"17-C4", "17-C2":"17-C4", "17-C3":"17-C4"
+  };
+  if(explicitNext[node.code])return [node.id,nodes.find(n=>n.code===explicitNext[node.code])?.id||null];
   if(node.code==="PARTE 7") {
     const incident=nodes.find(n=>n.code==="PARTE 8");
     return [node.id,incident?.id||null];
