@@ -1,3 +1,4 @@
+import { createMissionRuntime, reconcileMissionRuntime, completeMission } from "./assets/js/core/mission-runtime.mjs";
 /**
  * ALTERION — O MUNDO DESTRUÍDO
  * Campanha recriada: O Eclipse Vermelho.
@@ -133,9 +134,15 @@ export function createCampaign(seed=makeSeed()){
  const rng=rngFor(seed),missionOrder=PROLOGUE.map(x=>x.id);
  for(const c of CHAPTERS)for(let s=0;s<c.stages.length;s++)for(const b of shuffle(c.beats.map((_,i)=>i),rng))missionOrder.push(c.id+"-s"+String(s+1).padStart(2,"0")+"-b"+String(b+1).padStart(2,"0"));
  const openings=["A rotina da cidade é interrompida quando o céu começa a ficar vermelho. Você ainda está com sua família e tenta entender o que está acontecendo.","Os primeiros sinais do Eclipse Vermelho surgem sobre a cidade natal. Seus pais procuram um lugar seguro para todos.","Antes que alguém consiga explicar o fenômeno, criaturas começam a aparecer nas ruas. Você precisa permanecer perto da sua família."];
- return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"As lembranças da família e a busca por justiça",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
+ return {version:CAMPAIGN_VERSION,seed:String(seed),title:CAMPAIGN_TITLE,age:12,timeSkipPending:false,missionRuntime:createMissionRuntime(missionOrder),pathScores:{family:0,truth:0,alliance:0,freedom:0},pathHistory:[],nextSceneContext:"",opening:{text:openings[Math.floor(rng()*openings.length)]},origin:"As lembranças da família e a busca por justiça",missionOrder,missions:{},currentMission:missionOrder[0],completed:[],decisions:{},flags:[],reputation:{survivors:0,caravans:0,iron:0,watch:0,free:0},relationships:{maya:0,leon:0,nina:0,sister:0,mother:0},worldState:{survival:0,freedom:0,family:0,alliance:0,truth:0,mother:0,unity:0,future:0},family:{sisterFound:false,motherFound:false,reunited:false},ending:null};
 }
-export function getMission(campaign,missionId=campaign.currentMission){
+export function getMission(campaign,missionId){
+ if(!campaign||typeof campaign!=="object")return null;
+ campaign.missionOrder=Array.isArray(campaign.missionOrder)?campaign.missionOrder:[];
+ campaign.completed=Array.isArray(campaign.completed)?campaign.completed:[];
+ campaign.missionRuntime=reconcileMissionRuntime(campaign.missionRuntime,campaign.missionOrder,campaign.completed);
+ campaign.currentMission=campaign.missionRuntime.current;
+ missionId=missionId||campaign.currentMission;
  if(!missionId)return null;campaign.missions||={};if(campaign.missions[missionId])return campaign.missions[missionId];
  const prologueIndex=PROLOGUE.findIndex(x=>x.id===missionId);if(prologueIndex>=0)return campaign.missions[missionId]=makePrologueMission(prologueIndex,campaign);
  const m=String(missionId).match(/^c(\d{2})-s(\d{2})-b(\d{2})$/);if(!m)return null;
@@ -145,6 +152,8 @@ export function getMission(campaign,missionId=campaign.currentMission){
 }
 export function resolveChoice(campaign,missionId,approachId,followupId){
  const mission=getMission(campaign,missionId);if(!mission)throw Error("Missão não encontrada.");
+ campaign.missionRuntime=reconcileMissionRuntime(campaign.missionRuntime,campaign.missionOrder,campaign.completed);
+ if(campaign.missionRuntime.current!==missionId)throw Error("Esta missão não é a etapa atual.");
  if(campaign.completed.includes(missionId))throw Error("Esta missão já foi concluída.");
  const a=mission.firstDecision.choices.find(x=>x.id===approachId),f=a?.followups.find(x=>x.id===followupId);if(!a||!f)throw Error("Escolha inválida.");
  const result=structuredClone(f.outcome);
@@ -169,12 +178,41 @@ export function resolveChoice(campaign,missionId,approachId,followupId){
   result.text=result.transition.text;
   campaign.nextSceneContext="Durante o cativeiro, sua escolha foi: "+result.nextSceneText;
  }
- const next=campaign.missionOrder.find(id=>!campaign.completed.includes(id));
+ const completion=completeMission(campaign.missionRuntime,missionId,"choice:"+missionId);
+ if(!completion.ok)throw Error(completion.duplicate?"Esta decisão já foi registrada.":"Não foi possível avançar a missão atual.");
+ campaign.missionRuntime=completion.runtime;
+ const next=completion.nextMissionId;
  campaign.currentMission=next||null;
  if(next)delete campaign.missions[next];
  if(!next)campaign.ending=calculateEnding(campaign);
  return {outcome:result,nextMission:next?getMission(campaign,next):null,completed:campaign.completed.length,ending:campaign.ending};
 }
+export function migrateCampaign(saved){
+ if(!saved||typeof saved!=="object"||Array.isArray(saved))throw Error("Salvamento de campanha inválido.");
+ const fresh=createCampaign(saved.seed);
+ const migrated={...fresh,...saved,version:CAMPAIGN_VERSION};
+ const allowed=new Set(fresh.missionOrder);
+ const order=Array.isArray(saved.missionOrder)
+  ? [...new Set(saved.missionOrder.filter(id=>typeof id==="string"&&allowed.has(id)))]
+  : fresh.missionOrder;
+ migrated.missionOrder=order.length?order:fresh.missionOrder;
+ migrated.completed=[...new Set((Array.isArray(saved.completed)?saved.completed:[]).filter(id=>migrated.missionOrder.includes(id)))];
+ migrated.decisions=saved.decisions&&typeof saved.decisions==="object"?saved.decisions:{};
+ migrated.pathHistory=Array.isArray(saved.pathHistory)?saved.pathHistory:[];
+ migrated.flags=Array.isArray(saved.flags)?saved.flags:[];
+ migrated.pathScores={...fresh.pathScores,...(saved.pathScores||{})};
+ migrated.reputation={...fresh.reputation,...(saved.reputation||{})};
+ migrated.relationships={...fresh.relationships,...(saved.relationships||{})};
+ migrated.worldState={...fresh.worldState,...(saved.worldState||{})};
+ migrated.family={...fresh.family,...(saved.family||{}),reunited:false};
+ migrated.missions={};
+ migrated.missionRuntime=reconcileMissionRuntime(saved.missionRuntime,migrated.missionOrder,migrated.completed);
+ migrated.currentMission=migrated.missionRuntime.current;
+ if(migrated.completed.includes("prologue-3"))migrated.age=16;
+ if(!migrated.currentMission)migrated.ending=migrated.ending||calculateEnding(migrated);
+ return migrated;
+}
+
 export function calculateEnding(campaign){
  const scores=campaign.pathScores||{};
  const options=[
