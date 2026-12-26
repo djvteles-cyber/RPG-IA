@@ -41,7 +41,7 @@ function nextTargetFor(campaign,node){
  if(node.code==="17-B4")return findNode(n=>n.code==="18-B");
  if(["17-C4A","17-C4B"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="17-C4C")return findNode(n=>n.code==="18-C4");
- if(node.code==="18-B"){const completedCodes=campaign.completed.map(id=>STORY_BY_ID.get(id)?.code);return findNode(n=>n.code===(completedCodes.includes("17-B1")?"18-B1":completedCodes.includes("17-B2")?"18-B2":"18-B3"));}
+ if(node.code==="18-B")return findNode(n=>n.code===(campaign.flags.includes("namar_followup_depot")?"18-B1":campaign.flags.includes("namar_followup_farmer")?"18-B2":"18-B3"));
  if(["18-C4A","18-C4B","18-C4C"].includes(node.code))return findNode(n=>n.code==="18-C");
  if(node.code==="16-A3")return findNode(n=>n.code==="16-C");
  if(["16-C1","16-C2","16-C3"].includes(node.code))return findNode(n=>n.code==="17-C");
@@ -200,7 +200,7 @@ function applyChoiceConsequences(campaign,missionId,node,choiceId){
  if(node?.code==="16-B3")mark("namar_no_service_accepted");
  if(node?.code==="17-A-CHEGADA")mark(({a:"marco_delivery_wait",b:"marco_public_entry",c:"marco_service_search"})[choiceId]);
  if(node?.code==="17-A2")mark("ancient_marker_symbol_observed");
- if(node?.code==="17-B1"||node?.code==="17-B2"||node?.code==="17-B3")mark("namar_day_choice_"+node.code.toLowerCase()+"_"+choiceId);
+ if(node?.code==="17-B1"||node?.code==="17-B2"||node?.code==="17-B3"){mark("namar_day_choice_"+node.code.toLowerCase()+"_"+choiceId);if(node.code==="17-B1")mark("namar_followup_depot");if(node.code==="17-B2")mark("namar_followup_farmer");}
  if(node?.code==="17-B4")mark("namar_next_step_"+choiceId);
  if(node?.code==="17-C4")mark("independent_fork_"+choiceId);
  if(node?.code==="17-C2")mark("heard_of_unconfirmed_settlement");
