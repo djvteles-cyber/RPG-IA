@@ -1363,23 +1363,459 @@ As rotas podem voltar a se encontrar no futuro somente quando existir uma
 transição escrita e coerente. Até esse momento, permanecem independentes.
 
 ============================================================
+PARTE 5 — CONSEQUÊNCIAS DAS TERCEIRAS ESCOLHAS
+============================================================
+
+REGRA DESTA ETAPA:
+Cada resultado abaixo continua exclusivamente a escolha indicada. As cenas
+não se misturam. Quando houver uma nova oportunidade, ela não representa
+uma recompensa automática: o jogador ainda precisa decidir e concluir a ação.
+
+============================================================
+CAMINHO A — CONSEQUÊNCIAS EM ESTUTER
+============================================================
+
+A1 — SERVIÇOS DA GUILDA
+
+A1-1 — ORGANIZAR O DEPÓSITO
+Gabriel aceita separar as caixas. Um funcionário mostra quais materiais
+precisam ficar juntos e pede que ele não mexa nos pacotes lacrados.
+O serviço é demorado. Ao terminar, o funcionário confere o depósito.
+
+FUNCIONÁRIO:
+— Está organizado. Vou registrar que você concluiu.
+
+RESULTADO:
+- O serviço é concluído.
+- Gabriel recebe 3 moedas de cobre.
+- O atendente passa a reconhecer Gabriel como alguém que já trabalhou ali.
+- Isso não equivale a registro na guilda nem garante novos contratos.
+
+A1-2 — TRANSPORTAR SUPRIMENTOS
+Gabriel recebe pequenos pacotes e o endereço de uma loja próxima.
+O comerciante confere cada entrega antes de aceitar os volumes.
+Um dos pacotes está com a identificação apagada; Gabriel precisa voltar
+ao balcão da guilda para confirmar o destino, em vez de adivinhar.
+
+RESULTADO:
+- Se devolver todos os pacotes ao responsável correto, conclui o serviço
+  e recebe 5 moedas de cobre.
+- Se abandonar ou entregar um pacote no lugar errado, o serviço fica
+  incompleto e o pagamento não é liberado.
+- O funcionário registra se Gabriel foi cuidadoso com as entregas.
+
+A1-3 — AJUDAR NO ARQUIVO
+Gabriel recebe uma pilha de documentos e instruções para separar contratos
+por região. Alguns papéis estão antigos e quase ilegíveis.
+A responsável pelo arquivo explica que documentos duvidosos devem ficar
+separados, não ser descartados.
+
+RESULTADO:
+- Se seguir as instruções e terminar a organização, recebe 4 moedas de cobre.
+- Documentos duvidosos ficam separados para conferência.
+- A responsável percebe que Gabriel sabe seguir orientações, mas não passa
+  a confiar nele automaticamente.
+
+A2 — HOSPEDARIA
+
+A2-S1 — ACEITOU A HOSPEDAGEM E FEZ O TRABALHO
+Na manhã seguinte, Gabriel acorda antes do movimento começar.
+O responsável entrega um pano, indica as áreas que precisam ser limpas
+e mostra as caixas que devem ser levadas ao depósito.
+
+RESPONSÁVEL:
+— Primeiro termina isso. Depois conversamos.
+
+Gabriel conclui as tarefas. O responsável confere o serviço e libera
+um café simples antes de abrir a hospedaria.
+
+RESULTADO:
+- Gabriel cumpre o acordo e não fica devendo a hospedagem.
+- Recebe uma refeição simples.
+- Não recebe dinheiro, pois o combinado era apenas o quarto em troca do trabalho.
+- O responsável aceita conversar com ele novamente em outra ocasião.
+
+A2-S2 — PEDIU OUTRO TRABALHO
+O responsável explica que não pode oferecer um quarto, mas talvez tenha
+uma tarefa curta para fazer antes do fechamento.
+
+RESPONSÁVEL:
+— Posso pagar pelo serviço, mas não vou prometer hospedagem.
+
+Gabriel precisa escolher se aceita a tarefa ou procura outra saída.
+Nenhum pagamento é concedido antes da conclusão.
+
+RESULTADO:
+- Surge uma oportunidade de trabalho, sem garantia de abrigo.
+- Se Gabriel aceitar e concluir o serviço, o pagamento será definido
+  e registrado na cena de conclusão.
+- Se recusar, continua sem dinheiro e sem hospedagem.
+
+A2-S3 — FOI À GUILDA
+Gabriel deixa a hospedaria e procura o prédio da guilda.
+Ao chegar, encontra o quadro de serviços básicos e o atendente.
+
+RESULTADO:
+- Gabriel encontra a guilda.
+- Continua sem registro e sem dinheiro.
+- Pode tentar um dos serviços disponíveis, seguindo as regras da rota A1.
+- O responsável da hospedaria não assume nenhum compromisso com ele.
+
+A2-F1 — PROCURAR TRABALHO NO MERCADO
+Gabriel chega ao mercado quando alguns comerciantes já estão fechando.
+Um vendedor informa que precisa de ajuda na manhã seguinte, mas não pode
+garantir que terá serviço para todos.
+
+RESULTADO:
+- Gabriel encontra uma possibilidade de trabalho para o dia seguinte.
+- Não recebe pagamento ou comida naquela noite.
+- Precisa decidir onde ficará até o mercado abrir.
+
+A2-F2 — DESCANSAR NA PRAÇA
+Gabriel senta perto de uma coluna da praça e tenta recuperar o fôlego.
+Um guarda avisa que o local será fechado e que ele não poderá dormir ali.
+
+GUARDA:
+— Pode descansar enquanto a praça estiver aberta. Depois, siga seu caminho.
+
+RESULTADO:
+- Gabriel consegue uma pausa curta.
+- Não consegue abrigo para a noite.
+- O guarda não o expulsa imediatamente, mas deixa o limite claro.
+
+A2-F3 — SAIR DA VILA
+Gabriel deixa Estuter e encontra o pequeno ponto de parada de viajantes.
+Há sinais de uso recente, mas ninguém aparece quando ele chama.
+
+RESULTADO:
+- Gabriel sai de Estuter.
+- Não recebe comida, dinheiro ou abrigo confirmado.
+- Pode investigar o ponto de parada ou continuar pela estrada.
+- Não presumir que o local esteja seguro só por parecer vazio.
+
+A3 — INFORMAÇÕES DOS MORADORES
+
+A3-S1 — FOI À GUILDA
+Gabriel segue a indicação recebida e chega à guilda.
+O atendente explica novamente a taxa de 20 moedas de prata e aponta
+o quadro de serviços para quem ainda não é registrado.
+
+RESULTADO:
+- Gabriel encontra a guilda com facilidade.
+- Descobre como juntar dinheiro por meio de serviços básicos.
+- Não recebe registro nem pagamento imediato.
+
+A3-S2 — PROCUROU OS COMERCIANTES
+Gabriel encontra Breno no mercado na manhã seguinte.
+O comerciante mostra as caixas que precisam ser descarregadas e explica
+que o pagamento será feito depois da conferência.
+
+RESULTADO:
+- Gabriel pode aceitar o serviço.
+- O pagamento só será entregue após a conclusão e conferência.
+- Breno reconhece que a indicação veio da moradora, mas isso não garante
+  confiança pessoal ou amizade.
+
+A3-S3 — PERGUNTOU SOBRE OS DESAPARECIMENTOS
+A moradora conta apenas o que ouviu: carroças encontradas sem seus condutores
+e viajantes que não chegaram ao destino. Ela não sabe quem está por trás disso.
+
+MORADORA:
+— Se for atrás dessa história, procure registros. Boatos não vão provar nada.
+
+RESULTADO:
+- Gabriel recebe uma pista geral sobre desaparecimentos nas estradas.
+- Não recebe nomes, mapa ou prova.
+- A informação pode ser apresentada à guilda, mas não inicia uma investigação
+  automaticamente.
+
+A3-F1 — PROCUROU A GUILDA POR CONTA PRÓPRIA
+Gabriel encontra o prédio depois de caminhar pelas ruas.
+O atendente não sabe que ele tentou pedir informações aos moradores.
+
+RESULTADO:
+- Gabriel encontra a guilda.
+- Não recebe ajuda especial nem desconto.
+- Os serviços básicos continuam disponíveis.
+
+A3-F2 — TENTOU TRABALHO NO MERCADO
+Gabriel procura os comerciantes no fim do expediente.
+Um deles pede que volte pela manhã para saber se haverá serviço.
+
+RESULTADO:
+- Gabriel encontra uma possível oportunidade.
+- Não recebe pagamento antecipado.
+- Sua presença no mercado não garante que o trabalho estará disponível.
+
+A3-F3 — DEIXOU ESTUTER
+Gabriel segue até a bifurcação próxima à placa antiga.
+Uma das estradas parece mais usada; a outra desaparece entre árvores.
+
+RESULTADO:
+- Gabriel deixa Estuter.
+- Não recebe recursos.
+- Ainda não sabe qual estrada leva a um lugar seguro.
+- A próxima decisão deve definir qual caminho seguirá.
+
+============================================================
+CAMINHO B — CONSEQUÊNCIAS NA FLORESTA
+============================================================
+
+B1 — INVESTIGOU O BARULHO
+
+B1-A — RECUOU ATÉ O RIACHO
+Gabriel chega à margem e espera até recuperar o fôlego.
+O barulho não volta. Ele encontra marcas recentes na lama, mas não consegue
+determinar se pertencem ao mesmo ser que provocou o estalo.
+
+RESULTADO:
+- Gabriel permanece perto do riacho.
+- Não consegue comida.
+- Evita avançar na direção do ruído.
+- Pode procurar abrigo nas proximidades ou seguir a água.
+
+B1-B — OBSERVOU DE CIMA DA ÁRVORE
+A forma que Gabriel viu não reaparece.
+Do ponto onde está, ele nota uma faixa de vegetação amassada seguindo
+para uma área mais fechada da mata.
+
+RESULTADO:
+- Gabriel identifica uma direção possível, não a identidade da forma.
+- Não consegue comida.
+- Descer e seguir a trilha é uma decisão separada.
+- Não transformar a observação em certeza sobre a presença de monstros.
+
+B1-C — CHAMOU POR ALGUÉM
+A voz não responde novamente.
+Gabriel escuta passos distantes, mas não consegue saber se a pessoa está
+se aproximando ou indo embora.
+
+VOZ:
+— Não venha para cá.
+
+A voz some entre os sons da floresta.
+
+RESULTADO:
+- Gabriel recebe um aviso de origem desconhecida.
+- Não sabe quem falou nem por que não deve se aproximar.
+- Não encontra a pessoa.
+- A confiança entre os dois ainda não existe.
+
+B2 — CONSEGUIU UM ANIMAL
+
+B2-A — PROCUROU UM LOCAL PARA PREPARAR O ALIMENTO
+Gabriel encontra um espaço mais aberto e tenta organizar o que conseguiu.
+Percebe que não tem utensílios adequados e que preparar o alimento ali
+pode levar mais tempo do que imaginava.
+
+RESULTADO:
+- O alimento continua com Gabriel, ainda sem preparo confirmado.
+- A armadilha permanece danificada.
+- Ele precisa decidir se procura ajuda, tenta improvisar com segurança
+  ou guarda o alimento e busca abrigo.
+- Não registrar consumo antes de uma cena que confirme isso.
+
+B2-B — GUARDOU O ALIMENTO E BUSCOU ABRIGO
+Sob as raízes, Gabriel encontra algum espaço para se proteger do vento.
+O local não é confortável, mas permite que ele passe parte da noite
+menos exposto.
+
+RESULTADO:
+- Gabriel mantém o alimento guardado.
+- Encontra abrigo temporário, não uma moradia segura.
+- A armadilha continua danificada.
+- O local pode não protegê-lo de mudanças no tempo ou de animais.
+
+B2-C — TENTOU CONSERTAR A ARMADILHA
+Gabriel procura galhos e cipós próximos, mas percebe que não tem material
+suficiente para reconstruir o mecanismo.
+Quando termina de avaliar a estrutura, a luz já diminuiu.
+
+RESULTADO:
+- A armadilha não volta a funcionar.
+- Gabriel mantém o alimento já conseguido.
+- Perde parte do tempo que poderia usar para procurar abrigo.
+- Não recebe uma segunda captura.
+
+B3 — ABANDONOU A ARMADILHA
+
+B3-A — SEGUIU AS PEGADAS
+Gabriel acompanha as marcas por uma distância curta.
+A trilha termina perto de pedras cobertas de musgo, onde o solo fica duro
+demais para revelar novas pegadas.
+
+RESULTADO:
+- Gabriel não identifica o animal ou criatura.
+- Não consegue comida.
+- Descobre que a trilha segue para uma área rochosa.
+- Pode investigar as pedras ou voltar ao riacho.
+
+B3-B — EXAMINOU A ÁRVORE E O PAPEL
+Gabriel guarda o papel molhado apenas para não deixá-lo no chão.
+O desenho continua sem significado para ele. Não há nome ou anotação
+que explique quem o deixou ali.
+
+RESULTADO:
+- Gabriel passa a carregar o papel com o símbolo desconhecido.
+- Nenhum outro item é encontrado.
+- O símbolo só poderá ser explicado por uma descoberta posterior.
+- Registrar o papel no inventário apenas se o sistema de itens estiver ativo.
+
+B3-C — SEGUIU O RIACHO ATÉ A FUMAÇA
+Gabriel atravessa a passagem entre as pedras e observa a fumaça por alguns
+instantes. Ela vem de trás de uma elevação, onde também parece haver
+uma estrutura pequena.
+
+Ele não vê pessoas.
+
+RESULTADO:
+- Gabriel encontra um possível acampamento ou ponto de parada.
+- Não confirma se há alguém no local.
+- Não recebe comida ou abrigo.
+- Aproximar-se pode revelar quem está ali, mas também pode expô-lo.
+
+============================================================
+CAMINHO C — CONSEQUÊNCIAS NA ESTRADA
+============================================================
+
+C1 — ESPEROU OS HOMENS SAÍREM
+
+C1-A — VERIFICOU A CONSTRUÇÃO
+Gabriel examina as embalagens vazias e encontra uma anotação rasgada
+com parte de um nome de destino. O restante foi perdido.
+
+RESULTADO:
+- Gabriel encontra uma referência incompleta a um destino.
+- Não encontra comida ou dinheiro.
+- Não sabe se a anotação pertence aos homens da carroça.
+- A construção continua sem ter sido explorada por dentro.
+
+C1-B — SEGUIU A CARROÇA
+Gabriel acompanha o veículo até o posto de transporte e observa de longe.
+Os homens conversam com um funcionário e descarregam parte da carga.
+Gabriel não consegue ouvir o conteúdo da conversa.
+
+RESULTADO:
+- Gabriel confirma que o posto é usado para receber mercadorias.
+- Não descobre o motivo dos desaparecimentos.
+- Não é percebido pelos homens.
+- Aproximar-se do posto será uma nova decisão.
+
+C1-C — VOLTOU EM DIREÇÃO À VILA
+Gabriel reconhece a estrada que leva a Estuter e segue até as primeiras casas.
+O movimento da vila aumenta conforme o dia termina.
+
+RESULTADO:
+- Gabriel retorna à região de Estuter.
+- Não recebe comida ou dinheiro.
+- Pode procurar a guilda, o mercado ou outro lugar público.
+- Não mantém contato com os homens da carroça.
+
+C2 — PEDIU COMIDA AOS HOMENS
+
+C2-A — CONTOU SOBRE O CATIVEIRO
+Depois de receber o pedaço de pão, Gabriel percebe que os homens não querem
+continuar a conversa. O mais velho apenas indica a direção da estrada principal.
+
+HOMEM MAIS VELHO:
+— Não sei o que aconteceu com você. Mas não fique parado aqui.
+
+RESULTADO:
+- Gabriel mantém a pequena porção de comida recebida.
+- Não recebe transporte nem abrigo.
+- O homem mais velho pode se lembrar dele, mas não se torna aliado.
+- A informação sobre ForKen permanece conhecida apenas pelos homens presentes.
+
+C2-B — OFERECEU AJUDA PARA DESCARREGAR
+Gabriel começa a mover as caixas indicadas.
+Uma delas está mais pesada do que parece e o homem mais velho pede que
+ele não tente carregá-la sozinho.
+
+Após a conferência, os homens entregam a comida que combinaram.
+
+RESULTADO:
+- Se concluir o serviço conforme as instruções, Gabriel recebe uma refeição simples.
+- Se abandonar a tarefa, não recebe a recompensa combinada.
+- Não recebe dinheiro nem transporte.
+- Os homens passam a reconhecê-lo como alguém que cumpriu ou não o acordo.
+
+C2-C — AFASTOU-SE
+Gabriel segue pela estrada principal.
+Depois de algum tempo, escuta a carroça partir atrás dele, mas não olha para trás.
+
+RESULTADO:
+- Gabriel não recebe comida.
+- Evita prolongar o contato.
+- Continua pela estrada sem saber o destino dos homens.
+- O aviso sobre a noite permanece como a única informação recebida.
+
+C3 — ENCONTROU A CONSTRUÇÃO ABANDONADA
+
+C3-A — CHAMOU ANTES DE ENTRAR
+A voz continua atrás da porta, mas não se aproxima.
+
+VOZ:
+— Se está procurando comida, não tenho muito. Se está procurando abrigo,
+precisa explicar quem é.
+
+Gabriel percebe que a pessoa quer uma resposta antes de permitir sua entrada.
+
+RESULTADO:
+- A pessoa permanece sem identificação.
+- Gabriel ainda está do lado de fora.
+- Nenhuma comida ou hospedagem foi concedida.
+- A próxima fala do protagonista deve definir o que ele revela.
+
+C3-B — OBSERVOU O EXTERIOR
+Gabriel examina a área coberta nos fundos e encontra um recipiente vazio
+e uma tira de tecido presa em uma madeira. Não há sinal de que o lugar
+esteja abandonado há muito tempo.
+
+RESULTADO:
+- Gabriel confirma que alguém usou a construção recentemente.
+- Não encontra comida ou equipamento.
+- A marca de carvão continua sem explicação.
+- Ele ainda não sabe se a pessoa que usa o local está por perto.
+
+C3-C — CONTINUOU PELA ESTRADA
+Gabriel segue até a placa de Estuter e encontra um viajante conduzindo
+um pequeno carrinho. O homem observa Gabriel, mas não para.
+
+RESULTADO:
+- Gabriel encontra outro viajante na estrada.
+- Não recebe ajuda automaticamente.
+- Pode tentar conversar ou seguir até a vila.
+- Não presumir que o viajante conhece os homens da carroça.
+
+============================================================
+REGRAS DE REGISTRO — VERSÃO 3
+============================================================
+
+- Registrar separadamente cada serviço aceito, concluído ou abandonado.
+- Só adicionar moedas ou comida quando o resultado disser explicitamente
+  que a recompensa foi entregue.
+- Diferenciar abrigo temporário, hospedagem e simples pausa para descanso.
+- Registrar pistas como informações incompletas, sem transformá-las em provas.
+- Registrar o papel com o símbolo apenas na rota B3-B.
+- Registrar a pequena porção de pão apenas na rota C2-A.
+- Na rota C2-B, a refeição só é recebida se o serviço for concluído.
+- Não criar relações de amizade automaticamente. Registrar apenas contatos,
+  impressões e mudanças de confiança sustentadas por ações.
+- Não revelar a identidade das vozes ou das formas observadas antes de uma
+  cena futura confirmar quem são.
+- Não unir as rotas A, B e C nesta etapa.
+
+============================================================
 ESTADO DO DOCUMENTO
 ============================================================
 
-Versão 2 — Continuação das nove subrotas iniciais.
+Versão 3 — Consequências das terceiras escolhas.
 
-Foram desenvolvidas novas cenas e escolhas para:
-- A1: serviços da guilda.
-- A2: sucesso e recusa na hospedaria.
-- A3: sucesso e falha ao pedir informações.
-- B1: investigação do barulho.
-- B2: captura de alimento.
-- B3: abandono da armadilha.
-- C1: observação da carroça.
-- C2: pedido de comida aos viajantes.
-- C3: descoberta da construção abandonada.
+Esta etapa desenvolve os resultados imediatos das escolhas das rotas A, B e C,
+incluindo trabalhos, recursos, pistas e contatos. Nenhuma rota foi encerrada
+e nenhuma convergência entre caminhos foi criada.
 
-As novas escolhas ainda precisam receber suas próprias consequências na
-próxima etapa de escrita. Não considerar nenhuma dessas rotas concluída.
+As próximas cenas devem continuar a partir do resultado exato registrado
+para cada jogador, sem repetir acontecimentos ou conceder recompensas.
 
-FIM DO DOCUMENTO — VERSÃO 2
+FIM DO DOCUMENTO — VERSÃO 3
