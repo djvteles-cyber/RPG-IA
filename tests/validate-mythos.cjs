@@ -60,6 +60,23 @@ async function main() {
     assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
   }
 
+  const evolutionSkill=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador").find(skill=>skill.id==="dkr_inv_02");
+  const evolutionPlayer={level:5,skillEvolution:{}};
+  for(let i=0;i<3;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,1,"Three uses at level five unlock evolution I.");
+  const firstEvolution=skillCatalogue.evolveSkill(evolutionSkill,1);
+  assert.ok(firstEvolution.summon.attack>evolutionSkill.summon.attack,"Evolution must improve summon attack.");
+  assert.equal(evolutionSkill.summon.attack,9,"Evolution must not mutate the base skill catalogue.");
+  for(let i=3;i<8;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,1,"Level requirement must gate evolution II.");
+  evolutionPlayer.level=15;
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,2,"Eight uses and level fifteen unlock evolution II.");
+  for(let i=8;i<15;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,2,"Level requirement must gate evolution III.");
+  evolutionPlayer.level=30;
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,3,"Fifteen uses and level thirty unlock evolution III.");
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).maxed,true,"Evolution III is the maximum stage.");
+
   const pageMarkup = [];
   for (const pagePath of pagePaths) {
     const file = path.join(root, pagePath.replace(/^\.\//, ""));
