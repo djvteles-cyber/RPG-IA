@@ -36,6 +36,15 @@
     const profile=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role);
     mount.innerHTML=profile?.passives?.map(passive=>'<article><b>'+esc(passive.name)+'</b><small>'+esc(passive.description)+'</small></article>').join("")||'<p class="tiny muted">Passivas indisponíveis.</p>';
   }
+  function renderAwakening(c,p){
+    const mount=$b("battleAwakening");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getAwakeningProfile?.(p.race,p.role);
+    if(!profile){mount.innerHTML='<p class="tiny muted">Despertar indisponível para esta combinação.</p>';return;}
+    const charge=Math.max(0,Math.min(100,Number(c?.awakeningCharge||0))),active=Number(c?.awakeningTurns||0)>0,used=!!c?.awakeningUsed,level=Number(p.level||1);
+    const disabled=!c||level<profile.levelRequired||charge<profile.chargeRequired||used||active;
+    const status=active?"Ativo · "+c.awakeningTurns+" rodada(s) restantes":used?"Já utilizado neste combate":level<profile.levelRequired?"Desbloqueia no nível "+profile.levelRequired:charge>=100?"Pronto para ativar":"Carga de despertar";
+    mount.innerHTML='<article class="combination-skill-entry"><b>'+esc(profile.title)+'</b><small>'+esc(profile.description)+'</small><progress max="100" value="'+charge+'" style="width:100%"></progress><small>'+charge+'/100 · '+esc(status)+'</small><button type="button" data-battle-awaken '+(disabled?'disabled':'')+'>'+(active?"Despertar ativo":used?"Despertar utilizado":"Ativar despertar")+'</button></article>';
+  }
   function renderRacialSkills(c,p){
     const mount=$b("battleRacialSkills");if(!mount)return;
     const profile=window.ALTERION_COMBINATION_SKILLS?.getCombinationProfile?.(p.race,p.role);
@@ -79,6 +88,7 @@
     $b("battlePlayerSigil").textContent=(p.name||"A").trim().slice(0,1).toUpperCase();
     $b("battleIntent").querySelector("span").textContent=intentLabels[c.intent]||"Observe o adversário.";
     renderPassives(p);
+    renderAwakening(c,p);
     renderRacialSkills(c,p);
     $b("battleFeed").innerHTML=(c.log||[]).slice(-6).map(line=>"<p>"+esc(line)+"</p>").join("");
     $b("battleNotice").textContent="Sua vez · escolha uma ação.";
@@ -107,6 +117,7 @@
   document.querySelectorAll("[data-battle-action]").forEach(button=>button.addEventListener("click",()=>act(button.dataset.battleAction)));
   $b("battleUseItem").addEventListener("click",()=>act("item:"+$b("battleItem").value));
   $b("battleRacialSkills")?.addEventListener("click",event=>{const button=event.target.closest("[data-battle-skill]");if(button&&!button.disabled)act("racial:"+button.dataset.battleSkill);});
+  $b("battleAwakening")?.addEventListener("click",event=>{const button=event.target.closest("[data-battle-awaken]");if(button&&!button.disabled)act("awaken");});
   $b("battleRetreat").addEventListener("click",()=>{const message=M.retreatCombat(state);say("Combate",message);render();persist();});
   document.addEventListener("keydown",event=>{
     if(overlay.classList.contains("hidden"))return;
