@@ -356,9 +356,12 @@
     }
     const level = Number(gameState.player.level || 1);
     const unlocked = profile.abilities.filter(skill => level >= skill.unlockLevel).length;
+    const passiveProfile=getPassiveProfile(gameState.player.race,gameState.player.role);
     card.innerHTML = '<b>Habilidades da combinação · ' + escapeHtml(profile.race) + ' + ' + escapeHtml(profile.class) + '</b>' +
       '<p>' + escapeHtml(profile.identity) + '</p>' +
-      '<p><b>' + unlocked + '/' + profile.abilities.length + ' habilidades liberadas</b> · As demais aparecem conforme seu nível aumenta.</p>' +
+      '<div class="combination-passives"><b>Passivas permanentes</b>' +
+      (passiveProfile?.passives||[]).map(passive => '<article class="combination-skill-entry" style="padding:8px 0;border-top:1px solid rgba(180,190,210,.16)"><b>' + escapeHtml(passive.name) + '</b><p>' + escapeHtml(passive.description) + '</p></article>').join("") +
+      '</div><p><b>' + unlocked + '/' + profile.abilities.length + ' habilidades liberadas</b> · As demais aparecem conforme seu nível aumenta.</p>' +
       profile.abilities.map(skill => {
         const isUnlocked = level >= skill.unlockLevel;
         return '<article class="combination-skill-entry" style="padding:10px 0;border-top:1px solid rgba(180,190,210,.16)">' +
