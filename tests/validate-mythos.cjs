@@ -60,6 +60,13 @@ async function main() {
     assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
   }
 
+  const comboSkills=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador");
+  const summonCombo=skillCatalogue.getComboDefinition(comboSkills.find(skill=>skill.id==="dkr_inv_02"),comboSkills.find(skill=>skill.id==="dkr_inv_03"));
+  assert.equal(summonCombo.effect,"control","A summoned ally followed by a binding technique must create a control combo.");
+  assert.ok(summonCombo.name.includes("Cão de Cinzas de Vhar")&&summonCombo.name.includes("Correntes do Trono Oco"),"Combo names must identify both abilities.");
+  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[0]),null,"A skill cannot combo with itself.");
+  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[1])?.effect,"control","Compatible racial/class skills must expose a real combo effect.");
+
   const evolutionSkill=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador").find(skill=>skill.id==="dkr_inv_02");
   const evolutionPlayer={level:5,skillEvolution:{}};
   for(let i=0;i<3;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
