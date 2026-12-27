@@ -18,7 +18,7 @@ async function main() {
   new vm.Script(loader, { filename: "assets/js/ui/page-loader.js" });
   const scriptPaths = [...loader.matchAll(/src: ["']([^"']+\.m?js)["']/g)].map(match => match[1]);
   const pagePaths = [...loader.matchAll(/file: ["']([^"']+\.html)["']/g)].map(match => match[1]);
-  assert.equal(scriptPaths.length, 19, "The loader must start all game scripts in the original order.");
+  assert.equal(scriptPaths.length, 20, "The loader must start all game scripts in the original order.");
   assert.equal(pagePaths.length, 8, "Each static game page must have its own HTML file.");
   const scriptSources = new Map();
   for (const src of scriptPaths) {
@@ -29,6 +29,83 @@ async function main() {
     new vm.Script(scriptSource, { filename: src });
     scriptSources.set(src, scriptSource);
   }
+
+  const combinationSource = scriptSources.get("./assets/js/pages/character/combination-skills.js");
+  assert.ok(combinationSource, "The racial-class skill catalogue must load.");
+  const testRaces = Array.from({ length: 251 }, (_, i) => ({
+    name: i === 0 ? "Descendente do Rei Demônio" : "Raça de Teste " + i,
+    heritage: { name: "Herança de Teste " + i, passive: "Tradição própria da linhagem " + i + ".", stats: { strength: 2, intellect: 1 } }
+  }));
+  const testClasses = Array.from({ length: 80 }, (_, i) => ({ value: i === 0 ? "Invocador" : "Classe de Teste " + i }));
+  const roleSelect = { options: testClasses, querySelector: () => ({}) };
+  const combinationContext = {
+    window: { MYTHOS_RACES: testRaces },
+    document: {
+      getElementById: id => id === "role" ? roleSelect : null,
+      addEventListener: () => {}
+    }
+  };
+  vm.runInNewContext(combinationSource, combinationContext, { filename: "combination-skills.js" });
+  const skillCatalogue = combinationContext.window.ALTERION_COMBINATION_SKILLS;
+  assert.equal(skillCatalogue.combinationCount(), 251 * 80, "Every race/class pairing must exist.");
+  assert.equal(skillCatalogue.totalSkillCount(), 251 * 80 * 10, "Every pairing must expose ten skills.");
+  for (const [raceName, className] of [["Raça de Teste 1", "Classe de Teste 1"], ["Raça de Teste 2", "Classe de Teste 2"], ["Descendente do Rei Demônio", "Invocador"]]) {
+    const abilities = skillCatalogue.getCombinationSkills(raceName, className);
+    assert.equal(abilities.length, 10, "Each pairing must expose exactly ten skills: " + raceName + " + " + className);
+    assert.equal(new Set(abilities.map(skill => skill.id)).size, 10, "Skill IDs must be unique within a pairing.");
+    assert.equal(new Set(abilities.map(skill => skill.name)).size, 10, "Skill names must be unique within a pairing.");
+    const passiveProfile=skillCatalogue.getPassiveProfile(raceName,className);
+    assert.equal(passiveProfile.passives.length,2,"Every race/class pairing must expose one racial and one class passive.");
+    assert.ok(passiveProfile.passives.every(passive=>passive.name&&passive.description),"Passives need names and descriptions.");
+    assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
+    const synergy=skillCatalogue.getSynergyProfile(raceName,className);
+    assert.ok(synergy?.id&&synergy.name&&synergy.description,"Every race/class pairing must expose a named synergy.");
+    assert.equal(synergy.triggerEvery,3,"Synergies must trigger every three valid racial skill uses.");
+    assert.ok(["summon","energy","damage","guard","heal","defense"].includes(synergy.effect),"Every synergy must have a combat effect.");
+    const synergyPlayer={};
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,false,"The first synergy use must only build resonance.");
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,false,"The second synergy use must only build resonance.");
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,true,"The third synergy use must trigger its effect.");
+    assert.equal(synergyPlayer.synergyProgress[synergy.id],3,"Synergy progress must persist on the player save.");
+    const awakening=skillCatalogue.getAwakeningProfile(raceName,className);
+    assert.ok(awakening?.name&&awakening.title&&awakening.description,"Every race/class pairing must have a named awakening.");
+    assert.equal(awakening.levelRequired,20,"Awakening must require level twenty.");
+    assert.equal(awakening.chargeRequired,100,"Awakening must require a full charge.");
+    assert.equal(awakening.duration,3,"Awakening must last three combat rounds.");
+    assert.ok(awakening.modifiers.damageReduction>0,"Every awakening must grant a defensive benefit.");
+  }
+
+  const summonerSynergy=skillCatalogue.getSynergyProfile("Descendente do Rei Demônio","Invocador");
+  assert.equal(summonerSynergy.effect,"summon","Demon Descendant + Summoner synergy must empower summoned allies.");
+  assert.equal(summonerSynergy.power,0.25,"Summoner synergy must grant a 25% summon attack increase.");
+  const summonerAwakening=skillCatalogue.getAwakeningProfile("Descendente do Rei Demônio","Invocador");
+  assert.equal(summonerAwakening.modifiers.summonDamageBonus,0.25,"Summoner awakening must strengthen summoned allies.");
+  const mageAwakening=skillCatalogue.getAwakeningProfile("Raça de Teste 1","Classe de Teste 1");
+  assert.equal(mageAwakening.modifiers.damageBonus,0.30,"Combat-track awakening must increase direct damage.");
+    const comboSkills=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador");
+  const summonCombo=skillCatalogue.getComboDefinition(comboSkills.find(skill=>skill.id==="dkr_inv_02"),comboSkills.find(skill=>skill.id==="dkr_inv_03"));
+  assert.equal(summonCombo.effect,"control","A summoned ally followed by a binding technique must create a control combo.");
+  assert.ok(summonCombo.name.includes("Cão de Cinzas de Vhar")&&summonCombo.name.includes("Correntes do Trono Oco"),"Combo names must identify both abilities.");
+  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[0]),null,"A skill cannot combo with itself.");
+  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[1])?.effect,"summon","A racial seal followed by an invocation must create a summon combo.");
+
+  const evolutionSkill=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador").find(skill=>skill.id==="dkr_inv_02");
+  const evolutionPlayer={level:5,skillEvolution:{}};
+  for(let i=0;i<3;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,1,"Three uses at level five unlock evolution I.");
+  const firstEvolution=skillCatalogue.evolveSkill(evolutionSkill,1);
+  assert.ok(firstEvolution.summon.attack>evolutionSkill.summon.attack,"Evolution must improve summon attack.");
+  assert.equal(evolutionSkill.summon.attack,9,"Evolution must not mutate the base skill catalogue.");
+  for(let i=3;i<8;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,1,"Level requirement must gate evolution II.");
+  evolutionPlayer.level=15;
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,2,"Eight uses and level fifteen unlock evolution II.");
+  for(let i=8;i<15;i++)skillCatalogue.recordSkillUse(evolutionPlayer,evolutionSkill.id);
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,2,"Level requirement must gate evolution III.");
+  evolutionPlayer.level=30;
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).stage,3,"Fifteen uses and level thirty unlock evolution III.");
+  assert.equal(skillCatalogue.getSkillEvolution(evolutionSkill.id,evolutionPlayer).maxed,true,"Evolution III is the maximum stage.");
+
   const pageMarkup = [];
   for (const pagePath of pagePaths) {
     const file = path.join(root, pagePath.replace(/^\.\//, ""));
@@ -665,7 +742,7 @@ async function main() {
   assert.ok(Object.values(exploration.totalEquipmentStats(exhaustivePlayer)).some(value => value > 0), "Equipped items must contribute real stats.");
   assert.equal(exploration.unequip(exhaustivePlayer, exploration.EQUIPMENT[firstEquipment].slot).ok, true, "Equipped items must be removable.");
 
-  console.log("PASS: 19 external game scripts parse.");
+  console.log("PASS: 20 external game scripts parse.");
   console.log("PASS: campaign tab, auto-open and delayed-module startup are wired.");
   console.log("PASS: choices create persistent branches; four playstyles unlock four distinct endings at the campaign finale.");
   console.log("PASS: 650 exploration locations, unique creatures/rewards and encounter completion.");

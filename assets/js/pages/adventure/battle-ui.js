@@ -31,6 +31,37 @@
     bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(limit));
     bar.setAttribute("aria-valuenow",String(current));bar.setAttribute("aria-valuetext",current+" de "+limit);
   }
+  function renderPassives(p){
+    const mount=$b("battlePassiveSkills");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role);
+    const synergy=window.ALTERION_COMBINATION_SKILLS?.getSynergyProfile?.(p.race,p.role),uses=Number(state?.player?.synergyProgress?.[synergy?.id]||0),progress=synergy?uses%synergy.triggerEvery:0;
+    mount.innerHTML=(profile?.passives?.map(passive=>'<article><b>'+esc(passive.name)+'</b><small>'+esc(passive.description)+'</small></article>').join("")||'<p class="tiny muted">Passivas indisponíveis.</p>')+(synergy?'<article class="combination-skill-entry"><b>Sinergia · '+esc(synergy.name)+'</b><small>'+esc(synergy.description)+'</small><small>'+progress+'/'+synergy.triggerEvery+' habilidades para ativar · '+uses+' ativações</small></article>':'');
+  }
+  function renderAwakening(c,p){
+    const mount=$b("battleAwakening");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getAwakeningProfile?.(p.race,p.role);
+    if(!profile){mount.innerHTML='<p class="tiny muted">Despertar indisponível para esta combinação.</p>';return;}
+    const charge=Math.max(0,Math.min(100,Number(c?.awakeningCharge||0))),active=Number(c?.awakeningTurns||0)>0,used=!!c?.awakeningUsed,level=Number(p.level||1);
+    const disabled=!c||level<profile.levelRequired||charge<profile.chargeRequired||used||active;
+    const status=active?"Ativo · "+c.awakeningTurns+" rodada(s) restantes":used?"Já utilizado neste combate":level<profile.levelRequired?"Desbloqueia no nível "+profile.levelRequired:charge>=100?"Pronto para ativar":"Carga de despertar";
+    mount.innerHTML='<article class="combination-skill-entry"><b>'+esc(profile.title)+'</b><small>'+esc(profile.description)+'</small><progress max="100" value="'+charge+'" style="width:100%"></progress><small>'+charge+'/100 · '+esc(status)+'</small><button type="button" data-battle-awaken '+(disabled?'disabled':'')+'>'+(active?"Despertar ativo":used?"Despertar utilizado":"Ativar despertar")+'</button></article>';
+  }
+  function renderRacialSkills(c,p){
+    const mount=$b("battleRacialSkills");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getCombinationProfile?.(p.race,p.role);
+    if(!profile){mount.innerHTML='<p class="tiny muted">Nenhuma habilidade disponível para esta combinação.</p>';return;}
+    const cooldowns=c?.skillCooldowns||{};
+    mount.innerHTML=profile.abilities.map(skill=>{
+      const api=window.ALTERION_COMBINATION_SKILLS,passive=api?.getPassiveProfile?.(p.race,p.role)?.modifiers||{},evolution=api?.getSkillEvolution?.(skill.id,p)||{stage:0,name:"Forma inicial",uses:0},evolved=api?.evolveSkill?.(skill,evolution.stage)||skill,effectiveCost=Math.max(0,Number(evolved.cost||0)-Number(passive.energyCostReduction||0)),level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<effectiveCost;
+      const disabled=locked||cd>0||lowEnergy||!c;
+      const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':evolution.name;
+      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+evolution.uses+' usos · '+effectiveCost+' energia</small></button>';
+    }).join("");
+    const lastCombo=c?.lastCombo&&Number(c.lastCombo.round)>=Number(c.round)-1?c.lastCombo:null;
+    const pending=c?.comboState&&Number(c.comboState.expiresRound)>=Number(c.round)?profile.abilities.find(skill=>skill.id===c.comboState.skillId):null;
+    if(lastCombo)mount.innerHTML+='<div class="combination-skill-entry" role="status" aria-live="polite"><b>'+esc(lastCombo.name)+'</b><small>COMBO ATIVADO · '+esc(lastCombo.description)+'</small></div>';
+    else if(pending)mount.innerHTML+='<div class="combination-skill-entry" role="status" aria-live="polite"><b>Sequência preparada</b><small>'+esc(pending.name)+' · use uma habilidade compatível na próxima rodada para ativar um combo.</small></div>';
+  }
   function render(){
     if(!state)return;
     const c=state.combat,p=state.player;
@@ -57,6 +88,9 @@
     progress("battlePlayerManaBar",p.energy,p.maxEnergy);
     $b("battlePlayerSigil").textContent=(p.name||"A").trim().slice(0,1).toUpperCase();
     $b("battleIntent").querySelector("span").textContent=intentLabels[c.intent]||"Observe o adversário.";
+    renderPassives(p);
+    renderAwakening(c,p);
+    renderRacialSkills(c,p);
     $b("battleFeed").innerHTML=(c.log||[]).slice(-6).map(line=>"<p>"+esc(line)+"</p>").join("");
     $b("battleNotice").textContent="Sua vez · escolha uma ação.";
     document.querySelectorAll("[data-battle-action]").forEach(button=>{
@@ -83,6 +117,8 @@
   overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
   document.querySelectorAll("[data-battle-action]").forEach(button=>button.addEventListener("click",()=>act(button.dataset.battleAction)));
   $b("battleUseItem").addEventListener("click",()=>act("item:"+$b("battleItem").value));
+  $b("battleRacialSkills")?.addEventListener("click",event=>{const button=event.target.closest("[data-battle-skill]");if(button&&!button.disabled)act("racial:"+button.dataset.battleSkill);});
+  $b("battleAwakening")?.addEventListener("click",event=>{const button=event.target.closest("[data-battle-awaken]");if(button&&!button.disabled)act("awaken");});
   $b("battleRetreat").addEventListener("click",()=>{const message=M.retreatCombat(state);say("Combate",message);render();persist();});
   document.addEventListener("keydown",event=>{
     if(overlay.classList.contains("hidden"))return;
