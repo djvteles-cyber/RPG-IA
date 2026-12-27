@@ -385,6 +385,7 @@
     getCombinationSkills,
     getCombinationProfile,
     getPassiveProfile,
+    getComboDefinition,
     getSkillEvolution,
     evolveSkill,
     recordSkillUse,
