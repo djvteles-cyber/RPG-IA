@@ -55,12 +55,14 @@
       document.getElementById("battleFindEnemy")?.click();
       add("Buscar adversário inicia combate na arena", !!liveState?.combat && !!document.getElementById("battleEnemyName")?.textContent);
       if (liveState?.combat) { liveState.combat.hp = 500; liveState.combat.maxHp = 500; gameBridge.render(); }
+      const passiveCards = [...document.querySelectorAll("#battlePassiveSkills article")];
+      add("Duas passivas permanentes aparecem na arena", passiveCards.length === 2 && passiveCards.every(card => card.textContent.trim().length > 15), passiveCards.map(card => card.textContent.trim()).join(" | "));
       const racialButtons = [...document.querySelectorAll("#battleRacialSkills [data-battle-skill]")];
       add("Dez habilidades da combinação aparecem na arena", racialButtons.length === 10, racialButtons.length + " habilidades");
       const racialSkill = document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]');
       const manaBeforeRacialSkill = liveState?.player?.energy;
       racialSkill?.click();
-      add("Habilidade racial invoca criatura e consome energia", !!liveState?.combat?.summons?.some(ally => ally.id === "vhar_ashhound") && liveState.player.energy < manaBeforeRacialSkill);
+      add("Habilidade racial invoca criatura, aplica passiva de classe e consome energia", !!liveState?.combat?.summons?.some(ally => ally.id === "vhar_ashhound" && ally.attack >= 11) && liveState.player.energy < manaBeforeRacialSkill);
       add("Recarga da habilidade racial é registrada", liveState?.combat?.skillCooldowns?.dkr_inv_02 === 3);
       liveState.combat.intent = "strike";
       gameBridge.render();
