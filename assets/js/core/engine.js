@@ -86,6 +86,18 @@ if(combo){
 }else c.lastCombo=null;
 c.comboState={skillId:skillId,expiresRound:Number(c.round)+1};
 
+const synergy=api?.getSynergyProfile?.(p.race,p.role),resonance=synergy?api?.recordSynergyUse?.(p,synergy):null;
+if(resonance?.triggered){
+  if(synergy.effect==="summon"){
+    if(c.summons?.length){for(const ally of c.summons)ally.attack=Math.ceil(Number(ally.attack||1)*(1+synergy.power));}
+    else c.nextSummonBonus={...(c.nextSummonBonus||{}),attack:Number(c.nextSummonBonus?.attack||0)+4};
+  }else if(synergy.effect==="energy")p.energy=Math.min(p.maxEnergy,p.energy+synergy.power);
+  else if(synergy.effect==="damage"){const bonus=synergy.power;c.hp=Math.max(0,c.hp-bonus);dmg+=bonus;}
+  else if(synergy.effect==="heal")p.hp=Math.min(p.maxHp,p.hp+synergy.power);
+  else if(synergy.effect==="guard"){c.playerGuard=true;p.energy=Math.min(p.maxEnergy,p.energy+synergy.power);}
+  else if(synergy.effect==="defense"){c.attackPenalty=Math.max(Number(c.attackPenalty||0),synergy.power);c.debuffTurns=Math.max(Number(c.debuffTurns||0),1);}
+  racialMessage+=" SINERGIA ATIVADA: "+synergy.name+".";
+}
 c.skillCooldowns[skillId]=Math.max(1,Number(skill.cooldown||1));const mastery=api?.recordSkillUse?.(p,skillId);if(mastery?.evolved)racialMessage=(racialMessage?racialMessage+" ":"")+skill.name+" alcançou "+mastery.profile.name+"!";
 }else if(action==="attack"){dmg=passiveDamage(Math.max(5,Math.round(10+(st.strength||5)*1.45+(st.agility||5)*.35+(b.attack||0)+weapon-c.defense)));if(intent==="brace")dmg=Math.max(3,Math.round(dmg*.45));c.hp=Math.max(0,c.hp-dmg);}
 else if(action==="technique"||action==="skill"){const techniqueCost=Math.max(5,20-Number(passive.energyCostReduction||0));if(p.energy<techniqueCost)return "Energia insuficiente (mana).";p.energy-=techniqueCost;dmg=passiveDamage(Math.max(8,Math.round(17+(st.intellect||5)*1.55+(st.strength||5)*.35+(b.intellect||0)-c.defense)));if(intent==="brace")dmg=Math.max(4,Math.round(dmg*.55));c.hp=Math.max(0,c.hp-dmg);if(intent==="charge"){interrupted=true;c.momentum=Math.min(3,c.momentum+1);}}
