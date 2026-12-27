@@ -58,6 +58,15 @@ async function main() {
     assert.equal(passiveProfile.passives.length,2,"Every race/class pairing must expose one racial and one class passive.");
     assert.ok(passiveProfile.passives.every(passive=>passive.name&&passive.description),"Passives need names and descriptions.");
     assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
+    const synergy=skillCatalogue.getSynergyProfile(raceName,className);
+    assert.ok(synergy?.id&&synergy.name&&synergy.description,"Every race/class pairing must expose a named synergy.");
+    assert.equal(synergy.triggerEvery,3,"Synergies must trigger every three valid racial skill uses.");
+    assert.ok(["summon","energy","damage","guard","heal","defense"].includes(synergy.effect),"Every synergy must have a combat effect.");
+    const synergyPlayer={};
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,false,"The first synergy use must only build resonance.");
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,false,"The second synergy use must only build resonance.");
+    assert.equal(skillCatalogue.recordSynergyUse(synergyPlayer,synergy).triggered,true,"The third synergy use must trigger its effect.");
+    assert.equal(synergyPlayer.synergyProgress[synergy.id],3,"Synergy progress must persist on the player save.");
     const awakening=skillCatalogue.getAwakeningProfile(raceName,className);
     assert.ok(awakening?.name&&awakening.title&&awakening.description,"Every race/class pairing must have a named awakening.");
     assert.equal(awakening.levelRequired,20,"Awakening must require level twenty.");
@@ -66,6 +75,9 @@ async function main() {
     assert.ok(awakening.modifiers.damageReduction>0,"Every awakening must grant a defensive benefit.");
   }
 
+  const summonerSynergy=skillCatalogue.getSynergyProfile("Descendente do Rei Demônio","Invocador");
+  assert.equal(summonerSynergy.effect,"summon","Demon Descendant + Summoner synergy must empower summoned allies.");
+  assert.equal(summonerSynergy.power,0.25,"Summoner synergy must grant a 25% summon attack increase.");
   const summonerAwakening=skillCatalogue.getAwakeningProfile("Descendente do Rei Demônio","Invocador");
   assert.equal(summonerAwakening.modifiers.summonDamageBonus,0.25,"Summoner awakening must strengthen summoned allies.");
   const mageAwakening=skillCatalogue.getAwakeningProfile("Raça de Teste 1","Classe de Teste 1");
