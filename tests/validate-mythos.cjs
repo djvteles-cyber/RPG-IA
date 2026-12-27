@@ -65,7 +65,7 @@ async function main() {
   assert.equal(summonCombo.effect,"control","A summoned ally followed by a binding technique must create a control combo.");
   assert.ok(summonCombo.name.includes("Cão de Cinzas de Vhar")&&summonCombo.name.includes("Correntes do Trono Oco"),"Combo names must identify both abilities.");
   assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[0]),null,"A skill cannot combo with itself.");
-  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[1])?.effect,"control","Compatible racial/class skills must expose a real combo effect.");
+  assert.equal(skillCatalogue.getComboDefinition(comboSkills[0],comboSkills[1])?.effect,"summon","A racial seal followed by an invocation must create a summon combo.");
 
   const evolutionSkill=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador").find(skill=>skill.id==="dkr_inv_02");
   const evolutionPlayer={level:5,skillEvolution:{}};
