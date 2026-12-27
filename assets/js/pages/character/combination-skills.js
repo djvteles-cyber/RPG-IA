@@ -288,10 +288,47 @@
     return raceRecord && classExists ? generatedProfile(normalize(race),normalize(characterClass),raceRecord) : null;
   }
 
+
+  const passiveTracks = {
+    invocacao:{name:"Pacto de Vínculo",description:"Suas invocações recebem +2 de poder de ataque.",modifiers:{summonAttackBonus:2}},
+    magia:{name:"Condutor Arcano",description:"Técnicas e habilidades custam 2 de energia a menos.",modifiers:{energyCostReduction:2}},
+    combate:{name:"Disciplina Marcial",description:"Seus ataques causam +2 de dano.",modifiers:{attackBonus:2}},
+    furtividade:{name:"Passo Silencioso",description:"Você tem 4% de chance de evitar o dano de um ataque.",modifiers:{dodgeChance:0.04}},
+    suporte:{name:"Amparo Constante",description:"Recupera 2 pontos de vida ao fim de cada rodada.",modifiers:{healPerTurn:2}},
+    criacao:{name:"Preparação Técnica",description:"Sua preparação reduz em 1 o dano recebido.",modifiers:{defenseBonus:1}},
+    natureza:{name:"Renovação Natural",description:"Recupera 2 pontos de vida ao fim de cada rodada.",modifiers:{healPerTurn:2}},
+    distancia:{name:"Mira Treinada",description:"Seus ataques causam +2 de dano.",modifiers:{attackBonus:2}},
+    social:{name:"Presença Inspiradora",description:"Técnicas e habilidades custam 1 de energia a menos.",modifiers:{energyCostReduction:1}},
+    pressagio:{name:"Leitura do Instante",description:"Você tem 4% de chance de evitar o dano de um ataque.",modifiers:{dodgeChance:0.04}}
+  };
+  const racialPassives = {
+    strength:{title:"Vigor de",description:"A herança fortalece seus golpes.",modifiers:{attackBonus:1}},
+    agility:{title:"Reflexos de",description:"A herança melhora sua capacidade de esquiva.",modifiers:{dodgeChance:0.03}},
+    intellect:{title:"Fluxo de",description:"A herança reduz o esforço necessário para canalizar energia.",modifiers:{energyCostReduction:1}},
+    vitality:{title:"Resistência de",description:"A herança reduz o impacto dos ataques recebidos.",modifiers:{defenseBonus:1}},
+    charisma:{title:"Autoridade de",description:"A herança fortalece criaturas convocadas.",modifiers:{summonAttackBonus:1}},
+    perception:{title:"Instinto de",description:"A herança amplia a chance de um golpe decisivo.",modifiers:{critChance:0.03}},
+    luck:{title:"Fortuna de",description:"A herança favorece golpes decisivos.",modifiers:{critChance:0.02}}
+  };
+  function getPassiveProfile(raceName,className){
+    const raceRecord=(window.MYTHOS_RACES||[]).find(r=>normalize(r.name)===normalize(raceName));
+    const classExists=[...(document.getElementById("role")?.options||[])].some(o=>normalize(o.value)===normalize(className));
+    if(!raceRecord||!classExists)return null;
+    const sig=racialSignature(raceRecord),racial=racialPassives[sig.dominant]||racialPassives.perception;
+    const discipline=passiveTracks[trackForClass(className)]||passiveTracks.combate;
+    const modifiers={attackBonus:0,defenseBonus:0,energyCostReduction:0,summonAttackBonus:0,dodgeChance:0,critChance:0,healPerTurn:0};
+    for(const source of [racial.modifiers,discipline.modifiers])for(const [key,value] of Object.entries(source))modifiers[key]=(modifiers[key]||0)+value;
+    return {race:raceName,class:className,passives:[
+      {kind:"racial",name:racial.title+" "+sig.label,description:racial.description+" "+sig.lore},
+      {kind:"class",name:discipline.name+" · "+className,description:discipline.description}
+    ],modifiers};
+  }
+
   window.ALTERION_COMBINATION_SKILLS = Object.freeze({
     version: "1.0.0",
     getCombinationSkills,
     getCombinationProfile,
+    getPassiveProfile,
     list: () => allAvailableCombinations(),
     combinationCount: () => allAvailableCombinations().length,
     skillsPerCombination: 10,
