@@ -342,7 +342,7 @@
     const evolved={...skill,effect:{...(skill.effect||{})},summon:skill.summon?{...skill.summon}:undefined};
     const bonus=evolutionMilestones[Math.max(0,Math.min(3,Number(stage)||0))].bonus;
     const scale=value=>Number.isFinite(Number(value))?Math.max(0,Math.round(Number(value)*(1+bonus))):value;
-    for(const key of ["power","damage","entryDamage","secondaryPower","shield","barrierDamage","attackDown","defenseDown","summonAttackBonus","hpCost"]){if(evolved.effect[key]!==undefined)evolved.effect[key]=scale(evolved.effect[key]);}
+    for(const key of ["power","damage","entryDamage","secondaryPower","shield","barrierDamage","attackDown","defenseDown","summonAttackBonus"]){if(evolved.effect[key]!==undefined)evolved.effect[key]=scale(evolved.effect[key]);}
     if(evolved.effect.skipActionChance!==undefined)evolved.effect.skipActionChance=Math.min(.9,Number(evolved.effect.skipActionChance)+stage*.04);
     if(evolved.effect.duration!==undefined)evolved.effect.duration=Number(evolved.effect.duration)+(stage>=2?1:0);
     if(evolved.summon){evolved.summon.hp=scale(evolved.summon.hp);evolved.summon.attack=scale(evolved.summon.attack);evolved.summon.duration=Number(evolved.summon.duration||1)+(stage>=2?1:0);}
