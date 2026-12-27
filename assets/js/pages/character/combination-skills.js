@@ -325,6 +325,26 @@
   }
 
 
+  const awakeningTracks={
+    invocacao:{name:"Soberania das Invocações",description:"Suas criaturas causam 25% mais dano durante o despertar.",modifiers:{summonDamageBonus:0.25}},
+    magia:{name:"Sobrecarga Arcana",description:"Suas técnicas causam 18% mais dano e você recupera 5 de energia por rodada.",modifiers:{damageBonus:0.18,energyPerTurn:5}},
+    combate:{name:"Estado de Ruptura",description:"Seus ataques e habilidades causam 30% mais dano.",modifiers:{damageBonus:0.30}},
+    distancia:{name:"Mira do Despertar",description:"Seus ataques e habilidades causam 25% mais dano.",modifiers:{damageBonus:0.25}},
+    furtividade:{name:"Véu do Instante",description:"Você ganha 15% de esquiva adicional e causa 10% mais dano.",modifiers:{dodgeBonus:0.15,damageBonus:0.10}},
+    pressagio:{name:"Visão do Instante",description:"Você ganha 15% de esquiva adicional e causa 10% mais dano.",modifiers:{dodgeBonus:0.15,damageBonus:0.10}},
+    suporte:{name:"Renovação Suprema",description:"Você recupera 5 pontos de vida por rodada e causa 10% mais dano.",modifiers:{healPerTurn:5,damageBonus:0.10}},
+    natureza:{name:"Pulso da Natureza",description:"Você recupera 5 pontos de vida por rodada e causa 10% mais dano.",modifiers:{healPerTurn:5,damageBonus:0.10}},
+    criacao:{name:"Armadura de Engenho",description:"Sua defesa aumenta em 3 pontos e você causa 10% mais dano.",modifiers:{defenseBonus:3,damageBonus:0.10}},
+    social:{name:"Comando Inspirador",description:"Você recupera 4 pontos de energia por rodada e causa 15% mais dano.",modifiers:{energyPerTurn:4,damageBonus:0.15}}
+  };
+  function getAwakeningProfile(raceName,className){
+    const raceRecord=(window.MYTHOS_RACES||[]).find(r=>normalize(r.name)===normalize(raceName));
+    const classExists=[...(document.getElementById("role")?.options||[])].some(o=>normalize(o.value)===normalize(className));
+    if(!raceRecord||!classExists)return null;
+    const sig=racialSignature(raceRecord),track=trackForClass(className),awakening=awakeningTracks[track]||awakeningTracks.combate;
+    return {race:raceName,class:className,name:"Despertar: "+sig.label+" · "+className,title:awakening.name+" da "+sig.axis,description:awakening.description+" A manifestação combina "+sig.label+" com a disciplina de "+className+".",levelRequired:20,chargeRequired:100,duration:3,modifiers:{damageBonus:0,damageReduction:0.15,summonDamageBonus:0,dodgeBonus:0,healPerTurn:0,energyPerTurn:0,defenseBonus:0,...awakening.modifiers}};
+  }
+
   function getComboDefinition(previousSkill,currentSkill){
     if(!previousSkill||!currentSkill||previousSkill.id===currentSkill.id)return null;
     const type=skill=>String(skill.effect?.type||"").toLowerCase();
@@ -386,6 +406,7 @@
     getCombinationProfile,
     getPassiveProfile,
     getComboDefinition,
+    getAwakeningProfile,
     getSkillEvolution,
     evolveSkill,
     recordSkillUse,
