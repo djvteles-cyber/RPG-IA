@@ -54,6 +54,10 @@ async function main() {
     assert.equal(abilities.length, 10, "Each pairing must expose exactly ten skills: " + raceName + " + " + className);
     assert.equal(new Set(abilities.map(skill => skill.id)).size, 10, "Skill IDs must be unique within a pairing.");
     assert.equal(new Set(abilities.map(skill => skill.name)).size, 10, "Skill names must be unique within a pairing.");
+    const passiveProfile=skillCatalogue.getPassiveProfile(raceName,className);
+    assert.equal(passiveProfile.passives.length,2,"Every race/class pairing must expose one racial and one class passive.");
+    assert.ok(passiveProfile.passives.every(passive=>passive.name&&passive.description),"Passives need names and descriptions.");
+    assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
   }
 
   const pageMarkup = [];
