@@ -365,6 +365,34 @@
     return {id:previousSkill.id+"__"+currentSkill.id,name:previousSkill.name+" + "+currentSkill.name,effect,description:({control:"A invocação abre espaço para prender o adversário.",summon:"A técnica prepara uma invocação reforçada.",damage:"A sequência amplia o impacto da técnica.",support:"A criatura sustenta a postura defensiva."})[effect]};
   }
 
+  const synergyTracks={
+    invocacao:{name:"Pacto de Convergência",description:"A cada três habilidades, fortalece suas invocações em 25% por duas rodadas.",effect:"summon",power:0.25},
+    magia:{name:"Circuito Arcano",description:"A cada três habilidades, recupera 10 pontos de energia.",effect:"energy",power:10},
+    combate:{name:"Ritmo de Ruptura",description:"A cada três habilidades, a próxima técnica recebe 10 de dano adicional.",effect:"damage",power:10},
+    distancia:{name:"Precisão Encadeada",description:"A cada três habilidades, a próxima técnica recebe 8 de dano adicional.",effect:"damage",power:8},
+    furtividade:{name:"Véu Sincronizado",description:"A cada três habilidades, prepara uma guarda e recupera 5 de energia.",effect:"guard",power:5},
+    pressagio:{name:"Presságio Convergente",description:"A cada três habilidades, prepara uma guarda e recupera 5 de energia.",effect:"guard",power:5},
+    suporte:{name:"Círculo de Amparo",description:"A cada três habilidades, recupera 10 pontos de vida.",effect:"heal",power:10},
+    natureza:{name:"Pulso Convergente",description:"A cada três habilidades, recupera 10 pontos de vida.",effect:"heal",power:10},
+    criacao:{name:"Matriz de Resposta",description:"A cada três habilidades, reduz em 3 o poder do próximo ataque inimigo.",effect:"defense",power:3},
+    social:{name:"Comando em Cadeia",description:"A cada três habilidades, recupera 8 de energia e prepara uma guarda.",effect:"guard",power:8}
+  };
+  function getSynergyProfile(raceName,className){
+    const raceRecord=(window.MYTHOS_RACES||[]).find(r=>normalize(r.name)===normalize(raceName));
+    const classExists=[...(document.getElementById("role")?.options||[])].some(o=>normalize(o.value)===normalize(className));
+    if(!raceRecord||!classExists)return null;
+    const sig=racialSignature(raceRecord),track=trackForClass(className),synergy=synergyTracks[track]||synergyTracks.combate;
+    const id=("synergy_"+normalize(raceName)+"_"+normalize(className)).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_");
+    return {id,race:raceName,class:className,track,name:synergy.name+" · "+sig.label,description:synergy.description+" A herança "+sig.label+" e a disciplina "+className+" alimentam esta ligação.",triggerEvery:3,effect:synergy.effect,power:synergy.power};
+  }
+  function recordSynergyUse(player,profile){
+    if(!player||!profile)return {uses:0,progress:0,triggered:false};
+    player.synergyProgress||={};
+    const current=Math.max(0,Number(player.synergyProgress[profile.id]||0))+1;
+    player.synergyProgress[profile.id]=current;
+    return {uses:current,progress:current%profile.triggerEvery,triggered:current%profile.triggerEvery===0};
+  }
+
   const evolutionMilestones=[
     {stage:0,uses:0,level:1,name:"Forma inicial",bonus:0},
     {stage:1,uses:3,level:5,name:"Evolução I · Refinada",bonus:0.12},
@@ -407,6 +435,8 @@
     getPassiveProfile,
     getComboDefinition,
     getAwakeningProfile,
+    getSynergyProfile,
+    recordSynergyUse,
     getSkillEvolution,
     evolveSkill,
     recordSkillUse,
@@ -440,6 +470,7 @@
     const passiveProfile=getPassiveProfile(gameState.player.race,gameState.player.role);
     card.innerHTML = '<b>Habilidades da combinação · ' + escapeHtml(profile.race) + ' + ' + escapeHtml(profile.class) + '</b>' +
       '<p>' + escapeHtml(profile.identity) + '</p>' +
+      (()=>{const synergy=getSynergyProfile(gameState.player.race,gameState.player.role),uses=Number(gameState.player.synergyProgress?.[synergy?.id]||0),progress=synergy?uses%synergy.triggerEvery:0;return synergy?'<div class="combination-synergy"><b>Sinergia · '+escapeHtml(synergy.name)+'</b><p>'+escapeHtml(synergy.description)+'</p><div class="tiny muted">'+progress+'/'+synergy.triggerEvery+' habilidades para ativar · '+uses+' ativações acumuladas</div></div>':'';})() +
       '<div class="combination-passives"><b>Passivas permanentes</b>' +
       (passiveProfile?.passives||[]).map(passive => '<article class="combination-skill-entry" style="padding:8px 0;border-top:1px solid rgba(180,190,210,.16)"><b>' + escapeHtml(passive.name) + '</b><p>' + escapeHtml(passive.description) + '</p></article>').join("") +
       '</div><p><b>' + unlocked + '/' + profile.abilities.length + ' habilidades liberadas</b> · As demais aparecem conforme seu nível aumenta.</p>' +
