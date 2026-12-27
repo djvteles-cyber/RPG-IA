@@ -34,7 +34,8 @@
   function renderPassives(p){
     const mount=$b("battlePassiveSkills");if(!mount)return;
     const profile=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role);
-    mount.innerHTML=profile?.passives?.map(passive=>'<article><b>'+esc(passive.name)+'</b><small>'+esc(passive.description)+'</small></article>').join("")||'<p class="tiny muted">Passivas indisponíveis.</p>';
+    const synergy=window.ALTERION_COMBINATION_SKILLS?.getSynergyProfile?.(p.race,p.role),uses=Number(state?.player?.synergyProgress?.[synergy?.id]||0),progress=synergy?uses%synergy.triggerEvery:0;
+    mount.innerHTML=(profile?.passives?.map(passive=>'<article><b>'+esc(passive.name)+'</b><small>'+esc(passive.description)+'</small></article>').join("")||'<p class="tiny muted">Passivas indisponíveis.</p>')+(synergy?'<article class="combination-skill-entry"><b>Sinergia · '+esc(synergy.name)+'</b><small>'+esc(synergy.description)+'</small><small>'+progress+'/'+synergy.triggerEvery+' habilidades para ativar · '+uses+' ativações</small></article>':'');
   }
   function renderAwakening(c,p){
     const mount=$b("battleAwakening");if(!mount)return;
