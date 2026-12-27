@@ -324,11 +324,50 @@
     ],modifiers};
   }
 
+
+  const evolutionMilestones=[
+    {stage:0,uses:0,level:1,name:"Forma inicial",bonus:0},
+    {stage:1,uses:3,level:5,name:"Evolução I · Refinada",bonus:0.12},
+    {stage:2,uses:8,level:15,name:"Evolução II · Aperfeiçoada",bonus:0.24},
+    {stage:3,uses:15,level:30,name:"Evolução III · Ascendente",bonus:0.36}
+  ];
+  function getSkillEvolution(skillId,player={}){
+    const record=player.skillEvolution?.[skillId]||{},uses=Math.max(0,Number(record.uses||0)),level=Math.max(1,Number(player.level||1));
+    let current=evolutionMilestones[0];
+    for(const milestone of evolutionMilestones.slice(1)){if(uses>=milestone.uses&&level>=milestone.level)current=milestone;}
+    const next=evolutionMilestones.find(m=>m.stage===current.stage+1)||null;
+    return {skillId,uses,stage:current.stage,name:current.name,bonus:current.bonus,nextUses:next?.uses??null,nextLevel:next?.level??null,usesRemaining:next?Math.max(0,next.uses-uses):0,levelRemaining:next?Math.max(0,next.level-level):0,maxed:!next};
+  }
+  function evolveSkill(skill,stage=0){
+    const evolved={...skill,effect:{...(skill.effect||{})},summon:skill.summon?{...skill.summon}:undefined};
+    const bonus=evolutionMilestones[Math.max(0,Math.min(3,Number(stage)||0))].bonus;
+    const scale=value=>Number.isFinite(Number(value))?Math.max(0,Math.round(Number(value)*(1+bonus))):value;
+    for(const key of ["power","damage","entryDamage","secondaryPower","shield","barrierDamage","attackDown","defenseDown","summonAttackBonus","hpCost"]){if(evolved.effect[key]!==undefined)evolved.effect[key]=scale(evolved.effect[key]);}
+    if(evolved.effect.skipActionChance!==undefined)evolved.effect.skipActionChance=Math.min(.9,Number(evolved.effect.skipActionChance)+stage*.04);
+    if(evolved.effect.duration!==undefined)evolved.effect.duration=Number(evolved.effect.duration)+(stage>=2?1:0);
+    if(evolved.summon){evolved.summon.hp=scale(evolved.summon.hp);evolved.summon.attack=scale(evolved.summon.attack);evolved.summon.duration=Number(evolved.summon.duration||1)+(stage>=2?1:0);}
+    evolved.cost=Math.max(0,Number(evolved.cost||0)-(stage>=3?2:stage>=2?1:0));
+    evolved.cooldown=Math.max(1,Number(evolved.cooldown||1)-(stage>=3?1:0));
+    return evolved;
+  }
+  function recordSkillUse(player,skillId){
+    player.skillEvolution||={};
+    const record=player.skillEvolution[skillId]||{uses:0};
+    const before=getSkillEvolution(skillId,player).stage;
+    record.uses=Math.max(0,Number(record.uses||0))+1;
+    player.skillEvolution[skillId]=record;
+    const after=getSkillEvolution(skillId,player).stage;
+    return {profile:getSkillEvolution(skillId,player),evolved:after>before};
+  }
+
   window.ALTERION_COMBINATION_SKILLS = Object.freeze({
     version: "1.0.0",
     getCombinationSkills,
     getCombinationProfile,
     getPassiveProfile,
+    getSkillEvolution,
+    evolveSkill,
+    recordSkillUse,
     list: () => allAvailableCombinations(),
     combinationCount: () => allAvailableCombinations().length,
     skillsPerCombination: 10,
