@@ -31,16 +31,21 @@
     bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(limit));
     bar.setAttribute("aria-valuenow",String(current));bar.setAttribute("aria-valuetext",current+" de "+limit);
   }
+  function renderPassives(p){
+    const mount=$b("battlePassiveSkills");if(!mount)return;
+    const profile=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role);
+    mount.innerHTML=profile?.passives?.map(passive=>'<article><b>'+esc(passive.name)+'</b><small>'+esc(passive.description)+'</small></article>').join("")||'<p class="tiny muted">Passivas indisponíveis.</p>';
+  }
   function renderRacialSkills(c,p){
     const mount=$b("battleRacialSkills");if(!mount)return;
     const profile=window.ALTERION_COMBINATION_SKILLS?.getCombinationProfile?.(p.race,p.role);
     if(!profile){mount.innerHTML='<p class="tiny muted">Nenhuma habilidade disponível para esta combinação.</p>';return;}
     const cooldowns=c?.skillCooldowns||{};
     mount.innerHTML=profile.abilities.map(skill=>{
-      const level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<skill.cost;
+      const passive=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role)?.modifiers||{},effectiveCost=Math.max(0,Number(skill.cost||0)-Number(passive.energyCostReduction||0)),level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<effectiveCost;
       const disabled=locked||cd>0||lowEnergy||!c;
       const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':'Disponível';
-      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+Number(skill.cost||0)+' energia</small></button>';
+      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+effectiveCost+' energia</small></button>';
     }).join("");
   }
   function render(){
@@ -69,6 +74,7 @@
     progress("battlePlayerManaBar",p.energy,p.maxEnergy);
     $b("battlePlayerSigil").textContent=(p.name||"A").trim().slice(0,1).toUpperCase();
     $b("battleIntent").querySelector("span").textContent=intentLabels[c.intent]||"Observe o adversário.";
+    renderPassives(p);
     renderRacialSkills(c,p);
     $b("battleFeed").innerHTML=(c.log||[]).slice(-6).map(line=>"<p>"+esc(line)+"</p>").join("");
     $b("battleNotice").textContent="Sua vez · escolha uma ação.";
