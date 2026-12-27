@@ -58,9 +58,19 @@ async function main() {
     assert.equal(passiveProfile.passives.length,2,"Every race/class pairing must expose one racial and one class passive.");
     assert.ok(passiveProfile.passives.every(passive=>passive.name&&passive.description),"Passives need names and descriptions.");
     assert.ok(Object.values(passiveProfile.modifiers).some(value=>value>0),"Every pairing must provide at least one mechanical passive modifier.");
+    const awakening=skillCatalogue.getAwakeningProfile(raceName,className);
+    assert.ok(awakening?.name&&awakening.title&&awakening.description,"Every race/class pairing must have a named awakening.");
+    assert.equal(awakening.levelRequired,20,"Awakening must require level twenty.");
+    assert.equal(awakening.chargeRequired,100,"Awakening must require a full charge.");
+    assert.equal(awakening.duration,3,"Awakening must last three combat rounds.");
+    assert.ok(awakening.modifiers.damageReduction>0,"Every awakening must grant a defensive benefit.");
   }
 
-  const comboSkills=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador");
+  const summonerAwakening=skillCatalogue.getAwakeningProfile("Descendente do Rei Demônio","Invocador");
+  assert.equal(summonerAwakening.modifiers.summonDamageBonus,0.25,"Summoner awakening must strengthen summoned allies.");
+  const mageAwakening=skillCatalogue.getAwakeningProfile("Raça de Teste 1","Classe de Teste 1");
+  assert.equal(mageAwakening.modifiers.damageBonus,0.30,"Combat-track awakening must increase direct damage.");
+    const comboSkills=skillCatalogue.getCombinationSkills("Descendente do Rei Demônio","Invocador");
   const summonCombo=skillCatalogue.getComboDefinition(comboSkills.find(skill=>skill.id==="dkr_inv_02"),comboSkills.find(skill=>skill.id==="dkr_inv_03"));
   assert.equal(summonCombo.effect,"control","A summoned ally followed by a binding technique must create a control combo.");
   assert.ok(summonCombo.name.includes("Cão de Cinzas de Vhar")&&summonCombo.name.includes("Correntes do Trono Oco"),"Combo names must identify both abilities.");
