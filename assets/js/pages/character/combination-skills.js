@@ -366,10 +366,10 @@
   }
 
   const synergyTracks={
-    invocacao:{name:"Pacto de Convergência",description:"A cada três habilidades, fortalece suas invocações em 25% por duas rodadas.",effect:"summon",power:0.25},
+    invocacao:{name:"Pacto de Convergência",description:"A cada três habilidades, fortalece suas invocações em 25%.",effect:"summon",power:0.25},
     magia:{name:"Circuito Arcano",description:"A cada três habilidades, recupera 10 pontos de energia.",effect:"energy",power:10},
-    combate:{name:"Ritmo de Ruptura",description:"A cada três habilidades, a próxima técnica recebe 10 de dano adicional.",effect:"damage",power:10},
-    distancia:{name:"Precisão Encadeada",description:"A cada três habilidades, a próxima técnica recebe 8 de dano adicional.",effect:"damage",power:8},
+    combate:{name:"Ritmo de Ruptura",description:"A cada três habilidades, a terceira habilidade da sequência recebe 10 de dano adicional.",effect:"damage",power:10},
+    distancia:{name:"Precisão Encadeada",description:"A cada três habilidades, a terceira habilidade da sequência recebe 8 de dano adicional.",effect:"damage",power:8},
     furtividade:{name:"Véu Sincronizado",description:"A cada três habilidades, prepara uma guarda e recupera 5 de energia.",effect:"guard",power:5},
     pressagio:{name:"Presságio Convergente",description:"A cada três habilidades, prepara uma guarda e recupera 5 de energia.",effect:"guard",power:5},
     suporte:{name:"Círculo de Amparo",description:"A cada três habilidades, recupera 10 pontos de vida.",effect:"heal",power:10},
