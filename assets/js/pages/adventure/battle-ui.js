@@ -42,10 +42,10 @@
     if(!profile){mount.innerHTML='<p class="tiny muted">Nenhuma habilidade disponível para esta combinação.</p>';return;}
     const cooldowns=c?.skillCooldowns||{};
     mount.innerHTML=profile.abilities.map(skill=>{
-      const passive=window.ALTERION_COMBINATION_SKILLS?.getPassiveProfile?.(p.race,p.role)?.modifiers||{},effectiveCost=Math.max(0,Number(skill.cost||0)-Number(passive.energyCostReduction||0)),level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<effectiveCost;
+      const api=window.ALTERION_COMBINATION_SKILLS,passive=api?.getPassiveProfile?.(p.race,p.role)?.modifiers||{},evolution=api?.getSkillEvolution?.(skill.id,p)||{stage:0,name:"Forma inicial",uses:0},evolved=api?.evolveSkill?.(skill,evolution.stage)||skill,effectiveCost=Math.max(0,Number(evolved.cost||0)-Number(passive.energyCostReduction||0)),level=Number(p.level||1),locked=level<skill.unlockLevel,cd=Number(cooldowns[skill.id]||0),lowEnergy=Number(p.energy||0)<effectiveCost;
       const disabled=locked||cd>0||lowEnergy||!c;
-      const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':'Disponível';
-      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+effectiveCost+' energia</small></button>';
+      const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':evolution.name;
+      return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+evolution.uses+' usos · '+effectiveCost+' energia</small></button>';
     }).join("");
   }
   function render(){
