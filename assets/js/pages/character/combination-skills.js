@@ -325,6 +325,26 @@
   }
 
 
+  function getComboDefinition(previousSkill,currentSkill){
+    if(!previousSkill||!currentSkill||previousSkill.id===currentSkill.id)return null;
+    const type=skill=>String(skill.effect?.type||"").toLowerCase();
+    const summon=skill=>!!skill.summon||type(skill).includes("summon");
+    const control=skill=>["bind","root","control","seal","royal_command","challenge","mark"].includes(type(skill));
+    const support=skill=>["heal","blessing","renew","miracle","sanctuary","protect","prism_guard","guard","stance","summon_modifier","blood_pact"].includes(type(skill));
+    const damage=skill=>Number(skill.effect?.damage||skill.effect?.entryDamage||skill.effect?.power||0)>0&&!summon(skill)&&!support(skill);
+    let effect=null;
+    if(summon(previousSkill)&&control(currentSkill))effect="control";
+    else if(control(previousSkill)&&summon(currentSkill))effect="summon";
+    else if(summon(previousSkill)&&damage(currentSkill))effect="damage";
+    else if(damage(previousSkill)&&summon(currentSkill))effect="summon";
+    else if(support(previousSkill)&&summon(currentSkill))effect="summon";
+    else if(summon(previousSkill)&&support(currentSkill))effect="support";
+    else if(control(previousSkill)&&damage(currentSkill))effect="damage";
+    else if(damage(previousSkill)&&control(currentSkill))effect="control";
+    if(!effect)return null;
+    return {id:previousSkill.id+"__"+currentSkill.id,name:previousSkill.name+" + "+currentSkill.name,effect,description:({control:"A invocação abre espaço para prender o adversário.",summon:"A técnica prepara uma invocação reforçada.",damage:"A sequência amplia o impacto da técnica.",support:"A criatura sustenta a postura defensiva."})[effect]};
+  }
+
   const evolutionMilestones=[
     {stage:0,uses:0,level:1,name:"Forma inicial",bonus:0},
     {stage:1,uses:3,level:5,name:"Evolução I · Refinada",bonus:0.12},
