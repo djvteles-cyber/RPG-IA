@@ -56,7 +56,8 @@
       add("Buscar adversário inicia combate na arena", !!liveState?.combat && !!document.getElementById("battleEnemyName")?.textContent);
       if (liveState?.combat) { liveState.combat.hp = 500; liveState.combat.maxHp = 500; gameBridge.render(); }
       const passiveCards = [...document.querySelectorAll("#battlePassiveSkills article")];
-      add("Duas passivas permanentes aparecem na arena", passiveCards.length === 2 && passiveCards.every(card => card.textContent.trim().length > 15), passiveCards.map(card => card.textContent.trim()).join(" | "));
+      add("Duas passivas permanentes aparecem na arena", passiveCards.length === 3 && passiveCards.slice(0,2).every(card => card.textContent.trim().length > 15));
+      add("Sinergia da combinação aparece na arena", passiveCards[2]?.textContent.includes("Sinergia") && passiveCards[2]?.textContent.includes("0/3"), passiveCards[2]?.textContent.trim() || "Sinergia ausente");
       const racialButtons = [...document.querySelectorAll("#battleRacialSkills [data-battle-skill]")];
       add("Dez habilidades da combinação aparecem na arena", racialButtons.length === 10, racialButtons.length + " habilidades");
       const racialSkill = document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]');
