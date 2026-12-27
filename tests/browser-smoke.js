@@ -73,6 +73,16 @@
       add("Combinação invocação + controle ativa um combo real", liveState?.combat?.lastCombo?.effect === "control" && liveState?.combat?.lastCombo?.name?.includes("Cão de Cinzas de Vhar") && liveState?.combat?.lastCombo?.name?.includes("Correntes do Trono Oco"));
       add("Combo é mostrado na arena", document.querySelector("#battleRacialSkills")?.textContent.includes("COMBO ATIVADO"));
       add("Combo impede a ação do adversário nesta sequência", liveState?.combat?.boundTurns >= 1 && liveState?.combat?.round >= 3);
+      liveState.player.level = 20;
+      liveState.player.hp = liveState.player.maxHp;
+      liveState.combat.awakeningCharge = 100;
+      gameBridge.render();
+      document.querySelector("#battleAwakening [data-battle-awaken]")?.click();
+      add("Despertar ativa após alcançar nível e carga exigidos", liveState?.combat?.awakeningUsed === true && liveState?.combat?.awakeningTurns === 3);
+      add("Forma de despertar aparece na arena", document.querySelector("#battleAwakening")?.textContent.includes("Soberania das Invocações"));
+      liveState.combat.intent = "brace";
+      document.querySelector('[data-battle-action="attack"]')?.click();
+      add("Despertar permanece ativo e conta duração após uma rodada", liveState?.combat?.awakeningTurns === 2);
       liveState.combat.intent = "strike";
       gameBridge.render();
       const initialEnemyHp = liveState?.combat?.hp;
