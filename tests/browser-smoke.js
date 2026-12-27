@@ -66,6 +66,13 @@
       add("Primeiro uso da habilidade é registrado para evolução", liveState?.player?.skillEvolution?.dkr_inv_02?.uses === 1);
       add("Arena mostra o domínio acumulado da habilidade", document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]')?.textContent.includes("1 usos"));
       add("Recarga da habilidade racial é registrada", liveState?.combat?.skillCooldowns?.dkr_inv_02 === 3);
+      liveState.player.level = Math.max(5, liveState.player.level || 1);
+      liveState.player.energy = Math.max(80, liveState.player.energy || 0);
+      gameBridge.render();
+      document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_03"]')?.click();
+      add("Combinação invocação + controle ativa um combo real", liveState?.combat?.lastCombo?.effect === "control" && liveState?.combat?.lastCombo?.name?.includes("Cão de Cinzas de Vhar") && liveState?.combat?.lastCombo?.name?.includes("Correntes do Trono Oco"));
+      add("Combo é mostrado na arena", document.querySelector("#battleRacialSkills")?.textContent.includes("COMBO ATIVADO"));
+      add("Combo impede a ação do adversário nesta sequência", liveState?.combat?.boundTurns >= 1 && liveState?.combat?.round >= 3);
       liveState.combat.intent = "strike";
       gameBridge.render();
       const initialEnemyHp = liveState?.combat?.hp;
