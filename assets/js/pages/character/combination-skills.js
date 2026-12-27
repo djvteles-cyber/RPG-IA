@@ -403,8 +403,11 @@
       '</div><p><b>' + unlocked + '/' + profile.abilities.length + ' habilidades liberadas</b> · As demais aparecem conforme seu nível aumenta.</p>' +
       profile.abilities.map(skill => {
         const isUnlocked = level >= skill.unlockLevel;
+        const evolution=getSkillEvolution(skill.id,gameState.player);
+        const evolutionProgress=evolution.maxed?"Domínio máximo":evolution.stage+"ª evolução · "+evolution.uses+" usos · "+evolution.usesRemaining+" usos restantes · nível "+(evolution.nextLevel??"máximo");
         return '<article class="combination-skill-entry" style="padding:10px 0;border-top:1px solid rgba(180,190,210,.16)">' +
           '<b>' + escapeHtml(skill.name) + '</b> <span class="muted">· ' + (isUnlocked ? 'Liberada' : 'Nível ' + skill.unlockLevel) + '</span>' +
+          '<div class="tiny muted">Evolução: ' + escapeHtml(evolution.name) + ' · ' + escapeHtml(evolutionProgress) + '</div>' +
           '<div class="tiny muted">' + escapeHtml(skill.category) + ' · Custo: ' + skill.cost + ' energia · Recarga: ' + skill.cooldown + ' rodadas</div>' +
           '<p>' + escapeHtml(skill.description) + '</p>' +
           (skill.summon ? '<div class="tiny muted">Invocação: ' + escapeHtml(skill.summon.name) + (skill.summon.count ? ' (' + skill.summon.count + ')' : '') + ' · duração: ' + skill.summon.duration + ' rodadas</div>' : '') +
