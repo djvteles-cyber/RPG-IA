@@ -63,6 +63,8 @@
       const manaBeforeRacialSkill = liveState?.player?.energy;
       racialSkill?.click();
       add("Habilidade racial invoca criatura, aplica passiva de classe e consome energia", !!liveState?.combat?.summons?.some(ally => ally.id === "vhar_ashhound" && ally.attack >= 11) && liveState.player.energy < manaBeforeRacialSkill);
+      add("Primeiro uso da habilidade é registrado para evolução", liveState?.player?.skillEvolution?.dkr_inv_02?.uses === 1);
+      add("Arena mostra o domínio acumulado da habilidade", document.querySelector('#battleRacialSkills [data-battle-skill="dkr_inv_02"]')?.textContent.includes("1 usos"));
       add("Recarga da habilidade racial é registrada", liveState?.combat?.skillCooldowns?.dkr_inv_02 === 3);
       liveState.combat.intent = "strike";
       gameBridge.render();
