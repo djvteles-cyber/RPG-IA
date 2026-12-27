@@ -47,6 +47,10 @@
       const status=locked?'Nível '+skill.unlockLevel:cd>0?'Recarga: '+cd+' rodada(s)':lowEnergy?'Energia insuficiente':evolution.name;
       return '<button type="button" data-battle-skill="'+esc(skill.id)+'" '+(disabled?'disabled':'')+'><b>'+esc(skill.name)+'</b><small>'+esc(status)+' · '+evolution.uses+' usos · '+effectiveCost+' energia</small></button>';
     }).join("");
+    const lastCombo=c?.lastCombo&&Number(c.lastCombo.round)>=Number(c.round)-1?c.lastCombo:null;
+    const pending=c?.comboState&&Number(c.comboState.expiresRound)>=Number(c.round)?profile.abilities.find(skill=>skill.id===c.comboState.skillId):null;
+    if(lastCombo)mount.innerHTML+='<div class="combination-skill-entry" role="status" aria-live="polite"><b>'+esc(lastCombo.name)+'</b><small>COMBO ATIVADO · '+esc(lastCombo.description)+'</small></div>';
+    else if(pending)mount.innerHTML+='<div class="combination-skill-entry" role="status" aria-live="polite"><b>Sequência preparada</b><small>'+esc(pending.name)+' · use uma habilidade compatível na próxima rodada para ativar um combo.</small></div>';
   }
   function render(){
     if(!state)return;
